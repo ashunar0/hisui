@@ -180,7 +180,9 @@ async function ensureTsconfigPaths() {
     const existing = parsed?.compilerOptions?.paths ?? {};
     if (Object.keys(existing).some((key) => key.endsWith("/*"))) return;
 
-    const snippet = `"compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["./src/*"] } }`;
+    // baseUrl は TypeScript 7.0 で廃止される。paths は tsconfig の位置を
+    // 基準に解決されるため、baseUrl なしで足りる。
+    const snippet = `"compilerOptions": { "paths": { "@/*": ["./src/*"] } }`;
     if (/\/\*[\s\S]*?\*\/|^\s*\/\//m.test(raw)) {
       warn(`${name} has comments; add it yourself to keep them:`);
       log(`  ${snippet}`);
@@ -189,7 +191,6 @@ async function ensureTsconfigPaths() {
 
     parsed.compilerOptions = {
       ...(parsed.compilerOptions ?? {}),
-      baseUrl: parsed.compilerOptions?.baseUrl ?? ".",
       paths: { ...existing, "@/*": ["./src/*"] },
     };
     await writeFile(path, JSON.stringify(parsed, null, 2) + "\n");
