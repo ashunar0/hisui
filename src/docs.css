@@ -1,0 +1,20 @@
+/*
+ * このドキュメントサイト専用のスタイル。
+ * index.css は `hisui init` で利用者のプロジェクトへ丸ごと配布されるため、
+ * docs でしか使わないものをあちらに置くと全利用者の CSS に混入する。
+ */
+
+.docs-prose > * + * {
+  margin-top: 2rem;
+}
+.docs-prose > p {
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+.docs-prose > h1 + p {
+  margin-top: 1rem;
+}
+.docs-prose > h2 + p {
+  margin-top: 0.5rem;
+}

@@ -87,15 +87,20 @@ function detectPackageManager() {
 async function detectFramework(pkg) {
   const deps = { ...pkg?.dependencies, ...pkg?.devDependencies };
   if (deps?.next) return "next";
+  // Astro は Vite を内包するため vite が直接の依存に現れない
+  if (deps?.astro) return "astro";
   if (deps?.vite) return "vite";
   return "unknown";
 }
 
+const CSS_CANDIDATES = {
+  next: ["src/app/globals.css", "app/globals.css", "src/styles/globals.css"],
+  astro: ["src/styles/global.css", "src/styles/index.css", "src/index.css"],
+  default: ["src/index.css", "src/styles/index.css", "styles/index.css"],
+};
+
 async function detectCssPath(framework) {
-  const candidates =
-    framework === "next"
-      ? ["src/app/globals.css", "app/globals.css", "src/styles/globals.css"]
-      : ["src/index.css", "src/styles/index.css", "styles/index.css"];
+  const candidates = CSS_CANDIDATES[framework] ?? CSS_CANDIDATES.default;
   for (const c of candidates) {
     if (await exists(join(cwd, c))) return c;
   }
@@ -151,6 +156,48 @@ async function readTsconfig() {
   return null;
 }
 
+/**
+ * `@/*` の paths が無い tsconfig (Astro の既定など) に書き足す。
+ * これが無いと配布したコンポーネントの import が解決できない。
+ * コメント付き (JSONC) の場合は書き換えでコメントが消えるため、案内だけ出す。
+ */
+async function ensureTsconfigPaths() {
+  for (const name of ["tsconfig.json", "jsconfig.json"]) {
+    const path = join(cwd, name);
+    if (!(await exists(path))) continue;
+
+    const raw = await readFile(path, "utf8");
+    let parsed;
+    try {
+      parsed = JSON.parse(
+        raw.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, ""),
+      );
+    } catch {
+      warn(`could not parse ${name}; add "@/*" paths manually`);
+      return;
+    }
+
+    const existing = parsed?.compilerOptions?.paths ?? {};
+    if (Object.keys(existing).some((key) => key.endsWith("/*"))) return;
+
+    const snippet = `"compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["./src/*"] } }`;
+    if (/\/\*[\s\S]*?\*\/|^\s*\/\//m.test(raw)) {
+      warn(`${name} has comments; add it yourself to keep them:`);
+      log(`  ${snippet}`);
+      return;
+    }
+
+    parsed.compilerOptions = {
+      ...(parsed.compilerOptions ?? {}),
+      baseUrl: parsed.compilerOptions?.baseUrl ?? ".",
+      paths: { ...existing, "@/*": ["./src/*"] },
+    };
+    await writeFile(path, JSON.stringify(parsed, null, 2) + "\n");
+    ok(`added "@/*" paths to ${name}`);
+    return;
+  }
+}
+
 // ---------- config ----------
 
 async function loadConfig() {
@@ -176,6 +223,26 @@ function transformImports(content, aliases) {
   return content
     .replace(/@\/components\/ui\//g, `${aliases.ui}/`)
     .replace(/@\/lib\//g, `${aliases.lib}/`);
+}
+
+/**
+ * トークンブロック側の @import のうち、マージ先の CSS が既に持っているものを取り除く。
+ * 判定は `@import "..."` の指定先が一致するかどうかで行う。
+ */
+function dropDuplicateImports(tokens, existingCss) {
+  const importRe = /@import\s+["']([^"']+)["'][^;]*;/g;
+  const existing = new Set(
+    [...existingCss.matchAll(importRe)].map((m) => m[1]),
+  );
+  if (existing.size === 0) return tokens;
+  return tokens
+    .split("\n")
+    .filter((line) => {
+      const m = line.match(/^\s*@import\s+["']([^"']+)["']/);
+      return !(m && existing.has(m[1]));
+    })
+    .join("\n")
+    .trim();
 }
 
 function resolveTargetPath(sourcePath, config) {
@@ -260,6 +327,8 @@ async function cmdInit() {
   log(`aliases: ui=${aliases.ui}, lib=${aliases.lib}`);
   log(`paths:   ui=${paths.ui}, lib=${paths.lib}`);
 
+  await ensureTsconfigPaths();
+
   const pm = detectPackageManager();
   log(`package manager: ${pm}`);
 
@@ -290,7 +359,10 @@ async function cmdInit() {
         "g",
       );
       existing = existing.replace(re, "");
-      const block = `${TOKEN_MARKER_START}\n${content.trim()}\n${TOKEN_MARKER_END}\n`;
+      // 既に同じ @import を持つ CSS (astro add tailwind 済み等) にそのまま
+      // マージすると二重に入る。既存側にある @import はブロックから落とす。
+      const tokens = dropDuplicateImports(content.trim(), existing);
+      const block = `${TOKEN_MARKER_START}\n${tokens}\n${TOKEN_MARKER_END}\n`;
       const merged = existing.trim()
         ? `${existing.trim()}\n\n${block}`
         : block;
