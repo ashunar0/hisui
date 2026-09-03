@@ -1,6 +1,6 @@
 "use client";
 
-import { Portal } from "@ark-ui/react/portal";
+import { Portal, type PortalProps } from "@ark-ui/react/portal";
 import {
   Select as ArkSelect,
   createListCollection,
@@ -133,12 +133,39 @@ function Positioner({
   );
 }
 
+type ContentProps = ComponentProps<typeof ArkSelect.Content> & {
+  /** portal の行き先。既定は `body` 直下 */
+  container?: PortalProps["container"];
+  /** false にすると portal をやめ、その場に出す */
+  portalled?: boolean;
+};
+
+/**
+ * 選択肢の面。既定では `body` 直下へ portal する。
+ *
+ * **Dialog / Drawer の中で使うときは行き先を渡すこと。** modal な Dialog は
+ * 自分の外にあるものを `aria-hidden` + `pointer-events: none` にするので、
+ * `body` 直下に出した選択肢は**見えているのに押せなくなる**。
+ *
+ * ```tsx
+ * const content = useRef<HTMLDivElement>(null);
+ *
+ * <Dialog.Content ref={content}>
+ *   <Select.Root ...>
+ *     <Select.Content container={content}>
+ * ```
+ *
+ * `portalled={false}` でもよい。その場合は Select.Root の位置に出るので、
+ * 親に `overflow: hidden` があると切れる。
+ */
 function Content({
   className,
+  container,
+  portalled = true,
   ...props
-}: ComponentProps<typeof ArkSelect.Content>) {
+}: ContentProps) {
   return (
-    <Portal>
+    <Portal container={container} disabled={!portalled}>
       <ArkSelect.Positioner className="z-50!">
         <ArkSelect.Content
           className={cn(
