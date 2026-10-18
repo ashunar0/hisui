@@ -4,7 +4,7 @@ import {
   Combobox as ArkCombobox,
   useListCollection,
 } from "@ark-ui/react/combobox";
-import { Portal } from "@ark-ui/react/portal";
+import { Portal, type PortalProps } from "@ark-ui/react/portal";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
@@ -92,12 +92,36 @@ function Positioner({
   return <ArkCombobox.Positioner className={cn("z-50!", className)} {...props} />;
 }
 
+type ContentProps = ComponentProps<typeof ArkCombobox.Content> & {
+  /** portal の行き先。既定は `body` 直下 */
+  container?: PortalProps["container"];
+  /** false にすると portal をやめ、その場に出す */
+  portalled?: boolean;
+};
+
+/**
+ * 候補の面。既定では `body` 直下へ portal する。
+ *
+ * **Dialog / Drawer の中で使うときは行き先を渡すこと。** modal な Dialog は
+ * 自分の外にあるものを `aria-hidden` + `pointer-events: none` にするので、
+ * `body` 直下に出した候補は**見えているのに押せなくなる**（Select と同じ）。
+ *
+ * ```tsx
+ * const content = useRef<HTMLDivElement>(null);
+ *
+ * <Dialog.Content ref={content}>
+ *   <Combobox.Root ...>
+ *     <Combobox.Content container={content}>
+ * ```
+ */
 function Content({
   className,
+  container,
+  portalled = true,
   ...props
-}: ComponentProps<typeof ArkCombobox.Content>) {
+}: ContentProps) {
   return (
-    <Portal>
+    <Portal container={container} disabled={!portalled}>
       <Positioner>
         <ArkCombobox.Content
           className={cn(
