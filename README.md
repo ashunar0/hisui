@@ -40,6 +40,48 @@ npx hisui-ui add --all
 3. 各 file を fetch + import alias を consumer 設定に書き換えて書き出し
 4. 累積した npm deps を 1 回でまとめて install
 
+## CSS で見た目を持つ primitive
+
+Badge と Card は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
+
+`hisui add badge card` を実行すると、TSX と一緒に次の CSS が `src/styles/` に書き出される。
+
+| ファイル | 中身 |
+|---|---|
+| `index.css` | 入口。レイヤーの順番（`hisui.reset` / `hisui.base` / `hisui`）の宣言と、`tokens.css`・`part.css` の読み込み |
+| `tokens.css` | `--hs-*` の custom property。Tailwind がなくても使える |
+| `components/part.css` | 部品の土台（box-sizing と書体） |
+| `components/badge.css` などの部品の CSS | `add` した部品の分だけ書き出される |
+| `tailwind.css` | `--hs-*` を Tailwind のテーマ（`bg-surface` など）に流す `@theme inline` |
+
+### 用意している値
+
+React 側は契約の値をすべて受けて属性に出す。CSS が用意していない値は、既定の見た目で表示される。
+
+| 部品 | 属性 | 用意している値（太字が既定） |
+|---|---|---|
+| Badge | `data-tone` | **neutral** / success / danger / warning / info（accent は色が未定のため、今は neutral と同じ見た目） |
+| Badge | `data-emphasis` | solid / **subtle** / outline / surface / plain |
+| Badge | `data-size` | xs / sm / **md** / lg |
+| Card | `data-emphasis` | **outline** / subtle |
+| Card | `data-size` | sm / **md** / lg |
+| Card | `data-elevated` / `data-divided` | 付けると有効 |
+
+### 読み込み方
+
+Tailwind v4 と一緒に使うときは、global css で `layer(components)` を付けて読み込む。
+
+```css
+@import "tailwindcss";
+@import "./styles/index.css" layer(components);
+@import "./styles/components/badge.css" layer(components);
+@import "./styles/components/card.css" layer(components);
+```
+
+`layer(components)` を付けないと、hisui の CSS が Tailwind の utilities より後ろの層に並び、`className="p-0"` などで上書きできなくなる。レイヤーの外に書いた CSS は、詳細度に関係なく hisui の CSS に勝つ。
+
+`tailwind.css` は、`init` が入れる token block と同じ名前のテーマを定義する。token block を使っている間は読み込まない。
+
 ## `hisui.json`
 
 `init` で生成される consumer 側 config:

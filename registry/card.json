@@ -5,8 +5,14 @@
     {
       "path": "src/components/ui/card.tsx",
       "type": "registry:ui"
+    },
+    {
+      "path": "src/styles/components/card.css",
+      "type": "registry:style"
     }
   ],
   "dependencies": [],
-  "registryDependencies": []
+  "registryDependencies": [
+    "styles"
+  ]
 }

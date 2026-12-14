@@ -91,7 +91,7 @@ function AlignAndJustify() {
         >
           <div className="flex items-center gap-2">
             <Box>Logo</Box>
-            <Badge colorPalette="info" size="sm">
+            <Badge tone="info" size="sm">
               Beta
             </Badge>
           </div>
@@ -155,7 +155,7 @@ function WrapAndSeparator() {
       </p>
       <Stack direction="row" gap="xs" wrap className="max-w-md">
         {tags.map((t) => (
-          <Badge key={t} variant="outline">
+          <Badge key={t} emphasis="outline">
             {t}
           </Badge>
         ))}

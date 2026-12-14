@@ -20,7 +20,7 @@ export const PALETTES = ["neutral", "success", "danger", "warning", "info"];
 
 # Badge
 
-小さな label / chip。 status・count・tag を表す。 variant × colorPalette × size の 3 軸で Button と同じ設計だが、 inline-flex + rounded-md + font-medium の小箱。
+小さな label / chip。 status・count・tag を表す。 emphasis × tone × size の 3 軸。 inline-flex + rounded-md + font-medium の小箱。 見た目は `badge.css` が `data-*` 属性に当てる。
 
 ## Usage
 
@@ -40,7 +40,7 @@ import { Badge } from "@/components/ui/badge";
 <Badge>Draft</Badge>
 ```
 
-## Variants
+## Emphasis
 
 5 種。 solid が最も強く、 plain が最も弱い (背景なし)。
 
@@ -48,7 +48,7 @@ import { Badge } from "@/components/ui/badge";
   <BadgeVariantsDemo />
 </Example>
 
-## Color palettes
+## Tones
 
 意味を表す 5 色。 例は subtle で比較。
 
@@ -74,7 +74,7 @@ children に lucide-react を並べる。 size は size-3 が標準。
 
 ## Matrix
 
-variant × colorPalette のマトリクスで雰囲気を比較。
+emphasis × tone のマトリクスで雰囲気を比較。
 
 <div className="overflow-x-auto rounded-md border border-border">
   <table className="w-full border-collapse text-sm">
@@ -102,7 +102,7 @@ variant × colorPalette のマトリクスで雰囲気を比較。
           </td>
           {PALETTES.map((p) => (
             <td key={p} className="px-3 py-2">
-              <Badge variant={v} colorPalette={p}>
+              <Badge emphasis={v} tone={p}>
                 {p}
               </Badge>
             </td>
@@ -118,17 +118,17 @@ variant × colorPalette のマトリクスで雰囲気を比較。
 <PropsTable
   rows={[
     {
-      name: "variant",
+      name: "emphasis",
       type: '"solid" | "subtle" | "outline" | "surface" | "plain"',
       default: '"subtle"',
       description:
-        "見た目のスタイル。 Button と違い ghost が無く plain (文字のみ) になる。",
+        "塗り方。 data-emphasis に出る。 Button と違い ghost が無く plain (文字のみ) になる。",
     },
     {
-      name: "colorPalette",
-      type: '"neutral" | "success" | "danger" | "warning" | "info"',
+      name: "tone",
+      type: '"neutral" | "accent" | "success" | "danger" | "warning" | "info"',
       default: '"neutral"',
-      description: "意味を表す色。 semantic token に紐づき light/dark 両対応。",
+      description: "色が表す意味。 data-tone に出る。 accent の色は未定 (今は neutral と同じ見た目)。",
     },
     {
       name: "size",

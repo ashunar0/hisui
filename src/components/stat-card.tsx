@@ -20,7 +20,7 @@ export function StatCard({ label, value, delta, isPositive }: StatCardProps) {
             {value}
           </span>
           <Badge
-            colorPalette={isPositive ? "success" : "danger"}
+            tone={isPositive ? "success" : "danger"}
             className="tabular-nums"
           >
             <TrendIcon className="size-3" />

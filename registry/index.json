@@ -34,7 +34,9 @@
     {
       "name": "badge",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "breadcrumb",
@@ -53,7 +55,9 @@
     {
       "name": "card",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "carousel",

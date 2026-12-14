@@ -1,0 +1,24 @@
+{
+  "name": "styles",
+  "type": "registry:style",
+  "files": [
+    {
+      "path": "src/styles/index.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/styles/tailwind.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/styles/components/part.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": []
+}

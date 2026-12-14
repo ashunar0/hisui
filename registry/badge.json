@@ -5,8 +5,14 @@
     {
       "path": "src/components/ui/badge.tsx",
       "type": "registry:ui"
+    },
+    {
+      "path": "src/styles/components/badge.css",
+      "type": "registry:style"
     }
   ],
   "dependencies": [],
-  "registryDependencies": []
+  "registryDependencies": [
+    "styles"
+  ]
 }

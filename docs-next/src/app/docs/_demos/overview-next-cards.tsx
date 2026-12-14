@@ -50,7 +50,6 @@ export default function OverviewNextCards() {
       {NEXT.map(({ to, icon: Icon, title, description }) => (
         <Link key={to} href={to} className="group">
           <Card.Root
-            variant="outline"
             className="h-full group-hover:border-fg-subtle"
           >
             <Card.Header>
@@ -61,7 +60,7 @@ export default function OverviewNextCards() {
           </Card.Root>
         </Link>
       ))}
-      <Card.Root variant="subtle" className="h-full">
+      <Card.Root emphasis="subtle" className="h-full">
         <Card.Header>
           <Component className="size-5 text-fg-subtle" />
           <Card.Title className="text-base text-fg-muted">

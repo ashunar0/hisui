@@ -4,6 +4,11 @@
  * docs でしか使わないものをあちらに置くと全利用者の CSS に混入する。
  */
 
+/* hisui の CSS 層。Tailwind と併用するので components 層に入れる（utilities が勝つ） */
+@import "./styles/index.css" layer(components);
+@import "./styles/components/badge.css" layer(components);
+@import "./styles/components/card.css" layer(components);
+
 .docs-prose > * + * {
   margin-top: 2rem;
 }

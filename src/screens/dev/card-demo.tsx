@@ -4,7 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { IconButton } from "@/components/ui/icon-button";
 
-const VARIANTS = ["elevated", "outline", "subtle"] as const;
+// 旧 variant の 3 種を、契約の elevated / emphasis で出す
+const VARIANTS = [
+  { label: "elevated", code: "elevated", props: { elevated: true } },
+  { label: "outline", code: 'emphasis="outline"', props: { emphasis: "outline" } },
+  { label: "subtle", code: 'emphasis="subtle"', props: { emphasis: "subtle" } },
+] as const;
 const SIZES = ["sm", "md", "lg"] as const;
 
 export function CardDemo() {
@@ -22,15 +27,15 @@ function Variants() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        3 variants (elevated / outline / subtle)。 Chakra UI v3 と prop 互換。
+        elevated / emphasis=outline / emphasis=subtle の 3 種。 契約 v0 の属性に出す。
         default は outline。
       </p>
       <div className="grid grid-cols-3 gap-3">
-        {VARIANTS.map((v) => (
-          <Card.Root key={v} variant={v}>
+        {VARIANTS.map(({ label, code, props }) => (
+          <Card.Root key={label} {...props}>
             <Card.Header>
-              <Card.Title>{v}</Card.Title>
-              <Card.Description>variant={v}</Card.Description>
+              <Card.Title>{label}</Card.Title>
+              <Card.Description>{code}</Card.Description>
             </Card.Header>
             <Card.Body>
               <p className="text-sm text-fg-muted">
@@ -76,11 +81,11 @@ function Composition() {
         Header + Body + Footer の full composition。 Header に Badge + IconButton
         の menu trigger、 Footer に CTA button。
       </p>
-      <Card.Root variant="elevated" className="max-w-md">
+      <Card.Root elevated className="max-w-md">
         <Card.Header>
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-col gap-2">
-              <Badge variant="outline" colorPalette="info" size="sm">
+              <Badge emphasis="outline" tone="info" size="sm">
                 <Sparkles className="size-3" />
                 New
               </Badge>
@@ -128,20 +133,17 @@ function Pricing() {
       name: "Starter",
       price: "$0",
       features: ["3 projects", "Community support"],
-      variant: "outline" as const,
     },
     {
       name: "Pro",
       price: "$24",
       features: ["Unlimited projects", "Priority support", "Analytics"],
-      variant: "elevated" as const,
       highlight: true,
     },
     {
       name: "Enterprise",
       price: "Custom",
       features: ["SSO / SAML", "Dedicated SE"],
-      variant: "outline" as const,
     },
   ];
   return (
@@ -153,14 +155,14 @@ function Pricing() {
         {plans.map((p) => (
           <Card.Root
             key={p.name}
-            variant={p.variant}
+            elevated={p.highlight}
             className={p.highlight ? "ring-2 ring-fg" : undefined}
           >
             <Card.Header>
               <div className="flex items-center justify-between">
                 <Card.Title>{p.name}</Card.Title>
                 {p.highlight ? (
-                  <Badge variant="solid" colorPalette="info" size="sm">
+                  <Badge emphasis="solid" tone="info" size="sm">
                     Popular
                   </Badge>
                 ) : null}

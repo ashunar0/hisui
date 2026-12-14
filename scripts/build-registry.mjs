@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
+import { access, readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import { join, basename, extname } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const UI_DIR = join(ROOT, "src/components/ui");
+const STYLES_COMPONENTS_DIR = join(ROOT, "src/styles/components");
 const REGISTRY_DIR = join(ROOT, "registry");
 
 const IMPORT_RE = /import\s+(?:type\s+)?(?:[^"']+?\s+from\s+)?["']([^"']+)["']/g;
@@ -14,6 +15,14 @@ const BASE_FILES = [
   { path: "src/lib/utils.ts" },
   { path: "src/lib/slot.ts" },
   { path: "src/index.css" },
+];
+
+// 部品の CSS が共通で使う土台。部品の CSS を持つ primitive は、これを registryDependencies に持つ
+const STYLES_FILES = [
+  { path: "src/styles/index.css", type: "registry:style" },
+  { path: "src/styles/tokens.css", type: "registry:style" },
+  { path: "src/styles/tailwind.css", type: "registry:style" },
+  { path: "src/styles/components/part.css", type: "registry:style" },
 ];
 
 const BASE_DEPS = [
@@ -58,6 +67,15 @@ async function parseImports(filePath) {
   return { deps: [...deps].sort(), registryDeps: [...registryDeps].sort() };
 }
 
+async function exists(path) {
+  try {
+    await access(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function buildPrimitives() {
   const entries = await readdir(UI_DIR);
   const tsxFiles = entries.filter((f) => extname(f) === ".tsx");
@@ -65,12 +83,20 @@ async function buildPrimitives() {
   for (const file of tsxFiles) {
     const name = basename(file, ".tsx");
     const { deps, registryDeps } = await parseImports(join(UI_DIR, file));
+    const files = [{ path: `src/components/ui/${file}`, type: "registry:ui" }];
+    // 見た目を CSS に切り出した primitive は、src/styles/components/<name>.css も一緒に書き写す
+    if (await exists(join(STYLES_COMPONENTS_DIR, `${name}.css`))) {
+      files.push({
+        path: `src/styles/components/${name}.css`,
+        type: "registry:style",
+      });
+      registryDeps.push("styles");
+      registryDeps.sort();
+    }
     const manifest = {
       name,
       type: "registry:ui",
-      files: [
-        { path: `src/components/ui/${file}`, type: "registry:ui" },
-      ],
+      files,
       dependencies: deps,
       registryDependencies: registryDeps,
     };
@@ -97,6 +123,20 @@ async function buildInit() {
   );
 }
 
+async function buildStyles() {
+  const manifest = {
+    name: "styles",
+    type: "registry:style",
+    files: STYLES_FILES,
+    dependencies: [],
+    registryDependencies: [],
+  };
+  await writeFile(
+    join(REGISTRY_DIR, "styles.json"),
+    JSON.stringify(manifest, null, 2) + "\n",
+  );
+}
+
 async function buildIndex(items) {
   const index = {
     name: "hisui",
@@ -115,9 +155,10 @@ async function buildIndex(items) {
 async function main() {
   await mkdir(REGISTRY_DIR, { recursive: true });
   await buildInit();
+  await buildStyles();
   const items = await buildPrimitives();
   await buildIndex(items);
-  console.log(`generated ${items.length} primitives + init + index`);
+  console.log(`generated ${items.length} primitives + init + styles + index`);
 }
 
 main().catch((e) => {

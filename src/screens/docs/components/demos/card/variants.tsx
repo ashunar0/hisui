@@ -2,16 +2,20 @@
 
 import { Card } from "@/components/ui/card";
 
-const VARIANTS = ["elevated", "outline", "subtle"] as const;
+const VARIANTS = [
+  { label: "elevated", code: "elevated", props: { elevated: true } },
+  { label: "outline", code: 'emphasis="outline"', props: { emphasis: "outline" } },
+  { label: "subtle", code: 'emphasis="subtle"', props: { emphasis: "subtle" } },
+] as const;
 
 export default function CardVariantsDemo() {
   return (
     <div className="grid gap-4 md:grid-cols-3">
-      {VARIANTS.map((v) => (
-        <Card.Root key={v} variant={v}>
+      {VARIANTS.map(({ label, code, props }) => (
+        <Card.Root key={label} {...props}>
           <Card.Header>
-            <Card.Title>{v}</Card.Title>
-            <Card.Description>variant={v}</Card.Description>
+            <Card.Title>{label}</Card.Title>
+            <Card.Description>{code}</Card.Description>
           </Card.Header>
           <Card.Body>
             <p className="text-fg-soft text-sm">Sample body text.</p>

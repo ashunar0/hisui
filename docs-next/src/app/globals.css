@@ -1,3 +1,7 @@
 @import "../../../src/index.css";
+/* hisui の CSS 層。Tailwind と併用するので components 層に入れる（utilities が勝つ） */
+@import "../../../src/styles/index.css" layer(components);
+@import "../../../src/styles/components/badge.css" layer(components);
+@import "../../../src/styles/components/card.css" layer(components);
 @source "../../../src/components/ui";
 @source "../../../src/screens/docs";

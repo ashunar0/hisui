@@ -26,7 +26,7 @@ export default function TableVariantsDemo() {
                   <Table.Cell>{p.name}</Table.Cell>
                   <Table.Cell>{p.seats}</Table.Cell>
                   <Table.Cell>
-                    <Badge colorPalette={STATUS_PALETTE[p.status]} size="sm">
+                    <Badge tone={STATUS_PALETTE[p.status]} size="sm">
                       {p.status}
                     </Badge>
                   </Table.Cell>

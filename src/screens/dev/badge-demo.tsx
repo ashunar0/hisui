@@ -27,12 +27,12 @@ function Variants() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        5 variants (solid / subtle / outline / surface / plain)。 Chakra UI v3
-        と prop 互換。 default は variant=subtle / colorPalette=neutral / size=md。
+        5 emphasis (solid / subtle / outline / surface / plain)。 契約 v0 の
+        属性に出す。 default は emphasis=subtle / tone=neutral / size=md。
       </p>
       <div className="flex flex-wrap items-center gap-2">
         {VARIANTS.map((v) => (
-          <Badge key={v} variant={v}>
+          <Badge key={v} emphasis={v}>
             {v}
           </Badge>
         ))}
@@ -45,7 +45,7 @@ function Matrix() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        variant × colorPalette の 5 × 5 matrix。 colorPalette は semantic
+        emphasis × tone の 5 × 5 matrix。 tone は semantic
         token (neutral / success / danger / warning / info) で light/dark 両対応。
       </p>
       <div className="overflow-hidden rounded-lg border border-border">
@@ -53,7 +53,7 @@ function Matrix() {
           <thead>
             <tr className="bg-surface-sunken">
               <th className="px-3 py-2 text-left font-medium text-fg-soft text-xs">
-                variant ↓ / palette →
+                emphasis ↓ / tone →
               </th>
               {PALETTES.map((p) => (
                 <th
@@ -71,7 +71,7 @@ function Matrix() {
                 <td className="px-3 py-2 text-fg-muted text-xs">{v}</td>
                 {PALETTES.map((p) => (
                   <td key={p} className="px-3 py-2">
-                    <Badge variant={v} colorPalette={p}>
+                    <Badge emphasis={v} tone={p}>
                       Label
                     </Badge>
                   </td>
@@ -93,7 +93,7 @@ function Sizes() {
       </p>
       <div className="flex flex-wrap items-end gap-2">
         {SIZES.map((s) => (
-          <Badge key={s} size={s} colorPalette="info">
+          <Badge key={s} size={s} tone="info">
             size={s}
           </Badge>
         ))}
@@ -142,10 +142,10 @@ function InContext() {
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <h3 className="text-base font-semibold">Inbox</h3>
-          <Badge variant="solid" colorPalette="info" size="sm">
+          <Badge emphasis="solid" tone="info" size="sm">
             12
           </Badge>
-          <Badge variant="outline" size="sm">
+          <Badge emphasis="outline" size="sm">
             <Sparkles className="size-3" />
             Beta
           </Badge>
@@ -167,7 +167,7 @@ function InContext() {
                 <span className="tabular-nums text-sm text-fg-muted">
                   {row.value}
                 </span>
-                <Badge colorPalette={row.palette} size="sm">
+                <Badge tone={row.palette} size="sm">
                   {row.icon}
                   {row.label}
                 </Badge>
@@ -176,14 +176,14 @@ function InContext() {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline" colorPalette="info" size="sm">
+          <Badge emphasis="outline" tone="info" size="sm">
             <Info className="size-3" />
             v2.4.0
           </Badge>
-          <Badge variant="outline" colorPalette="success" size="sm">
+          <Badge emphasis="outline" tone="success" size="sm">
             stable
           </Badge>
-          <Badge variant="outline" colorPalette="warning" size="sm">
+          <Badge emphasis="outline" tone="warning" size="sm">
             deprecated
           </Badge>
         </div>

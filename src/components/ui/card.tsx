@@ -1,109 +1,68 @@
 import type { HTMLAttributes } from "react";
 import { Slot } from "@/lib/slot";
-import { cn } from "@/lib/utils";
 
+// 見た目は card.css が data-* 属性に当てる。ここは属性を出すだけ
 type DivProps = HTMLAttributes<HTMLDivElement>;
 
-type CardSize = "sm" | "md" | "lg";
-type CardVariant = "elevated" | "outline" | "subtle";
-
-const variantClasses: Record<CardVariant, string> = {
-  elevated:
-    "bg-surface border border-border-muted shadow-[0_1px_0_rgba(0,0,0,0.04),0_4px_8px_rgba(0,0,0,0.06),0_0_4px_rgba(0,0,0,0.03)]",
-  outline: "bg-surface border border-border",
-  subtle: "bg-surface-muted",
-};
+type Emphasis = "solid" | "subtle" | "outline" | "surface" | "plain";
+type Size = "xs" | "sm" | "md" | "lg";
 
 type RootProps = DivProps & {
-  variant?: CardVariant;
-  size?: CardSize;
+  emphasis?: Emphasis;
+  size?: Size;
+  elevated?: boolean;
+  divided?: boolean;
   asChild?: boolean;
 };
 
+// 真偽の属性は、真なら空文字で付け、偽なら付けない
+const flag = (value: boolean | undefined) => (value ? "" : undefined);
+
 function Root({
-  variant = "outline",
-  size = "md",
+  emphasis,
+  size,
+  elevated,
+  divided,
   asChild = false,
-  className,
   ...props
 }: RootProps) {
   const Comp = asChild ? Slot : "div";
   return (
     <Comp
+      data-scope="card"
+      data-part="root"
+      data-emphasis={emphasis}
       data-size={size}
-      className={cn(
-        "group/card rounded-lg",
-        variantClasses[variant],
-        className,
-      )}
+      data-elevated={flag(elevated)}
+      data-divided={flag(divided)}
       {...props}
     />
   );
 }
 
-function Header({ className, ...props }: DivProps) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col gap-2",
-        "group-data-[size=sm]/card:px-4 group-data-[size=sm]/card:pt-6 group-data-[size=sm]/card:pb-1 group-data-[size=sm]/card:last:pb-6",
-        "group-data-[size=md]/card:px-6 group-data-[size=md]/card:pt-6 group-data-[size=md]/card:pb-2 group-data-[size=md]/card:last:pb-6",
-        "group-data-[size=lg]/card:px-8 group-data-[size=lg]/card:pt-8 group-data-[size=lg]/card:pb-2 group-data-[size=lg]/card:last:pb-8",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Header(props: DivProps) {
+  return <div data-scope="card" data-part="header" {...props} />;
 }
 
-function Title({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return (
-    <h3
-      className={cn("text-lg font-semibold text-fg-soft", className)}
-      {...props}
-    />
-  );
-}
-
-function Description({
-  className,
+// 既定は h3。見出しのレベルを替えるときは asChild で要素を渡す
+function Title({
+  asChild = false,
   ...props
-}: HTMLAttributes<HTMLParagraphElement>) {
-  return (
-    <p
-      className={cn("text-sm leading-normal text-fg-muted", className)}
-      {...props}
-    />
-  );
+}: HTMLAttributes<HTMLHeadingElement> & { asChild?: boolean }) {
+  const Comp = asChild ? Slot : "h3";
+  return <Comp data-scope="card" data-part="title" {...props} />;
 }
 
-function Body({ className, ...props }: DivProps) {
-  return (
-    <div
-      className={cn(
-        "group-data-[size=sm]/card:px-4 group-data-[size=sm]/card:pt-2 group-data-[size=sm]/card:pb-4",
-        "group-data-[size=md]/card:px-6 group-data-[size=md]/card:pt-4 group-data-[size=md]/card:pb-6",
-        "group-data-[size=lg]/card:px-8 group-data-[size=lg]/card:pt-4 group-data-[size=lg]/card:pb-8",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Description(props: HTMLAttributes<HTMLParagraphElement>) {
+  return <p data-scope="card" data-part="description" {...props} />;
 }
 
-function Footer({ className, ...props }: DivProps) {
-  return (
-    <div
-      className={cn(
-        "flex items-center justify-end gap-2",
-        "group-data-[size=sm]/card:px-4 group-data-[size=sm]/card:pt-2 group-data-[size=sm]/card:pb-4",
-        "group-data-[size=md]/card:px-6 group-data-[size=md]/card:pt-2 group-data-[size=md]/card:pb-6",
-        "group-data-[size=lg]/card:px-8 group-data-[size=lg]/card:pt-2 group-data-[size=lg]/card:pb-8",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Body(props: DivProps) {
+  return <div data-scope="card" data-part="body" {...props} />;
+}
+
+function Footer(props: DivProps) {
+  return <div data-scope="card" data-part="footer" {...props} />;
 }
 
 export const Card = {

@@ -15,7 +15,7 @@ export const PARTS = [
   {
     name: "Card.Root",
     description:
-      "外枠。 variant / size を受け、 子に Context で size を流す。 asChild 対応。",
+      "外枠。 emphasis / size / elevated / divided を data-* 属性に出す。 size で子の余白も変わる。 asChild 対応。",
   },
   {
     name: "Card.Header",
@@ -23,7 +23,7 @@ export const PARTS = [
   },
   {
     name: "Card.Title",
-    description: "h3 + text-lg + font-semibold + text-fg-soft。",
+    description: "h3 + text-lg + font-semibold + text-fg-soft。 見出しのレベルを替えるときは asChild で要素を渡す。",
   },
   {
     name: "Card.Description",
@@ -42,7 +42,7 @@ export const PARTS = [
 
 # Card
 
-compound primitive。 Root に variant / size を渡し、 中身は Header / Title / Description / Body / Footer を必要分だけ組み合わせる。 size は Context で全 part に流れる。
+compound primitive。 Root に emphasis / size / elevated / divided を渡し、 中身は Header / Title / Description / Body / Footer を必要分だけ組み合わせる。 見た目は `card.css` が `data-*` 属性に当て、 size に応じた余白は root から子に CSS 変数で流れる。
 
 ## Usage
 
@@ -68,7 +68,7 @@ import { Card } from "@/components/ui/card";
 
 ## Variants
 
-3 種。 elevated = 多層 shadow で浮き、 outline = border のみ、 subtle = 背景塗り。
+elevated = 多層 shadow で浮かせる、 emphasis="outline" = border のみ (既定)、 emphasis="subtle" = 背景塗り。
 
 <Example code={CardVariantsSource}>
   <CardVariantsDemo />
@@ -118,17 +118,29 @@ asChild で Root を Link や button に差し替えると hover / focus が乗�
 <PropsTable
   rows={[
     {
-      name: "variant",
-      type: '"elevated" | "outline" | "subtle"',
+      name: "emphasis",
+      type: '"solid" | "subtle" | "outline" | "surface" | "plain"',
       default: '"outline"',
       description:
-        "elevated は多層 shadow、 outline は border のみ、 subtle は muted 塗りつぶし。",
+        "塗り方。 用意しているのは outline (border のみ) と subtle (muted 塗りつぶし)。 ほかの値は outline で表示する。",
+    },
+    {
+      name: "elevated",
+      type: "boolean",
+      default: "false",
+      description: "多層 shadow で地から浮かせる。",
+    },
+    {
+      name: "divided",
+      type: "boolean",
+      default: "false",
+      description: "header と footer の境界に線を引く。",
     },
     {
       name: "size",
-      type: '"sm" | "md" | "lg"',
+      type: '"xs" | "sm" | "md" | "lg"',
       default: '"md"',
-      description: "padding をスケール。 Header / Body / Footer に Context で流す。",
+      description: "padding をスケール。 用意しているのは sm / md / lg (xs は md で表示する)。",
     },
     {
       name: "asChild",

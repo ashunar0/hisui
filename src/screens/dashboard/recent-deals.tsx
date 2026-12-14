@@ -148,7 +148,7 @@ export function RecentDeals() {
                   {deal.amount}
                 </Table.Cell>
                 <Table.Cell>
-                  <Badge colorPalette={STATUS_PALETTE[deal.status]}>
+                  <Badge tone={STATUS_PALETTE[deal.status]}>
                     {deal.status}
                   </Badge>
                 </Table.Cell>

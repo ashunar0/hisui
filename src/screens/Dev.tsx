@@ -118,7 +118,7 @@ export function Dev() {
 
       <Section
         title="Badge"
-        description="小さい label chip (Ark UI 非依存、span ベース)。 Chakra UI v3 と prop 互換: variant (solid / subtle / outline / surface / plain の 5 style) × colorPalette (neutral / success / danger / warning / info の semantic) × size (xs / sm / md / lg)。 default は subtle / neutral / md。 5 × 5 = 25 通りを map で明示して Tailwind v4 のスキャンに乗せる。 variants (5 style 並べ) / matrix (5 × 5 table) / sizes (4 size) / in context (heading 横 count chip + list row status + inline tag) の 4 パターン。"
+        description="小さい label chip (Ark UI 非依存、span ベース)。 マークアップの契約 v0 に合わせ、 tone (neutral / accent / success / danger / warning / info) × emphasis (solid / subtle / outline / surface / plain) × size (xs / sm / md / lg) を data-* 属性に出すだけ。 見た目は src/styles/components/badge.css。 既定は subtle / neutral / md。 tone が CSS 変数で色を決め、 emphasis がそれを塗る。 variants (5 style 並べ) / matrix (5 × 5 table) / sizes (4 size) / in context の 4 パターン。"
       >
         <BadgeDemo />
       </Section>
@@ -139,7 +139,7 @@ export function Dev() {
 
       <Section
         title="Card"
-        description="container surface (Ark UI 非依存)。 Chakra UI v3 と prop 互換: variant (elevated / outline / subtle) × size (sm / md / lg)。 default は variant=outline / size=md。 Root に CardContext で size を流して Header / Body / Footer の padding を連動させる。 sub-component: Root / Header / Title / Description / Body / Footer。 variants (3 種並べ) / sizes (3 種 padding 比較) / composition (Header + Body + Footer の full pattern) / pricing (3 plan card group、 中央 highlight ring) の 4 パターン。"
+        description="container surface (Ark UI 非依存)。 マークアップの契約 v0 に合わせ、 emphasis (outline / subtle) × size (sm / md / lg) + elevated + divided を data-* 属性に出すだけ。 見た目は src/styles/components/card.css。 既定は outline / md。 size に応じた余白は root から子に CSS 変数で流す。 sub-component: Root / Header / Title / Description / Body / Footer。 variants (3 種並べ) / sizes (3 種 padding 比較) / composition / pricing の 4 パターン。"
       >
         <CardDemo />
       </Section>

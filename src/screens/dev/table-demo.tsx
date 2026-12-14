@@ -58,7 +58,7 @@ function Variants() {
                   <Table.Cell>{p.name}</Table.Cell>
                   <Table.Cell>{p.seats}</Table.Cell>
                   <Table.Cell>
-                    <Badge colorPalette={STATUS_PALETTE[p.status]} size="sm">
+                    <Badge tone={STATUS_PALETTE[p.status]} size="sm">
                       {p.status}
                     </Badge>
                   </Table.Cell>
@@ -160,7 +160,7 @@ function SortableWithFooter() {
               <Table.Cell>{p.name}</Table.Cell>
               <Table.Cell className="tabular-nums">{p.seats}</Table.Cell>
               <Table.Cell>
-                <Badge colorPalette={STATUS_PALETTE[p.status]} size="sm">
+                <Badge tone={STATUS_PALETTE[p.status]} size="sm">
                   {p.status}
                 </Badge>
               </Table.Cell>
