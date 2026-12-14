@@ -22,7 +22,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tone?: ButtonTone;
   emphasis?: ButtonEmphasis;
   size?: ButtonSize;
-  /** 処理中。くるくるは CSS が描く。押せないように disabled も付ける */
+  /** 処理中。くるくるは CSS が描く。aria-disabled を付け、フォーカスを残したまま押せなくする */
   loading?: boolean;
   /** アイコンだけの正方形のボタン。名前は aria-label で渡す */
   icon?: boolean;
@@ -44,6 +44,7 @@ function Button({
   asChild = false,
   disabled,
   type,
+  onClick,
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot : "button";
@@ -54,9 +55,12 @@ function Button({
       data-size={size}
       data-loading={flag(loading)}
       aria-busy={loading || undefined}
+      aria-disabled={loading || undefined}
       data-icon={flag(icon)}
       data-indicator={flag(indicator)}
-      disabled={disabled || loading}
+      disabled={disabled}
+      // 処理中は disabled にしない（フォーカスを残す）ので、Enter / Space での押下もここで止める
+      onClick={loading ? (event) => event.preventDefault() : onClick}
       {...(asChild ? {} : { type: type ?? "button" })}
       {...props}
       // Ark の Trigger などに asChild で渡すと、Ark の data-scope / data-part が props で来る。

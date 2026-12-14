@@ -105,7 +105,7 @@ function Loading() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        loading=true で CSS がくるくるを描く。 disabled + aria-busy も自動付与。
+        loading=true で CSS がくるくるを描く。 aria-disabled + aria-busy も自動付与 (薄くはしない)。
         文言を変えるときは children を差し替える。
       </p>
       <div className="flex flex-wrap items-center gap-2">
