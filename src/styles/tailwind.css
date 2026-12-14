@@ -5,6 +5,9 @@
    名前は init が入れる token block と同じ。
    ========================================================================== */
 
+/* dark: も hisui のトークンと同じ data-theme="dark" を見る */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --color-bg: var(--hs-color-bg);
   --color-canvas: var(--hs-color-canvas);

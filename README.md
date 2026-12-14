@@ -82,6 +82,20 @@ Tailwind v4 と一緒に使うときは、global css で `layer(components)` を
 
 `tailwind.css` は、`init` が入れる token block と同じ名前のテーマを定義する。token block を使っている間は読み込まない。
 
+### 書体
+
+部品は書体・文字サイズ・行間を自分で持ち、ページの `body` の指定に頼らない。書体は Wix Madefor Text を使う。書体のファイルはページ側で読み込む。
+
+```css
+@import "@fontsource-variable/wix-madefor-text";
+```
+
+### ダークテーマ
+
+`data-theme="dark"` を付けた要素の中が dark になる。`<html>` に付ければページ全体、任意の要素に付ければその範囲だけが dark になる。dark の中で `data-theme="light"` を付けると、その中は light に戻る。
+
+`init` が入れる token block は、まだ `.dark` クラスで切り替わる。token block を使っている間は、`<html>` に `data-theme="dark"` と `class="dark"` の両方を付ける。
+
 ## `hisui.json`
 
 `init` で生成される consumer 側 config:
