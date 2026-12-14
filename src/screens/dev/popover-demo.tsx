@@ -6,6 +6,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Popover } from "@/components/ui/popover";
+import { Icon } from "@/components/ui/icon";
 
 export function PopoverDemo() {
   return (
@@ -27,8 +28,8 @@ function QuickAddPopover() {
       <div>
         <Popover.Root>
           <Popover.Trigger asChild>
-            <Button variant="outline" size="sm">
-              <Plus className="size-4" />
+            <Button emphasis="outline" size="sm">
+              <Icon><Plus /></Icon>
               New task
             </Button>
           </Popover.Trigger>
@@ -52,7 +53,7 @@ function QuickAddPopover() {
               </Field.Root>
               <div className="flex justify-end gap-2">
                 <Popover.CloseTrigger asChild>
-                  <Button variant="outline" size="sm">
+                  <Button emphasis="outline" size="sm">
                     Cancel
                   </Button>
                 </Popover.CloseTrigger>
@@ -92,8 +93,8 @@ function FilterPopover() {
       <div>
         <Popover.Root>
           <Popover.Trigger asChild>
-            <Button variant="outline" size="sm">
-              <Filter className="size-4" />
+            <Button emphasis="outline" size="sm">
+              <Icon><Filter /></Icon>
               Status
               {selected.length > 0 && (
                 <Badge className="h-4 min-w-4 justify-center rounded-full p-0 text-[10px] leading-none">
@@ -162,7 +163,7 @@ function SharePopover() {
         <Popover.Root>
           <Popover.Trigger asChild>
             <Button size="sm">
-              <Share2 className="size-4" />
+              <Icon><Share2 /></Icon>
               Share
             </Button>
           </Popover.Trigger>
@@ -180,15 +181,15 @@ function SharePopover() {
                   readOnly
                   className="flex-1 font-mono text-xs"
                 />
-                <Button variant="outline" size="sm" onClick={copy}>
+                <Button emphasis="outline" size="sm" onClick={copy}>
                   {copied ? (
                     <>
-                      <Check className="size-4" />
+                      <Icon><Check /></Icon>
                       Copied
                     </>
                   ) : (
                     <>
-                      <Copy className="size-4" />
+                      <Icon><Copy /></Icon>
                       Copy
                     </>
                   )}

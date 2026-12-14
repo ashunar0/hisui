@@ -16,7 +16,7 @@ export default function DialogUsageDemo() {
         </Dialog.Description>
         <div className="mt-6 flex justify-end gap-2">
           <Dialog.CloseTrigger asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button emphasis="ghost">Cancel</Button>
           </Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild>
             <Button>Save</Button>

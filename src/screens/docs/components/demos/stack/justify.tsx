@@ -22,7 +22,7 @@ export default function StackJustifyDemo() {
         >
           <span className="font-mono text-fg-muted text-[11px]">{j}</span>
           <div className="rounded-sm bg-surface-muted p-1">
-            <Stack direction="row" justify={j} gap="sm">
+            <Stack direction="row" align="stretch" justify={j} gap="sm">
               <Box>1</Box>
               <Box>2</Box>
               <Box>3</Box>

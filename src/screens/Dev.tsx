@@ -132,7 +132,7 @@ export function Dev() {
 
       <Section
         title="Button"
-        description="クリック可能なアクション (Ark UI 非依存)。 Chakra UI v3 と prop 互換: variant (solid / subtle / outline / ghost / surface / plain の 6 種) × colorPalette (neutral / success / danger / warning / info、 Badge と統一) × size (xs / sm / md / lg) + loading state + loadingText + asChild。 default は solid / neutral / md。 leftIcon / rightIcon prop は廃止して children に icon 直書き (Chakra v3 流)。 旧 variant=danger は colorPalette=danger に統合。 hover は subtle/surface で bg-(color)-border、 outline/ghost で bg-(color)-subtle で接触感を出す。 variants (6 種並べ) / matrix (6 × 5) / sizes (4 種) / loading (button が loading 中の状態 + onClick で trigger) / with icon (children に lucide icon 直書き) の 5 パターン。"
+        description="クリック可能なアクション (Ark UI 非依存)。 マークアップの契約 v1 に合わせ、 tone (neutral / accent / success / danger / warning / info) × emphasis (solid / subtle / outline / surface / ghost / plain) × size (xs〜xl) + loading + icon + asChild を data-* 属性に出すだけ。 見た目は src/styles/components/button.css。 既定は solid / neutral / md。 loading 中のくるくるは CSS の ::before が描く。 children の icon は Icon で包む。 variants / matrix / sizes / loading / with icon の 5 パターン。"
       >
         <ButtonDemo />
       </Section>
@@ -272,7 +272,7 @@ export function Dev() {
 
       <Section
         title="Icon Button"
-        description="icon 1 個の正方形 button (Ark UI 非依存)。 Chakra UI v3 と prop 互換: variant / colorPalette は Button と完全共有 (button.tsx の buttonStyles を import) × size (xs / sm / md / lg) + loading + aria-label 必須。 default は variant=ghost (Button は solid、 toolbar 並列前提で控えめに) / colorPalette=neutral / size=md。 sizeClasses は正方形 (size-6 / size-7 / size-8 / size-10、 padding 無し)。 variants (6 種並べ) / matrix (6 × 5) / sizes (4 種) / in context (text editor toolbar + inline header action + loading + danger) の 4 パターン。"
+        description="icon 1 個の正方形 button。 Button に data-icon を付けたもの (契約 v1 で Button に統合)。 emphasis を指定しないと ghost になる (button.css が [data-icon] に対して決める)。 aria-label 必須。 size は 24 / 28 / 32 / 40 / 48px の正方形で、 中の icon の大きさも連動する。 variants / matrix / sizes / in context の 4 パターン。"
       >
         <IconButtonDemo />
       </Section>
@@ -433,7 +433,7 @@ export function Dev() {
 
       <Section
         title="Stack"
-        description="flex ラッパー (Ark UI 非依存)。 Chakra UI v3 と prop 互換: direction (row / column / row-reverse / column-reverse) + gap (none / xs / sm / md / lg / xl の semantic enum、 Tailwind の gap-0/1/2/4/6/8 に static map) + align + justify + wrap。 default は direction=column / gap=md。 separator prop は YAGNI で見送り (children に Separator primitive を直接挟めば代替可)。 directions / gaps / align + justify / wrap の 4 パターン。"
+        description="flex ラッパー (Ark UI 非依存)。 マークアップの契約 v1 に合わせ、 direction (row。 指定しないと縦) + gap (none / 2xs / xs / sm / md / lg / xl / 2xl) + align + justify + wrap を data-* 属性に出すだけ。 見た目は src/styles/components/stack.css。 既定値 (縦・gap md・横の align は center) は契約が決めている。 row-reverse / column-reverse と justify の around / evenly は契約に無い hisui だけの値。 directions / gaps / align + justify / wrap の 4 パターン。"
       >
         <StackDemo />
       </Section>

@@ -8,7 +8,7 @@ export default function AlertDialogWithWarningDemo() {
   return (
     <AlertDialog.Root>
       <AlertDialog.Trigger asChild>
-        <Button variant="outline">Discard changes</Button>
+        <Button emphasis="outline">Discard changes</Button>
       </AlertDialog.Trigger>
       <AlertDialog.Content>
         <div className="flex items-center gap-3">
@@ -23,10 +23,10 @@ export default function AlertDialogWithWarningDemo() {
         </AlertDialog.Description>
         <div className="mt-6 flex justify-end gap-2">
           <AlertDialog.CloseTrigger asChild>
-            <Button variant="outline">Keep editing</Button>
+            <Button emphasis="outline">Keep editing</Button>
           </AlertDialog.CloseTrigger>
           <AlertDialog.CloseTrigger asChild>
-            <Button colorPalette="danger">Discard</Button>
+            <Button tone="danger">Discard</Button>
           </AlertDialog.CloseTrigger>
         </div>
       </AlertDialog.Content>

@@ -11,7 +11,11 @@ export default function StackDirectionDemo() {
       {DIRECTIONS.map((d) => (
         <div key={d} className="flex flex-col gap-1">
           <span className="font-mono text-fg-muted text-[11px]">{d}</span>
-          <Stack direction={d} gap="sm">
+          <Stack
+            direction={d === "column" ? undefined : d}
+            align="stretch"
+            gap="sm"
+          >
             <Box>1</Box>
             <Box>2</Box>
             <Box>3</Box>

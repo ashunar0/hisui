@@ -66,7 +66,7 @@ function HorizontalWizard() {
 
           <div className="flex justify-between gap-2">
             <Steps.PrevTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button emphasis="outline" size="sm">
                 Back
               </Button>
             </Steps.PrevTrigger>
@@ -114,7 +114,7 @@ function CompactWithCounter() {
           </div>
           <div className="flex justify-end gap-2">
             <Steps.PrevTrigger asChild>
-              <Button variant="outline" size="sm">
+              <Button emphasis="outline" size="sm">
                 Back
               </Button>
             </Steps.PrevTrigger>
@@ -183,7 +183,7 @@ function VerticalSidebar() {
             </Steps.CompletedContent>
             <div className="flex justify-end gap-2">
               <Steps.PrevTrigger asChild>
-                <Button variant="outline" size="sm">
+                <Button emphasis="outline" size="sm">
                   Back
                 </Button>
               </Steps.PrevTrigger>

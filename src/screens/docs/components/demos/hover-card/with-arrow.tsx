@@ -7,7 +7,7 @@ export default function HoverCardWithArrowDemo() {
   return (
     <HoverCard.Root>
       <HoverCard.Trigger asChild>
-        <Button variant="outline">Hover me</Button>
+        <Button emphasis="outline">Hover me</Button>
       </HoverCard.Trigger>
       <HoverCard.Content className="w-64">
         <HoverCard.Arrow>

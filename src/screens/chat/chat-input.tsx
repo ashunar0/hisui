@@ -2,6 +2,7 @@ import { ArrowUp, Check, ChevronDown, Plus } from "lucide-react";
 import { IconButton } from "@/components/ui/icon-button";
 import { Menu } from "@/components/ui/menu";
 import { CURRENT_MODEL, MODELS } from "@/screens/chat/data";
+import { Icon } from "@/components/ui/icon";
 
 export function ChatInput() {
   return (
@@ -16,7 +17,7 @@ export function ChatInput() {
           <div className="flex items-center justify-between px-2 py-2">
             <div className="flex items-center gap-1">
               <IconButton aria-label="ファイル添付">
-                <Plus className="size-4" />
+                <Icon><Plus /></Icon>
               </IconButton>
               <Menu.Root positioning={{ placement: "top-start" }}>
                 <Menu.Trigger asChild>
@@ -51,7 +52,7 @@ export function ChatInput() {
               aria-label="送信"
               className="bg-fg text-bg hover:bg-fg-soft"
             >
-              <ArrowUp className="size-4" />
+              <Icon><ArrowUp /></Icon>
             </IconButton>
           </div>
         </div>

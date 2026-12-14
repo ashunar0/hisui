@@ -5,10 +5,14 @@
     {
       "path": "src/components/ui/button.tsx",
       "type": "registry:ui"
+    },
+    {
+      "path": "src/styles/components/button.css",
+      "type": "registry:style"
     }
   ],
   "dependencies": [],
   "registryDependencies": [
-    "spinner"
+    "styles"
   ]
 }

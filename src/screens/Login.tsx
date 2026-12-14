@@ -47,7 +47,7 @@ export function Login() {
           <span>or</span>
           <div className="h-px flex-1 bg-border" />
         </div>
-        <Button variant="outline" className="w-full gap-2 rounded-lg">
+        <Button emphasis="outline" className="w-full gap-2 rounded-lg">
           <GoogleIcon />
           Google でログイン
         </Button>

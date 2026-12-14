@@ -20,7 +20,7 @@ export const metadata = { title: "IconButton | Hisui UI" };
 
 # IconButton
 
-icon だけを置く正方形ボタン。 toolbar / nav header / list row の action で使う。 Button と同じ variant × colorPalette × size の 3 軸で、 default variant だけ `ghost` (並列に置く前提)。
+icon だけを置く正方形ボタン。 toolbar / nav header / list row の action で使う。 Button に `data-icon` を付けたもの。 emphasis × tone × size の 3 軸は Button と同じで、 emphasis を指定しないと ghost になる (button.css が `[data-icon]` に対して決める)。
 
 ## Usage
 
@@ -76,7 +76,7 @@ ghost variant を横に並べる典型パターン。 Separator で group 化。
 
 ## Destructive
 
-削除系は colorPalette=danger + variant=ghost で row 内に控えめに置く。
+削除系は tone=danger + emphasis=ghost で row 内に控えめに置く。
 
 <Example code={iconButtonDestructive.code} html={iconButtonDestructive.html}>
   <IconButtonDestructiveDemo />
@@ -84,7 +84,7 @@ ghost variant を横に並べる典型パターン。 Separator で group 化。
 
 ## Loading
 
-loading で built-in Spinner に差し替え。
+loading でアイコンをくるくるに置き換える (CSS が描く)。
 
 <Example code={iconButtonLoading.code} html={iconButtonLoading.html}>
   <IconButtonLoadingDemo />
@@ -100,29 +100,29 @@ loading で built-in Spinner に差し替え。
       description: "必須。 視覚的に label が無いので screen reader 用に必ず指定。",
     },
     {
-      name: "variant",
-      type: '"solid" | "subtle" | "outline" | "ghost" | "surface" | "plain"',
+      name: "emphasis",
+      type: '"solid" | "subtle" | "outline" | "surface" | "ghost" | "plain"',
       default: '"ghost"',
       description:
-        "見た目のスタイル。 Button と同じ map を共有。 default は ghost (toolbar 並列前提)。",
+        "塗り方。 Button と同じ。 指定しないと ghost (toolbar 並列前提)。",
     },
     {
-      name: "colorPalette",
-      type: '"neutral" | "success" | "danger" | "warning" | "info"',
+      name: "tone",
+      type: '"neutral" | "accent" | "success" | "danger" | "warning" | "info"',
       default: '"neutral"',
-      description: "意味を表す色。 semantic token に紐づき light/dark 両対応。",
+      description: "色が表す意味。 data-tone に出る。 accent の色は仮 (今は teal、 あとで決める)。",
     },
     {
       name: "size",
-      type: '"xs" | "sm" | "md" | "lg"',
+      type: '"xs" | "sm" | "md" | "lg" | "xl"',
       default: '"md"',
-      description: "正方形のサイズ。 size-6 / 7 / 8 / 10。",
+      description: "正方形のサイズ。 24 / 28 / 32 / 40 / 48px。 中の icon の大きさも連動する。",
     },
     {
       name: "loading",
       type: "boolean",
       default: "false",
-      description: "Spinner を表示し disabled 化。",
+      description: "処理中。 アイコンをくるくるに置き換え、 disabled と aria-busy を付ける。",
     },
     {
       name: "asChild",

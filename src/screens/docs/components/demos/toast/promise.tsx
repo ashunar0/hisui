@@ -6,7 +6,7 @@ import { toaster } from "@/components/ui/toast";
 export default function ToastPromiseDemo() {
   return (
     <Button
-      variant="outline"
+      emphasis="outline"
       onClick={() => {
         const promise = new Promise<string>((resolve, reject) => {
           setTimeout(() => {

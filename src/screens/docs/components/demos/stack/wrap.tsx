@@ -17,7 +17,7 @@ const TAGS = [
 export default function StackWrapDemo() {
   return (
     <div className="max-w-xs rounded-sm border border-border-muted p-2">
-      <Stack direction="row" gap="sm" wrap>
+      <Stack direction="row" align="stretch" gap="sm" wrap>
         {TAGS.map((t) => (
           <Badge key={t}>{t}</Badge>
         ))}

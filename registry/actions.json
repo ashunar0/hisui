@@ -1,0 +1,18 @@
+{
+  "name": "actions",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/actions.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/styles/components/actions.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

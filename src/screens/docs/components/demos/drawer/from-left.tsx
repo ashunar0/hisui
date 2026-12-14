@@ -4,13 +4,14 @@ import { Menu } from "lucide-react";
 import { Drawer } from "@/components/ui/drawer";
 import { IconButton } from "@/components/ui/icon-button";
 import { Stack } from "@/components/ui/stack";
+import { Icon } from "@/components/ui/icon";
 
 export default function DrawerFromLeftDemo() {
   return (
     <Drawer.Root swipeDirection="start">
       <Drawer.Trigger asChild>
-        <IconButton variant="outline" aria-label="Open menu">
-          <Menu className="size-4" />
+        <IconButton emphasis="outline" aria-label="Open menu">
+          <Icon><Menu /></Icon>
         </IconButton>
       </Drawer.Trigger>
       <Drawer.Content>

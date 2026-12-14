@@ -20,7 +20,7 @@ const STACK_GAPS: StackGap[] = [
 
 function Preview({ gap }: { gap: StackGap["name"] }) {
   return (
-    <Stack direction="row" gap={gap}>
+    <Stack direction="row" align="stretch" gap={gap}>
       {[0, 1, 2].map((i) => (
         <div
           key={i}

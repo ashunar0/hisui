@@ -13,6 +13,7 @@ import { Sidebar } from "@/components/ui/sidebar";
 import { UserMenu } from "@/components/user-menu";
 import { RECENT_CHATS } from "@/screens/chat/data";
 import { RecentChatItem } from "@/screens/chat/recent-chat-item";
+import { Icon } from "@/components/ui/icon";
 
 export function ChatSidebar() {
   return (
@@ -20,10 +21,10 @@ export function ChatSidebar() {
       <Sidebar.Header>
         <div className="flex items-center justify-between">
           <IconButton aria-label="新規チャット">
-            <PenLine className="size-4" />
+            <Icon><PenLine /></Icon>
           </IconButton>
           <IconButton aria-label="チャットを検索">
-            <Search className="size-4" />
+            <Icon><Search /></Icon>
           </IconButton>
         </div>
       </Sidebar.Header>

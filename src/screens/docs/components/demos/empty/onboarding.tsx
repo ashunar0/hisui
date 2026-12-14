@@ -3,6 +3,7 @@
 import { FileText, Plus, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/empty";
+import { Icon } from "@/components/ui/icon";
 
 export default function EmptyOnboardingDemo() {
   return (
@@ -16,11 +17,11 @@ export default function EmptyOnboardingDemo() {
       </Empty.Description>
       <Empty.Actions>
         <Button>
-          <Plus className="size-4" />
+          <Icon><Plus /></Icon>
           New document
         </Button>
-        <Button variant="outline">
-          <Upload className="size-4" />
+        <Button emphasis="outline">
+          <Icon><Upload /></Icon>
           Import
         </Button>
       </Empty.Actions>

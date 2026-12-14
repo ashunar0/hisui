@@ -44,7 +44,7 @@ export default function StepsVerticalDemo() {
             </Steps.CompletedContent>
             <div className="mt-4 flex justify-end gap-2">
               <Steps.PrevTrigger asChild>
-                <Button variant="outline" size="sm">
+                <Button emphasis="outline" size="sm">
                   Back
                 </Button>
               </Steps.PrevTrigger>

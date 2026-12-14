@@ -14,7 +14,7 @@ export default function StackGapDemo() {
           className="grid grid-cols-[4rem_1fr] items-center gap-3"
         >
           <span className="font-mono text-fg-muted text-[11px]">{g}</span>
-          <Stack direction="row" gap={g}>
+          <Stack direction="row" align="stretch" gap={g}>
             <Box>1</Box>
             <Box>2</Box>
             <Box>3</Box>

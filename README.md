@@ -42,9 +42,9 @@ npx hisui-ui add --all
 
 ## CSS で見た目を持つ primitive
 
-Badge と Card は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
+Badge / Card / Button（IconButton）/ Actions / Stack / Icon は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
-`hisui add badge card` を実行すると、TSX と一緒に次の CSS が `src/styles/` に書き出される。
+`hisui add badge card button` などを実行すると、TSX と一緒に次の CSS が `src/styles/` に書き出される。
 
 | ファイル | 中身 |
 |---|---|
@@ -66,6 +66,15 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Card | `data-emphasis` | **outline** / subtle |
 | Card | `data-size` | sm / **md** / lg |
 | Card | `data-elevated` / `data-divided` | 付けると有効 |
+| Button | `data-tone` | **neutral** / accent / success / danger / warning / info（accent の色は仮・あとで決める。今は teal） |
+| Button | `data-emphasis` | **solid** / subtle / outline / surface / ghost / plain（`data-icon` が付いていて emphasis が無いときは ghost） |
+| Button | `data-size` | xs / sm / **md** / lg / xl |
+| Button | `data-icon` / `data-loading` | 付けると有効（処理中のくるくるは CSS が描く）。`data-indicator` は描かない |
+| Actions | `data-align` | **end** / start / between |
+| Stack | `data-direction` | **縦** / row（契約に無い row-reverse / column-reverse も用意している） |
+| Stack | `data-gap` | none 0 / 2xs 2px / xs 4px / sm 8px / **md 16px** / lg 24px / xl 32px / 2xl 48px |
+| Stack | `data-align` / `data-justify` / `data-wrap` | 契約の値すべて（justify は契約に無い around / evenly も用意している） |
+| Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
 
 ### 読み込み方
 
@@ -76,6 +85,8 @@ Tailwind v4 と一緒に使うときは、global css で `layer(components)` を
 @import "./styles/index.css" layer(components);
 @import "./styles/components/badge.css" layer(components);
 @import "./styles/components/card.css" layer(components);
+@import "./styles/components/button.css" layer(components);
+/* actions.css / stack.css / icon.css も、使う分だけ同じように読む */
 ```
 
 `layer(components)` を付けないと、hisui の CSS が Tailwind の utilities より後ろの層に並び、`className="p-0"` などで上書きできなくなる。レイヤーの外に書いた CSS は、詳細度に関係なく hisui の CSS に勝つ。

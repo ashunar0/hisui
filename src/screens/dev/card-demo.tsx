@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 // 旧 variant の 3 種を、契約の elevated / emphasis で出す
 const VARIANTS = [
@@ -94,8 +95,8 @@ function Composition() {
                 A summary of activity across your workspace for the past 7 days.
               </Card.Description>
             </div>
-            <IconButton variant="ghost" size="sm" aria-label="More">
-              <MoreHorizontal />
+            <IconButton emphasis="ghost" size="sm" aria-label="More">
+              <Icon><MoreHorizontal /></Icon>
             </IconButton>
           </div>
         </Card.Header>
@@ -108,9 +109,9 @@ function Composition() {
         </Card.Body>
         <Card.Footer className="justify-between">
           <span className="text-xs text-fg-muted">Updated 2h ago</span>
-          <Button size="sm" variant="outline">
+          <Button size="sm" emphasis="outline">
             View report
-            <ArrowRight className="size-3.5" />
+            <Icon><ArrowRight className="size-3.5" /></Icon>
           </Button>
         </Card.Footer>
       </Card.Root>
@@ -186,7 +187,7 @@ function Pricing() {
             <Card.Footer>
               <Button
                 size="sm"
-                variant={p.highlight ? "solid" : "outline"}
+                emphasis={p.highlight ? "solid" : "outline"}
                 className="w-full"
               >
                 Choose {p.name}

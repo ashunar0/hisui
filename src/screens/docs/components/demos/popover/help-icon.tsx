@@ -4,6 +4,7 @@ import { HelpCircle } from "lucide-react";
 import { IconButton } from "@/components/ui/icon-button";
 import { Popover } from "@/components/ui/popover";
 import { Stack } from "@/components/ui/stack";
+import { Icon } from "@/components/ui/icon";
 
 export default function PopoverHelpIconDemo() {
   return (
@@ -11,8 +12,8 @@ export default function PopoverHelpIconDemo() {
       <span className="font-medium text-fg-soft text-sm">Password</span>
       <Popover.Root>
         <Popover.Trigger asChild>
-          <IconButton size="xs" variant="ghost" aria-label="Help">
-            <HelpCircle className="size-3.5" />
+          <IconButton size="xs" emphasis="ghost" aria-label="Help">
+            <Icon><HelpCircle /></Icon>
           </IconButton>
         </Popover.Trigger>
         <Popover.Content className="w-72">

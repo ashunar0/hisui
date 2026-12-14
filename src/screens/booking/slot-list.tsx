@@ -31,7 +31,7 @@ export function SlotList({ date, onSelect }: Props) {
             {slots.map((time) => (
               <Button
                 key={time}
-                variant="outline"
+                emphasis="outline"
                 size="md"
                 onClick={() => onSelect(time)}
                 className="w-full justify-center"

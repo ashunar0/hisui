@@ -20,7 +20,7 @@ function Types() {
       </p>
       <div className="flex flex-wrap gap-3">
         <Button
-          variant="outline"
+          emphasis="outline"
           onClick={() =>
             toaster.create({
               title: "Saved successfully",
@@ -32,7 +32,7 @@ function Types() {
           Success
         </Button>
         <Button
-          variant="outline"
+          emphasis="outline"
           onClick={() =>
             toaster.create({
               title: "Couldn't save",
@@ -44,7 +44,7 @@ function Types() {
           Error
         </Button>
         <Button
-          variant="outline"
+          emphasis="outline"
           onClick={() =>
             toaster.create({
               title: "Storage almost full",
@@ -56,7 +56,7 @@ function Types() {
           Warning
         </Button>
         <Button
-          variant="outline"
+          emphasis="outline"
           onClick={() =>
             toaster.create({
               title: "Build started",
@@ -68,7 +68,7 @@ function Types() {
           Info
         </Button>
         <Button
-          variant="outline"
+          emphasis="outline"
           onClick={() =>
             toaster.create({
               title: "Uploading...",
@@ -80,7 +80,7 @@ function Types() {
           Loading
         </Button>
         <Button
-          variant="outline"
+          emphasis="outline"
           onClick={() =>
             toaster.create({
               title: "Reminder",
@@ -103,7 +103,7 @@ function WithAction() {
         Undo パターン)
       </p>
       <Button
-        variant="outline"
+        emphasis="outline"
         onClick={() =>
           toaster.create({
             title: "Email archived",
@@ -134,7 +134,7 @@ function PromiseFlow() {
         遷移、 fake fetch でランダムに 70% 成功)
       </p>
       <Button
-        variant="outline"
+        emphasis="outline"
         onClick={() => {
           const promise = new Promise<string>((resolve, reject) => {
             setTimeout(() => {

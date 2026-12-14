@@ -2,6 +2,7 @@
 
 import { Heart } from "lucide-react";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 const PALETTES = ["neutral", "success", "danger", "warning", "info"] as const;
 
@@ -11,11 +12,11 @@ export default function IconButtonColorPalettesDemo() {
       {PALETTES.map((p) => (
         <IconButton
           key={p}
-          variant="subtle"
-          colorPalette={p}
+          emphasis="subtle"
+          tone={p}
           aria-label={`Heart ${p}`}
         >
-          <Heart className="size-4" />
+          <Icon><Heart /></Icon>
         </IconButton>
       ))}
     </div>

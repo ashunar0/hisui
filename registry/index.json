@@ -10,6 +10,13 @@
       "registryDependencies": []
     },
     {
+      "name": "actions",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
       "name": "alert-dialog",
       "dependencies": [],
       "registryDependencies": [
@@ -49,7 +56,7 @@
       "name": "button",
       "dependencies": [],
       "registryDependencies": [
-        "spinner"
+        "styles"
       ]
     },
     {
@@ -195,8 +202,14 @@
       "name": "icon-button",
       "dependencies": [],
       "registryDependencies": [
-        "button",
-        "spinner"
+        "button"
+      ]
+    },
+    {
+      "name": "icon",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
       ]
     },
     {
@@ -327,6 +340,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "icon",
         "icon-button"
       ]
     },
@@ -359,7 +373,9 @@
     {
       "name": "stack",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "steps",

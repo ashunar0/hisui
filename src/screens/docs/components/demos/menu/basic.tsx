@@ -4,13 +4,14 @@ import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Menu } from "@/components/ui/menu";
+import { Icon } from "@/components/ui/icon";
 
 export default function MenuBasicDemo() {
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <Button variant="outline">
-          Actions <ChevronDown className="size-4" />
+        <Button emphasis="outline">
+          Actions <Icon><ChevronDown /></Icon>
         </Button>
       </Menu.Trigger>
       <Menu.Content>

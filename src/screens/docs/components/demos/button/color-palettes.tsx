@@ -8,7 +8,7 @@ export default function ButtonColorPalettesDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       {PALETTES.map((p) => (
-        <Button key={p} colorPalette={p}>
+        <Button key={p} tone={p}>
           {p}
         </Button>
       ))}

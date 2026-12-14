@@ -27,8 +27,8 @@ export function SignUp() {
         </Stack>
       </Card.Body>
       <Card.Footer className="justify-end gap-2">
-        <Button variant="outline">Cancel</Button>
-        <Button variant="solid">Sign in</Button>
+        <Button emphasis="outline">Cancel</Button>
+        <Button emphasis="solid">Sign in</Button>
       </Card.Footer>
       </Card.Root>
     </div>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Download, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 
 const VARIANTS = ["solid", "subtle", "outline", "ghost", "surface", "plain"] as const;
 const PALETTES = ["neutral", "success", "danger", "warning", "info"] as const;
@@ -28,7 +29,7 @@ function Variants() {
       </p>
       <div className="flex flex-wrap items-center gap-2">
         {VARIANTS.map((v) => (
-          <Button key={v} variant={v}>
+          <Button key={v} emphasis={v}>
             {v}
           </Button>
         ))}
@@ -68,7 +69,7 @@ function Matrix() {
                 <td className="px-3 py-2 text-fg-muted text-xs">{v}</td>
                 {PALETTES.map((p) => (
                   <td key={p} className="px-3 py-2">
-                    <Button variant={v} colorPalette={p} size="sm">
+                    <Button emphasis={v} tone={p} size="sm">
                       Button
                     </Button>
                   </td>
@@ -104,29 +105,26 @@ function Loading() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        loading=true で Spinner を表示、 disabled + aria-busy も自動付与。
-        loadingText で文言差替。
+        loading=true で CSS がくるくるを描く。 disabled + aria-busy も自動付与。
+        文言を変えるときは children を差し替える。
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <Button loading>Loading</Button>
-        <Button loading variant="outline">
+        <Button loading emphasis="outline">
           Outline loading
         </Button>
-        <Button loading colorPalette="danger">
+        <Button loading tone="danger">
           Deleting
         </Button>
-        <Button loading loadingText="Saving...">
-          Save
-        </Button>
+        <Button loading>Saving...</Button>
         <Button
           onClick={() => {
             setLoading(true);
             window.setTimeout(() => setLoading(false), 1500);
           }}
           loading={loading}
-          loadingText="Submitting"
         >
-          Click to submit
+          {loading ? "Submitting" : "Click to submit"}
         </Button>
       </div>
     </div>
@@ -142,19 +140,19 @@ function WithIcon() {
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <Button>
-          <Plus className="size-4" />
+          <Icon><Plus /></Icon>
           New project
         </Button>
-        <Button variant="outline">
-          <Download className="size-4" />
+        <Button emphasis="outline">
+          <Icon><Download /></Icon>
           Download
         </Button>
-        <Button variant="ghost">
+        <Button emphasis="ghost">
           Learn more
-          <ArrowRight className="size-4" />
+          <Icon><ArrowRight /></Icon>
         </Button>
-        <Button colorPalette="danger" variant="outline">
-          <Trash2 className="size-4" />
+        <Button tone="danger" emphasis="outline">
+          <Icon><Trash2 /></Icon>
           Delete
         </Button>
       </div>

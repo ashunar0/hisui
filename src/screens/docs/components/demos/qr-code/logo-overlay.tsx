@@ -3,6 +3,7 @@
 import { Download, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QrCode } from "@/components/ui/qr-code";
+import { Icon } from "@/components/ui/icon";
 
 export default function QrCodeLogoOverlayDemo() {
   return (
@@ -23,8 +24,8 @@ export default function QrCodeLogoOverlayDemo() {
         mimeType="image/png"
         asChild
       >
-        <Button variant="outline" size="sm">
-          <Download className="size-4" />
+        <Button emphasis="outline" size="sm">
+          <Icon><Download /></Icon>
           Download PNG
         </Button>
       </QrCode.DownloadTrigger>

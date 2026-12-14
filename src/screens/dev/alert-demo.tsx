@@ -94,10 +94,10 @@ function WithActions() {
             Week and month layouts are now available for all teams.
           </Alert.Description>
           <Alert.Actions>
-            <Button size="sm" variant="outline">
+            <Button size="sm" emphasis="outline">
               Open calendar
             </Button>
-            <Button size="sm" variant="ghost">
+            <Button size="sm" emphasis="ghost">
               Not now
             </Button>
           </Alert.Actions>
@@ -111,7 +111,7 @@ function WithActions() {
             Add a payment method to keep your team active after Friday.
           </Alert.Description>
           <Alert.Actions>
-            <Button size="sm" variant="outline">
+            <Button size="sm" emphasis="outline">
               Add payment method
             </Button>
           </Alert.Actions>

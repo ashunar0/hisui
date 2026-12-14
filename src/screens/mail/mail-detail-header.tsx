@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 type Action = {
   icon: LucideIcon;
@@ -48,7 +49,7 @@ export function MailDetailHeader() {
         ))}
         <ThemeToggle />
         <IconButton aria-label="その他">
-          <MoreVertical className="size-4" />
+          <Icon><MoreVertical /></Icon>
         </IconButton>
       </div>
     </header>

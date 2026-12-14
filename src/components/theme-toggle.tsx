@@ -1,6 +1,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/theme-context";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 export function ThemeToggle() {
   const { resolvedTheme, toggle } = useTheme();
@@ -10,7 +11,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? "ライトモードに切替" : "ダークモードに切替"}
     >
-      {isDark ? <Moon className="size-4" /> : <Sun className="size-4" />}
+      {isDark ? <Icon><Moon /></Icon> : <Icon><Sun /></Icon>}
     </IconButton>
   );
 }

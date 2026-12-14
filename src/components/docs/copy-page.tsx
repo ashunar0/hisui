@@ -4,6 +4,7 @@ import { Check, Copy } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 
 const SOURCE_BASE =
   "https://raw.githubusercontent.com/ashunar0/hisui/main/src/screens/docs";
@@ -45,21 +46,21 @@ export function CopyPage() {
 
   return (
     <Button
-      variant="subtle"
+      emphasis="subtle"
       size="sm"
       onClick={handle}
       aria-label="Copy page source"
     >
       {state === "copied" ? (
         <>
-          <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+          <Icon><Check className="size-3.5 text-emerald-600 dark:text-emerald-400" /></Icon>
           Copied
         </>
       ) : state === "error" ? (
         <>Failed</>
       ) : (
         <>
-          <Copy className="size-3.5" />
+          <Icon><Copy className="size-3.5" /></Icon>
           Copy page
         </>
       )}

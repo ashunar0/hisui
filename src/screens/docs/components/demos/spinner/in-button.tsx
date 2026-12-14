@@ -10,7 +10,7 @@ export default function SpinnerInButtonDemo() {
         <Spinner className="text-bg" />
         Saving...
       </Button>
-      <Button variant="outline" disabled>
+      <Button emphasis="outline" disabled>
         <Spinner />
         Loading
       </Button>

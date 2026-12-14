@@ -74,15 +74,15 @@ function ButtonLoading() {
           <Spinner className="size-4 text-bg" />
           Saving…
         </Button>
-        <Button variant="outline" disabled>
+        <Button emphasis="outline" disabled>
           <Spinner />
           Saving…
         </Button>
-        <Button variant="ghost" disabled>
+        <Button emphasis="ghost" disabled>
           <Spinner />
           Saving…
         </Button>
-        <Button variant="subtle" disabled>
+        <Button emphasis="subtle" disabled>
           <Spinner />
           Saving…
         </Button>

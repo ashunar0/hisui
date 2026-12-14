@@ -4,6 +4,7 @@ import { ImageUp, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FileUpload } from "@/components/ui/file-upload";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 export default function FileUploadDropzoneDemo() {
   return (
@@ -20,7 +21,7 @@ export default function FileUploadDropzoneDemo() {
           <ImageUp className="size-5" />
           <p>ここに drag & drop か</p>
           <FileUpload.Trigger asChild>
-            <Button variant="outline" size="sm">
+            <Button emphasis="outline" size="sm">
               ファイル選択
             </Button>
           </FileUpload.Trigger>
@@ -46,7 +47,7 @@ export default function FileUploadDropzoneDemo() {
                   </div>
                   <FileUpload.ItemDeleteTrigger asChild>
                     <IconButton aria-label="削除">
-                      <Trash2 className="size-4" />
+                      <Icon><Trash2 /></Icon>
                     </IconButton>
                   </FileUpload.ItemDeleteTrigger>
                 </FileUpload.Item>
@@ -58,8 +59,8 @@ export default function FileUploadDropzoneDemo() {
           {(api) =>
             api.acceptedFiles.length > 0 ? (
               <FileUpload.ClearTrigger asChild>
-                <Button variant="ghost" size="sm" className="w-fit">
-                  <X className="size-4" />
+                <Button emphasis="ghost" size="sm" className="w-fit">
+                  <Icon><X /></Icon>
                   すべてクリア
                 </Button>
               </FileUpload.ClearTrigger>

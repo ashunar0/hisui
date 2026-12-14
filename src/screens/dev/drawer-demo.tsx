@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Drawer } from "@/components/ui/drawer";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 export function DrawerDemo() {
   return (
@@ -23,7 +24,7 @@ function RightSettings() {
       <div>
         <Drawer.Root>
           <Drawer.Trigger asChild>
-            <Button variant="outline" size="sm">
+            <Button emphasis="outline" size="sm">
               Open settings
             </Button>
           </Drawer.Trigger>
@@ -34,8 +35,8 @@ function RightSettings() {
                 <Drawer.Description>右からスライド (end)</Drawer.Description>
               </div>
               <Drawer.CloseTrigger asChild>
-                <IconButton variant="ghost" size="sm" aria-label="Close">
-                  <X className="size-4" />
+                <IconButton emphasis="ghost" size="sm" aria-label="Close">
+                  <Icon><X className="size-4" /></Icon>
                 </IconButton>
               </Drawer.CloseTrigger>
             </div>
@@ -50,7 +51,7 @@ function RightSettings() {
             </div>
             <div className="flex justify-end gap-2 border-t border-border px-5 py-4">
               <Drawer.CloseTrigger asChild>
-                <Button variant="outline" size="sm">
+                <Button emphasis="outline" size="sm">
                   Cancel
                 </Button>
               </Drawer.CloseTrigger>
@@ -74,7 +75,7 @@ function LeftMobileNav() {
       <div>
         <Drawer.Root swipeDirection="start">
           <Drawer.Trigger asChild>
-            <Button variant="outline" size="sm">
+            <Button emphasis="outline" size="sm">
               Open menu
             </Button>
           </Drawer.Trigger>
@@ -82,8 +83,8 @@ function LeftMobileNav() {
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <Drawer.Title>Menu</Drawer.Title>
               <Drawer.CloseTrigger asChild>
-                <IconButton variant="ghost" size="sm" aria-label="Close">
-                  <X className="size-4" />
+                <IconButton emphasis="ghost" size="sm" aria-label="Close">
+                  <Icon><X className="size-4" /></Icon>
                 </IconButton>
               </Drawer.CloseTrigger>
             </div>
@@ -115,7 +116,7 @@ function BottomSheet() {
       <div>
         <Drawer.Root swipeDirection="up">
           <Drawer.Trigger asChild>
-            <Button variant="outline" size="sm">
+            <Button emphasis="outline" size="sm">
               Share booking link
             </Button>
           </Drawer.Trigger>

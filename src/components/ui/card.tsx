@@ -29,19 +29,19 @@ function Root({
   const Comp = asChild ? Slot : "div";
   return (
     <Comp
-      data-scope="card"
-      data-part="root"
       data-emphasis={emphasis}
       data-size={size}
       data-elevated={flag(elevated)}
       data-divided={flag(divided)}
       {...props}
+      data-scope="card"
+      data-part="root"
     />
   );
 }
 
 function Header(props: DivProps) {
-  return <div data-scope="card" data-part="header" {...props} />;
+  return <div {...props} data-scope="card" data-part="header" />;
 }
 
 // 既定は h3。見出しのレベルを替えるときは asChild で要素を渡す
@@ -50,19 +50,19 @@ function Title({
   ...props
 }: HTMLAttributes<HTMLHeadingElement> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : "h3";
-  return <Comp data-scope="card" data-part="title" {...props} />;
+  return <Comp {...props} data-scope="card" data-part="title" />;
 }
 
 function Description(props: HTMLAttributes<HTMLParagraphElement>) {
-  return <p data-scope="card" data-part="description" {...props} />;
+  return <p {...props} data-scope="card" data-part="description" />;
 }
 
 function Body(props: DivProps) {
-  return <div data-scope="card" data-part="body" {...props} />;
+  return <div {...props} data-scope="card" data-part="body" />;
 }
 
 function Footer(props: DivProps) {
-  return <div data-scope="card" data-part="footer" {...props} />;
+  return <div {...props} data-scope="card" data-part="footer" />;
 }
 
 export const Card = {

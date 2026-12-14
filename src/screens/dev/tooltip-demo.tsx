@@ -22,7 +22,7 @@ function SimpleHint() {
       <div>
         <Tooltip.Root>
           <Tooltip.Trigger asChild>
-            <Button variant="outline">Hover me</Button>
+            <Button emphasis="outline">Hover me</Button>
           </Tooltip.Trigger>
           <Tooltip.Content>Simple hint</Tooltip.Content>
         </Tooltip.Root>

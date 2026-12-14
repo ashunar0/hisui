@@ -11,7 +11,7 @@ export default function PopoverPlacementsDemo() {
       {PLACEMENTS.map((p) => (
         <Popover.Root key={p} positioning={{ placement: p }}>
           <Popover.Trigger asChild>
-            <Button variant="outline" size="sm">
+            <Button emphasis="outline" size="sm">
               {p}
             </Button>
           </Popover.Trigger>

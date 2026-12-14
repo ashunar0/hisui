@@ -15,10 +15,10 @@ export default function AlertWithActionsDemo() {
         Renew now to avoid service interruption.
       </Alert.Description>
       <Alert.Actions>
-        <Button size="sm" colorPalette="warning">
+        <Button size="sm" tone="warning">
           Renew
         </Button>
-        <Button size="sm" variant="ghost">
+        <Button size="sm" emphasis="ghost">
           Remind later
         </Button>
       </Alert.Actions>

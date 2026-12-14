@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 type Props = {
   current: Date;
@@ -17,13 +18,13 @@ export function CalendarToolbar({ current, onPrev, onNext, onToday }: Props) {
       </h2>
       <div className="ml-auto flex items-center gap-1">
         <IconButton aria-label="前の月" onClick={onPrev}>
-          <ChevronLeft className="size-4" />
+          <Icon><ChevronLeft /></Icon>
         </IconButton>
-        <Button variant="outline" size="sm" onClick={onToday}>
+        <Button emphasis="outline" size="sm" onClick={onToday}>
           今日
         </Button>
         <IconButton aria-label="次の月" onClick={onNext}>
-          <ChevronRight className="size-4" />
+          <Icon><ChevronRight /></Icon>
         </IconButton>
       </div>
     </div>

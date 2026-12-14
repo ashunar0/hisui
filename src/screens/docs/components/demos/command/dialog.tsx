@@ -85,7 +85,7 @@ export default function CommandDialogDemo() {
   return (
     <>
       <Button
-        variant="outline"
+        emphasis="outline"
         onClick={() => setOpen(true)}
         className="self-start"
       >

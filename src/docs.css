@@ -8,6 +8,10 @@
 @import "./styles/index.css" layer(components);
 @import "./styles/components/badge.css" layer(components);
 @import "./styles/components/card.css" layer(components);
+@import "./styles/components/actions.css" layer(components);
+@import "./styles/components/button.css" layer(components);
+@import "./styles/components/icon.css" layer(components);
+@import "./styles/components/stack.css" layer(components);
 
 .docs-prose > * + * {
   margin-top: 2rem;

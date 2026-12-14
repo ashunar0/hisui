@@ -9,16 +9,16 @@ export default function PopoverWithFormDemo() {
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
-        <Button variant="outline">Edit profile</Button>
+        <Button emphasis="outline">Edit profile</Button>
       </Popover.Trigger>
       <Popover.Content>
         <Stack gap="md" className="w-72">
           <Popover.Title>Edit profile</Popover.Title>
           <Popover.Description>Update your display name.</Popover.Description>
           <Input placeholder="Display name" />
-          <Stack direction="row" justify="end" gap="sm">
+          <Stack direction="row" align="stretch" justify="end" gap="sm">
             <Popover.CloseTrigger asChild>
-              <Button variant="ghost">Cancel</Button>
+              <Button emphasis="ghost">Cancel</Button>
             </Popover.CloseTrigger>
             <Popover.CloseTrigger asChild>
               <Button>Save</Button>

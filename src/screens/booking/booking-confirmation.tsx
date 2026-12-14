@@ -25,7 +25,7 @@ export function BookingConfirmation({ date, time, email, onReset }: Props) {
           </>
         )}
       </p>
-      <Button variant="outline" size="md" onClick={onReset}>
+      <Button emphasis="outline" size="md" onClick={onReset}>
         新しい予約を作る
       </Button>
     </div>

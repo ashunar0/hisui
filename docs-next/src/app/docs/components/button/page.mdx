@@ -21,7 +21,7 @@ export const metadata = { title: "Button | Hisui UI" };
 
 # Button
 
-アクションのトリガー。 variant (見た目) × colorPalette (意味の色) × size の 3 軸で組み合わせる。 Chakra UI v3 と prop 互換。
+アクションのトリガー。 emphasis (塗り方) × tone (意味の色) × size の 3 軸で組み合わせる。 見た目は `button.css` が `data-*` 属性に当てる。
 
 ## Usage
 
@@ -67,7 +67,7 @@ xs / sm / md / lg の 4 段階。
 
 ## With icon
 
-children に lucide-react の icon を並べるだけ。 gap は size 連動。
+children に lucide-react の icon を `Icon` で包んで並べる。 icon の大きさと gap は button.css が決める。
 
 <Example code={withIcon.code} html={withIcon.html}>
   <ButtonWithIconDemo />
@@ -75,7 +75,7 @@ children に lucide-react の icon を並べるだけ。 gap は size 連動。
 
 ## Loading
 
-loading で built-in Spinner を表示。 loadingText で文言差し替え。
+loading で CSS がくるくるを描く (data-loading + aria-busy)。 文言を変えるときは children を差し替える。
 
 <Example code={loading.code} html={loading.html}>
   <ButtonLoadingDemo />
@@ -94,20 +94,20 @@ asChild で Button の見た目を別要素 (a / Link 等) に移譲する。
 <PropsTable
   rows={[
     {
-      name: "variant",
-      type: '"solid" | "subtle" | "outline" | "ghost" | "surface" | "plain"',
+      name: "emphasis",
+      type: '"solid" | "subtle" | "outline" | "surface" | "ghost" | "plain"',
       default: '"solid"',
-      description: "見た目のスタイル。色の強さと面の塗りを決める。",
+      description: "塗り方。 data-emphasis に出る。",
     },
     {
-      name: "colorPalette",
-      type: '"neutral" | "success" | "danger" | "warning" | "info"',
+      name: "tone",
+      type: '"neutral" | "accent" | "success" | "danger" | "warning" | "info"',
       default: '"neutral"',
-      description: "意味を表す色。semantic token に紐づき light/dark 両対応。",
+      description: "色が表す意味。 data-tone に出る。 accent の色は仮 (今は teal、 あとで決める)。",
     },
     {
       name: "size",
-      type: '"xs" | "sm" | "md" | "lg"',
+      type: '"xs" | "sm" | "md" | "lg" | "xl"',
       default: '"md"',
       description: "高さ・padding・font-size をまとめてスケール。",
     },
@@ -115,12 +115,13 @@ asChild で Button の見た目を別要素 (a / Link 等) に移譲する。
       name: "loading",
       type: "boolean",
       default: "false",
-      description: "Spinner を表示し disabled 化。",
+      description: "処理中。 CSS がくるくるを描き、 disabled と aria-busy を付ける。",
     },
     {
-      name: "loadingText",
-      type: "string",
-      description: "loading 中に children の代わりに出す文言。",
+      name: "icon",
+      type: "boolean",
+      default: "false",
+      description: "アイコンだけの正方形のボタン (data-icon)。 IconButton はこれを付けた Button。",
     },
     {
       name: "asChild",

@@ -9,7 +9,6 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "button",
-    "spinner"
+    "button"
   ]
 }

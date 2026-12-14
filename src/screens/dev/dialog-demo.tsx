@@ -23,7 +23,7 @@ function BasicConfirmDialog() {
       <div>
         <Dialog.Root>
           <Dialog.Trigger asChild>
-            <Button variant="outline">Enable two-factor auth</Button>
+            <Button emphasis="outline">Enable two-factor auth</Button>
           </Dialog.Trigger>
           <Dialog.Content>
             <Dialog.Title>Enable two-factor auth?</Dialog.Title>
@@ -33,7 +33,7 @@ function BasicConfirmDialog() {
             </Dialog.Description>
             <div className="mt-6 flex justify-end gap-2">
               <Dialog.CloseTrigger asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button emphasis="outline">Cancel</Button>
               </Dialog.CloseTrigger>
               <Dialog.CloseTrigger asChild>
                 <Button>Enable</Button>
@@ -55,7 +55,7 @@ function DestructiveDialog() {
       <div>
         <Dialog.Root>
           <Dialog.Trigger asChild>
-            <Button variant="outline">Delete workspace</Button>
+            <Button emphasis="outline">Delete workspace</Button>
           </Dialog.Trigger>
           <Dialog.Content>
             <Dialog.Context>
@@ -72,7 +72,7 @@ function DestructiveDialog() {
             </Dialog.Description>
             <div className="mt-6 flex justify-end gap-2">
               <Dialog.CloseTrigger asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button emphasis="outline">Cancel</Button>
               </Dialog.CloseTrigger>
               <Dialog.CloseTrigger asChild>
                 <Button className="bg-red-600 text-white hover:bg-red-700">
@@ -118,7 +118,7 @@ function FormDialog() {
               </Field.Root>
               <div className="mt-2 flex justify-end gap-2">
                 <Dialog.CloseTrigger asChild>
-                  <Button variant="outline">Cancel</Button>
+                  <Button emphasis="outline">Cancel</Button>
                 </Dialog.CloseTrigger>
                 <Dialog.CloseTrigger asChild>
                   <Button type="submit">Create</Button>

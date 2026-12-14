@@ -7,7 +7,7 @@ export default function ToastTypesDemo() {
   return (
     <div className="flex flex-wrap gap-2">
       <Button
-        variant="outline"
+        emphasis="outline"
         size="sm"
         onClick={() =>
           toaster.create({
@@ -20,7 +20,7 @@ export default function ToastTypesDemo() {
         Success
       </Button>
       <Button
-        variant="outline"
+        emphasis="outline"
         size="sm"
         onClick={() =>
           toaster.create({
@@ -33,7 +33,7 @@ export default function ToastTypesDemo() {
         Error
       </Button>
       <Button
-        variant="outline"
+        emphasis="outline"
         size="sm"
         onClick={() =>
           toaster.create({ title: "Storage almost full", type: "warning" })
@@ -42,7 +42,7 @@ export default function ToastTypesDemo() {
         Warning
       </Button>
       <Button
-        variant="outline"
+        emphasis="outline"
         size="sm"
         onClick={() =>
           toaster.create({ title: "Build started", type: "info" })
@@ -51,7 +51,7 @@ export default function ToastTypesDemo() {
         Info
       </Button>
       <Button
-        variant="outline"
+        emphasis="outline"
         size="sm"
         onClick={() =>
           toaster.create({
@@ -64,7 +64,7 @@ export default function ToastTypesDemo() {
         Loading
       </Button>
       <Button
-        variant="outline"
+        emphasis="outline"
         size="sm"
         onClick={() =>
           toaster.create({

@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu } from "@/components/ui/menu";
+import { Icon } from "@/components/ui/icon";
 
 export default function MenuCheckboxDemo() {
   const [bookmarks, setBookmarks] = useState(true);
@@ -11,9 +12,9 @@ export default function MenuCheckboxDemo() {
   return (
     <Menu.Root closeOnSelect={false}>
       <Menu.Trigger asChild>
-        <Button variant="outline">
+        <Button emphasis="outline">
           View
-          <ChevronDown className="size-4" />
+          <Icon><ChevronDown /></Icon>
         </Button>
       </Menu.Trigger>
       <Menu.Content>

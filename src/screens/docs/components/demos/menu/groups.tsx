@@ -3,13 +3,14 @@
 import { ChevronDown, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Menu } from "@/components/ui/menu";
+import { Icon } from "@/components/ui/icon";
 
 export default function MenuGroupsDemo() {
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <Button variant="outline">
-          Account <ChevronDown className="size-4" />
+        <Button emphasis="outline">
+          Account <Icon><ChevronDown /></Icon>
         </Button>
       </Menu.Trigger>
       <Menu.Content>

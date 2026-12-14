@@ -9,6 +9,7 @@ import {
   getMonthDays,
   isSameDay,
 } from "@/screens/calendar/data";
+import { Icon } from "@/components/ui/icon";
 
 type Props = {
   selected: Date | null;
@@ -33,10 +34,10 @@ export function MonthPicker({ selected, onSelect }: Props) {
         </h2>
         <div className="flex items-center gap-1">
           <IconButton aria-label="前の月" onClick={goPrev}>
-            <ChevronLeft className="size-4" />
+            <Icon><ChevronLeft /></Icon>
           </IconButton>
           <IconButton aria-label="次の月" onClick={goNext}>
-            <ChevronRight className="size-4" />
+            <Icon><ChevronRight /></Icon>
           </IconButton>
         </div>
       </div>

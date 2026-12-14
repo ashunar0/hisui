@@ -12,7 +12,7 @@ export default function TooltipPlacementsDemo() {
         <div key={p} className="flex flex-col items-center gap-2 p-6">
           <Tooltip.Root positioning={{ placement: p }}>
             <Tooltip.Trigger asChild>
-              <Button variant="outline" size="sm">
+              <Button emphasis="outline" size="sm">
                 {p}
               </Button>
             </Tooltip.Trigger>

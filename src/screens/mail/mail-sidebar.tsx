@@ -13,6 +13,7 @@ import {
   RECIPIENT_NAME,
   TEAMS,
 } from "@/screens/mail/data";
+import { Icon } from "@/components/ui/icon";
 
 export function MailSidebar() {
   return (
@@ -48,7 +49,7 @@ export function MailSidebar() {
       <Sidebar.Footer>
         <div className="flex flex-col gap-2">
           <Button size="md" className="w-full gap-2">
-            <Pencil className="size-4" />
+            <Icon><Pencil /></Icon>
             New Email
           </Button>
           <UserMenu name={RECIPIENT_NAME} email={RECIPIENT_EMAIL} />

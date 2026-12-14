@@ -14,12 +14,12 @@ type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 function Badge({ tone, emphasis, size, ...props }: BadgeProps) {
   return (
     <span
-      data-scope="badge"
-      data-part="root"
       data-tone={tone}
       data-emphasis={emphasis}
       data-size={size}
       {...props}
+      data-scope="badge"
+      data-part="root"
     />
   );
 }

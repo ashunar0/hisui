@@ -8,7 +8,7 @@ export default function DialogWithFormDemo() {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <Button variant="outline">Invite teammate</Button>
+        <Button emphasis="outline">Invite teammate</Button>
       </Dialog.Trigger>
       <Dialog.Content>
         <Dialog.Title>Invite teammate</Dialog.Title>
@@ -21,7 +21,7 @@ export default function DialogWithFormDemo() {
         </div>
         <div className="mt-6 flex justify-end gap-2">
           <Dialog.CloseTrigger asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button emphasis="ghost">Cancel</Button>
           </Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild>
             <Button>Send invite</Button>

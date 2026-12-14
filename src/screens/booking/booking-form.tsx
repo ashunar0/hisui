@@ -50,7 +50,7 @@ export function BookingForm({ onSubmit }: Props) {
         />
       </Field.Root>
       <div className="flex justify-end">
-        <Button type="submit" variant="solid" size="md">
+        <Button type="submit" emphasis="solid" size="md">
           予約を確定する
         </Button>
       </div>

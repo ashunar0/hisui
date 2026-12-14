@@ -2,20 +2,21 @@
 
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 
 export default function ButtonWithIconDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button>
-        <Plus className="size-4" />
+        <Icon><Plus /></Icon>
         New item
       </Button>
-      <Button variant="outline">
+      <Button emphasis="outline">
         Continue
-        <ArrowRight className="size-4" />
+        <Icon><ArrowRight /></Icon>
       </Button>
-      <Button variant="subtle" colorPalette="danger">
-        <Trash2 className="size-4" />
+      <Button emphasis="subtle" tone="danger">
+        <Icon><Trash2 /></Icon>
         Delete
       </Button>
     </div>

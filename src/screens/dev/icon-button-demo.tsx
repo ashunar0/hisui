@@ -11,6 +11,7 @@ import {
   Underline,
 } from "lucide-react";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 const VARIANTS = ["solid", "subtle", "outline", "ghost", "surface", "plain"] as const;
 const PALETTES = ["neutral", "success", "danger", "warning", "info"] as const;
@@ -37,8 +38,8 @@ function Variants() {
       </p>
       <div className="flex flex-wrap items-center gap-2">
         {VARIANTS.map((v) => (
-          <IconButton key={v} variant={v} aria-label={v}>
-            <Heart className="size-4" />
+          <IconButton key={v} emphasis={v} aria-label={v}>
+            <Icon><Heart /></Icon>
           </IconButton>
         ))}
       </div>
@@ -76,12 +77,12 @@ function Matrix() {
                 {PALETTES.map((p) => (
                   <td key={p} className="px-3 py-2">
                     <IconButton
-                      variant={v}
-                      colorPalette={p}
+                      emphasis={v}
+                      tone={p}
                       size="sm"
                       aria-label={`${v} ${p}`}
                     >
-                      <Star className="size-3.5" />
+                      <Icon><Star /></Icon>
                     </IconButton>
                   </td>
                 ))}
@@ -104,7 +105,7 @@ function Sizes() {
       <div className="flex flex-wrap items-center gap-2">
         {SIZES.map((s) => (
           <IconButton key={s} size={s} aria-label={`size ${s}`}>
-            <Bell className="size-4" />
+            <Icon><Bell className="size-4" /></Icon>
           </IconButton>
         ))}
       </div>
@@ -122,14 +123,14 @@ function InContext() {
       </p>
       <div className="flex flex-col gap-3">
         <div className="inline-flex w-fit items-center gap-1 rounded-lg border border-border bg-surface p-1">
-          <IconButton variant="ghost" aria-label="Bold">
-            <Bold className="size-4" />
+          <IconButton emphasis="ghost" aria-label="Bold">
+            <Icon><Bold /></Icon>
           </IconButton>
-          <IconButton variant="ghost" aria-label="Italic">
-            <Italic className="size-4" />
+          <IconButton emphasis="ghost" aria-label="Italic">
+            <Icon><Italic /></Icon>
           </IconButton>
-          <IconButton variant="ghost" aria-label="Underline">
-            <Underline className="size-4" />
+          <IconButton emphasis="ghost" aria-label="Underline">
+            <Icon><Underline /></Icon>
           </IconButton>
         </div>
         <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-3">
@@ -139,29 +140,29 @@ function InContext() {
           </div>
           <div className="flex items-center gap-1">
             <IconButton aria-label="検索">
-              <Search className="size-4" />
+              <Icon><Search /></Icon>
             </IconButton>
             <IconButton aria-label="新規">
-              <Plus className="size-4" />
+              <Icon><Plus /></Icon>
             </IconButton>
             <IconButton aria-label="その他">
-              <MoreHorizontal className="size-4" />
+              <Icon><MoreHorizontal /></Icon>
             </IconButton>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <IconButton loading aria-label="Saving">
-            <Bell className="size-4" />
+            <Icon><Bell /></Icon>
           </IconButton>
-          <IconButton colorPalette="danger" aria-label="削除">
-            <Trash2 className="size-4" />
+          <IconButton tone="danger" aria-label="削除">
+            <Icon><Trash2 /></Icon>
           </IconButton>
           <IconButton
-            variant="outline"
-            colorPalette="danger"
+            emphasis="outline"
+            tone="danger"
             aria-label="削除 outline"
           >
-            <Trash2 className="size-4" />
+            <Icon><Trash2 /></Icon>
           </IconButton>
         </div>
       </div>

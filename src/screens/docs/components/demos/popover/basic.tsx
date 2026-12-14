@@ -4,13 +4,14 @@ import { Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover } from "@/components/ui/popover";
 import { Stack } from "@/components/ui/stack";
+import { Icon } from "@/components/ui/icon";
 
 export default function PopoverBasicDemo() {
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
-        <Button variant="outline">
-          <Settings className="size-4" />
+        <Button emphasis="outline">
+          <Icon><Settings /></Icon>
           Display
         </Button>
       </Popover.Trigger>

@@ -53,7 +53,7 @@ export default function StepsWizardDemo() {
 
         <div className="flex justify-between gap-2">
           <Steps.PrevTrigger asChild>
-            <Button variant="outline" size="sm">
+            <Button emphasis="outline" size="sm">
               Back
             </Button>
           </Steps.PrevTrigger>

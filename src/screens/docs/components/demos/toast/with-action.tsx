@@ -6,7 +6,7 @@ import { toaster } from "@/components/ui/toast";
 export default function ToastWithActionDemo() {
   return (
     <Button
-      variant="outline"
+      emphasis="outline"
       onClick={() =>
         toaster.create({
           title: "Email archived",

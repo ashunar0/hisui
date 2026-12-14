@@ -1,6 +1,7 @@
 import { Inbox, Plus, SearchX, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/empty";
+import { Icon } from "@/components/ui/icon";
 
 export function EmptyDemo() {
   return (
@@ -27,7 +28,7 @@ function NoResults() {
           Try a different keyword or remove the filters to widen the search.
         </Empty.Description>
         <Empty.Actions>
-          <Button variant="outline" size="sm">
+          <Button emphasis="outline" size="sm">
             Clear filters
           </Button>
         </Empty.Actions>
@@ -52,11 +53,11 @@ function EmptyList() {
         </Empty.Description>
         <Empty.Actions>
           <Button size="sm">
-            <Plus className="size-4" />
+            <Icon><Plus /></Icon>
             New project
           </Button>
-          <Button variant="outline" size="sm">
-            <Upload className="size-4" />
+          <Button emphasis="outline" size="sm">
+            <Icon><Upload /></Icon>
             Import
           </Button>
         </Empty.Actions>

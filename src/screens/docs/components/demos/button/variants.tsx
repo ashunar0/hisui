@@ -15,7 +15,7 @@ export default function ButtonVariantsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       {VARIANTS.map((v) => (
-        <Button key={v} variant={v}>
+        <Button key={v} emphasis={v}>
           {v}
         </Button>
       ))}

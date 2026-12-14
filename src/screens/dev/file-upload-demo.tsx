@@ -3,6 +3,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { FileUpload } from "@/components/ui/file-upload";
 import { IconButton } from "@/components/ui/icon-button";
+import { Icon } from "@/components/ui/icon";
 
 export function FileUploadDemo() {
   return (
@@ -28,7 +29,7 @@ function DropzoneUpload() {
         <ImageUp className="size-5" />
         <p>ここに drag & drop か</p>
         <FileUpload.Trigger asChild>
-          <Button variant="outline" size="sm">
+          <Button emphasis="outline" size="sm">
             ファイル選択
           </Button>
         </FileUpload.Trigger>
@@ -54,7 +55,7 @@ function DropzoneUpload() {
                 </div>
                 <FileUpload.ItemDeleteTrigger asChild>
                   <IconButton aria-label="削除">
-                    <Trash2 className="size-4" />
+                    <Icon><Trash2 /></Icon>
                   </IconButton>
                 </FileUpload.ItemDeleteTrigger>
               </FileUpload.Item>
@@ -66,8 +67,8 @@ function DropzoneUpload() {
         {(api) =>
           api.acceptedFiles.length > 0 && (
             <FileUpload.ClearTrigger asChild>
-              <Button variant="ghost" size="sm" className="w-fit">
-                <X className="size-4" />
+              <Button emphasis="ghost" size="sm" className="w-fit">
+                <Icon><X /></Icon>
                 すべてクリア
               </Button>
             </FileUpload.ClearTrigger>
@@ -91,8 +92,8 @@ function DocumentUpload() {
       </FileUpload.Label>
       <div className="flex items-center gap-3">
         <FileUpload.Trigger asChild>
-          <Button variant="outline" size="sm">
-            <Upload className="size-4" />
+          <Button emphasis="outline" size="sm">
+            <Icon><Upload /></Icon>
             PDF を選択
           </Button>
         </FileUpload.Trigger>
@@ -137,12 +138,12 @@ function AvatarUpload() {
         </FileUpload.Context>
         <div className="flex flex-col gap-2">
           <FileUpload.Trigger asChild>
-            <Button variant="outline" size="sm">
+            <Button emphasis="outline" size="sm">
               画像を変更
             </Button>
           </FileUpload.Trigger>
           <FileUpload.ClearTrigger asChild>
-            <Button variant="ghost" size="sm">
+            <Button emphasis="ghost" size="sm">
               削除
             </Button>
           </FileUpload.ClearTrigger>

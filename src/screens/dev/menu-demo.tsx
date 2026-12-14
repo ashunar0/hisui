@@ -14,6 +14,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Menu } from "@/components/ui/menu";
+import { Icon } from "@/components/ui/icon";
 
 export function MenuDemo() {
   return (
@@ -34,10 +35,10 @@ function EditMenu() {
       <div>
         <Menu.Root>
           <Menu.Trigger asChild>
-            <Button variant="outline" size="sm">
+            <Button emphasis="outline" size="sm">
               Edit
               <Menu.Indicator>
-                <ChevronDown className="size-4" />
+                <Icon><ChevronDown /></Icon>
               </Menu.Indicator>
             </Button>
           </Menu.Trigger>
@@ -84,7 +85,7 @@ function ShareMenu() {
         <Menu.Root>
           <Menu.Trigger asChild>
             <IconButton aria-label="More actions">
-              <MoreHorizontal className="size-4" />
+              <Icon><MoreHorizontal /></Icon>
             </IconButton>
           </Menu.Trigger>
           <Menu.Content>
@@ -143,8 +144,8 @@ function ViewOptionsMenu() {
       <div>
         <Menu.Root closeOnSelect={false}>
           <Menu.Trigger asChild>
-            <Button variant="outline" size="sm">
-              <SlidersHorizontal className="size-4" />
+            <Button emphasis="outline" size="sm">
+              <Icon><SlidersHorizontal /></Icon>
               View
             </Button>
           </Menu.Trigger>

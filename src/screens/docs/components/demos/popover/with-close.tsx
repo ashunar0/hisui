@@ -4,13 +4,14 @@ import { Bell, X } from "lucide-react";
 import { IconButton } from "@/components/ui/icon-button";
 import { Popover } from "@/components/ui/popover";
 import { Stack } from "@/components/ui/stack";
+import { Icon } from "@/components/ui/icon";
 
 export default function PopoverWithCloseDemo() {
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
         <IconButton aria-label="Notifications">
-          <Bell className="size-4" />
+          <Icon><Bell /></Icon>
         </IconButton>
       </Popover.Trigger>
       <Popover.Content className="relative w-80">
@@ -20,7 +21,7 @@ export default function PopoverWithCloseDemo() {
             aria-label="Close"
             className="absolute top-2 right-2"
           >
-            <X className="size-3.5" />
+            <Icon><X /></Icon>
           </IconButton>
         </Popover.CloseTrigger>
         <Stack gap="sm">

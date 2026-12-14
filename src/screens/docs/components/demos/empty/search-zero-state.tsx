@@ -15,7 +15,7 @@ export default function EmptySearchZeroStateDemo() {
         Try a different keyword or clear the filters.
       </Empty.Description>
       <Empty.Actions>
-        <Button variant="outline">Clear filters</Button>
+        <Button emphasis="outline">Clear filters</Button>
       </Empty.Actions>
     </Empty.Root>
   );

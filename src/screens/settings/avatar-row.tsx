@@ -34,7 +34,7 @@ export function AvatarRow() {
             Upload
           </FileUpload.Trigger>
           <Button
-            variant="outline"
+            emphasis="outline"
             size="sm"
             onClick={() => setAvatarUrl(null)}
             className="text-danger-fg hover:bg-danger-subtle"

@@ -38,7 +38,11 @@ function Directions() {
               className="flex flex-col gap-2 rounded-lg border border-border p-3"
             >
               <span className="text-xs text-fg-muted">{d}</span>
-              <Stack direction={d} gap="sm">
+              <Stack
+                direction={d === "column" ? undefined : d}
+                align="stretch"
+                gap="sm"
+              >
                 <Box>1</Box>
                 <Box>2</Box>
                 <Box>3</Box>
@@ -55,14 +59,14 @@ function Gaps() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        6 gap tokens (none / xs / sm / md / lg / xl)。 Tailwind の gap-0/1/2/4/6/8
-        に static map。
+        gap は 8 段 (none / 2xs / xs / sm / md / lg / xl / 2xl)。 ここでは 6 段を並べる。
+        長さは stack.css が決める (0 / 4 / 8 / 16 / 24 / 32px)。
       </p>
       <div className="flex flex-col gap-3">
         {GAPS.map((g) => (
           <div key={g} className="flex items-center gap-4">
             <span className="w-12 shrink-0 text-xs text-fg-muted">{g}</span>
-            <Stack direction="row" gap={g}>
+            <Stack direction="row" align="stretch" gap={g}>
               <Box>A</Box>
               <Box>B</Box>
               <Box>C</Box>
@@ -95,8 +99,8 @@ function AlignAndJustify() {
               Beta
             </Badge>
           </div>
-          <Stack direction="row" gap="xs">
-            <Button size="sm" variant="ghost">
+          <Stack direction="row" align="stretch" gap="xs">
+            <Button size="sm" emphasis="ghost">
               Docs
             </Button>
             <Button size="sm">Get started</Button>
@@ -153,7 +157,7 @@ function WrapAndSeparator() {
         wrap=true で折り返し。 separator は API として持たないが、 children
         の間に Separator primitive を挟めば同等。
       </p>
-      <Stack direction="row" gap="xs" wrap className="max-w-md">
+      <Stack direction="row" align="stretch" gap="xs" wrap className="max-w-md">
         {tags.map((t) => (
           <Badge key={t} emphasis="outline">
             {t}

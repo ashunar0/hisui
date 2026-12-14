@@ -13,6 +13,7 @@ import {
 import { IconButton } from "@/components/ui/icon-button";
 import { Toolbar } from "@/components/ui/toolbar";
 import { ToggleGroup } from "@/components/ui/toggle-group";
+import { Icon } from "@/components/ui/icon";
 
 export function ToolbarDemo() {
   return (
@@ -32,10 +33,10 @@ function RichTextEditor() {
       </p>
       <Toolbar.Root aria-label="Text formatting">
         <IconButton aria-label="Undo">
-          <Undo2 className="size-4" />
+          <Icon><Undo2 /></Icon>
         </IconButton>
         <IconButton aria-label="Redo">
-          <Redo2 className="size-4" />
+          <Icon><Redo2 /></Icon>
         </IconButton>
         <Toolbar.Separator />
         <ToggleGroup.Root multiple>

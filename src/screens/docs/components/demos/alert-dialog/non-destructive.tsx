@@ -7,7 +7,7 @@ export default function AlertDialogNonDestructiveDemo() {
   return (
     <AlertDialog.Root>
       <AlertDialog.Trigger asChild>
-        <Button variant="outline">Sign out everywhere</Button>
+        <Button emphasis="outline">Sign out everywhere</Button>
       </AlertDialog.Trigger>
       <AlertDialog.Content>
         <AlertDialog.Title>Sign out of all devices?</AlertDialog.Title>
@@ -17,7 +17,7 @@ export default function AlertDialogNonDestructiveDemo() {
         </AlertDialog.Description>
         <div className="mt-6 flex justify-end gap-2">
           <AlertDialog.CloseTrigger asChild>
-            <Button variant="outline">Cancel</Button>
+            <Button emphasis="outline">Cancel</Button>
           </AlertDialog.CloseTrigger>
           <AlertDialog.CloseTrigger asChild>
             <Button>Sign out</Button>

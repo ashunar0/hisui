@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { IconButton } from "@/components/ui/icon-button";
 import { Separator } from "@/components/ui/separator";
+import { Icon } from "@/components/ui/icon";
 
 export function SeparatorDemo() {
   return (
@@ -94,30 +95,30 @@ function ToolbarDividers() {
       </p>
       <div className="inline-flex h-10 items-center gap-1 rounded-md border border-border bg-surface px-2">
         <IconButton aria-label="Undo">
-          <Undo2 className="size-4" />
+          <Icon><Undo2 /></Icon>
         </IconButton>
         <IconButton aria-label="Redo">
-          <Redo2 className="size-4" />
+          <Icon><Redo2 /></Icon>
         </IconButton>
         <Separator orientation="vertical" className="mx-1 h-5" />
         <IconButton aria-label="Bold">
-          <Bold className="size-4" />
+          <Icon><Bold /></Icon>
         </IconButton>
         <IconButton aria-label="Italic">
-          <Italic className="size-4" />
+          <Icon><Italic /></Icon>
         </IconButton>
         <IconButton aria-label="Underline">
-          <Underline className="size-4" />
+          <Icon><Underline /></Icon>
         </IconButton>
         <Separator orientation="vertical" className="mx-1 h-5" />
         <IconButton aria-label="Align left">
-          <AlignLeft className="size-4" />
+          <Icon><AlignLeft /></Icon>
         </IconButton>
         <IconButton aria-label="Align center">
-          <AlignCenter className="size-4" />
+          <Icon><AlignCenter /></Icon>
         </IconButton>
         <IconButton aria-label="Align right">
-          <AlignRight className="size-4" />
+          <Icon><AlignRight /></Icon>
         </IconButton>
       </div>
     </div>

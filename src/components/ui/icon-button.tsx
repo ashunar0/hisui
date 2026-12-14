@@ -1,60 +1,11 @@
-import type { ButtonHTMLAttributes } from "react";
-import {
-  buttonStyles,
-  type ButtonColorPalette,
-  type ButtonVariant,
-} from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { Slot } from "@/lib/slot";
-import { cn } from "@/lib/utils";
+import { Button, type ButtonProps } from "@/components/ui/button";
 
-type Size = "xs" | "sm" | "md" | "lg";
-
-type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+// アイコンだけのボタン。Button に data-icon を付けるだけ。
+// emphasis を指定しないときに ghost になるのは、button.css が [data-icon] に対して決めている
+type IconButtonProps = Omit<ButtonProps, "icon"> & {
   "aria-label": string;
-  variant?: ButtonVariant;
-  colorPalette?: ButtonColorPalette;
-  size?: Size;
-  loading?: boolean;
-  asChild?: boolean;
 };
 
-const sizeClasses: Record<Size, string> = {
-  xs: "size-6 text-xs",
-  sm: "size-7 text-sm",
-  md: "size-8 text-sm",
-  lg: "size-10 text-base",
-};
-
-export function IconButton({
-  variant = "ghost",
-  colorPalette = "neutral",
-  size = "md",
-  loading = false,
-  asChild = false,
-  disabled,
-  className,
-  type,
-  children,
-  ...props
-}: IconButtonProps) {
-  const Comp = asChild ? Slot : "button";
-  const isDisabled = disabled || loading;
-  return (
-    <Comp
-      className={cn(
-        "inline-flex cursor-pointer items-center justify-center rounded-md transition-colors disabled:pointer-events-none disabled:opacity-50",
-        sizeClasses[size],
-        buttonStyles[variant][colorPalette],
-        className,
-      )}
-      data-loading={loading || undefined}
-      aria-busy={loading || undefined}
-      disabled={isDisabled}
-      {...(asChild ? {} : { type: type ?? "button" })}
-      {...props}
-    >
-      {loading ? <Spinner className="size-4" /> : children}
-    </Comp>
-  );
+export function IconButton(props: IconButtonProps) {
+  return <Button icon {...props} />;
 }

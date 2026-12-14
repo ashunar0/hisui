@@ -13,6 +13,7 @@ import { Tabs } from "@/components/ui/tabs";
 import { AvatarRow } from "@/screens/settings/avatar-row";
 import { DangerZone } from "@/screens/settings/danger-zone";
 import { Notifications } from "@/screens/settings/notifications";
+import { Icon } from "@/components/ui/icon";
 
 const LANGUAGE_COLLECTION = createListCollection({
   items: [
@@ -44,10 +45,10 @@ export function Settings() {
             </Breadcrumb.Root>
             <div className="ml-auto flex items-center gap-1">
               <IconButton aria-label="検索">
-                <Search className="size-4" />
+                <Icon><Search /></Icon>
               </IconButton>
               <IconButton aria-label="通知">
-                <Bell className="size-4" />
+                <Icon><Bell /></Icon>
               </IconButton>
               <ThemeToggle />
             </div>

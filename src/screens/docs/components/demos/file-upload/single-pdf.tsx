@@ -3,6 +3,7 @@
 import { FileText, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FileUpload } from "@/components/ui/file-upload";
+import { Icon } from "@/components/ui/icon";
 
 export default function FileUploadSinglePdfDemo() {
   return (
@@ -17,8 +18,8 @@ export default function FileUploadSinglePdfDemo() {
         </FileUpload.Label>
         <div className="flex items-center gap-3">
           <FileUpload.Trigger asChild>
-            <Button variant="outline" size="sm">
-              <Upload className="size-4" />
+            <Button emphasis="outline" size="sm">
+              <Icon><Upload /></Icon>
               PDF を選択
             </Button>
           </FileUpload.Trigger>

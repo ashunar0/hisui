@@ -3,13 +3,14 @@
 import { ChevronDown, Copy, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Menu } from "@/components/ui/menu";
+import { Icon } from "@/components/ui/icon";
 
 export default function MenuItemHandlersDemo() {
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <Button variant="outline">
-          Edit <ChevronDown className="size-4" />
+        <Button emphasis="outline">
+          Edit <Icon><ChevronDown /></Icon>
         </Button>
       </Menu.Trigger>
       <Menu.Content>

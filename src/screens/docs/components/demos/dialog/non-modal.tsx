@@ -7,7 +7,7 @@ export default function DialogNonModalDemo() {
   return (
     <Dialog.Root modal={false}>
       <Dialog.Trigger asChild>
-        <Button variant="outline">Open non-modal</Button>
+        <Button emphasis="outline">Open non-modal</Button>
       </Dialog.Trigger>
       <Dialog.Content>
         <Dialog.Title>Non-modal</Dialog.Title>

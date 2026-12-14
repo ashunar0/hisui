@@ -3,6 +3,7 @@
 import { Inbox, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/empty";
+import { Icon } from "@/components/ui/icon";
 
 export default function EmptyUsageDemo() {
   return (
@@ -16,7 +17,7 @@ export default function EmptyUsageDemo() {
       </Empty.Description>
       <Empty.Actions>
         <Button>
-          <Plus className="size-4" />
+          <Icon><Plus /></Icon>
           Compose
         </Button>
       </Empty.Actions>

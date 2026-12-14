@@ -11,6 +11,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
+    "icon",
     "icon-button"
   ]
 }

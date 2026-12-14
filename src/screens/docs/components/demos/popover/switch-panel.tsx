@@ -5,6 +5,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Popover } from "@/components/ui/popover";
 import { Stack } from "@/components/ui/stack";
 import { Switch } from "@/components/ui/switch";
+import { Icon } from "@/components/ui/icon";
 
 const SETTINGS = ["Email", "Push", "Weekly digest"];
 
@@ -13,7 +14,7 @@ export default function PopoverSwitchPanelDemo() {
     <Popover.Root>
       <Popover.Trigger asChild>
         <IconButton aria-label="Settings">
-          <Settings className="size-4" />
+          <Icon><Settings /></Icon>
         </IconButton>
       </Popover.Trigger>
       <Popover.Content className="w-64">

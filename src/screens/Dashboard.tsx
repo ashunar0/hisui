@@ -11,6 +11,7 @@ import { Tabs } from "@/components/ui/tabs";
 import { ChannelChart } from "@/screens/dashboard/channel-chart";
 import { RecentDeals } from "@/screens/dashboard/recent-deals";
 import { RevenueChart } from "@/screens/dashboard/revenue-chart";
+import { Icon } from "@/components/ui/icon";
 
 const STATS: StatCardProps[] = [
   { label: "総売上", value: "¥1,234,567", delta: 12.5, isPositive: true },
@@ -44,10 +45,10 @@ export function Dashboard() {
             </Breadcrumb.Root>
             <div className="ml-auto flex items-center gap-1">
               <IconButton aria-label="検索">
-                <Search className="size-4" />
+                <Icon><Search /></Icon>
               </IconButton>
               <IconButton aria-label="通知">
-                <Bell className="size-4" />
+                <Icon><Bell /></Icon>
               </IconButton>
               <ThemeToggle />
             </div>
@@ -64,11 +65,11 @@ export function Dashboard() {
                 </Tabs.List>
                 <div className="ml-auto flex items-center gap-2">
                   <IconButton aria-label="リフレッシュ">
-                    <RefreshCw className="size-4" />
+                    <Icon><RefreshCw /></Icon>
                   </IconButton>
                   <PeriodSelect />
                   <Button size="sm" className="gap-2">
-                    <Download className="size-4" />
+                    <Icon><Download /></Icon>
                     ダウンロード
                   </Button>
                 </div>

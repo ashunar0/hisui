@@ -12,6 +12,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/icon-button";
 import { Slot } from "@/lib/slot";
 import { cn } from "@/lib/utils";
@@ -102,7 +103,9 @@ function Trigger(props: ButtonHTMLAttributes<HTMLButtonElement>) {
       onClick={toggle}
       aria-label={open ? "サイドバーを閉じる" : "サイドバーを開く"}
     >
-      <PanelLeft className="size-4" />
+      <Icon>
+        <PanelLeft />
+      </Icon>
     </IconButton>
   );
 }

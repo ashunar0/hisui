@@ -10,7 +10,7 @@ export default function DrawerBottomSheetDemo() {
   return (
     <Drawer.Root swipeDirection="up">
       <Drawer.Trigger asChild>
-        <Button variant="outline">Open sheet</Button>
+        <Button emphasis="outline">Open sheet</Button>
       </Drawer.Trigger>
       <Drawer.Content>
         <Drawer.Grabber>

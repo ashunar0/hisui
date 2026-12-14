@@ -5,6 +5,7 @@ import { Sidebar } from "@/components/ui/sidebar";
 import { ChatInput } from "@/screens/chat/chat-input";
 import { ChatMessages } from "@/screens/chat/chat-messages";
 import { ChatSidebar } from "@/screens/chat/chat-sidebar";
+import { Icon } from "@/components/ui/icon";
 
 export function Chat() {
   return (
@@ -18,11 +19,11 @@ export function Chat() {
               React Server Components の使いどころ
             </h1>
             <div className="ml-auto flex items-center gap-2">
-              <Button variant="solid" size="sm">
+              <Button emphasis="solid" size="sm">
                 Proにアップグレード
               </Button>
-              <Button variant="subtle" size="sm" className="gap-2">
-                <Upload className="size-4" />
+              <Button emphasis="subtle" size="sm" className="gap-2">
+                <Icon><Upload /></Icon>
                 共有する
               </Button>
               <ThemeToggle />

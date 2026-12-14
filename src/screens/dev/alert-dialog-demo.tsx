@@ -1,6 +1,7 @@
 import { AlertTriangle, Trash2 } from "lucide-react";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 
 export function AlertDialogDemo() {
   return (
@@ -22,8 +23,8 @@ function DeleteAccount() {
       <div>
         <AlertDialog.Root>
           <AlertDialog.Trigger asChild>
-            <Button variant="outline" className="text-danger-fg">
-              <Trash2 className="size-4" />
+            <Button emphasis="outline" className="text-danger-fg">
+              <Icon><Trash2 /></Icon>
               Delete account
             </Button>
           </AlertDialog.Trigger>
@@ -35,10 +36,10 @@ function DeleteAccount() {
             </AlertDialog.Description>
             <div className="mt-6 flex justify-end gap-2">
               <AlertDialog.CloseTrigger asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button emphasis="outline">Cancel</Button>
               </AlertDialog.CloseTrigger>
               <AlertDialog.CloseTrigger asChild>
-                <Button colorPalette="danger">Yes, delete</Button>
+                <Button tone="danger">Yes, delete</Button>
               </AlertDialog.CloseTrigger>
             </div>
           </AlertDialog.Content>
@@ -58,7 +59,7 @@ function DiscardChanges() {
       <div>
         <AlertDialog.Root>
           <AlertDialog.Trigger asChild>
-            <Button variant="outline">Discard changes</Button>
+            <Button emphasis="outline">Discard changes</Button>
           </AlertDialog.Trigger>
           <AlertDialog.Content>
             <div className="flex items-center gap-3">
@@ -73,10 +74,10 @@ function DiscardChanges() {
             </AlertDialog.Description>
             <div className="mt-6 flex justify-end gap-2">
               <AlertDialog.CloseTrigger asChild>
-                <Button variant="outline">Keep editing</Button>
+                <Button emphasis="outline">Keep editing</Button>
               </AlertDialog.CloseTrigger>
               <AlertDialog.CloseTrigger asChild>
-                <Button colorPalette="danger">Discard</Button>
+                <Button tone="danger">Discard</Button>
               </AlertDialog.CloseTrigger>
             </div>
           </AlertDialog.Content>
@@ -95,7 +96,7 @@ function SignOutEverywhere() {
       <div>
         <AlertDialog.Root>
           <AlertDialog.Trigger asChild>
-            <Button variant="outline">Sign out everywhere</Button>
+            <Button emphasis="outline">Sign out everywhere</Button>
           </AlertDialog.Trigger>
           <AlertDialog.Content>
             <AlertDialog.Title>Sign out of all devices?</AlertDialog.Title>
@@ -105,7 +106,7 @@ function SignOutEverywhere() {
             </AlertDialog.Description>
             <div className="mt-6 flex justify-end gap-2">
               <AlertDialog.CloseTrigger asChild>
-                <Button variant="outline">Cancel</Button>
+                <Button emphasis="outline">Cancel</Button>
               </AlertDialog.CloseTrigger>
               <AlertDialog.CloseTrigger asChild>
                 <Button>Sign out</Button>

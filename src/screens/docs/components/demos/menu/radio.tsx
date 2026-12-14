@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu } from "@/components/ui/menu";
+import { Icon } from "@/components/ui/icon";
 
 const THEMES = ["light", "dark", "system"];
 
@@ -12,9 +13,9 @@ export default function MenuRadioDemo() {
   return (
     <Menu.Root closeOnSelect={false}>
       <Menu.Trigger asChild>
-        <Button variant="outline">
+        <Button emphasis="outline">
           Theme: {value}
-          <ChevronDown className="size-4" />
+          <Icon><ChevronDown /></Icon>
         </Button>
       </Menu.Trigger>
       <Menu.Content>
