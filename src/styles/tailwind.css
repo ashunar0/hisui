@@ -47,6 +47,13 @@
   --color-info-solid: var(--hs-color-info-solid);
   --color-info-solid-fg: var(--hs-color-info-solid-fg);
 
+  /* accent は仮・あとで決める */
+  --color-accent-subtle: var(--hs-color-accent-subtle);
+  --color-accent-border: var(--hs-color-accent-border);
+  --color-accent-fg: var(--hs-color-accent-fg);
+  --color-accent-solid: var(--hs-color-accent-solid);
+  --color-accent-solid-fg: var(--hs-color-accent-solid-fg);
+
   --font-sans: var(--hs-font-sans);
   --radius-md: var(--hs-radius-md);
   --radius-lg: var(--hs-radius-lg);

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Badge — <span data-scope="badge" data-part="root">
 
-   data-tone      neutral（既定） / success / danger / warning / info
+   data-tone      neutral（既定） / accent（色は仮） / success / danger / warning / info
    data-emphasis  subtle（既定） / solid / outline / surface / plain
    data-size      md（既定） / xs / sm / lg
 
@@ -34,6 +34,15 @@
   }
 
   /* ---- tone ------------------------------------------------------------ */
+  /* accent の色は仮・あとで決める（tokens.css 参照） */
+  [data-scope="badge"][data-part="root"][data-tone="accent"] {
+    --hs-badge-solid-bg: var(--hs-color-accent-solid);
+    --hs-badge-solid-fg: var(--hs-color-accent-solid-fg);
+    --hs-badge-subtle-bg: var(--hs-color-accent-subtle);
+    --hs-badge-surface-bg: var(--hs-color-accent-subtle);
+    --hs-badge-fg: var(--hs-color-accent-fg);
+    --hs-badge-border: var(--hs-color-accent-border);
+  }
   [data-scope="badge"][data-part="root"][data-tone="success"] {
     --hs-badge-solid-bg: var(--hs-color-success-solid);
     --hs-badge-solid-fg: var(--hs-color-success-solid-fg);

@@ -5,7 +5,8 @@
    L2 semantic  : 役割。テーマを変えるときはここだけ触る
    L3 component : 部品ごとの逃げ道。各部品の CSS で宣言する（--hs-badge-* など）
 
-   色の値は Tailwind v4 の既定パレットの写し（neutral / emerald / rose / amber / sky）。
+   色の値は Tailwind v4 の既定パレットの写し（neutral / emerald / rose / amber / sky / teal）。
+   teal は accent に仮で置いている（仮・あとで決める）。
    hisui が使う段だけ持つ。Tailwind 側の名前（bg-surface など）へは tailwind.css で流す。
 
    dark は `.dark` が付いた要素の下で L2 を差し替える（hisui の docs と同じ切り替え方）
@@ -61,6 +62,15 @@
   --hs-sky-700: oklch(50% 0.134 242.749);
   --hs-sky-900: oklch(39.1% 0.09 240.876);
   --hs-sky-950: oklch(29.3% 0.066 243.157);
+
+  /* accent の元の色。仮・あとで決める（teal を仮に置いている） */
+  --hs-teal-50: oklch(98.4% 0.014 180.72);
+  --hs-teal-200: oklch(91% 0.096 180.426);
+  --hs-teal-400: oklch(77.7% 0.152 181.912);
+  --hs-teal-500: oklch(70.4% 0.14 182.503);
+  --hs-teal-700: oklch(51.1% 0.096 186.391);
+  --hs-teal-900: oklch(38.6% 0.063 188.416);
+  --hs-teal-950: oklch(27.7% 0.046 192.524);
 
   /* ---- L1 primitive: scale（Tailwind の既定と同じ刻み） ------------------- */
   /* 間隔は 0.25rem の倍数。calc(var(--hs-spacing) * n) で使う（Tailwind の p-n と同じ） */
@@ -135,6 +145,15 @@
   --hs-color-info-fg: var(--hs-sky-700);
   --hs-color-info-solid: var(--hs-sky-600);
   --hs-color-info-solid-fg: var(--hs-white);
+
+  /* accent は仮・あとで決める。teal を仮に置いている。
+     solid はほかの tone と段が違う。teal-600 に白い文字ではコントラストが 3.66 で
+     WCAG AA（4.5）に届かないため、teal-700 に白い文字（5.39）にしている */
+  --hs-color-accent-subtle: var(--hs-teal-50);
+  --hs-color-accent-border: var(--hs-teal-200);
+  --hs-color-accent-fg: var(--hs-teal-700);
+  --hs-color-accent-solid: var(--hs-teal-700);
+  --hs-color-accent-solid-fg: var(--hs-white);
 }
 
 .dark {
@@ -178,4 +197,12 @@
   --hs-color-info-fg: var(--hs-sky-400);
   --hs-color-info-solid: var(--hs-sky-500);
   --hs-color-info-solid-fg: var(--hs-sky-50);
+
+  /* accent は仮・あとで決める。solid は teal-500 に teal-50 の文字だとコントラストが 2.33 なので、
+     文字を teal-950 にしている（5.97） */
+  --hs-color-accent-subtle: var(--hs-teal-950);
+  --hs-color-accent-border: var(--hs-teal-900);
+  --hs-color-accent-fg: var(--hs-teal-400);
+  --hs-color-accent-solid: var(--hs-teal-500);
+  --hs-color-accent-solid-fg: var(--hs-teal-950);
 }

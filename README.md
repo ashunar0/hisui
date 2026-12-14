@@ -60,7 +60,7 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 
 | 部品 | 属性 | 用意している値（太字が既定） |
 |---|---|---|
-| Badge | `data-tone` | **neutral** / success / danger / warning / info（accent は色が未定のため、今は neutral と同じ見た目） |
+| Badge | `data-tone` | **neutral** / accent / success / danger / warning / info（accent の色は仮・あとで決める。今は teal） |
 | Badge | `data-emphasis` | solid / **subtle** / outline / surface / plain |
 | Badge | `data-size` | xs / sm / **md** / lg |
 | Card | `data-emphasis` | **outline** / subtle |
