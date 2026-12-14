@@ -4,13 +4,11 @@ import type { HTMLAttributes } from "react";
 // 既定値（縦・gap md・折り返さない・align は縦で stretch / 横で center）は契約が決めている
 type Gap = "none" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 type Align = "start" | "center" | "end" | "stretch" | "baseline";
-// around / evenly と row-reverse / column-reverse は契約に無い hisui だけの値（外すかどうか相談中）。
-// kohaku の CSS に差し替えると、既定（start / 縦）で表示される
-type Justify = "start" | "center" | "end" | "between" | "around" | "evenly";
+type Justify = "start" | "center" | "end" | "between";
 
 type StackProps = HTMLAttributes<HTMLDivElement> & {
   /** 指定しなければ縦 */
-  direction?: "row" | "row-reverse" | "column-reverse";
+  direction?: "row";
   gap?: Gap;
   align?: Align;
   justify?: Justify;

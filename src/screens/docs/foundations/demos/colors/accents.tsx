@@ -11,7 +11,9 @@ export default function ColorsAccents() {
           <span className="font-medium text-xs capitalize">{palette}</span>
           <div className="grid grid-cols-5 gap-3">
             {STOPS.map((stop) => {
-              const varName = `--color-${palette}-${stop}`;
+              // Tailwind の --color-* は、使う utility が無いと出力されない（v4 の仕様）。
+              // 必ず出力される hisui のトークン（tokens.css）を見る。値は同じ
+              const varName = `--hs-color-${palette}-${stop}`;
               return (
                 <div key={stop} className="flex flex-col gap-1.5">
                   <div

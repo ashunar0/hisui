@@ -27,22 +27,23 @@ function Directions() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        4 directions (row / column / row-reverse / column-reverse)。 default は
-        column / gap=md。
+        direction は row だけ。 指定しなければ縦に積む。 default は縦 / gap=md
+        (横のときの align は center)。
       </p>
       <div className="grid grid-cols-2 gap-4">
-        {(["column", "row", "column-reverse", "row-reverse"] as const).map(
-          (d) => (
+        {(
+          [
+            { label: "指定なし（縦）", direction: undefined },
+            { label: "row", direction: "row" },
+          ] as const
+        ).map(
+          ({ label, direction }) => (
             <div
-              key={d}
+              key={label}
               className="flex flex-col gap-2 rounded-lg border border-border p-3"
             >
-              <span className="text-xs text-fg-muted">{d}</span>
-              <Stack
-                direction={d === "column" ? undefined : d}
-                align="stretch"
-                gap="sm"
-              >
+              <span className="text-xs text-fg-muted">{label}</span>
+              <Stack direction={direction} gap="sm">
                 <Box>1</Box>
                 <Box>2</Box>
                 <Box>3</Box>

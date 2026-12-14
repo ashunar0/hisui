@@ -433,7 +433,7 @@ export function Dev() {
 
       <Section
         title="Stack"
-        description="flex ラッパー (Ark UI 非依存)。 マークアップの契約 v1 に合わせ、 direction (row。 指定しないと縦) + gap (none / 2xs / xs / sm / md / lg / xl / 2xl) + align + justify + wrap を data-* 属性に出すだけ。 見た目は src/styles/components/stack.css。 既定値 (縦・gap md・横の align は center) は契約が決めている。 row-reverse / column-reverse と justify の around / evenly は契約に無い hisui だけの値。 directions / gaps / align + justify / wrap の 4 パターン。"
+        description="flex ラッパー (Ark UI 非依存)。 マークアップの契約 v1 に合わせ、 direction (row。 指定しないと縦) + gap (none / 2xs / xs / sm / md / lg / xl / 2xl) + align + justify + wrap を data-* 属性に出すだけ。 見た目は src/styles/components/stack.css。 既定値 (縦・gap md・横の align は center) は契約が決めている。 directions / gaps / align + justify / wrap の 4 パターン。"
       >
         <StackDemo />
       </Section>

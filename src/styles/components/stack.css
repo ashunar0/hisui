@@ -47,10 +47,4 @@
   [data-scope="stack"][data-part="root"][data-justify="center"] { justify-content: center; }
   [data-scope="stack"][data-part="root"][data-justify="end"] { justify-content: flex-end; }
   [data-scope="stack"][data-part="root"][data-justify="between"] { justify-content: space-between; }
-
-  /* ---- 契約に無い hisui だけの値（外すかどうか相談中） ---------------------- */
-  [data-scope="stack"][data-part="root"][data-direction="row-reverse"] { flex-direction: row-reverse; }
-  [data-scope="stack"][data-part="root"][data-direction="column-reverse"] { flex-direction: column-reverse; }
-  [data-scope="stack"][data-part="root"][data-justify="around"] { justify-content: space-around; }
-  [data-scope="stack"][data-part="root"][data-justify="evenly"] { justify-content: space-evenly; }
 }

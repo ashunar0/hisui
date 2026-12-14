@@ -1,7 +1,7 @@
 /* ==========================================================================
    Icon — <svg data-scope="icon" data-part="root">
 
-   data-size  xs / sm / md / lg / xl。指定しなければ、置かれた部品が決めた大きさ（--hs-icon-size）、
+   data-size  xs / sm / md / lg / xl（xl の大きさは仮・あとで決める）。指定しなければ、置かれた部品が決めた大きさ（--hs-icon-size）、
               それも無ければ周りの文字の大きさ（1em）
 
    絵柄は Lucide の幾何（viewBox 24 / stroke-width 2 / round / currentColor）が前提。

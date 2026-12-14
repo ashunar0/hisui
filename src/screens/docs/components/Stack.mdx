@@ -65,7 +65,7 @@ cross axis の揃え (row なら縦、 column なら横)。
 
 ## Justify
 
-main axis の揃え。 between / around / evenly は spacing が分配される。
+main axis の揃え。 between は両端に寄せて間を均等に空ける。
 
 <Example code={StackJustifySource}>
   <StackJustifyDemo />
@@ -93,9 +93,9 @@ ui-lab で頻出する組み合わせ。
   rows={[
     {
       name: "direction",
-      type: '"row" | "row-reverse" | "column-reverse"',
+      type: '"row"',
       default: "縦",
-      description: "flex の主軸。 指定しないと縦積み。 row-reverse / column-reverse は契約に無い hisui だけの値。",
+      description: "flex の主軸。 指定しないと縦積み。",
     },
     {
       name: "gap",
@@ -111,9 +111,9 @@ ui-lab で頻出する組み合わせ。
     },
     {
       name: "justify",
-      type: '"start" | "center" | "end" | "between" | "around" | "evenly"',
+      type: '"start" | "center" | "end" | "between"',
       default: '"start"',
-      description: "justify-* 相当。 main axis の揃え。 around / evenly は契約に無い hisui だけの値。",
+      description: "justify-* 相当。 main axis の揃え。",
     },
     {
       name: "wrap",

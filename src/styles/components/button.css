@@ -4,7 +4,7 @@
    data-tone      neutral（既定） / accent（色は仮） / success / danger / warning / info
    data-emphasis  solid（既定） / subtle / outline / surface / ghost / plain
                   data-icon が付いていて emphasis が無いときは ghost
-   data-size      md（既定） / xs / sm / lg / xl
+   data-size      md（既定） / xs / sm / lg / xl（xl の大きさは仮・あとで決める）
    data-icon      アイコンだけの正方形のボタン
    data-loading   処理中。くるくるは ::before で描く（マークアップには置かない）
 
@@ -195,6 +195,7 @@
     --hs-button-font-size: var(--hs-text-base);
     --hs-button-leading: var(--hs-text-base-leading);
   }
+  /* xl は仮・あとで決める（hisui に元々無かった段。高さ 56px / 文字 18px / アイコン 20px） */
   [data-scope="button"][data-part="root"][data-size="xl"] {
     --hs-button-height: 3.5rem;
     --hs-button-padding-x: calc(var(--hs-spacing) * 8);
@@ -216,6 +217,7 @@
     --hs-button-height: 2.5rem;
     --hs-icon-size: 1.25rem;
   }
+  /* xl は仮・あとで決める（48px の正方形 / アイコン 24px） */
   [data-scope="button"][data-part="root"][data-icon][data-size="xl"] {
     --hs-button-height: 3rem;
     --hs-button-font-size: var(--hs-text-base);

@@ -8,8 +8,6 @@ const JUSTIFIES = [
   "center",
   "end",
   "between",
-  "around",
-  "evenly",
 ] as const;
 
 export default function StackJustifyDemo() {

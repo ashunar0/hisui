@@ -68,13 +68,13 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Card | `data-elevated` / `data-divided` | 付けると有効 |
 | Button | `data-tone` | **neutral** / accent / success / danger / warning / info（accent の色は仮・あとで決める。今は teal） |
 | Button | `data-emphasis` | **solid** / subtle / outline / surface / ghost / plain（`data-icon` が付いていて emphasis が無いときは ghost） |
-| Button | `data-size` | xs / sm / **md** / lg / xl |
+| Button | `data-size` | xs / sm / **md** / lg / xl（xl の大きさは仮・あとで決める。今は高さ 56px、アイコンだけのボタンは 48px） |
 | Button | `data-icon` / `data-loading` | 付けると有効（処理中のくるくるは CSS が描く）。`data-indicator` は描かない |
 | Actions | `data-align` | **end** / start / between |
-| Stack | `data-direction` | **縦** / row（契約に無い row-reverse / column-reverse も用意している） |
+| Stack | `data-direction` | **縦** / row |
 | Stack | `data-gap` | none 0 / 2xs 2px / xs 4px / sm 8px / **md 16px** / lg 24px / xl 32px / 2xl 48px |
-| Stack | `data-align` / `data-justify` / `data-wrap` | 契約の値すべて（justify は契約に無い around / evenly も用意している） |
-| Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
+| Stack | `data-align` / `data-justify` / `data-wrap` | 契約の値すべて |
+| Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
 
 ### 読み込み方
 
