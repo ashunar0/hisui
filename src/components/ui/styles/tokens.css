@@ -136,6 +136,9 @@
 
   --hs-color-danger-subtle: var(--hs-rose-50);
   --hs-color-danger-border: var(--hs-rose-200);
+  /* 入力欄のエラーの枠と輪。淡い danger-border では見分けられないので、どの地の色に対しても 3:1 以上にする
+     （白 3.75、canvas 3.44、一番低い surface-sunken で 3.15） */
+  --hs-color-danger-border-strong: var(--hs-rose-500);
   --hs-color-danger-fg: var(--hs-rose-700);
   --hs-color-danger-solid: var(--hs-rose-600);
   --hs-color-danger-solid-fg: var(--hs-white);
@@ -188,6 +191,8 @@
 
   --hs-color-danger-subtle: var(--hs-rose-950);
   --hs-color-danger-border: var(--hs-rose-900);
+  /* surface 4.77、一番低い surface-sunken で 3.97 */
+  --hs-color-danger-border-strong: var(--hs-rose-500);
   --hs-color-danger-fg: var(--hs-rose-400);
   --hs-color-danger-solid: var(--hs-rose-500);
   --hs-color-danger-solid-fg: var(--hs-rose-50);

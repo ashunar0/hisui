@@ -63,8 +63,8 @@
 
   /* ---- state ----------------------------------------------------------- */
   [data-scope="checkbox"][data-part="control"][aria-invalid="true"] {
-    --hs-checkbox-ring: var(--hs-color-danger-border);
-    border-color: var(--hs-color-danger-border);
+    --hs-checkbox-ring: var(--hs-color-danger-border-strong);
+    border-color: var(--hs-color-danger-border-strong);
   }
   /* 輪は Input と同じ。outline は、影が描かれないハイコントラスト表示のために透明で残す */
   [data-scope="checkbox"][data-part="control"]:focus-visible {

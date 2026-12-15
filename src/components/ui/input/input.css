@@ -79,15 +79,13 @@
 
   /* ---- state ----------------------------------------------------------- */
   :is([data-scope="input"][data-part="root"], [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]))[aria-invalid="true"] {
-    --hs-input-border: var(--hs-color-danger-border);
-    --hs-input-ring: var(--hs-color-danger-border);
+    --hs-input-border: var(--hs-color-danger-border-strong);
+    --hs-input-ring: var(--hs-color-danger-border-strong);
   }
-  /* subtle は枠が無いので、地と文字の色でエラーを示す */
+  /* subtle は、地と文字の色も変える */
   [data-scope="input"][data-part="root"][data-emphasis="subtle"][aria-invalid="true"] {
     --hs-input-bg: var(--hs-color-danger-subtle);
     --hs-input-fg: var(--hs-color-danger-fg);
-    --hs-input-border: transparent;
-    --hs-input-ring: var(--hs-color-fg-subtle);
   }
   /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
   :is([data-scope="input"][data-part="root"], [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"])):focus {

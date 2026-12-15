@@ -35,6 +35,7 @@
 
   --color-danger-subtle: var(--hs-color-danger-subtle);
   --color-danger-border: var(--hs-color-danger-border);
+  --color-danger-border-strong: var(--hs-color-danger-border-strong);
   --color-danger-fg: var(--hs-color-danger-fg);
   --color-danger-solid: var(--hs-color-danger-solid);
   --color-danger-solid-fg: var(--hs-color-danger-solid-fg);
