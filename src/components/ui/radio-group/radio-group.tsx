@@ -45,7 +45,7 @@ export type RadioGroupRootProps = Omit<
   orientation?: "horizontal" | "vertical";
 };
 
-/** Root の props を、中の radio に渡す値と、枠の要素に付ける属性に分ける。SegmentGroup も使う */
+/** Root の props を、中の radio に渡す値と、枠の要素に付ける属性に分ける。SegmentGroup と RatingGroup も使う */
 export function useRadioGroupRoot({
   name,
   value,
@@ -62,18 +62,20 @@ export function useRadioGroupRoot({
   const labelId = `${id}-label`;
   const isInvalid = invalid ?? field?.invalid;
   const isRequired = required ?? field?.required;
+  const isDisabled = disabled ?? field?.disabled;
   const context: GroupContextValue = {
     name: name ?? id,
     value,
     defaultValue,
     onChange,
-    disabled: disabled ?? field?.disabled,
+    disabled: isDisabled,
     required: isRequired,
     labelId,
   };
   const rootProps: ComponentProps<"div"> = {
     role: "radiogroup",
     "aria-orientation": orientation,
+    "aria-disabled": isDisabled || undefined,
     "aria-invalid": isInvalid || undefined,
     "aria-required": isRequired || undefined,
     // 中に Label があるかは描画の時点では分からないので、いつも指す。
@@ -92,7 +94,7 @@ export type RadioInputProps = Omit<
   "type" | "size" | "name" | "value" | "checked" | "defaultChecked"
 >;
 
-/** Root と Item の値から、1 つの radio の props を作る。SegmentGroup も使う */
+/** Root と Item の値から、1 つの radio の props を作る。SegmentGroup と RatingGroup も使う */
 export function useRadioInputProps({
   disabled,
   onChange,

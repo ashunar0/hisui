@@ -84,7 +84,7 @@ RadioGroup.Label を Root の中に置くと group ラベル + items の構成�
 
 ## Horizontal
 
-横並びは className="flex-row"。 orientation=horizontal は、 向きを支援技術に伝える。
+orientation=horizontal で横並び。 短い選択肢に。 幅が足りなければ折り返す。
 
 <Example code={RadioGroupHorizontalSource}>
   <RadioGroupHorizontalDemo />
@@ -167,8 +167,9 @@ Root の中に複数 Item、 各 Item に ItemControl と ItemText を並べる�
     {
       name: "orientation",
       type: '"horizontal" | "vertical"',
+      default: '"vertical"',
       description:
-        "aria-orientation に流れる。 見た目は変わらないので、 横並びには className=\"flex-row\" も渡す。",
+        "並べる向き。 horizontal は横並び (幅が足りなければ折り返す)。 aria-orientation にも流れる。",
     },
   ]}
 />

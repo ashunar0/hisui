@@ -4,11 +4,7 @@ import { RadioGroup } from "@/components/ui/radio-group";
 
 export default function RadioGroupHorizontalDemo() {
   return (
-    <RadioGroup.Root
-      orientation="horizontal"
-      defaultValue="md"
-      className="flex-row gap-4"
-    >
+    <RadioGroup.Root orientation="horizontal" defaultValue="md">
       {["sm", "md", "lg"].map((v) => (
         <RadioGroup.Item key={v} value={v}>
           <RadioGroup.ItemControl />

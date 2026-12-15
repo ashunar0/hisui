@@ -16,6 +16,14 @@
     flex-direction: column;
     gap: calc(var(--hs-spacing) * 2);
   }
+  /* 横並び。幅が足りなければ折り返す。見出しは 1 行を占めて、項目の上に置く */
+  [data-scope="radio-group"][data-part="root"][aria-orientation="horizontal"] {
+    flex-flow: row wrap;
+    column-gap: calc(var(--hs-spacing) * 4);
+  }
+  [data-scope="radio-group"][data-part="root"][aria-orientation="horizontal"] > [data-scope="radio-group"][data-part="label"] {
+    flex-basis: 100%;
+  }
 
   [data-scope="radio-group"][data-part="label"] {
     font-size: var(--hs-text-sm);
