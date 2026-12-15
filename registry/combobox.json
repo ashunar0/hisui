@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/combobox/combobox.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/combobox/index.ts",
       "type": "registry:ui"
     }
@@ -16,6 +20,9 @@
   ],
   "registryDependencies": [
     "field-context",
-    "portal"
+    "input",
+    "menu",
+    "portal",
+    "styles"
   ]
 }

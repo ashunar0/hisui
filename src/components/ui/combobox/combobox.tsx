@@ -5,96 +5,102 @@ import {
   type CollectionItem,
   useListCollection,
 } from "@ark-ui/react/combobox";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { type ComponentProps, createContext, useContext } from "react";
 import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import type { InputProps } from "../input";
 import { Portal, type PortalProps } from "../portal";
+// 枠と候補の見た目は Input と Menu と同じなので、CSS を共有する
+import "../input/input.css";
+import "../menu/menu.css";
+import "./combobox.css";
 
-function Root<T extends CollectionItem>(props: ArkCombobox.RootProps<T>) {
-  return <ArkCombobox.Root {...useArkFieldProps(props, "input")} />;
+// 動きは Ark UI（Zag.js）、見た目は combobox.css と上の 2 つ。
+// data-scope と data-part は Ark UI も付けるが、見た目のある部品では {...props} の後ろにも書く（理由は menu.tsx と同じ）
+
+// 見た目の指定は Root で受け、Control が属性にして出す
+type Look = Pick<InputProps, "emphasis" | "flushed">;
+const LookContext = createContext<Look>({});
+
+function Root<T extends CollectionItem>({
+  emphasis,
+  flushed,
+  ...props
+}: ArkCombobox.RootProps<T> & Look) {
+  return (
+    <LookContext.Provider value={{ emphasis, flushed }}>
+      <ArkCombobox.Root
+        {...useArkFieldProps(props, "input")}
+        data-scope="combobox"
+        data-part="root"
+      />
+    </LookContext.Provider>
+  );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.Label>) {
+function Label(props: ComponentProps<typeof ArkCombobox.Label>) {
   return (
     <ArkCombobox.Label
-      className={cn("block text-sm font-medium text-fg-soft", className)}
       {...props}
+      data-scope="combobox"
+      data-part="label"
     />
   );
 }
 
-function Control({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.Control>) {
+function Control(props: ComponentProps<typeof ArkCombobox.Control>) {
+  const { emphasis, flushed } = useContext(LookContext);
   return (
     <ArkCombobox.Control
-      className={cn(
-        "relative mt-1.5 inline-flex h-9 w-full items-center rounded-md border border-border bg-surface transition-colors",
-        "focus-within:ring-2 focus-within:ring-fg/20",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
+      data-emphasis={emphasis}
+      data-flushed={flushed ? "" : undefined}
       {...props}
+      data-scope="combobox"
+      data-part="control"
     />
   );
 }
 
-function Input({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.Input>) {
+function Input(props: ComponentProps<typeof ArkCombobox.Input>) {
   return (
     <ArkCombobox.Input
       aria-describedby={useFieldDescribedBy()}
-      className={cn(
-        "h-full flex-1 bg-transparent px-3 text-sm text-fg placeholder:text-fg-subtle focus:outline-none",
-        className,
-      )}
       {...props}
+      data-scope="combobox"
+      data-part="input"
     />
   );
 }
 
-function Trigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.Trigger>) {
+/** 候補を開閉するボタン。中身が無ければ CSS が矢印を描く */
+function Trigger(props: ComponentProps<typeof ArkCombobox.Trigger>) {
   return (
     <ArkCombobox.Trigger
-      className={cn(
-        "flex h-full w-9 cursor-pointer items-center justify-center text-fg-muted hover:text-fg",
-        "[&_svg]:transition-transform data-[state=open]:[&_svg]:rotate-180",
-        className,
-      )}
       {...props}
+      data-scope="combobox"
+      data-part="trigger"
     />
   );
 }
 
-function ClearTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.ClearTrigger>) {
+/** 入力と選択を消すボタン。中身が無ければ CSS が × を描く */
+function ClearTrigger(props: ComponentProps<typeof ArkCombobox.ClearTrigger>) {
   return (
     <ArkCombobox.ClearTrigger
-      className={cn(
-        "flex h-full w-7 cursor-pointer items-center justify-center text-fg-muted hover:text-fg",
-        className,
-      )}
       {...props}
+      data-scope="combobox"
+      data-part="clear-trigger"
     />
   );
 }
 
-function Positioner({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.Positioner>) {
-  return <ArkCombobox.Positioner className={cn("z-50!", className)} {...props} />;
+function Positioner(props: ComponentProps<typeof ArkCombobox.Positioner>) {
+  return (
+    <ArkCombobox.Positioner
+      {...props}
+      data-scope="combobox"
+      data-part="positioner"
+    />
+  );
 }
 
 type ContentProps = ComponentProps<typeof ArkCombobox.Content> & {
@@ -121,120 +127,93 @@ type ContentProps = ComponentProps<typeof ArkCombobox.Content> & {
  * `portalled={false}` でもよい。その場合は Combobox.Root の位置に出るので、
  * 親に `overflow: hidden` があると切れる。
  */
-function Content({
-  className,
-  container,
-  portalled = true,
-  ...props
-}: ContentProps) {
+function Content({ container, portalled = true, ...props }: ContentProps) {
   return (
     <Portal container={container} disabled={!portalled}>
       <Positioner>
-        <ArkCombobox.Content
-          className={cn(
-            "max-h-72 min-w-[var(--reference-width)] overflow-auto rounded-md border border-border bg-surface p-1 shadow-[0_1px_0_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.08),0_0_4px_rgba(0,0,0,0.03)] focus:outline-none",
-            "data-[state=open]:animate-menu-open",
-            className,
-          )}
-          {...props}
-        />
+        <ArkCombobox.Content {...props} data-scope="combobox" data-part="content" />
       </Positioner>
     </Portal>
   );
 }
 
-function List({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.List>) {
-  return <ArkCombobox.List className={cn(className)} {...props} />;
+function List(props: ComponentProps<typeof ArkCombobox.List>) {
+  return (
+    <ArkCombobox.List
+      {...props}
+      data-scope="combobox"
+      data-part="list"
+    />
+  );
 }
 
-function Empty({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.Empty>) {
+function Empty(props: ComponentProps<typeof ArkCombobox.Empty>) {
   return (
     <ArkCombobox.Empty
-      className={cn("px-2 py-3 text-center text-xs text-fg-muted", className)}
       {...props}
+      data-scope="combobox"
+      data-part="empty"
     />
   );
 }
 
-function Item({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.Item>) {
+function Item(props: ComponentProps<typeof ArkCombobox.Item>) {
   return (
     <ArkCombobox.Item
-      className={cn(
-        "flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-sm text-fg-soft outline-none",
-        "data-highlighted:bg-hover data-highlighted:text-fg",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
       {...props}
+      data-scope="combobox"
+      data-part="item"
     />
   );
 }
 
-function ItemText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.ItemText>) {
-  return <ArkCombobox.ItemText className={cn(className)} {...props} />;
+function ItemText(props: ComponentProps<typeof ArkCombobox.ItemText>) {
+  return (
+    <ArkCombobox.ItemText
+      {...props}
+      data-scope="combobox"
+      data-part="item-text"
+    />
+  );
 }
 
-function ItemIndicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.ItemIndicator>) {
+/** 選択中の印。中身が無ければ CSS がチェックを描く */
+function ItemIndicator(props: ComponentProps<typeof ArkCombobox.ItemIndicator>) {
   return (
     <ArkCombobox.ItemIndicator
-      className={cn("text-fg", className)}
       {...props}
+      data-scope="combobox"
+      data-part="item-indicator"
     />
   );
 }
 
-function ItemGroup({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.ItemGroup>) {
+function ItemGroup(props: ComponentProps<typeof ArkCombobox.ItemGroup>) {
   return (
     <ArkCombobox.ItemGroup
-      className={cn(
-        "flex flex-col [&:not(:first-child)]:mt-1 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-border-muted [&:not(:first-child)]:pt-1",
-        className,
-      )}
       {...props}
+      data-scope="combobox"
+      data-part="item-group"
     />
   );
 }
 
-function ItemGroupLabel({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCombobox.ItemGroupLabel>) {
+function ItemGroupLabel(props: ComponentProps<typeof ArkCombobox.ItemGroupLabel>) {
   return (
     <ArkCombobox.ItemGroupLabel
-      className={cn(
-        "px-2 py-1 text-[11px] font-medium uppercase tracking-wider text-fg-muted",
-        className,
-      )}
       {...props}
+      data-scope="combobox"
+      data-part="item-group-label"
     />
   );
 }
 
-const Context = ArkCombobox.Context;
-const ItemContext = ArkCombobox.ItemContext;
-const RootProvider = ArkCombobox.RootProvider;
-
 export const Combobox = {
+  // 見た目を持たない部品は、Ark UI のものをそのまま出す
+  RootProvider: ArkCombobox.RootProvider,
+  Context: ArkCombobox.Context,
+  ItemContext: ArkCombobox.ItemContext,
   Root,
-  RootProvider,
   Label,
   Control,
   Input,
@@ -249,8 +228,6 @@ export const Combobox = {
   ItemIndicator,
   ItemGroup,
   ItemGroupLabel,
-  Context,
-  ItemContext,
 };
 
 export { useListCollection };
