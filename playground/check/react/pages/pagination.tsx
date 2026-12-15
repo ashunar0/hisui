@@ -1,0 +1,103 @@
+// Pagination
+import { useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { Pagination } from "@/components/ui/pagination";
+import { log } from "../log";
+import { read } from "../runtime";
+
+const parts = (
+  <>
+    <Pagination.FirstTrigger />
+    <Pagination.PrevTrigger />
+    <Pagination.Context>
+      {({ pages, page, totalPages, pageRange, previousPage, nextPage }) => (
+        <>
+          {read(pages).map((item, index) =>
+            item.type === "page" ? (
+              <Pagination.Item key={index} {...item}>
+                {item.value}
+              </Pagination.Item>
+            ) : (
+              <Pagination.Ellipsis key={index} />
+            ),
+          )}
+          <output>
+            {`${read(page)}/${totalPages} ${read(pageRange).start}-${read(pageRange).end} ${read(previousPage)} ${read(nextPage)}`}
+          </output>
+        </>
+      )}
+    </Pagination.Context>
+    <Pagination.NextTrigger />
+    <Pagination.LastTrigger />
+  </>
+);
+
+function Controlled() {
+  const [page, setPage] = useState(2);
+  const [lock, setLock] = useState(false);
+  const [count, setCount] = useState(95);
+  return (
+    <>
+      <Pagination.Root
+        count={count}
+        page={page}
+        onPageChange={(details) => {
+          log(`req:${details.page}`);
+          if (!lock) setPage(details.page);
+        }}
+      >
+        {parts}
+      </Pagination.Root>
+      <Button onClick={() => setPage(99)}>set 99</Button>
+      <Button onClick={() => setCount(30)}>30 件</Button>
+      <Button onClick={() => setLock(!lock)}>lock</Button>
+    </>
+  );
+}
+
+function Shrink() {
+  const [count, setCount] = useState(95);
+  return (
+    <>
+      <Pagination.Root count={count} defaultPage={9} onPageChange={(d) => log(`${d.page}`)}>
+        {parts}
+      </Pagination.Root>
+      <Button onClick={() => setCount(count === 95 ? 30 : 95)}>件数</Button>
+    </>
+  );
+}
+
+const cases: Record<string, ReactNode> = {
+  basic: (
+    <Pagination.Root count={95} onPageChange={(d) => log(`${d.page}:${d.pageSize}`)}>
+      {parts}
+    </Pagination.Root>
+  ),
+  wide: (
+    <Pagination.Root count={400} defaultPage={20} siblingCount={2} boundaryCount={2}>
+      {parts}
+    </Pagination.Root>
+  ),
+  empty: <Pagination.Root count={0}>{parts}</Pagination.Root>,
+  link: (
+    <Pagination.Root count={95} page={1} getPageUrl={({ page }) => `#${page}`}>
+      {parts}
+    </Pagination.Root>
+  ),
+  asChild: (
+    <Pagination.Root count={30} onPageChange={(d) => log(`${d.page}`)}>
+      <Pagination.PrevTrigger asChild>
+        <a href="#prev">前</a>
+      </Pagination.PrevTrigger>
+      <Pagination.NextTrigger asChild>
+        <a href="#next">次</a>
+      </Pagination.NextTrigger>
+    </Pagination.Root>
+  ),
+  controlled: <Controlled />,
+  shrink: <Shrink />,
+};
+
+export default function Page({ name }: { name: string }) {
+  return cases[name];
+}
