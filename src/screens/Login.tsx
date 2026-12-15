@@ -22,7 +22,7 @@ export function Login() {
             <Field.Label>メールアドレス</Field.Label>
             <Input
               type="email"
-              variant="flushed"
+              flushed
               placeholder="name@example.com"
             />
           </Field.Root>

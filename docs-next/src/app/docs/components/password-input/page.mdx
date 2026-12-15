@@ -91,7 +91,7 @@ Root に disabled。 Input + Trigger 両方無効化、 opacity 50%。
 
 ## Variants
 
-Input と同じ outline / subtle / flushed の 3 種。 Root に variant prop で指定。
+Input と同じ 3 種。 Root に emphasis または flushed を指定。
 
 <Example code={passwordInputVariants.code} html={passwordInputVariants.html}>
   <PasswordInputVariantsDemo />
@@ -125,10 +125,16 @@ Root の中に Label と Control。 Control の中に Input と VisibilityTrigge
 <PropsTable
   rows={[
     {
-      name: "Root.variant",
-      type: '"outline" | "subtle" | "flushed"',
+      name: "Root.emphasis",
+      type: '"outline" | "subtle"',
       default: '"outline"',
-      description: "見た目。 Input と同じ 3 種。 Context で Input に流す。",
+      description: "outline は枠線、 subtle は背景の塗り。 Context で Input に流す。",
+    },
+    {
+      name: "Root.flushed",
+      type: "boolean",
+      default: "false",
+      description: "下線だけの形にする。 emphasis より優先する。",
     },
     {
       name: "Root.size",

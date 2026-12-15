@@ -2,11 +2,12 @@
    Input — <input data-scope="input" data-part="root">
 
    Field の中の入力欄（data-scope="field" の input / textarea / select）も同じ見た目なので、ここで一緒に当てる。
+   下の 3 つの属性は、単体の Input と Field の input だけが持つ。
    Field だけの違いは field.css に書く
 
    data-size      md（既定） / xs / sm / lg
-   data-emphasis  outline（既定） / subtle（仮。variant との対応は未定）
-   data-flushed   下線だけの形（仮。variant との対応は未定）
+   data-emphasis  outline（既定） / subtle
+   data-flushed   下線だけの形。付けると data-emphasis より優先する
 
    状態は標準の疑似クラスと aria で見る: :focus / :disabled / [aria-invalid="true"]
    ========================================================================== */
@@ -39,41 +40,41 @@
   }
 
   /* ---- 塗り方 ------------------------------------------------------------ */
-  [data-scope="input"][data-part="root"][data-emphasis="subtle"] {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-emphasis="subtle"]:where(:not([data-flushed])) {
     --hs-input-bg: var(--hs-color-hover);
     --hs-input-border: transparent;
   }
-  [data-scope="input"][data-part="root"][data-emphasis="subtle"]:focus {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-emphasis="subtle"]:where(:not([data-flushed])):focus {
     --hs-input-bg: var(--hs-color-surface);
   }
-  [data-scope="input"][data-part="root"][data-flushed] {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-flushed] {
     --hs-input-bg: transparent;
     --hs-input-radius: 0;
     border-width: 0 0 1px;
   }
-  [data-scope="input"][data-part="root"][data-flushed]:focus:not([aria-invalid="true"]) {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-flushed]:focus:not([aria-invalid="true"]) {
     --hs-input-border: var(--hs-color-fg-soft);
   }
 
   /* ---- size ------------------------------------------------------------ */
-  [data-scope="input"][data-part="root"][data-size="xs"] {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-size="xs"] {
     --hs-input-height: 1.75rem;
     --hs-input-padding-x: calc(var(--hs-spacing) * 2);
     --hs-input-font-size: var(--hs-text-xs);
     --hs-input-leading: var(--hs-text-xs-leading);
   }
-  [data-scope="input"][data-part="root"][data-size="sm"] {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-size="sm"] {
     --hs-input-height: 2rem;
     --hs-input-padding-x: calc(var(--hs-spacing) * 2.5);
   }
-  [data-scope="input"][data-part="root"][data-size="lg"] {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-size="lg"] {
     --hs-input-height: 3rem;
     --hs-input-padding-x: calc(var(--hs-spacing) * 4);
     --hs-input-font-size: var(--hs-text-base);
     --hs-input-leading: var(--hs-text-base-leading);
   }
   /* 下線だけの形は、左右の余白を size で変えない */
-  [data-scope="input"][data-part="root"][data-flushed] {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-flushed] {
     --hs-input-padding-x: calc(var(--hs-spacing) * 3);
   }
 
@@ -83,7 +84,7 @@
     --hs-input-ring: var(--hs-color-danger-border-strong);
   }
   /* subtle は、地と文字の色も変える */
-  [data-scope="input"][data-part="root"][data-emphasis="subtle"][aria-invalid="true"] {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-emphasis="subtle"]:where(:not([data-flushed]))[aria-invalid="true"] {
     --hs-input-bg: var(--hs-color-danger-subtle);
     --hs-input-fg: var(--hs-color-danger-fg);
   }
@@ -92,7 +93,7 @@
     outline: 2px solid transparent;
     box-shadow: 0 0 0 2px var(--hs-input-ring);
   }
-  [data-scope="input"][data-part="root"][data-flushed]:focus {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"][data-part="input"])[data-flushed]:focus {
     box-shadow: none;
   }
   :is([data-scope="input"][data-part="root"], [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"])):disabled {

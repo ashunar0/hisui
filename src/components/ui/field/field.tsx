@@ -6,6 +6,7 @@ import {
   FieldsetDisabledContext,
   useFieldControlProps,
 } from "../field-context";
+import type { InputProps } from "../input";
 // 入力欄の見た目は単体の Input と同じなので、CSS を共有する
 import "../input/input.css";
 import "./field.css";
@@ -127,11 +128,14 @@ function RequiredIndicator({
   );
 }
 
-// 見た目は単体の Input（outline / md）と同じ
+// props も見た目も単体の Input と同じ
 function Input({
+  emphasis,
+  flushed,
+  size,
   invalid: invalidProp,
   ...rest
-}: ComponentProps<"input"> & { invalid?: boolean }) {
+}: InputProps) {
   const fieldReadOnly = useField()?.readOnly;
   const {
     invalid,
@@ -141,6 +145,9 @@ function Input({
   return (
     <input
       aria-invalid={invalid || ariaInvalid}
+      data-emphasis={emphasis}
+      data-flushed={flag(flushed)}
+      data-size={size}
       {...props}
       readOnly={props.readOnly ?? fieldReadOnly}
       data-scope="field"

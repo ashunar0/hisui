@@ -15,16 +15,20 @@ const PasswordInputContext = createContext<{
 }>({ variant: "outline", size: "md" });
 
 type RootProps = ComponentProps<typeof ArkPasswordInput.Root> & {
-  variant?: InputVariant;
+  emphasis?: "outline" | "subtle";
+  /** 下線だけの形にする */
+  flushed?: boolean;
   size?: InputSize;
 };
 
 function Root({
-  variant = "outline",
+  emphasis = "outline",
+  flushed = false,
   size = "md",
   className,
   ...props
 }: RootProps) {
+  const variant: InputVariant = flushed ? "flushed" : emphasis;
   return (
     <PasswordInputContext.Provider value={{ variant, size }}>
       <ArkPasswordInput.Root

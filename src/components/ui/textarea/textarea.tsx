@@ -5,7 +5,9 @@ type TextareaVariant = "outline" | "subtle" | "flushed";
 type TextareaSize = "xs" | "sm" | "md" | "lg";
 
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  variant?: TextareaVariant;
+  emphasis?: "outline" | "subtle";
+  /** 下線だけの形にする */
+  flushed?: boolean;
   size?: TextareaSize;
   invalid?: boolean;
   ref?: Ref<HTMLTextAreaElement>;
@@ -34,12 +36,14 @@ const variantClasses: Record<TextareaVariant, string> = {
 };
 
 function Textarea({
-  variant = "outline",
+  emphasis = "outline",
+  flushed = false,
   size = "md",
   invalid,
   className,
   ...props
 }: TextareaProps) {
+  const variant: TextareaVariant = flushed ? "flushed" : emphasis;
   return (
     <textarea
       aria-invalid={invalid || props["aria-invalid"]}

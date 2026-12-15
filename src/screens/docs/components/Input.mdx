@@ -15,7 +15,7 @@ import InputVariantsSource from "./demos/input/variants?raw";
 
 # Input
 
-single-line の text input。 variant × size の 2 軸。 default は outline / md。 form-level の error は invalid prop で aria-invalid + danger-border に切り替わる。
+single-line の text input。 見た目は emphasis と flushed、 大きさは size で指定。 既定は outline / md。 form-level の error は invalid prop で aria-invalid が付き、 枠が danger-border-strong に切り替わる。
 
 ## Usage
 
@@ -53,7 +53,7 @@ xs / sm / md / lg の 4 段階。 flushed のみ size 不問で px-3 固定。
 
 ## Invalid
 
-invalid で aria-invalid + 各 variant の error スタイルに切替。
+invalid で aria-invalid + それぞれの見た目のエラー表示に切替。
 
 <Example code={InputInvalidSource}>
   <InputInvalidDemo />
@@ -80,11 +80,16 @@ HTMLInput の type 属性をそのまま渡す。
 <PropsTable
   rows={[
     {
-      name: "variant",
-      type: '"outline" | "subtle" | "flushed"',
+      name: "emphasis",
+      type: '"outline" | "subtle"',
       default: '"outline"',
-      description:
-        "outline は border、 subtle は背景塗り、 flushed は下線のみ。 flushed は size 問わず px-3 で揃える。",
+      description: "outline は枠線、 subtle は背景の塗り。",
+    },
+    {
+      name: "flushed",
+      type: "boolean",
+      default: "false",
+      description: "下線だけの形にする。 emphasis より優先する。",
     },
     {
       name: "size",

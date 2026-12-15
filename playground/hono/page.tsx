@@ -105,8 +105,8 @@ export function Page({ runtime }: { runtime: Runtime }) {
       </Case>
       <Case id="input">
         <Input placeholder="outline" />
-        <Input variant="subtle" size="sm" placeholder="subtle" />
-        <Input variant="flushed" placeholder="flushed" />
+        <Input emphasis="subtle" size="sm" placeholder="subtle" />
+        <Input flushed placeholder="flushed" />
       </Case>
       <Case id="field">
         <Field.Root required>

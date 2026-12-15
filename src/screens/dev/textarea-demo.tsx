@@ -2,7 +2,11 @@ import { useRef, useState } from "react";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 
-const VARIANTS = ["outline", "subtle", "flushed"] as const;
+const STYLES = [
+  { label: "outline" },
+  { label: "subtle", emphasis: "subtle" },
+  { label: "flushed", flushed: true },
+] as const;
 const SIZES = ["xs", "sm", "md", "lg"] as const;
 
 export function TextareaDemo() {
@@ -20,16 +24,16 @@ function Variants() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        3 variants (outline / subtle / flushed)。 Input と同じ map を踏襲。
-        default は variant=outline / size=md。 flushed は px-3 固定。
+        3 つの見た目 (emphasis=outline / subtle と flushed)。 Input と同じ。
+        既定は emphasis=outline / size=md。 flushed は px-3 固定。
       </p>
       <div className="flex flex-col gap-3">
-        {VARIANTS.map((v) => (
-          <div key={v} className="flex flex-col gap-1">
-            <span className="text-xs text-fg-muted">{v}</span>
+        {STYLES.map(({ label, ...style }) => (
+          <div key={label} className="flex flex-col gap-1">
+            <span className="text-xs text-fg-muted">{label}</span>
             <Textarea
-              variant={v}
-              placeholder={`variant=${v}`}
+              {...style}
+              placeholder={label}
               className="max-w-md"
             />
           </div>

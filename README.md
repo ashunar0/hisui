@@ -93,7 +93,8 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Stack | `data-gap` | none 0 / 2xs 2px / xs 4px / sm 8px / **md 16px** / lg 24px / xl 32px / 2xl 48px |
 | Stack | `data-align` / `data-justify` / `data-wrap` | 契約の値すべて |
 | Input | `data-size` | xs / sm / **md** / lg |
-| Input | `data-emphasis` / `data-flushed` | `variant` の `subtle` と `flushed` に対応する（仮・あとで決める） |
+| Input | `data-emphasis` | **outline** / subtle |
+| Input | `data-flushed` | 付けると下線だけの形になる（`data-emphasis` より優先する） |
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
 
 Checkbox / Input / Field / Dialog は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。

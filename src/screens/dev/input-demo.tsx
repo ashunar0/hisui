@@ -3,7 +3,11 @@ import { useState } from "react";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-const VARIANTS = ["outline", "subtle", "flushed"] as const;
+const STYLES = [
+  { label: "outline" },
+  { label: "subtle", emphasis: "subtle" },
+  { label: "flushed", flushed: true },
+] as const;
 const SIZES = ["xs", "sm", "md", "lg"] as const;
 
 export function InputDemo() {
@@ -21,17 +25,17 @@ function Variants() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        3 variants (outline / subtle / flushed)。 Chakra UI v3 と prop 互換。
-        default は variant=outline / size=md。 flushed は size 関わらず px-3 で
+        3 つの見た目 (emphasis=outline / subtle と flushed)。
+        既定は emphasis=outline / size=md。 flushed は size 関わらず px-3 で
         揃える (left edge と text を離す)。
       </p>
       <div className="flex flex-col gap-3">
-        {VARIANTS.map((v) => (
-          <div key={v} className="flex items-center gap-3">
-            <span className="w-16 shrink-0 text-xs text-fg-muted">{v}</span>
+        {STYLES.map(({ label, ...style }) => (
+          <div key={label} className="flex items-center gap-3">
+            <span className="w-16 shrink-0 text-xs text-fg-muted">{label}</span>
             <Input
-              variant={v}
-              placeholder={`variant=${v}`}
+              {...style}
+              placeholder={label}
               className="max-w-xs"
             />
           </div>
@@ -132,7 +136,7 @@ function Composed() {
           <Input
             placeholder="email + icon"
             className="pl-9"
-            variant="subtle"
+            emphasis="subtle"
           />
         </div>
       </div>

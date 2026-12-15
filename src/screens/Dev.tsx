@@ -279,7 +279,7 @@ export function Dev() {
 
       <Section
         title="Input"
-        description="text input (Ark UI 非依存)。 Chakra UI v3 と prop 互換: variant (outline / subtle / flushed) × size (xs / sm / md / lg) + invalid + disabled + readOnly。 default は variant=outline / size=md。 flushed は size 関わらず px-3 で揃える (feedback_flushed_padding に従う)。 invalid=true で aria-invalid + border-danger、 disabled で opacity-50 + cursor-not-allowed。 variants (3 種) / sizes (4 種) / states (invalid / disabled / readOnly) / composed (Field と組合せ + 左 icon の absolute composition) の 4 パターン。"
+        description="text input (Ark UI 非依存)。 emphasis (outline / subtle) と flushed × size (xs / sm / md / lg) + invalid + disabled + readOnly。 既定は emphasis=outline / size=md。 flushed は size 関わらず px-3 で揃える (feedback_flushed_padding に従う)。 invalid=true で aria-invalid + border-danger、 disabled で opacity-50 + cursor-not-allowed。 variants (3 種) / sizes (4 種) / states (invalid / disabled / readOnly) / composed (Field と組合せ + 左 icon の absolute composition) の 4 パターン。"
       >
         <InputDemo />
       </Section>
@@ -475,7 +475,7 @@ export function Dev() {
 
       <Section
         title="Textarea"
-        description="multi-line input (Ark UI 非依存)。 Chakra UI v3 と prop 互換: variant (outline / subtle / flushed、 Input と統一) × size (xs / sm / md / lg、 min-h を 16 / 20 / 24 / 32 にスケール) + invalid + disabled + readOnly。 default は variant=outline / size=md / resize-y。 autoresize prop は YAGNI で見送り (chat input 等で必要なら ref + scrollHeight 手書きで対応、 demo の AutoResize section で例示)。 variants (3 種) / sizes (4 種) / states (invalid / disabled / readOnly) / auto-resize (ref で scrollHeight 追従) の 4 パターン。"
+        description="multi-line input (Ark UI 非依存)。 emphasis (outline / subtle) と flushed (Input と統一) × size (xs / sm / md / lg、 min-h を 16 / 20 / 24 / 32 にスケール) + invalid + disabled + readOnly。 default は variant=outline / size=md / resize-y。 autoresize prop は YAGNI で見送り (chat input 等で必要なら ref + scrollHeight 手書きで対応、 demo の AutoResize section で例示)。 variants (3 種) / sizes (4 種) / states (invalid / disabled / readOnly) / auto-resize (ref で scrollHeight 追従) の 4 パターン。"
       >
         <TextareaDemo />
       </Section>

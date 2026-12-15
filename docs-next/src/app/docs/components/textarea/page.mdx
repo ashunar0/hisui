@@ -56,7 +56,7 @@ xs / sm / md / lg の 4 段階。 min-height が変わる。
 
 ## Invalid
 
-invalid で aria-invalid + 各 variant の error スタイル。
+invalid で aria-invalid + それぞれの見た目のエラー表示。
 
 <Example code={textareaInvalid.code} html={textareaInvalid.html}>
   <TextareaInvalidDemo />
@@ -83,11 +83,16 @@ rows 属性で初期高さを直接指定。 resize-y で範囲広げ可能。
 <PropsTable
   rows={[
     {
-      name: "variant",
-      type: '"outline" | "subtle" | "flushed"',
+      name: "emphasis",
+      type: '"outline" | "subtle"',
       default: '"outline"',
-      description:
-        "Input と同じ 3 種。 outline = border、 subtle = 塗り、 flushed = 下線のみ。",
+      description: "outline は枠線、 subtle は背景の塗り。",
+    },
+    {
+      name: "flushed",
+      type: "boolean",
+      default: "false",
+      description: "下線だけの形にする。 emphasis より優先する。",
     },
     {
       name: "size",
