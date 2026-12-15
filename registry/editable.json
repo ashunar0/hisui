@@ -7,15 +7,22 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/editable/editable-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/editable/editable.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/editable/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "field-context"
+    "field-context",
+    "input",
+    "styles"
   ]
 }

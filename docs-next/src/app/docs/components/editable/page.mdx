@@ -20,7 +20,7 @@ export const PARTS = [
   },
   {
     name: "Editable.Label",
-    description: "見出し。 aria-labelledby に自動接続。",
+    description: "見出し。 Preview と Input に自動接続。",
   },
   {
     name: "Editable.Area",
@@ -29,12 +29,12 @@ export const PARTS = [
   {
     name: "Editable.Preview",
     description:
-      "表示 mode の text。 dblclick で edit mode 入り。 hover で薄く背景。",
+      "表示 mode の text。 activationMode の操作か、 Enter / Space で edit mode 入り。 hover で薄く背景。",
   },
   {
     name: "Editable.Input",
     description:
-      "edit mode の input。 Enter で submit、 Esc で cancel が default。",
+      "edit mode の input。 Enter で submit、 Esc で cancel が default。 日本語入力の変換を確定する Enter では submit しない。 Label を置かない場合は aria-label を付ける。",
   },
   {
     name: "Editable.Control",
@@ -58,7 +58,7 @@ inline で text を直接編集する compound。 表示 mode と edit mode を 
 
 ## Usage
 
-Preview text を dblclick (default は focus 系) で edit mode 入り。 Enter で確定、 Esc で破棄。
+Preview を click するか、 Tab で移ると edit mode 入り。 Enter で確定、 Esc で破棄、 外に移ると確定。
 
 <Example code={editableBasic.code} html={editableBasic.html}>
   <EditableBasicDemo />
@@ -95,7 +95,7 @@ defaultValue 無しなら placeholder が薄い色で出る。 click で edit mo
 
 ## Activation mode: dblclick
 
-activationMode=dblclick で 2 回 click したときだけ edit mode に。 誤入り防止。
+activationMode=dblclick で 2 回 click したときだけ edit mode に。 誤入り防止。 keyboard では Enter / Space で入れる。
 
 <Example code={editableDblclick.code} html={editableDblclick.html}>
   <EditableDblclickDemo />
@@ -103,7 +103,7 @@ activationMode=dblclick で 2 回 click したときだけ edit mode に。 誤�
 
 ## Submit mode
 
-submitMode=enter で blur では確定せず、 Enter のみで commit。 form の submit 風挙動に合わせたい時。
+submitMode=enter で Enter のみで commit。 外に移ると、 入力を破棄する。
 
 <Example code={editableSubmitMode.code} html={editableSubmitMode.html}>
   <EditableSubmitModeDemo />
@@ -147,12 +147,12 @@ Root の中に Label / Area (Preview と Input)、 Control (EditTrigger / Submit
       name: "onValueCommit",
       type: "(details: { value: string }) => void",
       description:
-        "submit (Enter / SubmitTrigger) 時のみ呼ばれる。 永続化はここで。",
+        "確定時 (Enter / SubmitTrigger / 外への移動) に呼ばれる。 永続化はここで。",
     },
     {
       name: "onValueRevert",
       type: "(details: { value: string }) => void",
-      description: "cancel (Esc / CancelTrigger) 時に呼ばれる。",
+      description: "cancel (Esc / CancelTrigger) 時に、 元の値で呼ばれる。",
     },
     {
       name: "placeholder",

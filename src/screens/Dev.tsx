@@ -223,7 +223,7 @@ export function Dev() {
 
       <Section
         title="Editable"
-        description="RootProvider も dot-namespace に export。focus mode (click → edit、 blur で auto save) / with Edit / Submit / Cancel trigger (Ark が editing 状態で自動 swap) / dblclick + Context (Context render-prop で editing を判別、 heading style + 右に edit pencil button + helper text を editing 状態で出し分け) の 3 パターン。"
+        description="focus mode (click → edit、 blur で auto save) / with Edit / Submit / Cancel trigger (編集中かどうかで自動 swap) / dblclick + Context (Context render-prop で editing を判別、 heading style + 右に edit pencil button + helper text を editing 状態で出し分け) の 3 パターン。"
       >
         <EditableDemo />
       </Section>

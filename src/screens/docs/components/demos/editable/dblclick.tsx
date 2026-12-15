@@ -11,7 +11,7 @@ export default function EditableDblclickDemo() {
       >
         <Editable.Area>
           <Editable.Preview />
-          <Editable.Input />
+          <Editable.Input aria-label="Title" />
         </Editable.Area>
       </Editable.Root>
     </div>
