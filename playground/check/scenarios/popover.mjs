@@ -121,7 +121,7 @@ export const scenarios = {
   },
   "Drawer の中 外側": {
     path: path("inDrawer"),
-    steps: [click("open"), click("close"), click("open"), outside],
+    steps: [click("open"), outside, click("open")],
   },
   "中の Select": {
     path: path("select"),
