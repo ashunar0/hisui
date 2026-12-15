@@ -58,8 +58,8 @@ function AdvancedOptions() {
         <Collapsible.Content>
           <div className="mt-3 flex flex-col gap-3 rounded-md border border-border bg-surface-muted p-4 text-sm text-fg-soft">
             <p>環境変数や CORS 等、普段触らないやつをここに集めるパターン。</p>
-            <p>height は --height CSS 変数経由でアニメーション。</p>
-            <p>data-[state=open]:animate-accordion-down で展開。</p>
+            <p>高さのアニメーションは CSS だけで動く。</p>
+            <p>対応していないブラウザではすぐに開閉する。</p>
           </div>
         </Collapsible.Content>
       </Collapsible.Root>
@@ -71,7 +71,7 @@ function DisabledState() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        disabled (clickable 不可、 data-disabled で opacity-50 + cursor-not-allowed)
+        disabled (clickable 不可、 aria-disabled で opacity-50 + cursor-not-allowed)
       </p>
       <Collapsible.Root disabled>
         <Collapsible.Trigger>

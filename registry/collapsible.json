@@ -7,13 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/collapsible/collapsible.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/collapsible/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
 }

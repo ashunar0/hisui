@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Collapsible — root（<details>） / trigger（<summary>） / indicator / content
+
+   開閉のアニメーションと indicator の回転は Accordion も同じなので、ここで一緒に当てる。
+   状態は open 属性と aria-disabled="true" で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  /* ---- 開閉（Accordion と共通） -------------------------------------------- */
+  :is([data-scope="collapsible"][data-part="root"], [data-scope="accordion"][data-part="item"]) {
+    /* 入れ子の中に外側の向きを受け継がせないよう、開閉する箱ごとに宣言する */
+    --hs-disclosure-rotate: 0deg;
+    /* 高さ auto までアニメーションさせる。対応していないブラウザではすぐに開閉する */
+    interpolate-size: allow-keywords;
+  }
+  :is([data-scope="collapsible"][data-part="root"], [data-scope="accordion"][data-part="item"])[open] {
+    --hs-disclosure-rotate: 180deg;
+  }
+  :is([data-scope="collapsible"][data-part="root"], [data-scope="accordion"][data-part="item"])::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 200ms ease-out,
+      content-visibility 200ms allow-discrete;
+  }
+  :is([data-scope="collapsible"][data-part="root"], [data-scope="accordion"][data-part="item"])[open]::details-content {
+    height: auto;
+  }
+  :is([data-scope="collapsible"][data-part="content"], [data-scope="accordion"][data-part="item-content"]) {
+    interpolate-size: numeric-only;
+    cursor: auto;
+  }
+
+  :is([data-scope="collapsible"][data-part="trigger"], [data-scope="accordion"][data-part="item-trigger"]) {
+    list-style: none;
+    cursor: pointer;
+  }
+  :is([data-scope="collapsible"][data-part="trigger"], [data-scope="accordion"][data-part="item-trigger"])::-webkit-details-marker {
+    display: none;
+  }
+  :is([data-scope="collapsible"][data-part="trigger"], [data-scope="accordion"][data-part="item-trigger"])[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  /* trigger は pointer-events を止めているので、カーソルは外側の箱で出す */
+  :is([data-scope="collapsible"][data-part="root"], [data-scope="accordion"][data-part="item"]):has(> [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
+  :is([data-scope="collapsible"][data-part="indicator"], [data-scope="accordion"][data-part="item-indicator"]) {
+    rotate: var(--hs-disclosure-rotate);
+    color: var(--hs-color-fg-muted);
+    transition: rotate 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* 矢印。Lucide の ChevronDown と同じ形 */
+  :is([data-scope="collapsible"][data-part="indicator"], [data-scope="accordion"][data-part="item-indicator"]):empty::before {
+    content: "";
+    display: block;
+    width: var(--hs-disclosure-icon-size, 1rem);
+    height: var(--hs-disclosure-icon-size, 1rem);
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* ハイコントラスト表示では背景色が置き換わって矢印が消えるので、文字の色で描く */
+  @media (forced-colors: active) {
+    :is([data-scope="collapsible"][data-part="indicator"], [data-scope="accordion"][data-part="item-indicator"]):empty::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+
+  /* ---- Collapsible だけの見た目 -------------------------------------------- */
+  [data-scope="collapsible"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-scope="collapsible"][data-part="trigger"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 1.5);
+    width: fit-content;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg);
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* <summary> は必ず先頭に描かれるので、Content を先に書いたときは後ろに回す */
+  [data-scope="collapsible"][data-part="content"] ~ [data-scope="collapsible"][data-part="trigger"] {
+    order: 1;
+  }
+  [data-scope="collapsible"][data-part="trigger"]:hover {
+    color: var(--hs-color-fg-soft);
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="collapsible"][data-part="trigger"]:focus-visible {
+    border-radius: var(--hs-radius-sm);
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  [data-scope="collapsible"][data-part="indicator"] {
+    --hs-disclosure-icon-size: 0.875rem;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+  }
+  [data-scope="collapsible"][data-part="indicator"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
