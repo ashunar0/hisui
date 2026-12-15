@@ -361,10 +361,10 @@
     },
     {
       "name": "scroll-area",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "segment-group",

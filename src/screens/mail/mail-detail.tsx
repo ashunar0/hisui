@@ -44,9 +44,6 @@ export function MailDetail() {
             {activeMail.body ?? "(本文はありません)"}
           </div>
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
       </ScrollArea.Root>
     </div>
   );

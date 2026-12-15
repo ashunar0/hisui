@@ -76,9 +76,6 @@ export function MailList() {
             );
           })}
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
       </ScrollArea.Root>
     </div>
   );

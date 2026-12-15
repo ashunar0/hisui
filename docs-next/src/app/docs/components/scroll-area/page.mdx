@@ -1,5 +1,4 @@
 import { Example } from "@hisui/screens/docs/parts/example";
-import { PropsTable } from "@hisui/screens/docs/parts/props-table";
 import ScrollAreaBothAxesDemo from "@hisui/screens/docs/components/demos/scroll-area/both-axes";
 import ScrollAreaHorizontalDemo from "@hisui/screens/docs/components/demos/scroll-area/horizontal";
 import ScrollAreaVerticalDemo from "@hisui/screens/docs/components/demos/scroll-area/vertical";
@@ -19,33 +18,18 @@ export const PARTS = [
   {
     name: "ScrollArea.Viewport",
     description:
-      "実際に scroll する box。 native scrollbar は CSS で hide、 Scrollbar primitive が代わりに描画。",
+      "実際に scroll する box。 scrollbar の色と太さを CSS で変えている。 Tab でフォーカスできる。",
   },
   {
     name: "ScrollArea.Content",
     description:
       "Viewport 内の中身 wrapper。 plain div として扱える。",
   },
-  {
-    name: "ScrollArea.Scrollbar",
-    description:
-      "vertical / horizontal を orientation で切替。 scroll 中だけ opacity-100、 普段は 0 で fade。",
-  },
-  {
-    name: "ScrollArea.Thumb",
-    description:
-      "Scrollbar の中で動く塊。 hover / dragging で色濃く。",
-  },
-  {
-    name: "ScrollArea.Corner",
-    description:
-      "v / h 両方の Scrollbar 交差点 (右下) を埋める塗り。 両軸 scroll の時のみ必要。",
-  },
 ];
 
 # ScrollArea
 
-custom scrollbar をかぶせるための wrapper。 native scrollbar を hide して Thumb を上書き描画するので、 OS によらず統一された見た目になる。 Root に高さを与えるのが基本。
+細く、 テーマに合う色の scrollbar を付けた scroll 領域。 scrollbar はブラウザのものなので、 見え方は OS とブラウザの設定で変わる。 常に表示される環境では場所を取り、 中身がその分 (Chrome と Firefox で 11px) 狭くなる。 macOS の Safari など、 scroll 中だけ重ねて表示される環境では狭くならない。 Root に高さを与えるのが基本。
 
 ## Usage
 
@@ -66,15 +50,12 @@ import { ScrollArea } from "@/components/ui/scroll-area";
   <ScrollArea.Viewport>
     <ScrollArea.Content>...</ScrollArea.Content>
   </ScrollArea.Viewport>
-  <ScrollArea.Scrollbar orientation="vertical">
-    <ScrollArea.Thumb />
-  </ScrollArea.Scrollbar>
 </ScrollArea.Root>
 ```
 
 ## Horizontal
 
-Content を w-max + flex-row にして横に伸ばす。 Scrollbar orientation=horizontal。
+Content を w-max + flex-row にして横に伸ばす。
 
 <Example code={scrollAreaHorizontal.code} html={scrollAreaHorizontal.html}>
   <ScrollAreaHorizontalDemo />
@@ -82,7 +63,7 @@ Content を w-max + flex-row にして横に伸ばす。 Scrollbar orientation=h
 
 ## Both axes
 
-Scrollbar を 2 つ + Corner を置くと両軸 scroll の右下が綺麗に埋まる。 大きい table に。
+縦横どちらにも溢れると、 両方に scrollbar が出る。 大きい table に。
 
 <Example code={scrollAreaBothAxes.code} html={scrollAreaBothAxes.html}>
   <ScrollAreaBothAxesDemo />
@@ -90,7 +71,7 @@ Scrollbar を 2 つ + Corner を置くと両軸 scroll の右下が綺麗に埋�
 
 ## Anatomy
 
-Root → Viewport → Content の入れ子と、 Scrollbar + Thumb の組み合わせが必須。
+Root → Viewport → Content の入れ子。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -103,22 +84,12 @@ Root → Viewport → Content の入れ子と、 Scrollbar + Thumb の組み合�
   ))}
 </ul>
 
-## Root props
+## キーボード操作
 
-<PropsTable
-  rows={[
-    {
-      name: "type",
-      type: '"hover" | "scroll" | "always" | "auto"',
-      default: '"hover"',
-      description:
-        "Scrollbar の出現タイミング。 hover = カーソル乗ってる時、 scroll = scroll 中、 always = 常時、 auto = OS native の挙動。",
-    },
-    {
-      name: "scrollHideDelay",
-      type: "number",
-      default: "600",
-      description: "scroll 停止後 Scrollbar が消えるまでの ms。",
-    },
-  ]}
-/>
+Viewport は Tab でフォーカスでき、 矢印キーでスクロールできる。 文章だけの領域では、 role="region" と aria-label を付けると、 何の領域か伝わる。 中のボタンやリンクだけで移動できれば十分な場合は、 tabIndex={-1} で Tab の対象から外せる。
+
+```tsx
+<ScrollArea.Viewport role="region" aria-label="利用規約">
+  ...
+</ScrollArea.Viewport>
+```

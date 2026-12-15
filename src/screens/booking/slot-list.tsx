@@ -41,9 +41,6 @@ export function SlotList({ date, onSelect }: Props) {
             ))}
           </div>
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
       </ScrollArea.Root>
     </div>
   );
