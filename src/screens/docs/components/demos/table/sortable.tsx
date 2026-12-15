@@ -17,7 +17,7 @@ export default function TableSortableDemo() {
   const totalSeats = PLANS.reduce((acc, p) => acc + p.seats, 0);
   const totalMrr = PLANS.reduce((acc, p) => acc + p.mrr, 0);
   return (
-    <Table.Root variant="outline" size="sm">
+    <Table.Root emphasis="outline" size="sm">
       <Table.Header>
         <Table.Row>
           <Table.SortableHead

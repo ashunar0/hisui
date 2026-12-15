@@ -1,12 +1,13 @@
 /* ==========================================================================
    Table — root（スクロールする箱） / table / header / body / footer / row / head / cell / sort-trigger
 
-   data-variant        line（既定） / outline（全体を枠で囲む） / striped（1 行おきに塗る）
+   data-emphasis       outline（全体を枠で囲む）。指定しなければ枠なし
+   data-striped        1 行おきに塗り、行の間の線を消す
    data-size           md（既定） / sm / lg
    data-sticky-header  見出しの行を固定する。外側に、高さを決めてスクロールする箱が要る
    data-static         行の hover の色を消す
 
-   variant と size は root が変数に入れ、中の part が読む。並べ替えの向きは head の aria-sort で見る
+   これらは root が変数に入れ、中の part が読む。並べ替えの向きは head の aria-sort で見る
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
@@ -31,14 +32,14 @@
     overflow-x: auto;
   }
 
-  /* ---- variant --------------------------------------------------------- */
-  [data-scope="table"][data-part="root"][data-variant="outline"] {
+  /* ---- 枠と塗り ------------------------------------------------------------ */
+  [data-scope="table"][data-part="root"][data-emphasis="outline"] {
     --hs-table-row-border: 1px solid var(--hs-color-border);
 
     border: 1px solid var(--hs-color-border);
     border-radius: var(--hs-radius-lg);
   }
-  [data-scope="table"][data-part="root"][data-variant="striped"] {
+  [data-scope="table"][data-part="root"][data-striped] {
     --hs-table-header-bg: var(--hs-color-surface-sunken);
     --hs-table-header-border: 0;
     --hs-table-row-border: 0;
@@ -60,7 +61,7 @@
     overflow: visible;
   }
 
-  [data-scope="table"][data-part="root"][data-sticky-header][data-variant="striped"] {
+  [data-scope="table"][data-part="root"][data-sticky-header][data-striped] {
     --hs-table-header-border: 0;
     --hs-table-header-shadow: none;
   }

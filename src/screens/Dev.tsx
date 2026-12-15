@@ -454,7 +454,7 @@ export function Dev() {
 
       <Section
         title="Table"
-        description="data table (Ark UI 非依存)。 Chakra UI v3 と prop 互換: variant (line / outline / striped) × size (sm / md / lg) + stickyHeader + interactive (default true)。 default は variant=line / size=md。 sub-component: Root / Header / Body / Footer / Row / Head / Cell + ui-lab 独自の SortableHead + useTableSort hook (Chakra に無い独自機能、 keep)。 variant / size は Root の属性と CSS の変数で Header / Body / Row / Head / Cell に連動。 Head → ColumnHeader リネームは破壊的なので keep。 variants (3 種) / sizes (3 種) / sortable + footer (SortableHead で sort 切替 + Footer で合計行) / sticky (stickyHeader=true で thead 固定、 max-h + overflow-auto と組合せ) の 4 パターン。"
+        description="data table (Ark UI 非依存)。 Chakra UI v3 と prop 互換: emphasis (outline) と striped × size (sm / md / lg) + stickyHeader + interactive (default true)。 default は枠なし / size=md。 sub-component: Root / Header / Body / Footer / Row / Head / Cell + ui-lab 独自の SortableHead + useTableSort hook (Chakra に無い独自機能、 keep)。 emphasis / striped / size は Root の属性と CSS の変数で Header / Body / Row / Head / Cell に連動。 Head → ColumnHeader リネームは破壊的なので keep。 枠と塗り (4 種) / sizes (3 種) / sortable + footer (SortableHead で sort 切替 + Footer で合計行) / sticky (stickyHeader=true で thead 固定、 max-h + overflow-auto と組合せ) の 4 パターン。"
       >
         <TableDemo />
       </Section>

@@ -13,17 +13,17 @@ export const PARTS = [
   {
     name: "Table.Root",
     description:
-      "横スクロールする div と、 その中の table。 variant / size / stickyHeader / interactive は div に属性で付き、 className などは table に渡る。",
+      "横スクロールする div と、 その中の table。 emphasis / striped / size / stickyHeader / interactive は div に属性で付き、 className などは table に渡る。",
   },
   {
     name: "Table.Header / Body / Footer",
     description:
-      "thead / tbody / tfoot の薄 wrapper。 variant で border / divide / striped を切替。 Footer は bg-surface-sunken + font-medium で合計行向け。",
+      "thead / tbody / tfoot の薄 wrapper。 border と塗りは Root の emphasis / striped で切替。 Footer は bg-surface-sunken + font-medium で合計行向け。",
   },
   {
     name: "Table.Row",
     description:
-      "tr。 interactive (default true) で hover:bg-hover。 striped variant では even row が tinted。",
+      "tr。 interactive (default true) で hover:bg-hover。 striped では even row が tinted。",
   },
   {
     name: "Table.Head / Cell",
@@ -39,11 +39,11 @@ export const PARTS = [
 
 # Table
 
-plain HTML table の compound。 variant / size / interactive / stickyHeader は Root で指定する。 ソート用に useTableSort hook + SortableHead も同梱。 Chakra v3 と part 名互換 (Root / Header / Body / Footer / Row / Head / Cell)。
+plain HTML table の compound。 emphasis / striped / size / interactive / stickyHeader は Root で指定する。 ソート用に useTableSort hook + SortableHead も同梱。 Chakra v3 と part 名互換 (Root / Header / Body / Footer / Row / Head / Cell)。
 
 ## Usage
 
-line (default) / outline / striped の 3 variant。 layout は同じで枠と背景だけ切替。
+既定は行の間の線だけ。 emphasis="outline" で全体を枠で囲み、 striped で 1 行おきに塗る。 2 つは同時に使える。
 
 <Example code={TableVariantsSource}>
   <TableVariantsDemo />
@@ -56,7 +56,7 @@ import { Table, useTableSort } from "@/components/ui/table";
 ```
 
 ```tsx
-<Table.Root variant="outline" size="md">
+<Table.Root emphasis="outline" size="md">
   <Table.Header>
     <Table.Row>
       <Table.Head>Name</Table.Head>
@@ -114,11 +114,16 @@ Header + Body + Footer の 3 段構造。 Row / Head / Cell を中に並べる�
 <PropsTable
   rows={[
     {
-      name: "variant",
-      type: '"line" | "outline" | "striped"',
-      default: '"line"',
+      name: "emphasis",
+      type: '"outline"',
+      description: "outline で全体を border で囲む。 省略すると行間の border のみ。",
+    },
+    {
+      name: "striped",
+      type: "boolean",
+      default: "false",
       description:
-        "line = 行間 border のみ、 outline = 全体を border で囲む、 striped = even row 塗り。",
+        "even row を塗り、 行間の border を消す。 emphasis と同時に使える。",
     },
     {
       name: "size",

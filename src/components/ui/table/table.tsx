@@ -11,12 +11,14 @@ import {
 } from "react";
 import "./table.css";
 
-// 見た目は table.css が当てる。variant と size は root に属性で出し、中の part は CSS の変数で受け取る
-export type TableVariant = "line" | "outline" | "striped";
+// 見た目は table.css が当てる。emphasis などは root に属性で出し、中の part は CSS の変数で受け取る
 export type TableSize = "sm" | "md" | "lg";
 
 type RootProps = TableHTMLAttributes<HTMLTableElement> & {
-  variant?: TableVariant;
+  /** outline は全体を枠で囲む */
+  emphasis?: "outline";
+  /** 1 行おきに塗る */
+  striped?: boolean;
   size?: TableSize;
   stickyHeader?: boolean;
   /** false にすると、行の hover の色を消す */
@@ -28,7 +30,8 @@ const flag = (value: boolean | undefined) => (value ? "" : undefined);
 
 // 横にはみ出したときにスクロールする箱が root。props は中の <table> に渡す
 function Root({
-  variant,
+  emphasis,
+  striped,
   size,
   stickyHeader,
   interactive = true,
@@ -36,7 +39,8 @@ function Root({
 }: RootProps) {
   return (
     <div
-      data-variant={variant}
+      data-emphasis={emphasis}
+      data-striped={flag(striped)}
       data-size={size}
       data-sticky-header={flag(stickyHeader)}
       data-static={flag(!interactive)}

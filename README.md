@@ -96,9 +96,9 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Input | `data-emphasis` | **outline** / subtle |
 | Input | `data-flushed` | 付けると下線だけの形になる（`data-emphasis` より優先する） |
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
-| Table | `data-variant` | **line** / outline / striped |
+| Table | `data-emphasis` | outline（指定しなければ、枠なしで行の間の線だけ） |
 | Table | `data-size` | sm / **md** / lg |
-| Table | `data-sticky-header` / `data-static` | 付けると有効（`data-static` は行の hover の色を消す） |
+| Table | `data-striped` / `data-sticky-header` / `data-static` | 付けると有効（`data-striped` は 1 行おきに塗る。`data-static` は行の hover の色を消す） |
 | Toolbar | `data-orientation` | **horizontal** / vertical |
 | List | `data-variant` | **marker** / plain |
 | List | `data-ordered` | 付けると番号付きになる |

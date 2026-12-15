@@ -4,15 +4,23 @@ import { Badge } from "@/components/ui/badge";
 import { Table } from "@/components/ui/table";
 import { PLANS, STATUS_PALETTE } from "./data";
 
-const VARIANTS = ["line", "outline", "striped"] as const;
+const VARIANTS = [
+  { label: "既定", props: {} },
+  { label: "emphasis=outline", props: { emphasis: "outline" } },
+  { label: "striped", props: { striped: true } },
+  {
+    label: "emphasis=outline striped",
+    props: { emphasis: "outline", striped: true },
+  },
+] as const;
 
 export default function TableVariantsDemo() {
   return (
     <div className="flex flex-col gap-6">
       {VARIANTS.map((v) => (
-        <div key={v} className="flex flex-col gap-2">
-          <span className="text-fg-muted text-xs">variant={v}</span>
-          <Table.Root variant={v} size="sm">
+        <div key={v.label} className="flex flex-col gap-2">
+          <span className="text-fg-muted text-xs">{v.label}</span>
+          <Table.Root {...v.props} size="sm">
             <Table.Header>
               <Table.Row>
                 <Table.Head>Name</Table.Head>

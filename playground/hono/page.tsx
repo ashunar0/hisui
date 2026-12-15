@@ -227,7 +227,7 @@ export function Page({ runtime }: { runtime: Runtime }) {
         </Pagination.Root>
       </Case>
       <Case id="table">
-        <Table.Root variant="outline" size="sm">
+        <Table.Root emphasis="outline" size="sm">
           <Table.Header>
             <Table.Row>
               <Table.SortableHead active direction="desc">
