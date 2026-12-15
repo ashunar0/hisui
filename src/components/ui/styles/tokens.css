@@ -98,6 +98,8 @@
   --hs-font-medium: 500;
   --hs-font-semibold: 600;
 
+  /* Switch のつまみなど、小さな部品用（Tailwind の shadow と同じ） */
+  --hs-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
   /* 影は hairline + drop + halo の 3 層。mid は置かれた面（Card など）用 */
   --hs-shadow-mid: 0 1px 0 rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.06), 0 0 4px rgba(0, 0, 0, 0.03);
 }

@@ -16,18 +16,14 @@ export default function SwitchSettingsListDemo() {
   return (
     <div className="flex max-w-md flex-col gap-3 rounded-md border border-border p-4">
       {SETTINGS.map((s) => (
-        <Switch.Root
-          key={s.key}
-          checked={state[s.key]}
-          onCheckedChange={(d) =>
-            setState((p) => ({ ...p, [s.key]: d.checked }))
-          }
-          className="justify-between w-full"
-        >
+        <Switch.Root key={s.key} className="justify-between w-full">
           <Switch.Label>{s.label}</Switch.Label>
-          <Switch.Control>
-            <Switch.Thumb />
-          </Switch.Control>
+          <Switch.Control
+            checked={state[s.key]}
+            onChange={(e) =>
+              setState((p) => ({ ...p, [s.key]: e.target.checked }))
+            }
+          />
         </Switch.Root>
       ))}
     </div>

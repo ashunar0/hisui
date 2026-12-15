@@ -13,27 +13,19 @@ function BasicSwitches() {
   return (
     <div className="flex flex-col gap-3">
       <Switch.Root>
-        <Switch.Control>
-          <Switch.Thumb />
-        </Switch.Control>
+        <Switch.Control />
         <Switch.Label>Off (default)</Switch.Label>
       </Switch.Root>
-      <Switch.Root defaultChecked>
-        <Switch.Control>
-          <Switch.Thumb />
-        </Switch.Control>
+      <Switch.Root>
+        <Switch.Control defaultChecked />
         <Switch.Label>On (defaultChecked)</Switch.Label>
       </Switch.Root>
-      <Switch.Root disabled>
-        <Switch.Control>
-          <Switch.Thumb />
-        </Switch.Control>
+      <Switch.Root>
+        <Switch.Control disabled />
         <Switch.Label>Disabled</Switch.Label>
       </Switch.Root>
-      <Switch.Root disabled defaultChecked>
-        <Switch.Control>
-          <Switch.Thumb />
-        </Switch.Control>
+      <Switch.Root>
+        <Switch.Control disabled defaultChecked />
         <Switch.Label>Disabled + checked</Switch.Label>
       </Switch.Root>
     </div>
@@ -67,16 +59,13 @@ function SettingsList() {
       {SETTINGS.map((item) => (
         <Switch.Root
           key={item.id}
-          defaultChecked={item.defaultChecked}
           className="w-full justify-between gap-4 py-4 first:pt-0 last:pb-0"
         >
           <div className="flex flex-col gap-0.5">
             <Switch.Label className="text-fg">{item.title}</Switch.Label>
             <span className="text-xs text-fg-muted">{item.description}</span>
           </div>
-          <Switch.Control>
-            <Switch.Thumb />
-          </Switch.Control>
+          <Switch.Control defaultChecked={item.defaultChecked} />
         </Switch.Root>
       ))}
     </div>

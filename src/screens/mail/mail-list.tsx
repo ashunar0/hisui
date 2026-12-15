@@ -13,9 +13,7 @@ export function MailList() {
           <h2 className="font-semibold text-fg text-lg">Inbox</h2>
           <Switch.Root>
             <Switch.Label>Unreads</Switch.Label>
-            <Switch.Control>
-              <Switch.Thumb />
-            </Switch.Control>
+            <Switch.Control />
           </Switch.Root>
         </div>
         <div className="relative">

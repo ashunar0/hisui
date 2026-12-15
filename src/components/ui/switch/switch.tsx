@@ -1,87 +1,44 @@
 "use client";
 
-import { Switch as ArkSwitch } from "@ark-ui/react/switch";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
-import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import { useFieldControlProps } from "../field-context";
+import "./switch.css";
 
-function Root({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkSwitch.Root>) {
-  return (
-    <ArkSwitch.Root
-      className={cn(
-        "relative inline-flex cursor-pointer items-center gap-2",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
-      {...useArkFieldProps(props, "hiddenInput")}
-    >
-      <HiddenInput />
-      {children}
-    </ArkSwitch.Root>
-  );
+// 見た目は switch.css が素の <input type="checkbox" role="switch"> に当てる。状態は :checked などの疑似クラスで見る
+type ControlProps = Omit<ComponentProps<"input">, "type" | "role" | "size"> & {
+  invalid?: boolean;
+};
+
+// <label> なので、中の Control と Label は id なしで結び付く
+function Root(props: ComponentProps<"label">) {
+  return <label {...props} data-scope="switch" data-part="root" />;
 }
 
-function Control({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSwitch.Control>) {
+/** 丸いつまみも CSS が描く */
+function Control(controlProps: ControlProps) {
+  const {
+    invalid,
+    "aria-invalid": ariaInvalid,
+    ...props
+  } = useFieldControlProps(controlProps);
   return (
-    <ArkSwitch.Control
-      className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors",
-        "bg-surface-sunken data-[state=checked]:bg-fg",
-        className,
-      )}
+    <input
+      aria-invalid={invalid || ariaInvalid}
       {...props}
+      type="checkbox"
+      role="switch"
+      data-scope="switch"
+      data-part="control"
     />
   );
 }
 
-function Thumb({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSwitch.Thumb>) {
-  return (
-    <ArkSwitch.Thumb
-      className={cn(
-        "block size-4 translate-x-0.5 rounded-full bg-bg shadow transition-transform",
-        "data-[state=checked]:translate-x-[18px]",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSwitch.Label>) {
-  return (
-    <ArkSwitch.Label
-      className={cn("font-medium text-fg-soft text-sm", className)}
-      {...props}
-    />
-  );
-}
-
-const Context = ArkSwitch.Context;
-const RootProvider = ArkSwitch.RootProvider;
-
-function HiddenInput(props: ComponentProps<typeof ArkSwitch.HiddenInput>) {
-  return <ArkSwitch.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
+function Label(props: ComponentProps<"span">) {
+  return <span {...props} data-scope="switch" data-part="label" />;
 }
 
 export const Switch = {
   Root,
-  RootProvider,
   Control,
-  Thumb,
   Label,
-  HiddenInput,
-  Context,
 };

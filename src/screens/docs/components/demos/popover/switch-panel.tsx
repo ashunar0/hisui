@@ -21,15 +21,9 @@ export default function PopoverSwitchPanelDemo() {
         <Stack gap="sm">
           <Popover.Title>Notifications</Popover.Title>
           {SETTINGS.map((label, i) => (
-            <Switch.Root
-              key={label}
-              className="justify-between w-full"
-              defaultChecked={i !== 1}
-            >
+            <Switch.Root key={label} className="justify-between w-full">
               <Switch.Label>{label}</Switch.Label>
-              <Switch.Control>
-                <Switch.Thumb />
-              </Switch.Control>
+              <Switch.Control defaultChecked={i !== 1} />
             </Switch.Root>
           ))}
         </Stack>
