@@ -11,6 +11,7 @@ import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Kbd } from "@/components/ui/kbd";
 import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
@@ -173,6 +174,9 @@ export function Page({ runtime }: { runtime: Runtime }) {
         <div style={{ display: "flex", height: "40px" }}>
           <Separator orientation="vertical" decorative={false} />
         </div>
+      </Case>
+      <Case id="skeleton">
+        <Skeleton style={{ height: "16px" }} />
       </Case>
     </main>
   );

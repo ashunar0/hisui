@@ -405,7 +405,9 @@
     {
       "name": "skeleton",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "slider",
