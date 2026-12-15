@@ -505,7 +505,8 @@
       "name": "toolbar",
       "dependencies": [],
       "registryDependencies": [
-        "separator"
+        "separator",
+        "styles"
       ]
     },
     {

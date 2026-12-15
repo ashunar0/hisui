@@ -29,7 +29,7 @@ function RichTextEditor() {
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
         rich text editor (IconButton + ToggleGroup + Toolbar.Separator で group
-        区切り)。 role=toolbar が自動で当たる。
+        区切り)。 role=group なので aria-label で名前を付ける。
       </p>
       <Toolbar.Root aria-label="Text formatting">
         <IconButton aria-label="Undo">

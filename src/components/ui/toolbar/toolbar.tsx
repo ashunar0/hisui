@@ -1,28 +1,22 @@
 import type { ComponentProps, HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 import { Separator } from "../separator";
-
-type Orientation = "horizontal" | "vertical";
+import "./toolbar.css";
 
 type RootProps = HTMLAttributes<HTMLDivElement> & {
-  orientation?: Orientation;
+  orientation?: "horizontal" | "vertical";
 };
 
-function Root({
-  orientation = "horizontal",
-  className,
-  ...props
-}: RootProps) {
+// role="toolbar" は矢印キーで中を移動できる前提の role なので使わない。中の部品は 1 つずつ Tab で移動する。
+// 何の操作をまとめたものか伝わるよう、aria-label か aria-labelledby で名前を付ける
+function Root({ orientation, ...props }: RootProps) {
   return (
     <div
-      role="toolbar"
-      aria-orientation={orientation}
-      className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-border bg-surface p-1",
-        orientation === "vertical" && "flex-col items-stretch",
-        className,
-      )}
+      role="group"
+      data-orientation={orientation}
       {...props}
+      data-scope="toolbar"
+      data-part="root"
     />
   );
 }
