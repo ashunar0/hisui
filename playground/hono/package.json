@@ -6,8 +6,8 @@
     "dev": "node server.mjs"
   },
   "devDependencies": {
-    "@hono/node-server": "^1.19.0",
+    "@hono/node-server": "2.1.11",
     "esbuild": "^0.27.0",
-    "hono": "^4.13.27"
+    "hono": "5.0.3"
   }
 }
