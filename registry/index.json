@@ -47,10 +47,10 @@
     },
     {
       "name": "breadcrumb",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "button",

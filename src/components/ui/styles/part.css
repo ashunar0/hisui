@@ -40,7 +40,8 @@
       [data-scope="input"],
       [data-scope="field"],
       [data-scope="collapsible"],
-      [data-scope="accordion"]
+      [data-scope="accordion"],
+      [data-scope="breadcrumb"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -49,7 +50,8 @@
         [data-scope="checkbox"] *,
         [data-scope="field"] *,
         [data-scope="collapsible"] *,
-        [data-scope="accordion"] *
+        [data-scope="accordion"] *,
+        [data-scope="breadcrumb"] *
       )
     ) {
     font-family: var(--hs-font-sans);

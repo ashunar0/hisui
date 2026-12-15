@@ -1,91 +1,72 @@
-import { ChevronRight, MoreHorizontal } from "lucide-react";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   HTMLAttributes,
   LiHTMLAttributes,
+  OlHTMLAttributes,
 } from "react";
-import { cn } from "@/lib/utils";
+import "./breadcrumb.css";
 
-type NavProps = HTMLAttributes<HTMLElement>;
-type OlProps = HTMLAttributes<HTMLOListElement>;
+// 見た目は breadcrumb.css が当てる。ここは属性を出すだけ
 type LiProps = LiHTMLAttributes<HTMLLIElement>;
-type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement>;
-type SpanProps = HTMLAttributes<HTMLSpanElement>;
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
-function Root({ className, ...props }: NavProps) {
+function Root(props: HTMLAttributes<HTMLElement>) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className={cn("text-sm", className)}
       {...props}
+      data-scope="breadcrumb"
+      data-part="root"
     />
   );
 }
 
-function List({ className, ...props }: OlProps) {
-  return (
-    <ol
-      className={cn("flex flex-wrap items-center gap-1.5", className)}
-      {...props}
-    />
-  );
+function List(props: OlHTMLAttributes<HTMLOListElement>) {
+  return <ol {...props} data-scope="breadcrumb" data-part="list" />;
 }
 
-function Item({ className, ...props }: LiProps) {
-  return (
-    <li
-      className={cn("inline-flex items-center gap-1.5", className)}
-      {...props}
-    />
-  );
+function Item(props: LiProps) {
+  return <li {...props} data-scope="breadcrumb" data-part="item" />;
 }
 
-function Link({ className, ...props }: AnchorProps) {
-  return (
-    <a
-      className={cn("text-fg-muted transition-colors hover:text-fg", className)}
-      {...props}
-    />
-  );
+function Link(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return <a {...props} data-scope="breadcrumb" data-part="link" />;
 }
 
-function CurrentLink({ className, ...props }: SpanProps) {
+function CurrentLink(props: HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       aria-current="page"
-      className={cn("font-medium text-fg", className)}
       {...props}
+      data-scope="breadcrumb"
+      data-part="current-link"
     />
   );
 }
 
-function Separator({ className, children, ...props }: SpanProps) {
+// 区切り。中身が無ければ CSS が矢印を描く。<ol> の直下に置けるのは <li> だけなので、li にして読み上げから外す
+function Separator(props: LiProps) {
   return (
-    <span
+    <li
       role="presentation"
-      className={cn("text-fg-subtle", className)}
+      aria-hidden="true"
       {...props}
-    >
-      {children ?? <ChevronRight className="size-3.5" />}
-    </span>
+      data-scope="breadcrumb"
+      data-part="separator"
+    />
   );
 }
 
-function Ellipsis({ className, children, ...props }: ButtonProps) {
+// 中身が無ければ CSS が「…」の印を描く
+function Ellipsis(props: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
       aria-label="More breadcrumbs"
-      className={cn(
-        "inline-flex size-5 items-center justify-center rounded text-fg-muted hover:bg-hover hover:text-fg",
-        className,
-      )}
       {...props}
-    >
-      {children ?? <MoreHorizontal className="size-3.5" />}
-    </button>
+      data-scope="breadcrumb"
+      data-part="ellipsis"
+    />
   );
 }
 
