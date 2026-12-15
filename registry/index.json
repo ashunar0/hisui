@@ -571,10 +571,11 @@
     {
       "name": "tree-view",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     }
   ]
 }

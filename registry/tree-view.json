@@ -7,13 +7,18 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/tree-view/tree-view.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/tree-view/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
+    "@ark-ui/react"
   ],
-  "registryDependencies": []
+  "registryDependencies": [
+    "styles"
+  ]
 }
