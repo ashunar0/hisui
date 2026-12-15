@@ -11,7 +11,13 @@
 5. 型エラーにならない変更もある。「[型検査では見つからない変更](#型検査では見つからない変更)」を確認する
 
 使っている部品は、まとめて更新する。`styles/` だけが新しくなると、0.2.0 の部品の文字の大きさが変わることがある。
-`lib/utils.ts` の `cn` は `lib/slot.ts` が使うので残す。`lucide-react` は、hisui の部品では使わなくなった。
+`lucide-react` は、hisui の部品では使わなくなった。
+
+### `lib/slot.ts` の更新と、`clsx` / `tailwind-merge`
+
+`add` は `lib/` のファイルを更新しない。`asChild` の新しい動作（下の一覧）を使うには、[`src/lib/slot.ts`](../src/lib/slot.ts) の内容を、手元の `lib/slot.ts` に写す。`hisui init` を再実行しても更新されるが、`hisui.json` も既定値で作り直される。
+
+新しい `lib/slot.ts` は `lib/utils.ts` の `cn` を使わない。`cn` を自分のコードで使っていなければ、`lib/utils.ts` と `clsx`、`tailwind-merge` を削除してよい。`lib/slot.ts` を以前のままにする場合は、3 つとも残す。`hisui` が利用側の `lib/utils.ts` を変更したり削除したりすることはない。
 
 ## 型検査では見つからない変更
 
@@ -20,6 +26,11 @@
 - **浮かせて出す部品を描く場所。** Dialog、Drawer、Popover、Tooltip、HoverCard は、`body` の直下ではなく、書いた場所に描く。Tooltip のほかは `<p>` の中に置けない。最前面に表示されるので、`z-index` の指定は要らない
 - **Dialog と Drawer の Content に付けた `overflow`。** 中で開いた候補一覧も切り取られる。中の要素に付ける
 - **Sidebar の幅の変数。**  `--sidebar-w` は使えない。`--hs-sidebar-width` に替える
+- **`asChild` で渡した要素の `onClick`。** 部品の処理より先に呼ばれる。`event.preventDefault()` を呼ぶと、部品は開閉しない。`lib/slot.ts` を更新した場合の動作
+- **`asChild` で重なった `className`。** つなげるだけになり、`tailwind-merge` での整理はしない。`p-2` と `p-4` のように同じ性質のクラスが重なると、どちらが効くかは Tailwind の CSS の順番で決まる。片方だけに書く。`lib/slot.ts` を更新した場合の動作
+- **`open` を渡していて、閉じる操作を受け入れなかったとき。** Dialog と Drawer は開いたままになる。`<form method="dialog">` で送信したときも同じ
+- **閉じた Dialog や Popover の中にある、`open` が true の Dialog。** 外側が開いたときに表示する
+- **フォームのリセット。** `value` を渡していて `defaultValue` が無い NumberInput、Slider、PinInput、Editable は、空ではなく最初に渡した値に戻す
 
 ## 多くの部品に共通の変更
 
@@ -78,6 +89,7 @@ Ark UI をやめた部品（下の一覧で「標準の要素」と書いたも�
 - `onValueChange({ value })` → `onChange(event)`。値は `event.target.value` で読む
 - 無くした部品: RadioGroup の `Indicator`、SegmentGroup の `ItemControl`、両方の `ItemHiddenInput`、`Context`、`ItemContext`
 - RadioGroup の `orientation="horizontal"` で、横に並ぶ
+- `readOnly` を Root に渡せる。`Field.Root` の `readOnly` も受け取り、選択を変更できなくなる
 
 ### RatingGroup（標準の要素）
 
@@ -168,7 +180,7 @@ Ark UI をやめた部品（下の一覧で「標準の要素」と書いたも�
 
 ### Menu / Command / Toast（Ark UI）
 
-無くした props と動作は無い。Menu の RadioItem の間隔が 2px になった。`toaster.create` の使い方は変わらない。
+無くした props と動作は無い。Menu の RadioItem の間隔が 2px になった。Menu の高さは画面に収まる範囲までになり、超えた分はスクロールする（`Menu.Arrow` を置いた場合を除く）。`Toaster` に、読み上げの文を変える `label` と `closeLabel` を足した。`toaster.create` の使い方は変わらない。
 
 Toast で `type` を省略すると、`info` ではなく neutral（アイコンなし、`data-type="neutral"`）になる。`info` のアイコンが要る場合は `type: "info"` を渡す。
 

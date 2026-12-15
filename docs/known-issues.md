@@ -9,8 +9,9 @@
 ## 動作
 
 - ColorPicker の hex の入力欄は、何も変えずにフォーカスを外しても `onValueChangeEnd` を呼ぶ
-- Menu の content に高さの上限が無い。項目が多いときや画面が低いときに、はみ出す（コードを読んだ範囲）
-- 中の Dialog を `open` で制御していて、外側と一緒に閉じたときに `open` を true のままにすると、次に Trigger を押しても開かない。`<form method="dialog">` で閉じたときも同じ（コードを読んだ範囲）
+- `Menu.Arrow` を置いた Menu は、項目が多いと画面からはみ出す。スクロールさせると矢印が切り取られるため、高さの上限を付けていない
+- 画面より高い Dialog は、はみ出した部分を表示できない。中の要素に高さの上限と `overflow` を付ける
+- Pagination と Steps の「前へ」「次へ」は、端で `disabled` になるので、押した直後にフォーカスが外れる。Carousel と同じ `aria-disabled` にするか
 - Slider: 右から左に書く向きで、WebKit だけ ← で値が減る（ブラウザの動作）
 - PinInput、Slider、Editable、Carousel は、JS が無いと操作した結果が表示に反映されない
 

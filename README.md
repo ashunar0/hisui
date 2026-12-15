@@ -12,7 +12,7 @@ React component registry。 Web 標準の要素と CSS で組んだ 66 個の pr
 任意の Next.js または Vite project で:
 
 ```bash
-# 1. 初期化 (hisui.json + styles + lib/utils + lib/slot)
+# 1. 初期化 (hisui.json + styles + lib/slot)
 npx hisui-ui init
 
 # 2. primitive を追加 (registry dep + npm dep 自動解決)
@@ -31,9 +31,9 @@ npx hisui-ui add --all
 1. `package.json` から framework (next / vite) を検出
 2. `tsconfig.json` の `paths` から alias を検出 (default `@/*`)
 3. `hisui.json` を生成
-4. `src/lib/utils.ts`, `src/lib/slot.ts` を書き出し
+4. `src/lib/slot.ts` を書き出し
 5. 共通の CSS を `paths.ui` の下の `styles/` に書き出し、 それを読み込む `@import` を consumer の global css に追加 (`/* hisui-ui:tokens:start */` ... `:end */` で囲む、 idempotent)
-6. base deps を install (`tailwindcss`, `@tailwindcss/vite`, `clsx`, `tailwind-merge`, `@fontsource-variable/wix-madefor-text`)
+6. base deps を install (`tailwindcss`, `@tailwindcss/vite`, `@fontsource-variable/wix-madefor-text`)
 
 ### `hisui add <name...>`
 
@@ -143,7 +143,7 @@ CSS の変数で変えられるもの:
 
 ### Dialog の中の候補一覧と Toast
 
-Select / Combobox / Menu などの候補一覧は、Dialog / Drawer / Popover / HoverCard の中では、自動でその中に描かれる。`container` の指定は要らない。Toast は、モーダルの Dialog か Drawer を開いている間、一番手前のものの中に表示される。Dialog や Drawer を閉じると、中で開いている Dialog も閉じ、`onOpenChange` が呼ばれる（`closedby="none"` でも閉じる）。
+Select / Combobox / Menu などの候補一覧は、Dialog / Drawer / Popover / HoverCard の中では、自動でその中に描かれる。`container` の指定は要らない。Toast は、モーダルの Dialog か Drawer を開いている間、一番手前のものの中に表示される。Dialog / Drawer / Popover / HoverCard を閉じると、中で開いている Dialog も閉じ、`onOpenChange` が呼ばれる（`closedby="none"` でも閉じる）。
 
 ### Popover
 
@@ -169,6 +169,21 @@ Tooltip はタッチ操作では表示されない。操作に必要な情報は
 - Slider: つまみが 2 つのときは、それぞれの `Thumb` に `aria-label` を付ける。付けないと、どちらも同じ名前で読み上げられる
 - FileUpload: Dropzone はキーボードで操作できないので、Trigger も置く
 - ToggleGroup: 押すと外せる。必ず 1 つを選択させる場合は SegmentGroup を使う
+
+### 読み上げる文
+
+既定の文は英語。日本語の画面では、次のように変える。
+
+```tsx
+<Toaster label="通知" closeLabel="閉じる" />
+
+<NumberInput.Stepper>
+  <NumberInput.IncrementTrigger aria-label="増やす" />
+  <NumberInput.DecrementTrigger aria-label="減らす" />
+</NumberInput.Stepper>
+```
+
+Clipboard は `copiedLabel` で変える。ほかの部品は、ボタンなどの各要素に `aria-label` を渡す。
 
 ### Accordion と Collapsible
 
@@ -336,7 +351,7 @@ hisui/
 │   ├── build-registry.mjs     registry JSON 生成
 │   └── inject-use-client.mjs  必要 primitive に "use client" 注入
 └── src/
-    ├── lib/{utils,slot}.ts    base utilities
+    ├── lib/slot.ts            asChild で子の要素に props を渡す (init が配る)。utils.ts は画面の例だけが使う
     ├── index.css              consumer の global css に入る @import
     └── components/ui/
         ├── <name>/            全 66 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css と、React に依存しない動きの .ts
