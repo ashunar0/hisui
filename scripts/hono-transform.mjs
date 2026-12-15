@@ -3,7 +3,7 @@
 import ts from "typescript";
 
 // 使うとブラウザ側の状態や後始末が要る hooks は入れない。出てきたら、手で書く部品にする
-const VALUES = new Set(["createContext", "useContext", "useId"]);
+const VALUES = new Set(["cloneElement", "createContext", "isValidElement", "useContext", "useId"]);
 
 // 型の import 先と名前。../hono-jsx は src/hono/ui/hono-jsx
 const TYPES = {
