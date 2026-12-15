@@ -1,9 +1,11 @@
 // Hono JSX と React の両方で描画する確認用のページ。同じ tsx を 2 回ビルドする（server.mjs 参照）。
 // 値の初期値だけは書き方が違う（Hono JSX は HTML の属性のまま、React は defaultChecked / defaultValue）
+import { Accordion } from "@/components/ui/accordion";
+import { Actions } from "@/components/ui/actions";
 import { Alert } from "@/components/ui/alert";
+import { AlertDialog } from "@/components/ui/alert-dialog";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar } from "@/components/ui/avatar";
-import { Accordion } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
@@ -13,33 +15,47 @@ import { Collapsible } from "@/components/ui/collapsible";
 import { Dialog } from "@/components/ui/dialog";
 import { Empty } from "@/components/ui/empty";
 import { Field } from "@/components/ui/field";
+import { Fieldset } from "@/components/ui/fieldset";
 import { Heading } from "@/components/ui/heading";
 import { Icon } from "@/components/ui/icon";
-import { Fieldset } from "@/components/ui/fieldset";
+import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
+import { Kbd } from "@/components/ui/kbd";
+import { List } from "@/components/ui/list";
+import { Pagination } from "@/components/ui/pagination";
 import { PasswordInput } from "@/components/ui/password-input";
+import { Progress } from "@/components/ui/progress";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { RatingGroup } from "@/components/ui/rating-group";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { SegmentGroup } from "@/components/ui/segment-group";
-import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
-import { Kbd } from "@/components/ui/kbd";
-import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
-import { List } from "@/components/ui/list";
-import { Pagination } from "@/components/ui/pagination";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Stack } from "@/components/ui/stack";
+import { Switch } from "@/components/ui/switch";
 import { Table } from "@/components/ui/table";
+import { Textarea } from "@/components/ui/textarea";
 import { Toolbar } from "@/components/ui/toolbar";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
 
-function Case({ id, children }: { id: string; children?: ReactNode }) {
+function Group({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <section id={title} style={{ marginTop: "40px" }}>
+      <h2 style={{ margin: "0 12px", fontSize: "20px" }}>{title}</h2>
+      <div style={{ display: "flex", flexWrap: "wrap" }}>{children}</div>
+    </section>
+  );
+}
+
+type CaseProps = { id: string; title: string; children?: ReactNode };
+
+function Case({ id, title, children }: CaseProps) {
   return (
     <section data-case={id} style={{ padding: "12px", width: "320px" }}>
+      <h3 style={{ margin: "0 0 8px", fontSize: "13px" }}>{title}</h3>
       {children}
     </section>
   );
@@ -58,421 +74,585 @@ const Plus = (props: object) => (
   </svg>
 );
 
+const GROUPS = ["ボタン", "フォーム", "表示", "開閉・移動", "レイアウト", "組み合わせ"];
+
 export function Page({ runtime }: { runtime: Runtime }) {
   const react = runtime === "react";
   const on = react ? { defaultChecked: true } : { checked: true };
   const value = (v: string) => (react ? { defaultValue: v } : { value: v });
   return (
-    <main style={{ display: "flex", flexWrap: "wrap", padding: "16px" }}>
-      <Case id="badge">
-        <Badge>既定</Badge> <Badge tone="danger">danger</Badge>{" "}
-        <Badge tone="success" emphasis="solid">
-          solid
-        </Badge>
-      </Case>
-      <Case id="button">
-        <Button>保存</Button> <Button emphasis="outline">戻る</Button>{" "}
-        <Button tone="danger" size="sm">
-          削除
-        </Button>{" "}
-        <Button icon aria-label="追加">
-          <Icon>
-            <Plus />
-          </Icon>
-        </Button>
-      </Case>
-      <Case id="button-loading">
-        <Button loading>保存</Button>{" "}
-        <Button icon loading aria-label="追加">
-          <Plus />
-        </Button>{" "}
-        <Button disabled>無効</Button>
-      </Case>
-      <Case id="button-link">
-        <Button asChild emphasis="outline" className="from-button">
-          <a href="#x" className="from-link">
-            リンク
+    <main style={{ padding: "16px" }}>
+      <nav
+        aria-label="目次"
+        style={{ display: "flex", flexWrap: "wrap", gap: "16px", padding: "12px" }}
+      >
+        {GROUPS.map((title) => (
+          <a key={title} href={`#${title}`} style={{ color: "inherit" }}>
+            {title}
           </a>
-        </Button>
-      </Case>
-      <Case id="card">
-        <Card.Root size="sm" divided>
-          <Card.Header>
-            <Card.Title asChild>
-              <h2>見出し</h2>
-            </Card.Title>
-            <Card.Description>補足</Card.Description>
-          </Card.Header>
-          <Card.Body>本文</Card.Body>
-        </Card.Root>
-      </Case>
-      <Case id="checkbox">
-        <form>
-          <Checkbox.Group aria-label="状態">
-            <Checkbox.Root>
-              <Checkbox.Control name="c" value="1" />
-              <Checkbox.Label>未選択</Checkbox.Label>
-            </Checkbox.Root>
-            <Checkbox.Root>
-              <Checkbox.Control name="c" value="2" {...on} />
-              <Checkbox.Label>選択</Checkbox.Label>
-            </Checkbox.Root>
-            <Checkbox.Root>
-              <Checkbox.Control disabled {...on} />
-              <Checkbox.Label>無効</Checkbox.Label>
-            </Checkbox.Root>
-            <Checkbox.Root>
-              <Checkbox.Control invalid />
-              <Checkbox.Label>エラー</Checkbox.Label>
-            </Checkbox.Root>
-          </Checkbox.Group>
-        </form>
-      </Case>
-      <Case id="input">
-        <Input placeholder="outline" />
-        <Input emphasis="subtle" size="sm" placeholder="subtle" />
-        <Input flushed placeholder="flushed" />
-      </Case>
-      <Case id="field">
-        <Field.Root required>
-          <Field.Label>
-            お名前
-            <Field.RequiredIndicator />
-          </Field.Label>
-          <Field.Input name="name" placeholder="山田 太郎" />
-          <Field.HelperText>本名を入力</Field.HelperText>
-        </Field.Root>
-      </Case>
-      <Case id="field-invalid">
-        <Field.Root invalid>
-          <Field.Label>メールアドレス</Field.Label>
-          <Field.Input type="email" {...value("not-an-email")} />
-          <Field.ErrorText>メールアドレスの形式が正しくありません</Field.ErrorText>
-        </Field.Root>
-      </Case>
-      <Case id="field-textarea">
-        <Field.Root>
-          <Field.Label>備考</Field.Label>
-          <Field.Textarea placeholder="入力欄" />
-        </Field.Root>
-      </Case>
-      <Case id="field-select">
-        <Field.Root disabled>
-          <Field.Label>プラン</Field.Label>
-          <Field.Select>
-            <option>Free</option>
-          </Field.Select>
-        </Field.Root>
-      </Case>
-      <Case id="textarea">
-        <Textarea placeholder="outline" />
-        <Textarea emphasis="subtle" size="sm" placeholder="subtle" />
-        <Textarea flushed invalid placeholder="flushed" />
-      </Case>
-      <Case id="password-input">
-        <Field.Root>
-          <Field.Label>パスワード</Field.Label>
-          <PasswordInput.Root>
-            <PasswordInput.Control>
-              <PasswordInput.Input name="password" {...value("hunter2")} />
-              <PasswordInput.VisibilityTrigger />
-            </PasswordInput.Control>
-          </PasswordInput.Root>
-        </Field.Root>
-      </Case>
-      <Case id="fieldset">
-        <form>
-          <Fieldset.Root invalid>
-            <Fieldset.Legend>お支払い</Fieldset.Legend>
-            <Fieldset.HelperText>クレジットカードのみ利用可能</Fieldset.HelperText>
-            <Field.Root>
-              <Field.Label>カード番号</Field.Label>
-              <Field.Input name="card" />
-            </Field.Root>
-            <Fieldset.ErrorText>このカードは利用できません</Fieldset.ErrorText>
-          </Fieldset.Root>
-          <Fieldset.Root disabled>
-            <Fieldset.Legend>通知先</Fieldset.Legend>
-            <Field.Root>
-              <Field.Label>メールアドレス</Field.Label>
-              <Field.Input name="mail" />
-            </Field.Root>
-          </Fieldset.Root>
-        </form>
-      </Case>
-      <Case id="switch">
-        <form>
-          <Switch.Root>
-            <Switch.Control name="s" value="1" />
-            <Switch.Label>オフ</Switch.Label>
-          </Switch.Root>{" "}
-          <Switch.Root>
-            <Switch.Control name="s" value="2" {...on} />
-            <Switch.Label>オン</Switch.Label>
-          </Switch.Root>{" "}
-          <Switch.Root>
-            <Switch.Control disabled {...on} />
-            <Switch.Label>無効</Switch.Label>
-          </Switch.Root>
-        </form>
-      </Case>
-      <Case id="radio-group">
-        <form>
-          <RadioGroup.Root name="plan" {...value("pro")}>
-            <RadioGroup.Label>プラン</RadioGroup.Label>
-            {["free", "pro", "team"].map((plan) => (
-              <RadioGroup.Item key={plan} value={plan} disabled={plan === "team"}>
-                <RadioGroup.ItemControl />
-                <RadioGroup.ItemText>{plan}</RadioGroup.ItemText>
-              </RadioGroup.Item>
-            ))}
-          </RadioGroup.Root>
-        </form>
-      </Case>
-      <Case id="segment-group">
-        <form>
-          <SegmentGroup.Root name="period" aria-label="期間" {...value("week")}>
-            <SegmentGroup.Indicator />
-            {["day", "week", "month"].map((period) => (
-              <SegmentGroup.Item key={period} value={period}>
-                <SegmentGroup.ItemText>{period}</SegmentGroup.ItemText>
-              </SegmentGroup.Item>
-            ))}
-          </SegmentGroup.Root>
-        </form>
-      </Case>
-      <Case id="rating-group">
-        <form>
-          <RatingGroup.Root
-            name="rating"
-            allowHalf
-            {...(react ? { defaultValue: 3.5 } : { value: 3.5 })}
-          >
-            <RatingGroup.Label>評価</RatingGroup.Label>
-            <RatingGroup.Control />
-          </RatingGroup.Root>
-          <RatingGroup.Root value={4} readOnly>
-            <RatingGroup.Label>平均</RatingGroup.Label>
-            <RatingGroup.Control />
-          </RatingGroup.Root>
-        </form>
-      </Case>
-      <Case id="dialog">
-        <Dialog.Root>
-          <Dialog.Trigger asChild>
-            <Button>Dialog を開く</Button>
-          </Dialog.Trigger>
-          <Dialog.Content>
-            <Dialog.Title>変更を保存しますか？</Dialog.Title>
-            <Dialog.Description>保存した内容はすぐに反映されます。</Dialog.Description>
-            <form method="dialog" style={{ marginTop: "24px" }}>
-              <Dialog.CloseTrigger asChild>
-                <Button emphasis="outline">キャンセル</Button>
-              </Dialog.CloseTrigger>{" "}
-              <Button type="submit">保存</Button>
-            </form>
-          </Dialog.Content>
-        </Dialog.Root>
-      </Case>
-      <Case id="heading">
-        <Heading as="h1" size="2xl">
-          大見出し
-        </Heading>
-        <Heading>見出し</Heading>
-      </Case>
-      <Case id="kbd">
-        <Kbd>⌘</Kbd> <Kbd>K</Kbd>
-      </Case>
-      <Case id="separator">
-        <Separator />
-        <div style={{ display: "flex", height: "40px" }}>
-          <Separator orientation="vertical" decorative={false} />
-        </div>
-      </Case>
-      <Case id="skeleton">
-        <Skeleton style={{ height: "16px" }} />
-      </Case>
-      <Case id="aspect-ratio">
-        <AspectRatio ratio={16 / 9} style={{ background: "var(--hs-color-active)" }} />
-      </Case>
-      <Case id="empty">
-        <Empty.Root>
-          <Empty.Icon>
-            <Plus />
-          </Empty.Icon>
-          <Empty.Title>書類がありません</Empty.Title>
-          <Empty.Description>新規作成から追加できます。</Empty.Description>
-          <Empty.Actions>
-            <Button size="sm">新規作成</Button>
-          </Empty.Actions>
-        </Empty.Root>
-      </Case>
-      <Case id="alert">
-        <Alert.Root tone="warning">
-          <Alert.Icon>
-            <Plus />
-          </Alert.Icon>
-          <Alert.Title>保存容量が残りわずかです</Alert.Title>
-          <Alert.Description>不要なファイルを削除してください。</Alert.Description>
-        </Alert.Root>
-      </Case>
-      <Case id="spinner">
-        <Spinner />
-      </Case>
-      <Case id="progress">
-        <Progress.Root value={65}>
-          <Progress.Label>アップロード</Progress.Label>
-          <Progress.View state="loading">処理中</Progress.View>
-          <Progress.View state="complete">完了</Progress.View>
-          <Progress.Track>
-            <Progress.Range />
-          </Progress.Track>
-        </Progress.Root>
-        <Progress.Root value={null}>
-          <Progress.Track aria-label="読み込み">
-            <Progress.Range />
-          </Progress.Track>
-        </Progress.Root>
-        <Progress.Root value={65}>
-          <Progress.Circle aria-label="進捗">
-            <Progress.CircleTrack />
-            <Progress.CircleRange />
-          </Progress.Circle>
-        </Progress.Root>
-      </Case>
-      <Case id="avatar">
-        <Avatar.Root>
-          <Avatar.Fallback name="Asahi K" />
-        </Avatar.Root>{" "}
-        <Avatar.Root size="xl" shape="rounded">
-          <Avatar.Image src="/not-found.png" alt="読み込めない画像" />
-          <Avatar.Fallback name="Asahi K" />
-        </Avatar.Root>
-      <Case id="accordion">
-        <Accordion.Root defaultValue={["a"]}>
-          {["a", "b", "c"].map((value) => (
-            <Accordion.Item key={value} value={value} disabled={value === "c"}>
-              <Accordion.ItemTrigger>
-                項目 {value}
-                <Accordion.ItemIndicator />
-              </Accordion.ItemTrigger>
-              <Accordion.ItemContent>{value} の中身</Accordion.ItemContent>
-            </Accordion.Item>
-          ))}
-        </Accordion.Root>
-      </Case>
-      <Case id="collapsible">
-        <Collapsible.Root>
-          <Collapsible.Content>先に書いた中身</Collapsible.Content>
-          <Collapsible.Trigger>
-            <Collapsible.Indicator />
-            詳細設定
-          </Collapsible.Trigger>
-        </Collapsible.Root>
-      </Case>
-      <Case id="breadcrumb">
-        <Breadcrumb.Root>
-          <Breadcrumb.List>
-            <Breadcrumb.Item>
-              <Breadcrumb.Link href="#x">ホーム</Breadcrumb.Link>
-            </Breadcrumb.Item>
-            <Breadcrumb.Separator />
-            <Breadcrumb.Item>
-              <Breadcrumb.Ellipsis />
-            </Breadcrumb.Item>
-            <Breadcrumb.Separator>/</Breadcrumb.Separator>
-            <Breadcrumb.Item>
-              <Breadcrumb.CurrentLink>設定</Breadcrumb.CurrentLink>
-            </Breadcrumb.Item>
-          </Breadcrumb.List>
-        </Breadcrumb.Root>
-      </Case>
-      <Case id="pagination">
-        <Pagination.Root
-          count={50}
-          page={1}
-          getPageUrl={({ page }) => `?page=${page}`}
-        >
-          <Pagination.PrevTrigger />
-          <Pagination.Context>
-            {({ pages }) =>
-              pages.map((page, index) =>
-                page.type === "page" ? (
-                  <Pagination.Item key={index} {...page}>
-                    {page.value}
-                  </Pagination.Item>
-                ) : (
-                  <Pagination.Ellipsis key={index} />
-                ),
-              )
-            }
-          </Pagination.Context>
-          <Pagination.NextTrigger />
-        </Pagination.Root>
-      </Case>
-      <Case id="table">
-        <Table.Root emphasis="outline" size="sm">
-          <Table.Header>
-            <Table.Row>
-              <Table.SortableHead active direction="desc">
-                名前
-              </Table.SortableHead>
-              <Table.Head>件数</Table.Head>
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
-            <Table.Row>
-              <Table.Cell>Acme</Table.Cell>
-              <Table.Cell>24</Table.Cell>
-            </Table.Row>
-            <Table.Row>
-              <Table.Cell>Globex</Table.Cell>
-              <Table.Cell>8</Table.Cell>
-            </Table.Row>
-          </Table.Body>
-        </Table.Root>
-      </Case>
-      <Case id="list">
-        <List.Root>
-          <List.Item>印あり</List.Item>
-          <List.Item>印あり</List.Item>
-        </List.Root>
-        <List.Root as="ol">
-          <List.Item>番号付き</List.Item>
-        </List.Root>
-        <List.Root unmarked>
-          <List.Item>
-            <List.Indicator>
-              <Plus />
-            </List.Indicator>
-            アイコン
-          </List.Item>
-        </List.Root>
-      </Case>
-      <Case id="scroll-area">
-        <ScrollArea.Root style={{ height: "80px" }}>
-          <ScrollArea.Viewport>
-            <ScrollArea.Content>
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <div key={n}>{n} 行目</div>
-              ))}
-            </ScrollArea.Content>
-          </ScrollArea.Viewport>
-        </ScrollArea.Root>
-      </Case>
-      <Case id="toolbar">
-        <Toolbar.Root aria-label="編集">
+        ))}
+      </nav>
+      <Group title="ボタン">
+        <Case id="button" title="Button">
+          <Button>保存</Button> <Button emphasis="outline">戻る</Button>{" "}
+          <Button tone="danger" size="sm">
+            削除
+          </Button>{" "}
           <Button icon aria-label="追加">
             <Icon>
               <Plus />
             </Icon>
           </Button>
-          <Toolbar.Separator />
-          <Button size="sm" emphasis="ghost">
-            保存
+        </Case>
+        <Case id="button-loading" title="Button（処理中・無効）">
+          <Button loading>保存</Button>{" "}
+          <Button icon loading aria-label="追加">
+            <Plus />
+          </Button>{" "}
+          <Button disabled>無効</Button>
+        </Case>
+        <Case id="button-link" title="Button（リンク）">
+          <Button asChild emphasis="outline" className="from-button">
+            <a href="#x" className="from-link">
+              リンク
+            </a>
           </Button>
-        </Toolbar.Root>
-      </Case>
+        </Case>
+        <Case id="icon-button" title="IconButton">
+          <IconButton aria-label="追加">
+            <Icon>
+              <Plus />
+            </Icon>
+          </IconButton>{" "}
+          <IconButton emphasis="outline" size="lg" aria-label="追加">
+            <Icon>
+              <Plus />
+            </Icon>
+          </IconButton>
+        </Case>
+        <Case id="actions" title="Actions">
+          <Actions>
+            <Button emphasis="ghost">キャンセル</Button>
+            <Button>保存</Button>
+          </Actions>
+        </Case>
+        <Case id="toolbar" title="Toolbar">
+          <Toolbar.Root aria-label="編集">
+            <Button icon aria-label="追加">
+              <Icon>
+                <Plus />
+              </Icon>
+            </Button>
+            <Toolbar.Separator />
+            <Button size="sm" emphasis="ghost">
+              保存
+            </Button>
+          </Toolbar.Root>
+        </Case>
+      </Group>
+      <Group title="フォーム">
+        <Case id="field" title="Field">
+          <Field.Root required>
+            <Field.Label>
+              お名前
+              <Field.RequiredIndicator />
+            </Field.Label>
+            <Field.Input name="name" placeholder="山田 太郎" />
+            <Field.HelperText>本名を入力</Field.HelperText>
+          </Field.Root>
+        </Case>
+        <Case id="field-invalid" title="Field（エラー）">
+          <Field.Root invalid>
+            <Field.Label>メールアドレス</Field.Label>
+            <Field.Input type="email" {...value("not-an-email")} />
+            <Field.ErrorText>メールアドレスの形式が正しくありません</Field.ErrorText>
+          </Field.Root>
+        </Case>
+        <Case id="field-textarea" title="Field.Textarea">
+          <Field.Root>
+            <Field.Label>備考</Field.Label>
+            <Field.Textarea placeholder="入力欄" />
+          </Field.Root>
+        </Case>
+        <Case id="field-select" title="Field.Select">
+          <Field.Root disabled>
+            <Field.Label>プラン</Field.Label>
+            <Field.Select>
+              <option>Free</option>
+            </Field.Select>
+          </Field.Root>
+        </Case>
+        <Case id="fieldset" title="Fieldset">
+          <form>
+            <Fieldset.Root invalid>
+              <Fieldset.Legend>お支払い</Fieldset.Legend>
+              <Fieldset.HelperText>クレジットカードのみ利用可能</Fieldset.HelperText>
+              <Field.Root>
+                <Field.Label>カード番号</Field.Label>
+                <Field.Input name="card" />
+              </Field.Root>
+              <Fieldset.ErrorText>このカードは利用できません</Fieldset.ErrorText>
+            </Fieldset.Root>
+            <Fieldset.Root disabled>
+              <Fieldset.Legend>通知先</Fieldset.Legend>
+              <Field.Root>
+                <Field.Label>メールアドレス</Field.Label>
+                <Field.Input name="mail" />
+              </Field.Root>
+            </Fieldset.Root>
+          </form>
+        </Case>
+        <Case id="input" title="Input">
+          <Input placeholder="outline" />
+          <Input emphasis="subtle" size="sm" placeholder="subtle" />
+          <Input flushed placeholder="flushed" />
+        </Case>
+        <Case id="password-input" title="PasswordInput">
+          <Field.Root>
+            <Field.Label>パスワード</Field.Label>
+            <PasswordInput.Root>
+              <PasswordInput.Control>
+                <PasswordInput.Input name="password" {...value("hunter2")} />
+                <PasswordInput.VisibilityTrigger />
+              </PasswordInput.Control>
+            </PasswordInput.Root>
+          </Field.Root>
+        </Case>
+        <Case id="textarea" title="Textarea">
+          <Textarea placeholder="outline" />
+          <Textarea emphasis="subtle" size="sm" placeholder="subtle" />
+          <Textarea flushed invalid placeholder="flushed" />
+        </Case>
+        <Case id="checkbox" title="Checkbox">
+          <form>
+            <Checkbox.Group aria-label="状態">
+              <Checkbox.Root>
+                <Checkbox.Control name="c" value="1" />
+                <Checkbox.Label>未選択</Checkbox.Label>
+              </Checkbox.Root>
+              <Checkbox.Root>
+                <Checkbox.Control name="c" value="2" {...on} />
+                <Checkbox.Label>選択</Checkbox.Label>
+              </Checkbox.Root>
+              <Checkbox.Root>
+                <Checkbox.Control disabled {...on} />
+                <Checkbox.Label>無効</Checkbox.Label>
+              </Checkbox.Root>
+              <Checkbox.Root>
+                <Checkbox.Control invalid />
+                <Checkbox.Label>エラー</Checkbox.Label>
+              </Checkbox.Root>
+            </Checkbox.Group>
+          </form>
+        </Case>
+        <Case id="radio-group" title="RadioGroup">
+          <form>
+            <RadioGroup.Root name="plan" {...value("pro")}>
+              <RadioGroup.Label>プラン</RadioGroup.Label>
+              {["free", "pro", "team"].map((plan) => (
+                <RadioGroup.Item key={plan} value={plan} disabled={plan === "team"}>
+                  <RadioGroup.ItemControl />
+                  <RadioGroup.ItemText>{plan}</RadioGroup.ItemText>
+                </RadioGroup.Item>
+              ))}
+            </RadioGroup.Root>
+          </form>
+        </Case>
+        <Case id="segment-group" title="SegmentGroup">
+          <form>
+            <SegmentGroup.Root name="period" aria-label="期間" {...value("week")}>
+              <SegmentGroup.Indicator />
+              {["day", "week", "month"].map((period) => (
+                <SegmentGroup.Item key={period} value={period}>
+                  <SegmentGroup.ItemText>{period}</SegmentGroup.ItemText>
+                </SegmentGroup.Item>
+              ))}
+            </SegmentGroup.Root>
+          </form>
+        </Case>
+        <Case id="switch" title="Switch">
+          <form>
+            <Switch.Root>
+              <Switch.Control name="s" value="1" />
+              <Switch.Label>オフ</Switch.Label>
+            </Switch.Root>{" "}
+            <Switch.Root>
+              <Switch.Control name="s" value="2" {...on} />
+              <Switch.Label>オン</Switch.Label>
+            </Switch.Root>{" "}
+            <Switch.Root>
+              <Switch.Control disabled {...on} />
+              <Switch.Label>無効</Switch.Label>
+            </Switch.Root>
+          </form>
+        </Case>
+        <Case id="rating-group" title="RatingGroup">
+          <form>
+            <RatingGroup.Root
+              name="rating"
+              allowHalf
+              {...(react ? { defaultValue: 3.5 } : { value: 3.5 })}
+            >
+              <RatingGroup.Label>評価</RatingGroup.Label>
+              <RatingGroup.Control />
+            </RatingGroup.Root>
+            <RatingGroup.Root value={4} readOnly>
+              <RatingGroup.Label>平均</RatingGroup.Label>
+              <RatingGroup.Control />
+            </RatingGroup.Root>
+          </form>
+        </Case>
+      </Group>
+      <Group title="表示">
+        <Case id="alert" title="Alert">
+          <Alert.Root tone="warning">
+            <Alert.Icon>
+              <Plus />
+            </Alert.Icon>
+            <Alert.Title>保存容量が残りわずかです</Alert.Title>
+            <Alert.Description>不要なファイルを削除してください。</Alert.Description>
+          </Alert.Root>
+        </Case>
+        <Case id="avatar" title="Avatar">
+          <Avatar.Root>
+            <Avatar.Fallback name="Asahi K" />
+          </Avatar.Root>{" "}
+          <Avatar.Root size="xl" shape="rounded">
+            <Avatar.Image src="/not-found.png" alt="読み込めない画像" />
+            <Avatar.Fallback name="Asahi K" />
+          </Avatar.Root>
+        </Case>
+        <Case id="badge" title="Badge">
+          <Badge>既定</Badge> <Badge tone="danger">danger</Badge>{" "}
+          <Badge tone="success" emphasis="solid">
+            solid
+          </Badge>
+        </Case>
+        <Case id="card" title="Card">
+          <Card.Root size="sm" divided>
+            <Card.Header>
+              <Card.Title asChild>
+                <h2>見出し</h2>
+              </Card.Title>
+              <Card.Description>補足</Card.Description>
+            </Card.Header>
+            <Card.Body>本文</Card.Body>
+          </Card.Root>
+        </Case>
+        <Case id="empty" title="Empty">
+          <Empty.Root>
+            <Empty.Icon>
+              <Plus />
+            </Empty.Icon>
+            <Empty.Title>書類がありません</Empty.Title>
+            <Empty.Description>新規作成から追加できます。</Empty.Description>
+            <Empty.Actions>
+              <Button size="sm">新規作成</Button>
+            </Empty.Actions>
+          </Empty.Root>
+        </Case>
+        <Case id="heading" title="Heading">
+          <Heading as="h1" size="2xl">
+            大見出し
+          </Heading>
+          <Heading>見出し</Heading>
+        </Case>
+        <Case id="icon" title="Icon">
+          <Icon size="sm">
+            <Plus />
+          </Icon>{" "}
+          <Icon size="md">
+            <Plus />
+          </Icon>{" "}
+          <Icon size="lg">
+            <Plus />
+          </Icon>
+        </Case>
+        <Case id="kbd" title="Kbd">
+          <Kbd>⌘</Kbd> <Kbd>K</Kbd>
+        </Case>
+        <Case id="list" title="List">
+          <List.Root>
+            <List.Item>印あり</List.Item>
+            <List.Item>印あり</List.Item>
+          </List.Root>
+          <List.Root as="ol">
+            <List.Item>番号付き</List.Item>
+          </List.Root>
+          <List.Root unmarked>
+            <List.Item>
+              <List.Indicator>
+                <Plus />
+              </List.Indicator>
+              アイコン
+            </List.Item>
+          </List.Root>
+        </Case>
+        <Case id="progress" title="Progress">
+          <Progress.Root value={65}>
+            <Progress.Label>アップロード</Progress.Label>
+            <Progress.View state="loading">処理中</Progress.View>
+            <Progress.View state="complete">完了</Progress.View>
+            <Progress.Track>
+              <Progress.Range />
+            </Progress.Track>
+          </Progress.Root>
+          <Progress.Root value={null}>
+            <Progress.Track aria-label="読み込み">
+              <Progress.Range />
+            </Progress.Track>
+          </Progress.Root>
+          <Progress.Root value={65}>
+            <Progress.Circle aria-label="進捗">
+              <Progress.CircleTrack />
+              <Progress.CircleRange />
+            </Progress.Circle>
+          </Progress.Root>
+        </Case>
+        <Case id="skeleton" title="Skeleton">
+          <Skeleton style={{ height: "16px" }} />
+        </Case>
+        <Case id="spinner" title="Spinner">
+          <Spinner />
+        </Case>
+        <Case id="table" title="Table">
+          <Table.Root emphasis="outline" size="sm">
+            <Table.Header>
+              <Table.Row>
+                <Table.SortableHead active direction="desc">
+                  名前
+                </Table.SortableHead>
+                <Table.Head>件数</Table.Head>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>Acme</Table.Cell>
+                <Table.Cell>24</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Globex</Table.Cell>
+                <Table.Cell>8</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table.Root>
+        </Case>
+      </Group>
+      <Group title="開閉・移動">
+        <Case id="accordion" title="Accordion">
+          <Accordion.Root defaultValue={["a"]}>
+            {["a", "b", "c"].map((value) => (
+              <Accordion.Item key={value} value={value} disabled={value === "c"}>
+                <Accordion.ItemTrigger>
+                  項目 {value}
+                  <Accordion.ItemIndicator />
+                </Accordion.ItemTrigger>
+                <Accordion.ItemContent>{value} の中身</Accordion.ItemContent>
+              </Accordion.Item>
+            ))}
+          </Accordion.Root>
+        </Case>
+        <Case id="alert-dialog" title="AlertDialog">
+          <AlertDialog.Root>
+            <AlertDialog.Trigger asChild>
+              <Button tone="danger">削除</Button>
+            </AlertDialog.Trigger>
+            <AlertDialog.Content>
+              <AlertDialog.Title>プロジェクトを削除しますか？</AlertDialog.Title>
+              <AlertDialog.Description>この操作は取り消せません。</AlertDialog.Description>
+              <form method="dialog" style={{ marginTop: "24px" }}>
+                <AlertDialog.CloseTrigger asChild>
+                  <Button emphasis="outline">キャンセル</Button>
+                </AlertDialog.CloseTrigger>{" "}
+                <Button type="submit" tone="danger">
+                  削除
+                </Button>
+              </form>
+            </AlertDialog.Content>
+          </AlertDialog.Root>
+        </Case>
+        <Case id="breadcrumb" title="Breadcrumb">
+          <Breadcrumb.Root>
+            <Breadcrumb.List>
+              <Breadcrumb.Item>
+                <Breadcrumb.Link href="#x">ホーム</Breadcrumb.Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Separator />
+              <Breadcrumb.Item>
+                <Breadcrumb.Ellipsis />
+              </Breadcrumb.Item>
+              <Breadcrumb.Separator>/</Breadcrumb.Separator>
+              <Breadcrumb.Item>
+                <Breadcrumb.CurrentLink>設定</Breadcrumb.CurrentLink>
+              </Breadcrumb.Item>
+            </Breadcrumb.List>
+          </Breadcrumb.Root>
+        </Case>
+        <Case id="collapsible" title="Collapsible">
+          <Collapsible.Root>
+            <Collapsible.Content>先に書いた中身</Collapsible.Content>
+            <Collapsible.Trigger>
+              <Collapsible.Indicator />
+              詳細設定
+            </Collapsible.Trigger>
+          </Collapsible.Root>
+        </Case>
+        <Case id="dialog" title="Dialog">
+          <Dialog.Root>
+            <Dialog.Trigger asChild>
+              <Button>Dialog を開く</Button>
+            </Dialog.Trigger>
+            <Dialog.Content>
+              <Dialog.Title>変更を保存しますか？</Dialog.Title>
+              <Dialog.Description>保存した内容はすぐに反映されます。</Dialog.Description>
+              <form method="dialog" style={{ marginTop: "24px" }}>
+                <Dialog.CloseTrigger asChild>
+                  <Button emphasis="outline">キャンセル</Button>
+                </Dialog.CloseTrigger>{" "}
+                <Button type="submit">保存</Button>
+              </form>
+            </Dialog.Content>
+          </Dialog.Root>
+        </Case>
+        <Case id="pagination" title="Pagination">
+          <Pagination.Root
+            count={50}
+            page={1}
+            getPageUrl={({ page }) => `?page=${page}`}
+          >
+            <Pagination.PrevTrigger />
+            <Pagination.Context>
+              {({ pages }) =>
+                pages.map((page, index) =>
+                  page.type === "page" ? (
+                    <Pagination.Item key={index} {...page}>
+                      {page.value}
+                    </Pagination.Item>
+                  ) : (
+                    <Pagination.Ellipsis key={index} />
+                  ),
+                )
+              }
+            </Pagination.Context>
+            <Pagination.NextTrigger />
+          </Pagination.Root>
+        </Case>
+      </Group>
+      <Group title="レイアウト">
+        <Case id="aspect-ratio" title="AspectRatio">
+          <AspectRatio ratio={16 / 9} style={{ background: "var(--hs-color-active)" }} />
+        </Case>
+        <Case id="scroll-area" title="ScrollArea">
+          <ScrollArea.Root style={{ height: "80px" }}>
+            <ScrollArea.Viewport>
+              <ScrollArea.Content>
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <div key={n}>{n} 行目</div>
+                ))}
+              </ScrollArea.Content>
+            </ScrollArea.Viewport>
+          </ScrollArea.Root>
+        </Case>
+        <Case id="separator" title="Separator">
+          <Separator />
+          <div style={{ display: "flex", height: "40px" }}>
+            <Separator orientation="vertical" decorative={false} />
+          </div>
+        </Case>
+        <Case id="stack" title="Stack">
+          <Stack gap="sm">
+            <Badge>縦 1</Badge>
+            <Badge>縦 2</Badge>
+            <Stack direction="row" gap="xs">
+              <Badge tone="info">横 1</Badge>
+              <Badge tone="info">横 2</Badge>
+            </Stack>
+          </Stack>
+        </Case>
+      </Group>
+      <Group title="組み合わせ">
+        <Case id="mix-field" title="Field と Switch / RadioGroup">
+          <form style={{ display: "grid", gap: "16px" }}>
+            <Field.Root>
+              <Field.Label>通知</Field.Label>
+              <Switch.Root>
+                <Switch.Control name="notice" {...on} />
+                <Switch.Label>メールで受け取る</Switch.Label>
+              </Switch.Root>
+              <Field.HelperText>いつでも変更可能</Field.HelperText>
+            </Field.Root>
+            <Field.Root invalid>
+              <Field.Label>プラン</Field.Label>
+              <RadioGroup.Root name="mix-plan" orientation="horizontal">
+                {["free", "pro"].map((plan) => (
+                  <RadioGroup.Item key={plan} value={plan}>
+                    <RadioGroup.ItemControl />
+                    <RadioGroup.ItemText>{plan}</RadioGroup.ItemText>
+                  </RadioGroup.Item>
+                ))}
+              </RadioGroup.Root>
+              <Field.ErrorText>プランを選択してください</Field.ErrorText>
+            </Field.Root>
+          </form>
+        </Case>
+        <Case id="mix-dialog" title="Dialog と ScrollArea / Table">
+          <Dialog.Root>
+            <Dialog.Trigger asChild>
+              <Button emphasis="outline">明細を表示</Button>
+            </Dialog.Trigger>
+            <Dialog.Content>
+              <Dialog.Title>明細</Dialog.Title>
+              <ScrollArea.Root style={{ height: "160px", marginTop: "16px" }}>
+                <ScrollArea.Viewport>
+                  <Table.Root size="sm" striped stickyHeader>
+                    <Table.Header>
+                      <Table.Row>
+                        <Table.Head>項目</Table.Head>
+                        <Table.Head>金額</Table.Head>
+                      </Table.Row>
+                    </Table.Header>
+                    <Table.Body>
+                      {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                        <Table.Row key={n}>
+                          <Table.Cell>項目 {n}</Table.Cell>
+                          <Table.Cell>{n * 1000} 円</Table.Cell>
+                        </Table.Row>
+                      ))}
+                    </Table.Body>
+                  </Table.Root>
+                </ScrollArea.Viewport>
+              </ScrollArea.Root>
+            </Dialog.Content>
+          </Dialog.Root>
+        </Case>
+        <Case id="mix-toolbar" title="縦向きの Toolbar と Separator">
+          <Toolbar.Root orientation="vertical" aria-label="編集（縦）">
+            <IconButton aria-label="追加">
+              <Icon>
+                <Plus />
+              </Icon>
+            </IconButton>
+            <Toolbar.Separator />
+            <IconButton aria-label="追加">
+              <Icon>
+                <Plus />
+              </Icon>
+            </IconButton>
+          </Toolbar.Root>
+        </Case>
+        <Case id="mix-loading" title="処理中の Button と Spinner">
+          <Stack direction="row" gap="sm">
+            <Button loading>保存</Button>
+            <Spinner />
+          </Stack>
+          <Alert.Root style={{ marginTop: "12px" }}>
+            <Alert.Icon>
+              <Spinner />
+            </Alert.Icon>
+            <Alert.Title>アップロードしています</Alert.Title>
+          </Alert.Root>
+        </Case>
+      </Group>
     </main>
   );
 }

@@ -76,7 +76,10 @@ app.get("/:runtime{hono|react}", (c) => {
 <link rel="stylesheet" href="/styles/index.css">
 <link rel="stylesheet" href="/hisui.css">
 <style>body{margin:0;background:var(--hs-color-bg);color:var(--hs-color-fg)}</style></head>
-<body>${pages[c.req.param("runtime")].render()}</body></html>`);
+<body><header style="display:flex;gap:16px;padding:16px 28px 0">
+<a style="color:inherit" href="/hono?theme=${theme}">Hono JSX</a><a style="color:inherit" href="/react?theme=${theme}">React</a>
+<a style="color:inherit" href="?theme=${theme === "dark" ? "light" : "dark"}">${theme === "dark" ? "light" : "dark"} で表示</a></header>
+${pages[c.req.param("runtime")].render()}</body></html>`);
 });
 app.get("/", (c) => c.html('<a href="/hono">Hono JSX</a> / <a href="/react">React</a>'));
 
