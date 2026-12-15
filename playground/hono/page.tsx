@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
+import { Heading } from "@/components/ui/heading";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import type { ReactNode } from "react";
@@ -155,6 +156,12 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </form>
           </Dialog.Content>
         </Dialog.Root>
+      </Case>
+      <Case id="heading">
+        <Heading as="h1" size="2xl">
+          大見出し
+        </Heading>
+        <Heading>見出し</Heading>
       </Case>
     </main>
   );

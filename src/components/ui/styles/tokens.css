@@ -92,6 +92,16 @@
   --hs-text-base-leading: 1.5;
   --hs-text-lg: 1.125rem;
   --hs-text-lg-leading: calc(1.75 / 1.125);
+  --hs-text-xl: 1.25rem;
+  --hs-text-xl-leading: calc(1.75 / 1.25);
+  --hs-text-2xl: 1.5rem;
+  --hs-text-2xl-leading: calc(2 / 1.5);
+  --hs-text-3xl: 1.875rem;
+  --hs-text-3xl-leading: calc(2.25 / 1.875);
+  --hs-text-4xl: 2.25rem;
+  --hs-text-4xl-leading: calc(2.5 / 2.25);
+  --hs-text-5xl: 3rem;
+  --hs-text-5xl-leading: 1;
 
   --hs-leading-normal: 1.5;
 
