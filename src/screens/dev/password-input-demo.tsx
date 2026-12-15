@@ -33,8 +33,8 @@ function WithLabelPassword() {
         </PasswordInput.Control>
       </PasswordInput.Root>
       <Field.HelperText>
-        VisibilityTrigger で表示 / 非表示を切替。Indicator が data-state で
-        Eye / EyeOff を切替。
+        VisibilityTrigger で表示 / 非表示を切替。アイコンは
+        Eye / EyeOff に切り替わる。
       </Field.HelperText>
     </Field.Root>
   );
@@ -54,24 +54,18 @@ function VariantsPassword() {
       </div>
       <div className="flex flex-col gap-1.5">
         <span className="text-xs text-fg-muted">subtle</span>
-        <PasswordInput.Root>
+        <PasswordInput.Root emphasis="subtle">
           <PasswordInput.Control>
-            <PasswordInput.Input
-              placeholder="••••••••"
-              className="border-transparent bg-hover focus:bg-surface"
-            />
+            <PasswordInput.Input placeholder="••••••••" />
             <PasswordInput.VisibilityTrigger />
           </PasswordInput.Control>
         </PasswordInput.Root>
       </div>
       <div className="flex flex-col gap-1.5">
         <span className="text-xs text-fg-muted">flushed (Login 画面で使用)</span>
-        <PasswordInput.Root>
+        <PasswordInput.Root flushed>
           <PasswordInput.Control>
-            <PasswordInput.Input
-              placeholder="••••••••"
-              className="rounded-none border-0 border-b bg-transparent focus:border-fg-soft focus:ring-0"
-            />
+            <PasswordInput.Input placeholder="••••••••" />
             <PasswordInput.VisibilityTrigger />
           </PasswordInput.Control>
         </PasswordInput.Root>

@@ -299,12 +299,11 @@
     },
     {
       "name": "password-input",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "input",
+        "styles"
       ]
     },
     {

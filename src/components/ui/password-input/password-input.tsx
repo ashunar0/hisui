@@ -1,143 +1,187 @@
 "use client";
 
-import { PasswordInput as ArkPasswordInput } from "@ark-ui/react/password-input";
-import { Eye, EyeOff } from "lucide-react";
-import { createContext, useContext, type ComponentProps } from "react";
-import { cn } from "@/lib/utils";
-import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import {
+  createContext,
+  useContext,
+  useId,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
+import { FieldContext, useFieldControlProps } from "../field-context";
+import type { InputProps } from "../input";
+// 入力欄の見た目は単体の Input と同じなので、CSS を共有する
+import "../input/input.css";
+import "./password-input.css";
 
-type InputVariant = "outline" | "subtle" | "flushed";
-type InputSize = "xs" | "sm" | "md" | "lg";
-
-const PasswordInputContext = createContext<{
-  variant: InputVariant;
-  size: InputSize;
-}>({ variant: "outline", size: "md" });
-
-type RootProps = ComponentProps<typeof ArkPasswordInput.Root> & {
-  emphasis?: "outline" | "subtle";
-  /** 下線だけの形にする */
-  flushed?: boolean;
-  size?: InputSize;
+// 見た目は input.css と password-input.css が当てる。表示の切り替え（input の type の変更）だけ JS が要る
+type ContextValue = Pick<
+  InputProps,
+  "emphasis" | "flushed" | "size" | "disabled" | "invalid"
+> & {
+  inputId?: string;
+  visible: boolean;
+  toggle: () => void;
 };
 
+const PasswordInputContext = createContext<ContextValue>({
+  visible: false,
+  toggle: () => {},
+});
+
+type RootProps = ComponentProps<"div"> &
+  Pick<
+    InputProps,
+    "emphasis" | "flushed" | "size" | "disabled" | "invalid"
+  > & {
+    visible?: boolean;
+    defaultVisible?: boolean;
+    onVisibilityChange?: (details: { visible: boolean }) => void;
+  };
+
 function Root({
-  emphasis = "outline",
-  flushed = false,
-  size = "md",
-  className,
+  emphasis,
+  flushed,
+  size,
+  disabled,
+  invalid,
+  visible: visibleProp,
+  defaultVisible = false,
+  onVisibilityChange,
   ...props
 }: RootProps) {
-  const variant: InputVariant = flushed ? "flushed" : emphasis;
+  const field = useContext(FieldContext);
+  const generatedId = useId();
+  const [visibleState, setVisibleState] = useState(defaultVisible);
+  const visible = visibleProp ?? visibleState;
   return (
-    <PasswordInputContext.Provider value={{ variant, size }}>
-      <ArkPasswordInput.Root
-        className={cn("flex w-full flex-col gap-2", className)}
-        {...useArkFieldProps(props, "input")}
-      />
+    <PasswordInputContext.Provider
+      value={{
+        emphasis,
+        flushed,
+        size,
+        disabled: disabled ?? field?.disabled,
+        invalid,
+        inputId: field?.controlId ?? generatedId,
+        visible,
+        toggle: () => {
+          setVisibleState(!visible);
+          onVisibilityChange?.({ visible: !visible });
+        },
+      }}
+    >
+      <div {...props} data-scope="password-input" data-part="root" />
     </PasswordInputContext.Provider>
   );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkPasswordInput.Label>) {
+function Label(props: ComponentProps<"label">) {
   return (
-    <ArkPasswordInput.Label
-      className={cn("block text-sm font-medium text-fg-soft", className)}
+    <label
+      htmlFor={useContext(PasswordInputContext).inputId}
       {...props}
+      data-scope="password-input"
+      data-part="label"
     />
   );
 }
 
-function Control({
-  className,
-  ...props
-}: ComponentProps<typeof ArkPasswordInput.Control>) {
-  return (
-    <ArkPasswordInput.Control
-      className={cn("relative w-full", className)}
-      {...props}
-    />
-  );
+function Control(props: ComponentProps<"div">) {
+  return <div {...props} data-scope="password-input" data-part="control" />;
 }
 
-const sizeClasses: Record<InputSize, string> = {
-  xs: "h-7 text-xs",
-  sm: "h-8 text-sm",
-  md: "h-10 text-sm",
-  lg: "h-12 text-base",
-};
+// 見た目の指定（emphasis / flushed / size）は Root で受ける
+type PasswordInputInputProps = Omit<
+  InputProps,
+  "type" | "emphasis" | "flushed" | "size"
+>;
 
-const paddingClasses: Record<InputVariant, Record<InputSize, string>> = {
-  outline: { xs: "pr-7 pl-2", sm: "pr-8 pl-2.5", md: "pr-10 pl-3", lg: "pr-12 pl-4" },
-  subtle: { xs: "pr-7 pl-2", sm: "pr-8 pl-2.5", md: "pr-10 pl-3", lg: "pr-12 pl-4" },
-  flushed: { xs: "pr-7 pl-3", sm: "pr-8 pl-3", md: "pr-10 pl-3", lg: "pr-12 pl-3" },
-};
-
-const variantClasses: Record<InputVariant, string> = {
-  outline:
-    "rounded-sm border border-border bg-surface focus:ring-2 focus:ring-fg-subtle aria-invalid:border-danger-border aria-invalid:focus:ring-danger-border",
-  subtle:
-    "rounded-sm border border-transparent bg-hover focus:bg-surface focus:ring-2 focus:ring-fg-subtle aria-invalid:bg-danger-subtle aria-invalid:text-danger-fg",
-  flushed:
-    "rounded-none border-b border-border bg-transparent focus:border-fg-soft aria-invalid:border-danger-border",
-};
-
-function Input({
-  className,
-  ...props
-}: ComponentProps<typeof ArkPasswordInput.Input>) {
-  const { variant, size } = useContext(PasswordInputContext);
+function Input(inputProps: PasswordInputInputProps) {
+  const root = useContext(PasswordInputContext);
+  const fieldReadOnly = useContext(FieldContext)?.readOnly;
+  const {
+    invalid,
+    "aria-invalid": ariaInvalid,
+    ...props
+  } = useFieldControlProps({
+    ...inputProps,
+    disabled: inputProps.disabled ?? root.disabled,
+    invalid: inputProps.invalid ?? root.invalid,
+  });
   return (
-    <ArkPasswordInput.Input
-      aria-describedby={useFieldDescribedBy()}
-      className={cn(
-        "flex w-full py-2 text-fg placeholder:text-fg-subtle focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-        sizeClasses[size],
-        paddingClasses[variant][size],
-        variantClasses[variant],
-        className,
-      )}
+    <input
+      autoComplete="current-password"
+      autoCapitalize="off"
+      spellCheck={false}
+      aria-invalid={invalid || ariaInvalid}
+      data-emphasis={root.emphasis}
+      data-flushed={root.flushed ? "" : undefined}
+      data-size={root.size}
       {...props}
+      id={props.id ?? root.inputId}
+      readOnly={props.readOnly ?? fieldReadOnly}
+      type={root.visible ? "text" : "password"}
+      data-scope="password-input"
+      data-part="input"
     />
   );
 }
 
 function VisibilityTrigger({
-  className,
   children,
+  onClick,
+  onMouseDown,
   ...props
-}: ComponentProps<typeof ArkPasswordInput.VisibilityTrigger>) {
+}: ComponentProps<"button">) {
+  const { disabled, visible, toggle } = useContext(PasswordInputContext);
   return (
-    <ArkPasswordInput.VisibilityTrigger
-      className={cn(
-        "absolute inset-y-0 right-0 flex cursor-pointer items-center px-3 text-fg-subtle hover:text-fg-soft",
-        className,
-      )}
+    <button
+      type="button"
+      aria-label={visible ? "Hide password" : "Show password"}
+      disabled={disabled}
       {...props}
+      // 押しても、入力欄のフォーカスと入力位置を保つ
+      onMouseDown={(event) => {
+        onMouseDown?.(event);
+        event.preventDefault();
+      }}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) toggle();
+      }}
+      data-scope="password-input"
+      data-part="visibility-trigger"
     >
-      {children ?? (
-        <ArkPasswordInput.Indicator fallback={<Eye className="size-4" />}>
-          <EyeOff className="size-4" />
-        </ArkPasswordInput.Indicator>
-      )}
-    </ArkPasswordInput.VisibilityTrigger>
+      {children ?? <Indicator />}
+    </button>
   );
 }
 
-const Indicator = ArkPasswordInput.Indicator;
-const Context = ArkPasswordInput.Context;
-const RootProvider = ArkPasswordInput.RootProvider;
+/** 表示中は children、非表示のときは fallback を出す。どちらも省略すると、CSS が目のアイコンを描く */
+function Indicator({
+  children,
+  fallback,
+  ...props
+}: ComponentProps<"span"> & { fallback?: ReactNode }) {
+  const { visible } = useContext(PasswordInputContext);
+  return (
+    <span
+      aria-hidden="true"
+      {...props}
+      data-visible={visible ? "" : undefined}
+      data-scope="password-input"
+      data-part="indicator"
+    >
+      {visible ? children : fallback}
+    </span>
+  );
+}
 
 export const PasswordInput = {
   Root,
-  RootProvider,
   Label,
   Control,
   Input,
   VisibilityTrigger,
   Indicator,
-  Context,
 };
