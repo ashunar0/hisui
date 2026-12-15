@@ -179,6 +179,8 @@
   /* ---- L2 semantic: 影 -------------------------------------------------
      選択中の項目の下に敷く面（SegmentGroup）用。dark では地が暗いので濃くする */
   --hs-shadow-indicator: var(--hs-shadow-mid);
+  /* 浮かせて出す面（Popover、Menu など）用 */
+  --hs-shadow-floating: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 4px rgba(0, 0, 0, 0.03);
 }
 
 [data-theme="dark"] {
@@ -234,4 +236,5 @@
   --hs-color-accent-solid-fg: var(--hs-teal-950);
 
   --hs-shadow-indicator: 0 1px 0 rgba(0, 0, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.4), 0 0 4px rgba(0, 0, 0, 0.2);
+  --hs-shadow-floating: 0 1px 0 rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 4px rgba(0, 0, 0, 0.2);
 }

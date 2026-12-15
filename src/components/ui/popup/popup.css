@@ -1,0 +1,162 @@
+/* ==========================================================================
+   popup — 基準の要素の近くに浮かせて出す部品（Popover。Tooltip と HoverCard でも使う）の content / arrow
+
+   popover 属性を持つ content に当てる（Ark UI の content には popover 属性が無いので当たらない）。
+   data-placement : top / bottom（既定） / left / right。-start と -end を付けると、基準の端にそろえる
+   開閉は :popover-open で見る。arrow の data-side（出た側）は popup-behavior.ts が付ける。
+   基準の要素との間隔は --hs-popup-gutter で変える
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-part="content"][popover] {
+    --hs-popup-gutter: calc(var(--hs-spacing) * 2);
+
+    position: fixed;
+    inset: auto;
+    position-area: block-end;
+    /* 収まらなければ、反対側、逆の端ぞろえ、最後は真下か真上で画面の中に寄せる */
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --hs-popup-below, --hs-popup-above;
+    margin: var(--hs-popup-gutter);
+    /* 中身の幅で出す。fit-content だと、反対側に出る前に、狭い側で折り返して縮む */
+    width: max-content;
+    max-width: calc(100vw - var(--hs-spacing) * 4);
+    height: auto;
+    max-height: none;
+    /* 矢印と、中で開く候補一覧が枠からはみ出せるように、切り取らない */
+    overflow: visible;
+    outline: none;
+
+    /* 置いた場所に描くので、周りの文字の指定を受け継がないようにする */
+    font-family: var(--hs-font-sans);
+    font-size: var(--hs-text-base);
+    font-weight: 400;
+    line-height: var(--hs-leading-normal);
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    color: var(--hs-color-fg);
+
+    /* 閉じた状態。display と overlay の指定で、消えるアニメーションの間も表示を残す。
+       Firefox と Safari では残らず、すぐに消える（見劣りするだけなので補わない） */
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 120ms ease-in,
+      transform 120ms ease-in,
+      display 120ms allow-discrete,
+      overlay 120ms allow-discrete;
+  }
+  [data-part="content"][popover]:popover-open {
+    opacity: 1;
+    transform: none;
+    transition-timing-function: ease-out;
+  }
+  /* className の flex などで、閉じているのに表示されないようにする */
+  [data-part="content"][popover]:not(:popover-open) {
+    display: none !important;
+    pointer-events: none;
+  }
+  /* 開いた瞬間の、アニメーションの始点 */
+  @starting-style {
+    [data-part="content"][popover]:popover-open {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @position-try --hs-popup-below {
+    position-area: block-end;
+    margin: var(--hs-popup-gutter);
+  }
+  @position-try --hs-popup-above {
+    position-area: block-start;
+    margin: var(--hs-popup-gutter);
+  }
+
+  /* 矢印の先が基準の要素に触れないよう、矢印の高さだけ離す */
+  [data-part="content"][popover]:has(> [data-part="arrow"]) {
+    --hs-popup-gutter: calc(var(--hs-spacing) * 3);
+  }
+
+  /* ---- placement --------------------------------------------------------- */
+  [data-part="content"][popover][data-placement^="top"] {
+    position-area: block-start;
+  }
+  [data-part="content"][popover][data-placement^="left"] {
+    position-area: left;
+  }
+  [data-part="content"][popover][data-placement^="right"] {
+    position-area: right;
+  }
+  [data-part="content"][popover]:is([data-placement="bottom-start"], [data-placement="bottom-end"], [data-placement="top-start"], [data-placement="top-end"]) {
+    margin-inline: 0;
+  }
+  [data-part="content"][popover]:is([data-placement="left-start"], [data-placement="left-end"], [data-placement="right-start"], [data-placement="right-end"]) {
+    margin-block: 0;
+  }
+  [data-part="content"][popover][data-placement="bottom-start"] {
+    position-area: block-end span-inline-end;
+  }
+  [data-part="content"][popover][data-placement="bottom-end"] {
+    position-area: block-end span-inline-start;
+  }
+  [data-part="content"][popover][data-placement="top-start"] {
+    position-area: block-start span-inline-end;
+  }
+  [data-part="content"][popover][data-placement="top-end"] {
+    position-area: block-start span-inline-start;
+  }
+  [data-part="content"][popover][data-placement="left-start"] {
+    position-area: left span-bottom;
+  }
+  [data-part="content"][popover][data-placement="left-end"] {
+    position-area: left span-top;
+  }
+  [data-part="content"][popover][data-placement="right-start"] {
+    position-area: right span-bottom;
+  }
+  [data-part="content"][popover][data-placement="right-end"] {
+    position-area: right span-top;
+  }
+
+  /* ---- arrow ------------------------------------------------------------- */
+  /* 45 度回した四角の、上と左の枠だけを描く。向きが決まる（JS が動く）までは出さない */
+  [data-part="content"][popover] > [data-part="arrow"] {
+    --hs-popup-arrow-along: clamp(0.5rem, calc(50% - 0.25rem + var(--hs-popup-arrow-shift, 0px)), calc(100% - 1rem));
+
+    display: none;
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 0 solid var(--hs-color-border);
+    border-width: 1px 0 0 1px;
+    background-color: inherit;
+  }
+  [data-part="content"][popover] > [data-part="arrow"][data-side] {
+    display: block;
+  }
+  [data-part="content"][popover] > [data-part="arrow"][data-side="bottom"] {
+    bottom: calc(100% - 0.25rem);
+    left: var(--hs-popup-arrow-along);
+    rotate: 45deg;
+  }
+  [data-part="content"][popover] > [data-part="arrow"][data-side="top"] {
+    top: calc(100% - 0.25rem);
+    left: var(--hs-popup-arrow-along);
+    rotate: 225deg;
+  }
+  [data-part="content"][popover] > [data-part="arrow"][data-side="right"] {
+    right: calc(100% - 0.25rem);
+    top: var(--hs-popup-arrow-along);
+    rotate: -45deg;
+  }
+  [data-part="content"][popover] > [data-part="arrow"][data-side="left"] {
+    left: calc(100% - 0.25rem);
+    top: var(--hs-popup-arrow-along);
+    rotate: 135deg;
+  }
+}

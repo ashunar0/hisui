@@ -20,7 +20,7 @@ export const PARTS = [
   {
     name: "Popover.Root",
     description:
-      "外枠。 open / onOpenChange で開閉を制御。 modal default は false (背景操作可)。",
+      "外枠。 open / onOpenChange で開閉を制御。 開いている間も背景を操作できる。",
   },
   {
     name: "Popover.Trigger",
@@ -34,7 +34,7 @@ export const PARTS = [
   {
     name: "Popover.Content",
     description:
-      "中身。 内部で Portal + Positioner を自動 mount。 multi-layer shadow の floating surface。",
+      "中身。 素の dialog 要素を書いた場所に描く (p の中には置けない)。 最前面に出るので overflow で切り取られない。",
   },
   {
     name: "Popover.Title",
@@ -45,19 +45,24 @@ export const PARTS = [
     description: "補足。 aria-describedby に自動接続。",
   },
   {
-    name: "Popover.Arrow / ArrowTip",
+    name: "Popover.Arrow",
     description:
-      "矢印。 Content の中に Arrow を置くと placement に追従して向きが変わる。",
+      "矢印。 Content の直下に置くと、出た側に合わせて向きが変わる。",
   },
   {
     name: "Popover.CloseTrigger",
-    description: "閉じるボタン。 IconButton をラップして × で閉じる典型。",
+    description:
+      "閉じるボタン。 IconButton をラップして × で閉じる典型。 アイコンだけなら aria-label を付ける。",
+  },
+  {
+    name: "Popover.Indicator",
+    description: "Trigger の中の矢印など。 開くと 180 度回る。",
   },
 ];
 
 # Popover
 
-Trigger に紐づく floating panel。 Tooltip より中身が自由 (form / button / rich content) で、 click で開閉する。 Dialog と違い modal=false が default なので背景操作も継続できる。
+Trigger に紐づく floating panel。 Tooltip より中身が自由 (form / button / rich content) で、 click で開閉する。 Dialog と違い、 開いたまま背景を操作できる。 背景を止めたい場合は Dialog を使う。
 
 ## Usage
 
@@ -103,7 +108,7 @@ Content 右上に CloseTrigger + IconButton を absolute で配置する典型 (
 
 ## Placements
 
-positioning.placement で 4 方向。 余白が無いと自動 flip。 Arrow / ArrowTip を Content に入れると向きに追従。
+positioning.placement で 4 方向。 余白が無いと自動 flip。 Arrow を Content に入れると向きに追従。
 
 <Example code={popoverPlacements.code} html={popoverPlacements.html}>
   <PopoverPlacementsDemo />
@@ -127,7 +132,7 @@ Tooltip より中身が長い説明 / link / formatting が欲しい時の form 
 
 ## Anatomy
 
-Root の中に Trigger と Content。 Content は中で Portal + Positioner を内蔵。
+Root の中に Trigger と Content。 開くと、 Content の中の最初の操作できる要素にフォーカスが移る。 Esc、 外側のクリック、 フォーカスが外に出たときに閉じる。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -161,29 +166,11 @@ Root の中に Trigger と Content。 Content は中で Portal + Positioner を�
       description: "open 状態が変わった時に呼ばれる。",
     },
     {
-      name: "modal",
-      type: "boolean",
-      default: "false",
-      description:
-        "Dialog と違い default は false (背景操作可)。 true で focus trap + body lock。",
-    },
-    {
       name: "positioning",
-      type: '{ placement?: "top" | "bottom" | "left" | "right" | ... }',
+      type: "{ placement?: Placement }",
+      default: '{ placement: "bottom" }',
       description:
-        "Floating UI 設定。 placement / gutter / offset 等を渡す。",
-    },
-    {
-      name: "closeOnInteractOutside",
-      type: "boolean",
-      default: "true",
-      description: "外クリックで閉じるか。",
-    },
-    {
-      name: "closeOnEscape",
-      type: "boolean",
-      default: "true",
-      description: "Esc キーで閉じるか。",
+        "出す場所。 top / bottom / left / right と、 -start / -end 付き。 余白が無ければ収まる場所に出る。",
     },
   ]}
 />

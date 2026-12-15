@@ -1,5 +1,6 @@
 // Dialog の動き。React にも Hono にも依存しない。
 // 「開いているか」の値は持たない。開閉の操作が来たら setOpen で頼み、値が決まったら sync で <dialog> に反映する
+import { createEscapeWatch } from "../portal/escape-watch";
 import { modalStack } from "../portal/modal-stack";
 
 export type ClosedBy = "any" | "closerequest" | "none";
@@ -14,11 +15,6 @@ export type DialogConfig = {
 };
 
 type ShowConfig = Pick<DialogConfig, "id" | "modal" | "role">;
-
-// Zag の Combobox と TagsInput は、閉じるものが無くても Esc を止める。
-// 補わないと、これらにフォーカスがある間、Esc で Dialog を閉じられない
-const STOPS_ESCAPE =
-  '[data-scope="combobox"][data-part="input"], [data-scope="tags-input"][data-part="input"]';
 
 // ブラウザが command を実行するボタンか。実行しないもの（未対応のブラウザ、フォームの送信ボタン、
 // button 以外の要素）は、クリックで同じことをしないと、押しても開閉しない
@@ -43,19 +39,11 @@ export function createDialogBehavior() {
   let shownLayer: HTMLElement | null = null;
   // 開いたボタン。無ければ、開く前にフォーカスのあった要素
   let opener: HTMLElement | null = null;
-  let listWasOpen = false;
-
-  // 候補一覧が開いているかは、Zag が document で Esc を受けて閉じる前に見ておく
-  const watchEscape = (event: KeyboardEvent) => {
-    if (event.key !== "Escape") return;
-    listWasOpen =
-      event.target instanceof Element &&
-      event.target.matches('[aria-expanded="true"]');
-  };
+  const escapeWatch = createEscapeWatch();
 
   const afterClose = (element: HTMLDialogElement) => {
     if (!shownLayer) return;
-    window.removeEventListener("keydown", watchEscape, true);
+    escapeWatch.stop();
     modalStack.remove(shownLayer);
     shownLayer = null;
     // ブラウザは開く前にフォーカスのあった要素へ戻すが、Safari はクリックしたボタンにフォーカスを置かない。
@@ -73,7 +61,7 @@ export function createDialogBehavior() {
     if (!opener && focused instanceof HTMLElement && focused !== document.body)
       opener = focused;
     shownLayer = layer;
-    window.addEventListener("keydown", watchEscape, true);
+    escapeWatch.start();
     if (!config.modal) {
       element.show();
       return;
@@ -177,16 +165,12 @@ export function createDialogBehavior() {
       if (event.isComposing || !(event.target instanceof Element)) return;
       // 中の Dialog の Esc も届くので、自分のものだけ見る
       if (event.target.closest("dialog") !== content) return;
-      const stopped =
-        event.defaultPrevented &&
-        event.target.matches(STOPS_ESCAPE) &&
-        !listWasOpen;
       // Safari 27.2 以前は closedby が無く、非モーダルを Esc で閉じられない
       const unsupported =
         !event.defaultPrevented &&
         !modal &&
         !("closedBy" in HTMLDialogElement.prototype);
-      if (stopped || unsupported) setOpen(false);
+      if (escapeWatch.swallowed(event) || unsupported) setOpen(false);
     },
   };
 }

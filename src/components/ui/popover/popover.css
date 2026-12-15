@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Popover — content（<dialog popover>） / layer / arrow / title / description / indicator / trigger / anchor / close-trigger
+
+   出す位置、開閉のアニメーション、arrow は popup/popup.css。開閉は content の :popover-open と
+   trigger の aria-expanded で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="popover"][data-part="content"] {
+    padding: calc(var(--hs-spacing) * 4);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    box-shadow: var(--hs-shadow-floating);
+  }
+
+  /* 中の候補一覧を描く先 */
+  [data-scope="popover"][data-part="layer"] {
+    display: contents;
+  }
+
+  [data-scope="popover"][data-part="title"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-semibold);
+    color: var(--hs-color-fg);
+  }
+
+  [data-scope="popover"][data-part="description"] {
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    color: var(--hs-color-fg-muted);
+  }
+
+  /* 開くと 180 度回る */
+  [data-scope="popover"][data-part="indicator"] {
+    transition: rotate 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [aria-expanded="true"] [data-scope="popover"][data-part="indicator"] {
+    rotate: 180deg;
+  }
+}

@@ -333,9 +333,16 @@
     },
     {
       "name": "popover",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "popup",
+        "portal",
+        "styles"
+      ]
+    },
+    {
+      "name": "popup",
+      "dependencies": [],
       "registryDependencies": [
         "portal",
         "styles"

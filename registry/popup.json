@@ -1,0 +1,27 @@
+{
+  "name": "popup",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/popup/popup.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/popup/popup-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/popup/popup.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/popup/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "portal",
+    "styles"
+  ]
+}

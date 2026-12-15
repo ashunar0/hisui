@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/portal/escape-watch.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/portal/modal-stack.ts",
       "type": "registry:ui"
     },

@@ -34,9 +34,7 @@ function QuickAddPopover() {
             </Button>
           </Popover.Trigger>
           <Popover.Content className="w-72 p-0">
-            <Popover.Arrow>
-              <Popover.ArrowTip />
-            </Popover.Arrow>
+            <Popover.Arrow />
             <div className="border-b border-border px-4 py-3">
               <Popover.Title>Add task</Popover.Title>
               <Popover.Description>

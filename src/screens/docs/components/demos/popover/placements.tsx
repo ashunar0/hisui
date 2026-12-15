@@ -16,9 +16,7 @@ export default function PopoverPlacementsDemo() {
             </Button>
           </Popover.Trigger>
           <Popover.Content>
-            <Popover.Arrow>
-              <Popover.ArrowTip />
-            </Popover.Arrow>
+            <Popover.Arrow />
             <span className="text-fg-soft text-xs">placement: {p}</span>
           </Popover.Content>
         </Popover.Root>
