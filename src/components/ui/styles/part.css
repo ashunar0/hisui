@@ -38,7 +38,8 @@
       [data-scope="button"],
       [data-scope="checkbox"],
       [data-scope="input"],
-      [data-scope="field"]
+      [data-scope="field"],
+      [data-scope="textarea"]
     ):where(
       :not(
         [data-scope="badge"] *,

@@ -185,7 +185,8 @@
       "registryDependencies": [
         "field-context",
         "input",
-        "styles"
+        "styles",
+        "textarea"
       ]
     },
     {
@@ -475,7 +476,10 @@
     {
       "name": "textarea",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "input",
+        "styles"
+      ]
     },
     {
       "name": "toast",

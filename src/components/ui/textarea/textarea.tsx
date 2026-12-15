@@ -1,60 +1,34 @@
-import type { Ref, TextareaHTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import type { ComponentProps } from "react";
+// 入力欄の見た目は単体の Input と同じなので、CSS を共有する
+import "../input/input.css";
+import "./textarea.css";
 
-type TextareaVariant = "outline" | "subtle" | "flushed";
-type TextareaSize = "xs" | "sm" | "md" | "lg";
-
-type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+// 見た目は input.css と textarea.css が当てる。ここは属性を出すだけ
+type TextareaProps = ComponentProps<"textarea"> & {
   emphasis?: "outline" | "subtle";
   /** 下線だけの形にする */
   flushed?: boolean;
-  size?: TextareaSize;
+  size?: "xs" | "sm" | "md" | "lg";
   invalid?: boolean;
-  ref?: Ref<HTMLTextAreaElement>;
-};
-
-const sizeClasses: Record<TextareaSize, string> = {
-  xs: "min-h-16 text-xs",
-  sm: "min-h-20 text-sm",
-  md: "min-h-24 text-sm",
-  lg: "min-h-32 text-base",
-};
-
-const paddingClasses: Record<TextareaVariant, Record<TextareaSize, string>> = {
-  outline: { xs: "px-2", sm: "px-2.5", md: "px-3", lg: "px-4" },
-  subtle: { xs: "px-2", sm: "px-2.5", md: "px-3", lg: "px-4" },
-  flushed: { xs: "px-3", sm: "px-3", md: "px-3", lg: "px-3" },
-};
-
-const variantClasses: Record<TextareaVariant, string> = {
-  outline:
-    "rounded-sm border border-border bg-surface focus:ring-2 focus:ring-fg-subtle aria-invalid:border-danger-border aria-invalid:focus:ring-danger-border",
-  subtle:
-    "rounded-sm border border-transparent bg-hover focus:bg-surface focus:ring-2 focus:ring-fg-subtle aria-invalid:bg-danger-subtle aria-invalid:text-danger-fg",
-  flushed:
-    "rounded-none border-b border-border bg-transparent focus:border-fg-soft aria-invalid:border-danger-border",
 };
 
 function Textarea({
-  emphasis = "outline",
-  flushed = false,
-  size = "md",
+  emphasis,
+  flushed,
+  size,
   invalid,
-  className,
+  "aria-invalid": ariaInvalid,
   ...props
 }: TextareaProps) {
-  const variant: TextareaVariant = flushed ? "flushed" : emphasis;
   return (
     <textarea
-      aria-invalid={invalid || props["aria-invalid"]}
-      className={cn(
-        "flex w-full resize-y py-2 text-fg placeholder:text-fg-subtle focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-        sizeClasses[size],
-        paddingClasses[variant][size],
-        variantClasses[variant],
-        className,
-      )}
+      aria-invalid={invalid || ariaInvalid}
+      data-emphasis={emphasis}
+      data-flushed={flushed ? "" : undefined}
+      data-size={size}
       {...props}
+      data-scope="textarea"
+      data-part="root"
     />
   );
 }

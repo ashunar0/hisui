@@ -7,10 +7,17 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/textarea/textarea.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/textarea/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [],
-  "registryDependencies": []
+  "registryDependencies": [
+    "input",
+    "styles"
+  ]
 }

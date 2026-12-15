@@ -19,6 +19,7 @@
   "registryDependencies": [
     "field-context",
     "input",
-    "styles"
+    "styles",
+    "textarea"
   ]
 }

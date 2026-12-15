@@ -3,6 +3,7 @@
            input / textarea / select-control / select
 
    入力欄（input / textarea / select）の見た目は、単体の Input と一緒に input.css が当てる。
+   textarea の高さは、単体の Textarea と一緒に textarea.css が当てる。
    ここに書くのは Field だけの違い
    ========================================================================== */
 
@@ -39,12 +40,6 @@
   /* ---- 入力欄の、単体の Input との違い ------------------------------------- */
   [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]):disabled {
     --hs-input-bg: var(--hs-color-surface-sunken);
-  }
-
-  [data-scope="field"][data-part="textarea"] {
-    --hs-input-height: auto;
-    min-height: 5rem;
-    resize: vertical;
   }
 
   [data-scope="field"][data-part="select-control"] {

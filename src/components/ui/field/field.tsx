@@ -7,8 +7,9 @@ import {
   useFieldControlProps,
 } from "../field-context";
 import type { InputProps } from "../input";
-// 入力欄の見た目は単体の Input と同じなので、CSS を共有する
+// 入力欄の見た目は単体の Input / Textarea と同じなので、CSS を共有する
 import "../input/input.css";
+import "../textarea/textarea.css";
 import "./field.css";
 
 // 見た目は field.css と input.css が当てる。ここは id の結び付けと属性だけ。
