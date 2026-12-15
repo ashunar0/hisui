@@ -1,5 +1,5 @@
 // FileUpload。変更前と同じ props だけで書く
-import { type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
@@ -42,9 +42,56 @@ const Box = ({ children, ...props }: BoxProps) => (
   </FileUpload.Root>
 );
 
+// 削除のボタンを Button で包む
+const AsChild = () => (
+  <FileUpload.Root maxFiles={3}>
+    <FileUpload.Trigger asChild>
+      <Button>選択</Button>
+    </FileUpload.Trigger>
+    <FileUpload.Context>
+      {(api) => (
+        <>
+          {api.acceptedFiles.map((file) => (
+            <FileUpload.Item key={file.name} file={file}>
+              <FileUpload.ItemName />
+              <FileUpload.ItemSizeText />
+              <FileUpload.ItemDeleteTrigger asChild>
+                <Button aria-label={`削除 ${file.name}`}>削除 {file.name}</Button>
+              </FileUpload.ItemDeleteTrigger>
+            </FileUpload.Item>
+          ))}
+          {api.acceptedFiles.length > 0 && (
+            <FileUpload.ClearTrigger asChild>
+              <Button>クリア</Button>
+            </FileUpload.ClearTrigger>
+          )}
+        </>
+      )}
+    </FileUpload.Context>
+    <FileUpload.HiddenInput />
+  </FileUpload.Root>
+);
+
+// 減らす変更だけを断る
+function Refuse() {
+  const [files, setFiles] = useState<File[]>([]);
+  return (
+    <Box
+      maxFiles={3}
+      acceptedFiles={files}
+      onFileAccept={(d) => {
+        log(`req:${d.files.map((f) => f.name).join("+")}`);
+        if (d.files.length > files.length) setFiles(d.files);
+      }}
+    />
+  );
+}
+
 const cases: Record<string, ReactNode> = {
   single: <Box><FileUpload.Label>契約書</FileUpload.Label></Box>,
   multiple: <Box maxFiles={3} accept="image/*,.pdf" maxFileSize={2000} />,
+  "as-child": <AsChild />,
+  refuse: <Refuse />,
   nodrop: <Box allowDrop={false} />,
   disabled: <Box disabled />,
   form: (

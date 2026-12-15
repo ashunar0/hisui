@@ -58,6 +58,14 @@ const remove = (index) => [
   `削除 ${index}`,
   (page) => page.locator("[data-part=item-delete-trigger]").nth(index).click(),
 ];
+const press = (name) => [
+  `${name} で Enter`,
+  async (page) => {
+    await page.getByRole("button", { name }).focus();
+    await page.keyboard.press("Enter");
+  },
+];
+const enter = ["Enter", (page) => page.keyboard.press("Enter")];
 const ZONE = "[data-part=dropzone]";
 
 export const snapshot = () => {
@@ -71,7 +79,7 @@ export const snapshot = () => {
     `重ねている ${zone?.hasAttribute("data-dragging")}`,
     `クリア ${document.querySelector("[data-part=clear-trigger]")?.checkVisibility()}`,
     `画像 ${image ? image.src.slice(0, 5) : "-"}`,
-    `フォーカス ${document.activeElement.dataset.part ?? document.activeElement.tagName}`,
+    `フォーカス ${document.activeElement.dataset.part ?? document.activeElement.tagName} ${document.activeElement.matches("button") ? document.activeElement.textContent : ""}`,
     `log ${(window.log ?? []).join()}`,
   ].join(" | ");
 };
@@ -97,6 +105,18 @@ export const scenarios = {
   複数: {
     path: path("multiple"),
     steps: [choose(["a.png", 10], ["b.pdf", 20]), choose(["c.txt", 10], ["d.png", 9000]), choose(["e.png", 1], ["f.png", 1]), choose(["e.png", 1]), remove(0)],
+  },
+  "削除のフォーカス": {
+    path: path("multiple"),
+    steps: [choose(["a.png", 1], ["b.png", 1], ["c.png", 1]), ["b で Enter", async (page) => { await page.locator("[data-part=item-delete-trigger]").nth(1).focus(); await page.keyboard.press("Enter"); }], enter, enter, choose(["a.png", 1]), press("クリア")],
+  },
+  "削除のフォーカス asChild": {
+    path: path("as-child"),
+    steps: [choose(["a.png", 1], ["b.png", 1]), press("削除 a.png"), enter, choose(["a.png", 1]), press("クリア")],
+  },
+  "削除を断る": {
+    path: path("refuse"),
+    steps: [choose(["a.png", 1]), press("a.png"), choose(["b.png", 1])],
   },
   ドロップ: {
     path: path("multiple"),

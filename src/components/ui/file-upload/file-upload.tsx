@@ -22,6 +22,7 @@ import {
   preventFileNavigation,
   readDroppedFiles,
   selectFiles,
+  trackRemovedButton,
   writeFiles,
   type FileRules,
   type RejectedFile,
@@ -47,6 +48,8 @@ type FileUploadContextValue = {
   deleteFile: (file: File) => void;
   clearFiles: () => void;
   openFilePicker: () => void;
+  /** 一覧から消すボタンを押したことを覚え、ボタンが消えたらフォーカスを移す */
+  trackRemoval: (button: HTMLElement) => void;
 };
 
 const FileUploadContext = createContext<FileUploadContextValue | null>(null);
@@ -103,6 +106,12 @@ function Root({
 
   useEffect(() => preventFileNavigation(), []);
 
+  const restoreFocus = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    restoreFocus.current?.();
+    restoreFocus.current = null;
+  }, [acceptedFiles]);
+
   const setFiles = (files: File[]) => {
     if (
       files.length === acceptedFiles.length &&
@@ -141,6 +150,9 @@ function Root({
       setRejectedFiles([]);
     },
     openFilePicker: () => document.getElementById(inputId)?.click(),
+    trackRemoval: (button) => {
+      restoreFocus.current = trackRemovedButton(button);
+    },
   };
   return (
     <FileUploadContext.Provider value={context}>
@@ -228,7 +240,11 @@ function ActionTrigger({
   action,
   onClick,
   ...props
-}: TriggerProps & { action: () => void; "data-part": string }) {
+}: TriggerProps & {
+  action: (button: HTMLButtonElement) => void;
+  "data-part": string;
+  "data-action"?: "open" | "delete";
+}) {
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
@@ -238,7 +254,7 @@ function ActionTrigger({
       {...props}
       onClick={(event: MouseEvent<HTMLButtonElement>) => {
         onClick?.(event);
-        if (!event.defaultPrevented) action();
+        if (!event.defaultPrevented) action(event.currentTarget);
       }}
     />
   );
@@ -253,6 +269,7 @@ function Trigger(props: TriggerProps) {
       {...props}
       action={openFilePicker}
       data-part="trigger"
+      data-action="open"
     />
   );
 }
@@ -300,12 +317,15 @@ function Dropzone({
 
 /** すべて取り消す。ファイルが無いときは隠れる */
 function ClearTrigger(props: TriggerProps) {
-  const { acceptedFiles, clearFiles } = useFileUpload();
+  const { acceptedFiles, clearFiles, trackRemoval } = useFileUpload();
   return (
     <ActionTrigger
       hidden={acceptedFiles.length === 0}
       {...props}
-      action={clearFiles}
+      action={(button) => {
+        trackRemoval(button);
+        clearFiles();
+      }}
       data-part="clear-trigger"
     />
   );
@@ -371,14 +391,18 @@ function ItemPreviewImage(props: Omit<ComponentProps<"img">, "src" | "ref">) {
 }
 
 function ItemDeleteTrigger(props: TriggerProps) {
-  const { deleteFile } = useFileUpload();
+  const { deleteFile, trackRemoval } = useFileUpload();
   const file = useItemFile();
   return (
     <ActionTrigger
       aria-label={`Delete ${file.name}`}
       {...props}
-      action={() => deleteFile(file)}
+      action={(button) => {
+        trackRemoval(button);
+        deleteFile(file);
+      }}
       data-part="item-delete-trigger"
+      data-action="delete"
     />
   );
 }

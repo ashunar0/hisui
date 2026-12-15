@@ -137,3 +137,24 @@ export function formatFileSize(bytes: number) {
   }
   return `${Number(value.toPrecision(3))} ${units[index]}`;
 }
+
+/**
+ * 一覧から消すボタンを押したときに呼ぶ。返り値を一覧が変わったあとに呼ぶと、押したボタンが消えていれば、
+ * 次（無ければ前）の削除ボタンに、それも無ければ Trigger にフォーカスを移す。
+ * asChild で包むと data-part が変わるので、data-action で探す
+ */
+export function trackRemovedButton(button: HTMLElement) {
+  const root = button.closest<HTMLElement>('[data-scope="file-upload"][data-part="root"]');
+  const find = (action: string) => [
+    ...(root?.querySelectorAll<HTMLElement>(`[data-action="${action}"]`) ?? []),
+  ];
+  const index = find("delete").indexOf(button);
+  return () => {
+    if (button.isConnected && !button.hidden) return;
+    // 利用者や利用側がほかの場所にフォーカスを移していたら、動かさない
+    const active = document.activeElement;
+    if (active && active !== button && !active.contains(root)) return;
+    const rest = find("delete");
+    (rest[index] ?? rest.at(-1) ?? find("open")[0])?.focus();
+  };
+}
