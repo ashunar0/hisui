@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Avatar — root / image / fallback
+
+   data-size   md（既定） / xs / sm / lg / xl / 2xl
+   data-shape  circle（既定） / rounded / square
+
+   image を fallback の上に重ねる。読み込むまでと、画像が無いときは、下の fallback が見える
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="avatar"][data-part="root"] {
+    position: relative;
+    /* 中の image の z-index を外に影響させない */
+    isolation: isolate;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--hs-avatar-size, 2.5rem);
+    height: var(--hs-avatar-size, 2.5rem);
+    overflow: hidden;
+    border-radius: var(--hs-avatar-radius, 9999px);
+    background-color: var(--hs-color-active);
+    font-size: var(--hs-avatar-font-size, var(--hs-text-sm));
+    line-height: var(--hs-avatar-leading, var(--hs-text-sm-leading));
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* ---- size ------------------------------------------------------------ */
+  [data-scope="avatar"][data-part="root"][data-size="xs"] {
+    --hs-avatar-size: 1.5rem;
+    --hs-avatar-font-size: 0.625rem;
+    --hs-avatar-leading: var(--hs-leading-normal);
+  }
+  [data-scope="avatar"][data-part="root"][data-size="sm"] {
+    --hs-avatar-size: 2rem;
+    --hs-avatar-font-size: var(--hs-text-xs);
+    --hs-avatar-leading: var(--hs-text-xs-leading);
+  }
+  [data-scope="avatar"][data-part="root"][data-size="lg"] {
+    --hs-avatar-size: 3rem;
+    --hs-avatar-font-size: var(--hs-text-base);
+    --hs-avatar-leading: var(--hs-text-base-leading);
+  }
+  [data-scope="avatar"][data-part="root"][data-size="xl"] {
+    --hs-avatar-size: 4rem;
+    --hs-avatar-font-size: var(--hs-text-xl);
+    --hs-avatar-leading: var(--hs-text-xl-leading);
+  }
+  [data-scope="avatar"][data-part="root"][data-size="2xl"] {
+    --hs-avatar-size: 5rem;
+    --hs-avatar-font-size: var(--hs-text-2xl);
+    --hs-avatar-leading: var(--hs-text-2xl-leading);
+  }
+
+  /* ---- 形 --------------------------------------------------------------- */
+  [data-scope="avatar"][data-part="root"][data-shape="rounded"] { --hs-avatar-radius: var(--hs-radius-md); }
+  [data-scope="avatar"][data-part="root"][data-shape="square"] { --hs-avatar-radius: 0; }
+
+  /* ---- part ------------------------------------------------------------ */
+  [data-scope="avatar"][data-part="image"] {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 読み込めなかった画像の alt が fallback に重なって読めなくなるので、画面には出さない（読み上げには残る） */
+    color: transparent;
+  }
+
+  [data-scope="avatar"][data-part="fallback"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

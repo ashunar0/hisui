@@ -40,6 +40,14 @@
     {
       "name": "avatar",
       "dependencies": [],
+      "registryDependencies": [
+        "avatar-image",
+        "styles"
+      ]
+    },
+    {
+      "name": "avatar-image",
+      "dependencies": [],
       "registryDependencies": []
     },
     {

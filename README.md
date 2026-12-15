@@ -60,7 +60,7 @@ src/components/ui/
 
 ## CSS で見た目を持つ primitive
 
-Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog / Heading / Kbd / Separator / Skeleton / AspectRatio / Empty / Alert / Spinner / Progress は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
+Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog / Heading / Kbd / Separator / Skeleton / AspectRatio / Empty / Alert / Spinner / Progress / Avatar は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
 `hisui add badge card button` などを実行すると、TSX と一緒に部品の CSS が書き出される。`paths.ui`（既定は `src/components/ui/`）の下にある CSS は次のとおり。
 
@@ -100,6 +100,8 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Separator | `data-orientation` | **horizontal** / vertical |
 | Alert | `data-tone` | **neutral** / accent / success / danger / warning / info（accent の色は仮・あとで決める。今は teal） |
 | Progress | `data-state`（Root が値から決める） | loading / complete / indeterminate |
+| Avatar | `data-size` | xs 24px / sm 32px / **md 40px** / lg 48px / xl 64px / 2xl 80px |
+| Avatar | `data-shape` | **circle** / rounded / square |
 
 Checkbox / Input / Field / Dialog は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。
 

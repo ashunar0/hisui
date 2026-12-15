@@ -1,61 +1,26 @@
-import type { HTMLAttributes, ImgHTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import type { HTMLAttributes } from "react";
+import { AvatarImage } from "../avatar-image";
+import "./avatar.css";
 
+// 見た目は avatar.css が data-* 属性に当てる。ここは属性を出すだけ。
+// JS が要る Image は avatar-image に分けている。ここに "use client" が付くと、
+// Next の Server Component から Avatar.Root のように使えなくなるため
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 type AvatarShape = "circle" | "rounded" | "square";
-
-const sizeClasses: Record<AvatarSize, string> = {
-  xs: "size-6 text-[10px]",
-  sm: "size-8 text-xs",
-  md: "size-10 text-sm",
-  lg: "size-12 text-base",
-  xl: "size-16 text-xl",
-  "2xl": "size-20 text-2xl",
-};
-
-const shapeClasses: Record<AvatarShape, string> = {
-  circle: "rounded-full",
-  rounded: "rounded-md",
-  square: "rounded-none",
-};
 
 type RootProps = HTMLAttributes<HTMLSpanElement> & {
   size?: AvatarSize;
   shape?: AvatarShape;
 };
 
-function Root({
-  size = "md",
-  shape = "circle",
-  className,
-  ...props
-}: RootProps) {
+function Root({ size, shape, ...props }: RootProps) {
   return (
     <span
-      className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-active font-medium text-fg-soft select-none",
-        sizeClasses[size],
-        shapeClasses[shape],
-        className,
-      )}
+      data-size={size}
+      data-shape={shape}
       {...props}
-    />
-  );
-}
-
-function Image({
-  className,
-  alt = "",
-  ...props
-}: ImgHTMLAttributes<HTMLImageElement>) {
-  return (
-    <img
-      alt={alt}
-      className={cn(
-        "absolute inset-0 size-full object-cover",
-        className,
-      )}
-      {...props}
+      data-scope="avatar"
+      data-part="root"
     />
   );
 }
@@ -74,15 +39,9 @@ function getInitials(name: string): string {
     .toUpperCase();
 }
 
-function Fallback({ name, children, className, ...props }: FallbackProps) {
+function Fallback({ name, children, ...props }: FallbackProps) {
   return (
-    <span
-      className={cn(
-        "absolute inset-0 flex items-center justify-center",
-        className,
-      )}
-      {...props}
-    >
+    <span {...props} data-scope="avatar" data-part="fallback">
       {children ?? (name ? getInitials(name) : null)}
     </span>
   );
@@ -90,6 +49,6 @@ function Fallback({ name, children, className, ...props }: FallbackProps) {
 
 export const Avatar = {
   Root,
-  Image,
+  Image: AvatarImage,
   Fallback,
 };

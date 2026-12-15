@@ -2,6 +2,7 @@
 // 値の初期値だけは書き方が違う（Hono JSX は HTML の属性のまま、React は defaultChecked / defaultValue）
 import { Alert } from "@/components/ui/alert";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -230,6 +231,15 @@ export function Page({ runtime }: { runtime: Runtime }) {
             <Progress.CircleRange />
           </Progress.Circle>
         </Progress.Root>
+      </Case>
+      <Case id="avatar">
+        <Avatar.Root>
+          <Avatar.Fallback name="Asahi K" />
+        </Avatar.Root>{" "}
+        <Avatar.Root size="xl" shape="rounded">
+          <Avatar.Image src="/not-found.png" alt="読み込めない画像" />
+          <Avatar.Fallback name="Asahi K" />
+        </Avatar.Root>
       </Case>
     </main>
   );

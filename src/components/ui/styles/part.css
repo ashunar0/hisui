@@ -43,7 +43,8 @@
       [data-scope="kbd"],
       [data-scope="empty"],
       [data-scope="alert"],
-      [data-scope="progress"]
+      [data-scope="progress"],
+      [data-scope="avatar"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -55,7 +56,8 @@
         [data-scope="kbd"] *,
         [data-scope="empty"] *,
         [data-scope="alert"] *,
-        [data-scope="progress"] *
+        [data-scope="progress"] *,
+        [data-scope="avatar"] *
       )
     ) {
     font-family: var(--hs-font-sans);

@@ -7,10 +7,17 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/avatar/avatar.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/avatar/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [],
-  "registryDependencies": []
+  "registryDependencies": [
+    "avatar-image",
+    "styles"
+  ]
 }
