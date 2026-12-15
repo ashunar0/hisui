@@ -256,7 +256,9 @@
     {
       "name": "list",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "listbox",

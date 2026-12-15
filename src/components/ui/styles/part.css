@@ -43,7 +43,8 @@
       [data-scope="accordion"],
       [data-scope="breadcrumb"],
       [data-scope="pagination"],
-      [data-scope="table"]
+      [data-scope="table"],
+      [data-scope="list"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -55,7 +56,8 @@
         [data-scope="accordion"] *,
         [data-scope="breadcrumb"] *,
         [data-scope="pagination"] *,
-        [data-scope="table"] *
+        [data-scope="table"] *,
+        [data-scope="list"] *
       )
     ) {
     font-family: var(--hs-font-sans);
