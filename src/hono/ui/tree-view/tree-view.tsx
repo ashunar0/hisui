@@ -7,7 +7,7 @@ import * as treeView from "@zag-js/tree-view";
 import { createContext, useContext, type Child } from "hono/jsx";
 import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import type { MaybeSignal } from "../hono-jsx";
-import { useMachine, usePart, type MachineProps, type PartProps } from "../zag";
+import { useFields, useMachine, usePart, type MachineProps, type PartProps } from "../zag";
 import "./tree-view.css";
 
 // 動きは Zag.js、見た目は tree-view.css。部品の名前と props は、React 版（Ark UI の形）にそろえている
@@ -178,9 +178,9 @@ function NodeRenameInput(props: PartProps<"input">) {
   );
 }
 
-/** 状態を読む、外から変える。状態が変わるたびに、この中だけが描き直される */
+/** 状態を読む、外から変える。読んだ値が変わると、この中だけが描き直される */
 function Context({ children }: { children: (api: treeView.Api) => Child }) {
-  return <>{children(useTreeView().value)}</>;
+  return <>{children(useFields(useTreeView()))}</>;
 }
 
 /** 項目の状態を読む */
@@ -189,7 +189,9 @@ function NodeContext({
 }: {
   children: (state: treeView.NodeState) => Child;
 }) {
-  return <>{children(useTreeView().value.getNodeState(useNode().value))}</>;
+  const api = useTreeView();
+  const node = useNode();
+  return <>{children(useFields(computed(() => api.value.getNodeState(node.value))))}</>;
 }
 
 export const TreeView = {

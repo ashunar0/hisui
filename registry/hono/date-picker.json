@@ -1,0 +1,30 @@
+{
+  "name": "date-picker",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/date-picker/date-picker.tsx",
+      "target": "src/components/ui/date-picker/date-picker.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/date-picker/index.ts",
+      "target": "src/components/ui/date-picker/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/date-picker/date-picker.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/date-picker"
+  ],
+  "registryDependencies": [
+    "field-context",
+    "input",
+    "portal",
+    "styles",
+    "zag"
+  ]
+}

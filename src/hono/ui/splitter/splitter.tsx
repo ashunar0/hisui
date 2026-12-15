@@ -2,7 +2,7 @@ import * as splitter from "@zag-js/splitter";
 import { createContext, useContext, type Child } from "hono/jsx";
 import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import type { MaybeSignal } from "../hono-jsx";
-import { useMachine, usePart, type MachineProps, type PartProps } from "../zag";
+import { useFields, useMachine, usePart, type MachineProps, type PartProps } from "../zag";
 import "./splitter.css";
 
 // 動きは Zag.js、見た目は splitter.css。部品の名前と props は、React 版（Ark UI の形）にそろえている
@@ -64,9 +64,9 @@ function ResizeTriggerIndicator(props: PartProps<"div">) {
   );
 }
 
-/** 状態を読む、外から大きさを変える。状態が変わるたびに、この中だけが描き直される */
+/** 状態を読む、外から大きさを変える。読んだ値が変わると、この中だけが描き直される */
 function Context({ children }: { children: (api: splitter.Api) => Child }) {
-  return <>{children(useSplitter().value)}</>;
+  return <>{children(useFields(useSplitter()))}</>;
 }
 
 export const Splitter = {
