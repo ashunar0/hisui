@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Separator — <div data-scope="separator" data-part="root">
+
+   data-orientation  horizontal（既定） / vertical
+
+   飾りの線（role="none"）には aria-orientation を付けられないので、向きは data-orientation で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="separator"][data-part="root"] {
+    flex-shrink: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--hs-color-border);
+  }
+  [data-scope="separator"][data-part="root"][data-orientation="vertical"] {
+    width: 1px;
+    height: 100%;
+  }
+}

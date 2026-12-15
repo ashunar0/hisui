@@ -10,6 +10,7 @@ import { Heading } from "@/components/ui/heading";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Kbd } from "@/components/ui/kbd";
+import { Separator } from "@/components/ui/separator";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
@@ -166,6 +167,12 @@ export function Page({ runtime }: { runtime: Runtime }) {
       </Case>
       <Case id="kbd">
         <Kbd>⌘</Kbd> <Kbd>K</Kbd>
+      </Case>
+      <Case id="separator">
+        <Separator />
+        <div style={{ display: "flex", height: "40px" }}>
+          <Separator orientation="vertical" decorative={false} />
+        </div>
       </Case>
     </main>
   );

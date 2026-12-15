@@ -388,7 +388,9 @@
     {
       "name": "separator",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "sidebar",
