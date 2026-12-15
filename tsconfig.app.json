@@ -26,5 +26,7 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src"],
+  /* docs-next（Next）だけが使うコード。型は docs-next の next build がチェックする */
+  "exclude": ["src/components/docs", "src/lib/read-source.ts"]
 }
