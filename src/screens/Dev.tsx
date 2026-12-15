@@ -90,7 +90,7 @@ export function Dev() {
 
       <Section
         title="Alert"
-        description="Inline message banner (Ark UI 非依存、HTML+CSS のみ)。Root / Icon / Title / Description / Actions を dot-namespace に export。variant は Badge と揃えて neutral / success / danger / warning / info の 5 種。grid [1.25rem 1fr] で左 icon + 右本文、 Actions は本文の下に折り返し。"
+        description="Inline message banner (Ark UI 非依存、HTML+CSS のみ)。Root / Icon / Title / Description / Actions を dot-namespace に export。tone は neutral / accent / success / danger / warning / info の 6 種。grid [1.25rem 1fr] で左 icon + 右本文、 Actions は本文の下に折り返し。"
       >
         <AlertDemo />
       </Section>

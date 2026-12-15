@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Alert — root / icon / title / description / actions
+
+   data-tone  neutral（既定） / accent（色は仮） / success / danger / warning / info
+
+   tone が決める色は root の変数に入れ、icon がそれを読む
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="alert"][data-part="root"] {
+    --hs-alert-bg: var(--hs-color-surface);
+    --hs-alert-fg: var(--hs-color-fg);
+    --hs-alert-border: var(--hs-color-border);
+    --hs-alert-icon: var(--hs-color-fg-muted);
+
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    align-items: start;
+    gap: var(--hs-spacing) calc(var(--hs-spacing) * 3);
+    padding: calc(var(--hs-spacing) * 4);
+    border: 1px solid var(--hs-alert-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-alert-bg);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-alert-fg);
+  }
+
+  /* ---- tone ------------------------------------------------------------ */
+  /* accent の色は仮・あとで決める（tokens.css 参照） */
+  [data-scope="alert"][data-part="root"][data-tone="accent"] {
+    --hs-alert-bg: var(--hs-color-accent-subtle);
+    --hs-alert-fg: var(--hs-color-accent-fg);
+    --hs-alert-border: var(--hs-color-accent-border);
+    --hs-alert-icon: var(--hs-color-accent-fg);
+  }
+  [data-scope="alert"][data-part="root"][data-tone="success"] {
+    --hs-alert-bg: var(--hs-color-success-subtle);
+    --hs-alert-fg: var(--hs-color-success-fg);
+    --hs-alert-border: var(--hs-color-success-border);
+    --hs-alert-icon: var(--hs-color-success-fg);
+  }
+  [data-scope="alert"][data-part="root"][data-tone="danger"] {
+    --hs-alert-bg: var(--hs-color-danger-subtle);
+    --hs-alert-fg: var(--hs-color-danger-fg);
+    --hs-alert-border: var(--hs-color-danger-border);
+    --hs-alert-icon: var(--hs-color-danger-fg);
+  }
+  [data-scope="alert"][data-part="root"][data-tone="warning"] {
+    --hs-alert-bg: var(--hs-color-warning-subtle);
+    --hs-alert-fg: var(--hs-color-warning-fg);
+    --hs-alert-border: var(--hs-color-warning-border);
+    --hs-alert-icon: var(--hs-color-warning-fg);
+  }
+  [data-scope="alert"][data-part="root"][data-tone="info"] {
+    --hs-alert-bg: var(--hs-color-info-subtle);
+    --hs-alert-fg: var(--hs-color-info-fg);
+    --hs-alert-border: var(--hs-color-info-border);
+    --hs-alert-icon: var(--hs-color-info-fg);
+  }
+
+  /* ---- part ------------------------------------------------------------ */
+  [data-scope="alert"][data-part="icon"] {
+    grid-column-start: 1;
+    grid-row-start: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--hs-alert-icon);
+  }
+  /* Icon で包んでいない svg や Spinner も同じ大きさにする。[data-scope] は、部品が自分で持つ大きさに勝たせるため */
+  [data-scope="alert"][data-part="icon"] > *,
+  [data-scope="alert"][data-part="icon"] > [data-scope] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  [data-scope="alert"][data-part="title"] {
+    grid-column-start: 2;
+    line-height: 1.25rem;
+    font-weight: var(--hs-font-medium);
+    letter-spacing: -0.025em;
+  }
+
+  [data-scope="alert"][data-part="description"] {
+    grid-column-start: 2;
+    line-height: 1.25rem;
+    opacity: 0.9;
+  }
+
+  [data-scope="alert"][data-part="actions"] {
+    grid-column-start: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+    margin-top: calc(var(--hs-spacing) * 2);
+  }
+}

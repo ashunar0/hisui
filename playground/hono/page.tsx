@@ -1,5 +1,6 @@
 // Hono JSX と React の両方で描画する確認用のページ。同じ tsx を 2 回ビルドする（server.mjs 参照）。
 // 値の初期値だけは書き方が違う（Hono JSX は HTML の属性のまま、React は defaultChecked / defaultValue）
+import { Alert } from "@/components/ui/alert";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -194,6 +195,15 @@ export function Page({ runtime }: { runtime: Runtime }) {
             <Button size="sm">新規作成</Button>
           </Empty.Actions>
         </Empty.Root>
+      </Case>
+      <Case id="alert">
+        <Alert.Root tone="warning">
+          <Alert.Icon>
+            <Plus />
+          </Alert.Icon>
+          <Alert.Title>保存容量が残りわずかです</Alert.Title>
+          <Alert.Description>不要なファイルを削除してください。</Alert.Description>
+        </Alert.Root>
       </Case>
     </main>
   );

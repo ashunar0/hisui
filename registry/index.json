@@ -19,7 +19,9 @@
     {
       "name": "alert",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "alert-dialog",

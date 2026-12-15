@@ -41,7 +41,8 @@
       [data-scope="field"],
       [data-scope="heading"],
       [data-scope="kbd"],
-      [data-scope="empty"]
+      [data-scope="empty"],
+      [data-scope="alert"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -51,7 +52,8 @@
         [data-scope="field"] *,
         [data-scope="heading"] *,
         [data-scope="kbd"] *,
-        [data-scope="empty"] *
+        [data-scope="empty"] *,
+        [data-scope="alert"] *
       )
     ) {
     font-family: var(--hs-font-sans);

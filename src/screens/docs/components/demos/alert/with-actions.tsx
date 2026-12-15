@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export default function AlertWithActionsDemo() {
   return (
-    <Alert.Root variant="warning">
+    <Alert.Root tone="warning">
       <Alert.Icon>
         <AlertTriangle />
       </Alert.Icon>
