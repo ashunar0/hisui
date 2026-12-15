@@ -19,12 +19,34 @@ import "./toast.css";
 // 動きは Ark UI（Zag.js）、見た目は toast.css。
 // data-scope と data-part は Ark UI も付けるが、{...props} の後ろにも書く（理由は menu.tsx と同じ）
 
-export const toaster = createToaster({
+const store = createToaster({
   placement: "bottom-end",
   max: 3,
 });
 
-// Ark UI の type を、ほかの部品と同じ data-tone に直す。loading は既定（neutral）。type を省略すると、Zag.js が info にする
+// Zag.js は、type を省略すると info にし、決まった 5 つ以外の type では順番を決められずに例外を投げる。
+// 順番（priority）を先に決めて避ける。値は info と同じ
+const KNOWN_TYPES = ["success", "error", "warning", "info", "loading"];
+
+const create: typeof store.create = ({ type, ...data }) => {
+  // 表示中のものを id で指すと更新になる。type が無ければ、今の type を残す
+  if (data.id && store.isVisible(data.id))
+    return store.create(type === undefined ? data : { ...data, type });
+  const priority =
+    type && KNOWN_TYPES.includes(type) ? undefined : data.action ? 6 : 8;
+  return store.create({
+    ...data,
+    type: type ?? "neutral",
+    priority: data.priority ?? priority,
+  });
+};
+
+const update: typeof store.update = (id, data) => create({ ...data, id });
+
+/** type を省略すると、アイコンの無い neutral になる */
+export const toaster = { ...store, create, update };
+
+// Ark UI の type を、ほかの部品と同じ data-tone に直す。ほかの type は既定（neutral）
 const TONE_BY_TYPE: Record<string, string | undefined> = {
   success: "success",
   error: "danger",

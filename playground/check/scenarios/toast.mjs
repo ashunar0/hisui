@@ -12,6 +12,7 @@ export const snapshot = () => {
       return [
         e.textContent.trim(),
         e.dataset.type,
+        `アイコン ${getComputedStyle(e.querySelector("[data-part=icon]")).display === "none" ? "なし" : "あり"}`,
         e.closest("dialog") ? "Dialog の中" : "body",
         e.contains(hit) ? "手前" : "隠れている",
         `${Math.round(x)},${Math.round(y)} ${Math.round(width)}x${Math.round(height)}`,
@@ -34,6 +35,11 @@ export const scenarios = {};
 for (const [name, where] of [["page", "ページ"], ["inDialog", "Dialog の中"]]) {
   const path = `/?page=toast&case=${name}`;
   scenarios[`${where} 種類`] = { path, steps: ["success", "error", "warning", "info", "loading", "neutral"].map(button) };
+  scenarios[`${where} type が undefined`] = { path, steps: [button("undefined"), button("success")] };
+  scenarios[`${where} 知らない type`] = { path, steps: [button("custom"), button("success")] };
+  // 4 つ目からは順番を待つ
+  scenarios[`${where} 待つ`] = { path, steps: [...["success", "error", "info", "undefined", "custom"].map(button), part("close-trigger"), part("close-trigger")] };
+  scenarios[`${where} 更新`] = { path, steps: [button("update")] };
   scenarios[`${where} 閉じるボタン`] = { path, steps: [button("success"), button("error"), part("close-trigger"), part("close-trigger")] };
   scenarios[`${where} アクション`] = { path, steps: [button("action"), part("action-trigger")] };
   scenarios[`${where} 時間で消える`] = { path, steps: [button("short"), wait(900)] };
