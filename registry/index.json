@@ -289,11 +289,10 @@
     },
     {
       "name": "pagination",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "password-input",

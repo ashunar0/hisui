@@ -7,13 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/pagination/pagination.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/pagination/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
 }

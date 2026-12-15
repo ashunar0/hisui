@@ -21,22 +21,22 @@ export const PARTS = [
   {
     name: "Pagination.PrevTrigger / NextTrigger",
     description:
-      "前 / 次 page button。 端で自動 disabled。 default は ChevronLeft / Right icon。",
+      "前 / 次 page。 端では押せない。 中身が無ければ矢印を表示する。",
   },
   {
     name: "Pagination.FirstTrigger / LastTrigger",
     description:
-      "先頭 / 末尾 jump。 ChevronsLeft / Right icon が default。 大量 page の時に置く。",
+      "先頭 / 末尾 jump。 中身が無ければ二重の矢印を表示する。 大量 page の時に置く。",
   },
   {
     name: "Pagination.Context",
     description:
-      "render-prop で pages array や api (page / totalPages / count) を取得。 ループ render の起点。",
+      "render-prop で pages array、 page / totalPages / count、 pageRange (現在 page に出す範囲)、 setPage を取得。 ループ render の起点。",
   },
   {
     name: "Pagination.Item",
     description:
-      "1 つの page 番号 button。 Context.pages の page.value を中身に。 data-selected で現在 page を強調。",
+      "1 つの page 番号。 Context.pages の page.value を中身に。 現在 page は aria-current=page が付き、 強調される。",
   },
   {
     name: "Pagination.Ellipsis",
@@ -74,7 +74,7 @@ import { Pagination } from "@/components/ui/pagination";
             {page.value}
           </Pagination.Item>
         ) : (
-          <Pagination.Ellipsis key={index} index={index} />
+          <Pagination.Ellipsis key={index} />
         ),
       )
     }
@@ -106,6 +106,28 @@ siblingCount を変えると番号の表示量が変わる。 0 で current の�
 <Example code={paginationSiblingCount.code} html={paginationSiblingCount.html}>
   <PaginationSiblingCountDemo />
 </Example>
+
+## リンクで移動する
+
+getPageUrl を渡すと、 番号と矢印が button ではなくリンクになる。 JS が無くても移動できる。 現在の page は URL から読んで page に渡す。
+
+```tsx
+<Pagination.Root
+  count={count}
+  page={page}
+  getPageUrl={({ page }) => `?page=${page}`}
+>
+  ...
+</Pagination.Root>
+```
+
+ルーターの Link を使う場合は asChild で渡す。
+
+```tsx
+<Pagination.Item {...page} asChild>
+  <Link to={`?page=${page.value}`}>{page.value}</Link>
+</Pagination.Item>
+```
 
 ## Anatomy
 
@@ -157,8 +179,19 @@ Root の中に PrevTrigger / Context (pages.map で Item / Ellipsis) / NextTrigg
     },
     {
       name: "onPageChange",
-      type: "(details: { page: number }) => void",
+      type: "(details: { page: number; pageSize: number }) => void",
       description: "page が変わった時に呼ばれる。",
+    },
+    {
+      name: "getPageUrl",
+      type: "(details: { page: number; pageSize: number }) => string",
+      description: "渡すと番号と矢印がリンクになる。",
+    },
+    {
+      name: "boundaryCount",
+      type: "number",
+      default: "1",
+      description: "先頭と末尾に必ず出す番号数。",
     },
   ]}
 />

@@ -17,7 +17,7 @@ export function PaginationDemo() {
                     {page.value}
                   </Pagination.Item>
                 ) : (
-                  <Pagination.Ellipsis key={index} index={index} />
+                  <Pagination.Ellipsis key={index} />
                 ),
               )
             }
@@ -46,7 +46,7 @@ export function PaginationDemo() {
                     {page.value}
                   </Pagination.Item>
                 ) : (
-                  <Pagination.Ellipsis key={index} index={index} />
+                  <Pagination.Ellipsis key={index} />
                 ),
               )
             }

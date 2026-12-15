@@ -1,128 +1,307 @@
 "use client";
 
-import { Pagination as ArkPagination } from "@ark-ui/react/pagination";
 import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-} from "lucide-react";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+  createContext,
+  useContext,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { Slot } from "@/lib/slot";
+import "./pagination.css";
+
+// 見た目は pagination.css。getPageUrl を渡すとリンク、渡さなければボタンになる
+export type PaginationPage =
+  | { type: "page"; value: number }
+  | { type: "ellipsis" };
+
+type PaginationContextValue = {
+  /** 現在のページ（1 から） */
+  page: number;
+  pageSize: number;
+  /** 全件数 */
+  count: number;
+  totalPages: number;
+  /** 番号と省略記号の並び */
+  pages: PaginationPage[];
+  previousPage: number | null;
+  nextPage: number | null;
+  /** 現在のページに出す範囲。rows.slice(start, end) で使う */
+  pageRange: { start: number; end: number };
+  setPage: (page: number) => void;
+};
+
+type InternalContextValue = PaginationContextValue & {
+  getPageUrl?: (details: { page: number; pageSize: number }) => string;
+};
+
+const PaginationContext = createContext<InternalContextValue | null>(null);
+
+function usePagination() {
+  const context = useContext(PaginationContext);
+  if (!context)
+    throw new Error("Pagination の部品は Pagination.Root の中に置く");
+  return context;
+}
+
+const range = (start: number, end: number) =>
+  Array.from({ length: Math.max(end - start + 1, 0) }, (_, i) => start + i);
+
+// 両端の boundaryCount 個と、現在のページの左右 siblingCount 個を出し、間を省略記号にする。
+// ページを移っても全体の幅が変わらないよう、端の近くでは省略しない側の番号を増やして個数をそろえる
+function getPages(
+  page: number,
+  totalPages: number,
+  siblingCount: number,
+  boundaryCount: number,
+): PaginationPage[] {
+  // 現在のページと左右、両端、省略記号 2 つ
+  const slots = siblingCount * 2 + 3 + boundaryCount * 2;
+  const numbers = (start: number, end: number) =>
+    range(start, end).map((value) => ({ type: "page" as const, value }));
+  if (totalPages <= slots) return numbers(1, totalPages);
+
+  const inner = slots - 1 - boundaryCount;
+  const ellipsis = { type: "ellipsis" as const };
+  const first = numbers(1, boundaryCount);
+  const last = numbers(totalPages - boundaryCount + 1, totalPages);
+  // 隠れる番号が 1 つだけなら、省略記号にせず番号を出す
+  const hidesLeft = page - siblingCount > boundaryCount + 2;
+  const hidesRight = page + siblingCount < totalPages - boundaryCount - 1;
+  if (!hidesLeft) return [...numbers(1, inner), ellipsis, ...last];
+  if (!hidesRight)
+    return [...first, ellipsis, ...numbers(totalPages - inner + 1, totalPages)];
+  return [
+    ...first,
+    ellipsis,
+    ...numbers(page - siblingCount, page + siblingCount),
+    ellipsis,
+    ...last,
+  ];
+}
+
+type RootProps = Omit<ComponentProps<"nav">, "onChange"> & {
+  /** 全件数 */
+  count: number;
+  pageSize?: number;
+  siblingCount?: number;
+  boundaryCount?: number;
+  page?: number;
+  defaultPage?: number;
+  onPageChange?: (details: { page: number; pageSize: number }) => void;
+  /** 渡すと、番号と矢印がリンクになる。現在のページは URL から読んで page に渡す */
+  getPageUrl?: (details: { page: number; pageSize: number }) => string;
+};
 
 function Root({
-  className,
+  count,
+  pageSize = 10,
+  siblingCount = 1,
+  boundaryCount = 1,
+  page: pageProp,
+  defaultPage = 1,
+  onPageChange,
+  getPageUrl,
   ...props
-}: ComponentProps<typeof ArkPagination.Root>) {
+}: RootProps) {
+  const [pageState, setPageState] = useState(defaultPage);
+  const totalPages = Math.ceil(count / pageSize);
+  const clamp = (value: number) =>
+    Math.max(1, Math.min(value, Math.max(totalPages, 1)));
+  const page = clamp(pageProp ?? pageState);
+  const setPage = (value: number) => {
+    const next = clamp(value);
+    if (next === page) return;
+    setPageState(next);
+    onPageChange?.({ page: next, pageSize });
+  };
+  const start = (page - 1) * pageSize;
   return (
-    <ArkPagination.Root
-      className={cn("flex items-center gap-1", className)}
+    <PaginationContext.Provider
+      value={{
+        page,
+        pageSize,
+        count,
+        totalPages,
+        pages: getPages(page, totalPages, siblingCount, boundaryCount),
+        previousPage: page > 1 ? page - 1 : null,
+        nextPage: page < totalPages ? page + 1 : null,
+        pageRange: { start, end: Math.min(start + pageSize, count) },
+        setPage,
+        getPageUrl,
+      }}
+    >
+      <nav
+        aria-label="pagination"
+        {...props}
+        data-scope="pagination"
+        data-part="root"
+      />
+    </PaginationContext.Provider>
+  );
+}
+
+type TriggerProps = ComponentProps<"button"> & {
+  /** ルーターの Link などを渡す */
+  asChild?: boolean;
+};
+
+type TargetProps = TriggerProps & {
+  part: string;
+  /** 移る先のページ。null なら押せない */
+  target: number | null;
+};
+
+// 番号と矢印の共通部分
+function Target({
+  part,
+  target,
+  asChild = false,
+  disabled: disabledProp,
+  onClick,
+  ...props
+}: TargetProps) {
+  const { pageSize, setPage, getPageUrl } = usePagination();
+  const disabled = disabledProp || target === null;
+  const attrs = { "data-scope": "pagination", "data-part": part };
+
+  if (getPageUrl && !asChild) {
+    // 押せないリンクは href を付けない
+    return (
+      <a
+        {...(disabled
+          ? { role: "link", "aria-disabled": true }
+          : { href: getPageUrl({ page: target, pageSize }) })}
+        {...(props as ComponentProps<"a">)}
+        onClick={onClick as unknown as ComponentProps<"a">["onClick"]}
+        {...attrs}
+      />
+    );
+  }
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event);
+    if (!event.defaultPrevented) setPage(target);
+  };
+  if (asChild) {
+    return (
+      <Slot
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        {...props}
+        onClick={handleClick}
+        {...attrs}
+      />
+    );
+  }
+  return (
+    <button
       {...props}
+      type="button"
+      disabled={disabled}
+      onClick={handleClick}
+      {...attrs}
     />
   );
 }
 
-const itemStyles = cn(
-  "inline-flex size-9 items-center justify-center rounded-md border border-border bg-surface text-sm font-medium text-fg-soft transition-colors",
-  "hover:bg-hover hover:text-fg",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30",
-  "data-selected:border-fg data-selected:bg-fg data-selected:text-bg",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-surface data-disabled:hover:text-fg-soft",
-);
+type ItemProps = Omit<TriggerProps, "type" | "value"> & {
+  value: number;
+  /** Context の pages の要素をそのまま展開して渡せるように受ける。使わない */
+  type?: "page";
+};
 
-function Item({
-  className,
-  ...props
-}: ComponentProps<typeof ArkPagination.Item>) {
+function Item({ value, ...props }: ItemProps) {
+  const { page, totalPages } = usePagination();
   return (
-    <ArkPagination.Item className={cn(itemStyles, className)} {...props} />
-  );
-}
-
-function PrevTrigger({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkPagination.PrevTrigger>) {
-  return (
-    <ArkPagination.PrevTrigger
-      className={cn(itemStyles, className)}
+    <Target
+      aria-label={
+        totalPages > 1 && value === totalPages
+          ? `last page, page ${value}`
+          : `page ${value}`
+      }
+      aria-current={value === page ? "page" : undefined}
       {...props}
-    >
-      {children ?? <ChevronLeft className="size-4" strokeWidth={2.25} />}
-    </ArkPagination.PrevTrigger>
+      type={undefined}
+      part="item"
+      target={value}
+    />
   );
 }
 
-function NextTrigger({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkPagination.NextTrigger>) {
+// 矢印の 4 つは、中身が無ければ CSS が矢印を描く
+function PrevTrigger(props: TriggerProps) {
+  const { previousPage } = usePagination();
   return (
-    <ArkPagination.NextTrigger
-      className={cn(itemStyles, className)}
+    <Target
+      aria-label="previous page"
       {...props}
-    >
-      {children ?? <ChevronRight className="size-4" strokeWidth={2.25} />}
-    </ArkPagination.NextTrigger>
+      part="prev-trigger"
+      target={previousPage}
+    />
   );
 }
 
-function FirstTrigger({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkPagination.FirstTrigger>) {
+function NextTrigger(props: TriggerProps) {
+  const { nextPage } = usePagination();
   return (
-    <ArkPagination.FirstTrigger
-      className={cn(itemStyles, className)}
+    <Target
+      aria-label="next page"
       {...props}
-    >
-      {children ?? <ChevronsLeft className="size-4" strokeWidth={2.25} />}
-    </ArkPagination.FirstTrigger>
+      part="next-trigger"
+      target={nextPage}
+    />
   );
 }
 
-function LastTrigger({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkPagination.LastTrigger>) {
+function FirstTrigger(props: TriggerProps) {
+  const { previousPage } = usePagination();
   return (
-    <ArkPagination.LastTrigger
-      className={cn(itemStyles, className)}
+    <Target
+      aria-label="first page"
       {...props}
-    >
-      {children ?? <ChevronsRight className="size-4" strokeWidth={2.25} />}
-    </ArkPagination.LastTrigger>
+      part="first-trigger"
+      target={previousPage && 1}
+    />
   );
 }
 
-function Ellipsis({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkPagination.Ellipsis>) {
+function LastTrigger(props: TriggerProps) {
+  const { nextPage, totalPages } = usePagination();
   return (
-    <ArkPagination.Ellipsis
-      className={cn(
-        "inline-flex size-9 items-center justify-center text-sm text-fg-muted",
-        className,
-      )}
+    <Target
+      aria-label="last page"
       {...props}
-    >
-      {children ?? "…"}
-    </ArkPagination.Ellipsis>
+      part="last-trigger"
+      target={nextPage && totalPages}
+    />
   );
 }
 
-const Context = ArkPagination.Context;
-const RootProvider = ArkPagination.RootProvider;
+function Ellipsis({ children = "…", ...props }: ComponentProps<"span">) {
+  return (
+    <span {...props} data-scope="pagination" data-part="ellipsis">
+      {children}
+    </span>
+  );
+}
+
+/** 番号の並びと、現在の状態を読む */
+function Context({
+  children,
+}: {
+  children: (context: PaginationContextValue) => ReactNode;
+}) {
+  return children(usePagination());
+}
 
 export const Pagination = {
   Root,
-  RootProvider,
   Item,
   PrevTrigger,
   NextTrigger,

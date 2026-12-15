@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Pagination — root（<nav>） / item / prev-trigger / next-trigger / first-trigger / last-trigger / ellipsis
+
+   item と trigger は <button> か <a>。現在のページは aria-current="page"、
+   押せない状態は :disabled か aria-disabled="true" で見る。
+   trigger は、中身が無いとき（:empty）だけ ::before に mask で矢印を描く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="pagination"][data-part="root"] {
+    display: flex;
+    align-items: center;
+    gap: var(--hs-spacing);
+  }
+
+  [data-scope="pagination"]:is([data-part="item"], [data-part="ellipsis"], [data-part$="-trigger"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+  }
+  [data-scope="pagination"][data-part="ellipsis"] {
+    color: var(--hs-color-fg-muted);
+  }
+
+  [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]) {
+    padding: 0;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+    text-decoration: none;
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]):hover {
+    background-color: var(--hs-color-hover);
+    color: var(--hs-color-fg);
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  [data-scope="pagination"][data-part="item"][aria-current="page"] {
+    border-color: var(--hs-color-fg);
+    background-color: var(--hs-color-fg);
+    color: var(--hs-color-bg);
+  }
+  [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]):is(:disabled, [aria-disabled="true"]) {
+    background-color: var(--hs-color-surface);
+    color: var(--hs-color-fg-soft);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  /* ---- 矢印（Lucide の ChevronLeft / ChevronRight / ChevronsLeft / ChevronsRight と同じ形） ---- */
+  [data-scope="pagination"][data-part$="-trigger"]:empty::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="pagination"][data-part="next-trigger"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  }
+  [data-scope="pagination"][data-part="first-trigger"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m11 17-5-5 5-5'/%3E%3Cpath d='m18 17-5-5 5-5'/%3E%3C/svg%3E");
+  }
+  [data-scope="pagination"][data-part="last-trigger"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 17 5-5-5-5'/%3E%3Cpath d='m13 17 5-5-5-5'/%3E%3C/svg%3E");
+  }
+  /* ハイコントラスト表示では背景色が置き換わって矢印が消えるので、文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="pagination"][data-part$="-trigger"]:empty::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

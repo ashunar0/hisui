@@ -23,7 +23,7 @@ function Row({ siblingCount }: { siblingCount: number }) {
                   {page.value}
                 </Pagination.Item>
               ) : (
-                <Pagination.Ellipsis key={index} index={index} />
+                <Pagination.Ellipsis key={index} />
               ),
             )
           }
