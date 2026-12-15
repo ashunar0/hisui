@@ -143,12 +143,11 @@
     },
     {
       "name": "command",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "dialog",
-        "listbox"
+        "listbox",
+        "styles"
       ]
     },
     {

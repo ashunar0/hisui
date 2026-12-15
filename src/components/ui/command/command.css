@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Command — control / shortcut
+
+   Dialog と Listbox の組み合わせ。検索欄、一覧、項目、Dialog の見た目は、それぞれの CSS
+   （listbox.css、input.css、menu.css、dialog.css）が当てる。
+   Command だけの違いは、Command の部品が付ける data-command を見て、ここで上書きする。
+     data-scope="listbox" の input / content / item / empty、data-scope="dialog" の content に付く
+
+   data-command の分だけ詳細度が上がるので、CSS が読まれる順番が変わっても上書きできる
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="dialog"][data-part="content"][data-command] {
+    max-width: 32rem;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ---- 検索欄。枠は control の下線だけにする ------------------------------------ */
+  [data-scope="command"][data-part="control"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+    padding: 0 calc(var(--hs-spacing) * 3);
+    border-bottom: 1px solid var(--hs-color-border);
+  }
+  /* Lucide の Search と同じ形 */
+  [data-scope="command"][data-part="control"]::before {
+    content: "";
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--hs-color-fg-muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="listbox"][data-part="input"][data-command] {
+    --hs-input-bg: transparent;
+    --hs-input-height: 2.75rem;
+    --hs-input-padding-x: 0;
+    --hs-input-radius: 0;
+
+    flex: 1;
+    min-width: 0;
+    border: 0;
+  }
+  [data-scope="listbox"][data-part="input"][data-command]::placeholder {
+    color: var(--hs-color-fg-muted);
+  }
+  /* 輪は出さない。開いている間はいつもここにフォーカスがあり、カーソルで分かるため */
+  [data-scope="listbox"][data-part="input"][data-command]:focus-within {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* ---- 一覧 -------------------------------------------------------------- */
+  [data-scope="listbox"][data-part="content"][data-command] {
+    max-height: calc(var(--hs-spacing) * 80);
+    padding: calc(var(--hs-spacing) * 2);
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+  [data-scope="listbox"][data-part="item"][data-command] {
+    padding: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="listbox"][data-part="empty"][data-command] {
+    padding: calc(var(--hs-spacing) * 6) 0;
+    text-align: center;
+  }
+
+  [data-scope="command"][data-part="shortcut"] {
+    display: flex;
+    align-items: center;
+    gap: var(--hs-spacing);
+    margin-left: auto;
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    color: var(--hs-color-fg-muted);
+  }
+
+  /* ハイコントラスト表示では背景色が置き換わって虫眼鏡が消えるので、文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="command"][data-part="control"]::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    /* 候補の行はシステムの選択色で塗られるので（menu.css）、文字もそれに合わせる */
+    [data-scope="listbox"][data-part="item"][data-highlighted] [data-scope="command"][data-part="shortcut"] {
+      color: inherit;
+    }
+  }
+}
