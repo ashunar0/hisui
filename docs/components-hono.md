@@ -73,12 +73,15 @@ HTML の形、CSS、素の JS は React 版と共通なので、先に [componen
 浮かせて出すものの描画先は、`../portal` の `useLayer()` で作る。
 
 ```tsx
-const [open, setOpen] = useControllable(openProp, defaultOpen, (next) =>
-  onOpenChange?.({ open: next }),
-);
+const requests = signal(0); // 利用側が断ったときも sync し直すために数える
+const [open, setOpen] = useControllable(openProp, defaultOpen, (next) => {
+  requests.value++;
+  onOpenChange?.({ open: next });
+});
 const contentRef = useElementRef(ref, behavior.attach);
 effect(() => {
   const isOpen = open.value; // afterUpdate の外で読む
+  void requests.value;
   return afterUpdate(() => behavior.sync(isOpen, config));
 });
 ```

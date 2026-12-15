@@ -83,6 +83,7 @@ function Root({
     onChange,
     disabled,
     invalid,
+    readOnly,
     required,
   });
   return (

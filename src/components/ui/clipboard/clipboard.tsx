@@ -5,6 +5,8 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
+  useRef,
   useState,
   type ComponentProps,
   type FocusEvent,
@@ -58,11 +60,16 @@ function Root({
   const [behavior] = useState(createClipboardBehavior);
   const [copied, setCopied] = useState(false);
   useEffect(() => behavior.dispose, [behavior]);
+  // 表示が元に戻るのは timeout のあとなので、そのときのものを呼ぶ
+  const latest = useRef(onStatusChange);
+  useLayoutEffect(() => {
+    latest.current = onStatusChange;
+  });
   const config = {
     timeout,
     setCopied: (next: boolean) => {
       setCopied(next);
-      onStatusChange?.({ copied: next });
+      latest.current?.({ copied: next });
     },
   };
   return (

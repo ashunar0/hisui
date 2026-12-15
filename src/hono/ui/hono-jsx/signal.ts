@@ -18,6 +18,10 @@ export function useOnce<T>(create: () => T): T {
   return (held.value ??= { current: create() }).current;
 }
 
+/** 最初に渡された値。フォームのリセットで戻す先に使う */
+export const useInitial = <T>(value: MaybeSignal<T>): T =>
+  useOnce(() => (isSignal(value) ? value.peek() : value));
+
 /**
  * 利用側が制御することもある値（open / defaultOpen / onOpenChange など）。
  * value が undefined なら、部品が値を持つ。返す関数は、描き直す前に作ったハンドラから呼んでもよい

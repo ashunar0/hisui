@@ -3,9 +3,6 @@
   "type": "registry:base",
   "files": [
     {
-      "path": "src/lib/utils.ts"
-    },
-    {
       "path": "src/hono/lib/slot.ts",
       "target": "src/lib/slot.ts"
     },
@@ -30,8 +27,6 @@
     }
   ],
   "dependencies": [
-    "clsx",
-    "tailwind-merge",
     "tailwindcss",
     "@tailwindcss/vite",
     "@fontsource-variable/wix-madefor-text"

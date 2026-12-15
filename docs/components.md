@@ -41,7 +41,7 @@ Command は Dialog と Listbox の組み合わせ。Chart は recharts（React �
 - 部品の名前は `data-scope`、中の要素の名前は `data-part`。**`{...props}` より後ろに書く。** `asChild` で別の部品と重なったときも、自分の CSS が当たるようにするため
 - 見た目の指定（`data-tone`、`data-emphasis`、`data-size` など）は `{...props}` より前に書く。既定の値は、指定がなければ属性を出さず、CSS の側で決める
 - 真偽の `data-*` は、真なら `""`、偽なら `undefined`（属性なし）
-- `className` はそのまま渡す。CSS に移した部品では `cn()` を使わない
+- `className` はそのまま渡す。部品では `cn()` を使わない（`init` は `lib/utils.ts` を配らない）
 
 ### 状態
 
@@ -108,7 +108,9 @@ readOnly={readOnly || undefined}
 - ラベルとエラー文は、フォームの送信用の表示しない入力欄ではなく、実際に操作する要素に結び付ける。`useArkFieldProps` の 2 つ目の引数に、`ids` の中のその要素のキー（`"input"` か `"trigger"`）を渡し、その要素に `useFieldDescribedBy()` を付ける。`ids` で決められない ColorPicker は、`ChannelInput` で id を付けている
 - `Field.Label` は、指す先がボタンのときに、フォーカスだけを移す。何もしないと、ラベルを押したときにボタンも押され、Select が開く
 
-値を tsx が持つ入力の部品は、フォームのリセットを `field-context/form-reset.ts` の `onFormReset` で受け、最初の値に戻す。ブラウザが入力欄を戻しても、状態は残るため。
+値を tsx が持つ入力の部品は、フォームのリセットを `field-context/form-reset.ts` の `onFormReset` で受け、最初の値に戻す。ブラウザが入力欄を戻しても、状態は残るため。戻す先は `defaultValue`、無ければ最初に渡された `value`、それも無ければ空。
+
+HTML の `readonly` は checkbox と radio には効かない。`readOnly` のときは click を `preventDefault` し、`field-context/read-only.ts` の `undoToggle` で戻す（例: `checkbox.tsx`）。
 
 ### Portal
 
@@ -191,14 +193,14 @@ Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu �
 ## 動きを素の JS に分ける
 
 `dialog-behavior.ts` は Drawer でも使うので、描く先を `data-part="layer"` だけで探す。
-外側を閉じるときは、中で開いている Dialog を、先にブラウザの `close()` で閉じる。`close` イベントが中の `onClose` に届き、値と `onOpenChange` に伝わる。
+外側を閉じるときは、中で開いている Dialog を、先にブラウザの `close()` で閉じる。`close` イベントが中の `onClose` に届き、値と `onOpenChange` に伝わる。この処理と、閉じた面の中の Dialog を外側が開くまで待たせる処理は、`portal/inner-dialogs.ts` にある。
 
 手本は `dialog/dialog-behavior.ts` と `popup/popup-behavior.ts`。覚えておくことが無ければ、`tabs/tabs-behavior.ts` のように関数 1 つにする。React にも Hono にも依存させない。
 
 - **値を持たない。** 開いているかどうかは tsx が持つ。操作が来たら `setOpen` で頼み、値が変わったら tsx が `sync` を呼んで DOM に反映する。利用側が値を渡して制御できるのは、このため
 - **設定は、呼ぶたびに引数で渡す。** 作るときに渡すと、描き直したあとも古い `modal` や `onOpenChange` を使ってしまう
 - **1 つの部品につき 1 回だけ作る。** React は `useState(createDialogBehavior)`、Hono は `signal(createDialogBehavior()).peek()`
-- **`sync` は、値が変わったときだけ呼ぶ。** 描き直すたびに呼ぶと、`<form method="dialog">` で閉じてから `close` イベントが届くまでの間に、また開いてしまう
+- **`sync` は、値が変わったときと、`setOpen` で頼んだあとだけ呼ぶ。** 利用側が断ると、値は変わらないのに要素だけが閉じていることがある（Esc を続けて 2 回押したときなど）。頼んだ回数を `requests` で数え、値に合わせ直す。描き直すたびに呼ぶと、`<form method="dialog">` で閉じてから `close` イベントが届くまでの間に、また開いてしまう
 - **後片付けは、要素が DOM から消える前でも後でも動くようにする。** React の `useLayoutEffect` の後片付けは消える前、Hono の effect の後片付けは消えた後に動く。DOM から消えたあとは、ブラウザがフォーカスを戻さないので、戻す先を自分で覚えておく
 - **イベントは素の `Event` を受け取る。** React からは `event.nativeEvent` を渡す。`currentTarget` は React の根元の要素になるので使わない
 - **JSX のハンドラの中から呼ぶ。** `addEventListener` で付けると、Hono では描き直しのあとに利用側のハンドラより先に動き、`preventDefault` で止められなくなる。React が扱わない `command` イベントだけは `addEventListener` を使う
@@ -275,7 +277,7 @@ node operate.mjs scenarios/samples.mjs http://localhost:5340/signal/samples-reac
 
 - React の部品を足すときは、`react/pages/<name>.tsx` と `scenarios/<name>.mjs` を作る。変更前と変更後の両方で動くように、名前の変わった props は両方渡す（例: `tabs.tsx`）
 - `operate.mjs` が表示するのは、件ごとに最初の違いだけ。受け入れた違いがあると、その後ろの違いは出ない
-- 部品をまたぐシナリオもある。`field-controls` は Field のラベルとエラー文の結び付き、`popup-height` は浮かせて出す面の高さを見る
+- 部品をまたぐシナリオもある。`field-controls` は Field のラベルとエラー文の結び付き、`popup-height` は浮かせて出す面の高さ、`shared` は ref の後片付け、`asChild`、リセット、`readOnly` など多くの部品に共通の動きを見る
 - Playwright の `click()` は、開くアニメーションの途中の項目を押すと、ページをスクロールさせることがある。スクロールの位置を見るときは、`page.mouse` で座標を押す
 - `operate.mjs` が「1 つ目の画面で操作できなかった手順」を出したら、手順の間違いか、部品の不具合。違いが 0 件でも信用しない
 - `operate.mjs` は、2 つの画面が同じ例外で落ちても「一致」にする。新しい scenarios を書いたら、`error:` が出ていないことを 1 度見る

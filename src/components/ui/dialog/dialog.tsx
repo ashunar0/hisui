@@ -6,6 +6,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useReducer,
   useRef,
   useState,
   type ComponentProps,
@@ -29,6 +30,8 @@ type DialogContextValue = DialogConfig & {
   descriptionId: string;
   open: boolean;
   behavior: DialogBehavior;
+  /** setOpen を呼んだ回数。利用側が開閉を断ったときも、<dialog> を open の値に戻すために数える */
+  requests: number;
 };
 
 const DialogContext = createContext<DialogContextValue | null>(null);
@@ -70,10 +73,12 @@ function Root({
   const contentId = id ?? generatedId;
   const [behavior] = useState(createDialogBehavior);
   const [openState, setOpenState] = useState(defaultOpen);
+  const [requests, countRequest] = useReducer((count: number) => count + 1, 0);
   const open = openProp ?? openState;
   const setOpen = (next: boolean) => {
     if (next === open) return;
     setOpenState(next);
+    countRequest();
     onOpenChange?.({ open: next });
   };
   return (
@@ -88,6 +93,7 @@ function Root({
         role,
         closedby,
         behavior,
+        requests,
       }}
     >
       {children}
@@ -157,7 +163,7 @@ function Content({
   ...props
 }: ComponentProps<"dialog">) {
   const dialog = useDialog();
-  const { id, role, modal, open, behavior } = dialog;
+  const { id, role, modal, open, behavior, requests } = dialog;
   const contentRef = useRef<HTMLDialogElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
 
@@ -167,7 +173,7 @@ function Content({
   // 描き直すたびに呼ぶと、<form method="dialog"> で閉じてから close イベントが届くまでの間に、また開いてしまう
   useLayoutEffect(
     () => behavior.sync(open, { id, role, modal }),
-    [behavior, open, id, role, modal],
+    [behavior, open, id, role, modal, requests],
   );
 
   // React は command イベントを扱わないので、直接受ける
@@ -189,8 +195,8 @@ function Content({
         {...props}
         ref={(node) => {
           contentRef.current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
+          if (typeof ref === "function") return ref(node);
+          if (ref) ref.current = node;
         }}
         onCancel={(event) => {
           onCancel?.(event);

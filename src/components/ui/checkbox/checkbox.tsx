@@ -2,6 +2,7 @@
 
 import { useContext, useEffect, useRef, type ComponentProps } from "react";
 import { FieldContext, useFieldControlProps } from "../field-context";
+import { undoToggle } from "../field-context/read-only";
 import "./checkbox.css";
 
 // 見た目は checkbox.css が素の <input type="checkbox"> に当てる。状態は :checked などの疑似クラスで見る
@@ -16,7 +17,16 @@ function Root(props: ComponentProps<"label">) {
   return <label {...props} data-scope="checkbox" data-part="root" />;
 }
 
-function Control({ indeterminate = false, ref, ...rest }: ControlProps) {
+function Control({
+  indeterminate = false,
+  readOnly: readOnlyProp,
+  onClick,
+  onChange,
+  ref,
+  ...rest
+}: ControlProps) {
+  const fieldReadOnly = useContext(FieldContext)?.readOnly;
+  const readOnly = readOnlyProp ?? fieldReadOnly;
   const {
     invalid,
     "aria-invalid": ariaInvalid,
@@ -30,7 +40,16 @@ function Control({ indeterminate = false, ref, ...rest }: ControlProps) {
   return (
     <input
       aria-invalid={invalid ? "true" : ariaInvalid}
+      aria-readonly={readOnly ? "true" : undefined}
       {...props}
+      onClick={(event) => {
+        onClick?.(event);
+        if (readOnly) event.preventDefault();
+      }}
+      onChange={(event) => {
+        if (readOnly) undoToggle(event);
+        else onChange?.(event);
+      }}
       ref={(node) => {
         inputRef.current = node;
         if (typeof ref === "function") return ref(node);

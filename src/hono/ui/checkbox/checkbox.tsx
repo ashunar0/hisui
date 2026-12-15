@@ -31,10 +31,14 @@ function Root(props: ComponentProps<"label">) {
 function Control({
   checked,
   indeterminate,
+  readOnly: readOnlyProp,
+  onClick,
   onChange,
   ref,
   ...rest
 }: ControlProps) {
+  const fieldReadOnly = useContext(FieldContext)?.readOnly;
+  const readOnly = readOnlyProp ?? fieldReadOnly;
   const {
     invalid,
     "aria-invalid": ariaInvalid,
@@ -59,8 +63,14 @@ function Control({
   return (
     <input
       aria-invalid={invalid ? "true" : ariaInvalid}
+      aria-readonly={readOnly ? "true" : undefined}
       {...props}
       checked={checked}
+      onClick={(event: MouseEvent) => {
+        onClick?.(event);
+        // HTML の readonly は checkbox には効かないので、ここで変えさせない。断ると change は出ない
+        if (readOnly) event.preventDefault();
+      }}
       onChange={(event: Event) => {
         onChange?.(event);
         const input = event.currentTarget as HTMLInputElement;

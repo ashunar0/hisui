@@ -113,12 +113,15 @@ node operate.mjs scenarios/<name>.mjs http://localhost:5451 http://localhost:545
 浮かせて出すものの描画先は、`../portal` の `useLayer()` で作る。
 
 ```tsx
-const [open, setOpen] = useControllable(openProp, defaultOpen, (next) =>
-  onOpenChange?.({ open: next }),
-);
+const requests = signal(0); // 利用側が断ったときも sync し直すために数える
+const [open, setOpen] = useControllable(openProp, defaultOpen, (next) => {
+  requests.value++;
+  onOpenChange?.({ open: next });
+});
 const contentRef = useElementRef(ref, behavior.attach);
 effect(() => {
   const isOpen = open.value; // afterUpdate の外で読む
+  void requests.value;
   return afterUpdate(() => behavior.sync(isOpen, config));
 });
 ```

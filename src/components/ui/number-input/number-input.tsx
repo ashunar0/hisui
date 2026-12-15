@@ -68,7 +68,7 @@ type RootProps = Omit<ComponentProps<"div">, "defaultValue"> &
 
 function Root({
   value: valueProp,
-  defaultValue = "",
+  defaultValue,
   onValueChange,
   min,
   max,
@@ -82,7 +82,9 @@ function Root({
 }: RootProps) {
   const field = useContext(FieldContext);
   const generatedId = useId();
-  const [valueState, setValueState] = useState(defaultValue);
+  const [valueState, setValueState] = useState(defaultValue ?? "");
+  // 制御しているときは defaultValue が無いので、最初に渡された値に戻す
+  const [initialValue] = useState(valueProp);
   const value = valueProp ?? valueState;
   const setValue = (next: string) => {
     if (next === value) return;
@@ -95,7 +97,7 @@ function Root({
         inputId: field?.controlId ?? generatedId,
         value,
         setValue,
-        reset: () => setValue(defaultValue),
+        reset: () => setValue(defaultValue ?? initialValue ?? ""),
         min,
         max,
         step,
@@ -261,12 +263,16 @@ const DecrementTrigger = (props: TriggerProps) => (
   <StepTrigger {...props} direction={-1} />
 );
 
-/** 上下に並べた増減のボタン。アイコンは CSS が描く */
-function Stepper(props: ComponentProps<"div">) {
+/** 上下に並べた増減のボタン。アイコンは CSS が描く。読み上げの文を変えるときは、中に IncrementTrigger と DecrementTrigger を置く */
+function Stepper({ children, ...props }: ComponentProps<"div">) {
   return (
     <div {...props} data-scope="number-input" data-part="stepper">
-      <IncrementTrigger />
-      <DecrementTrigger />
+      {children ?? (
+        <>
+          <IncrementTrigger />
+          <DecrementTrigger />
+        </>
+      )}
     </div>
   );
 }

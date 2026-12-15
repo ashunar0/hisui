@@ -7,6 +7,7 @@ import {
   syncInput,
   useControllable,
   useElementRef,
+  useInitial,
   useOnce,
   type ComponentProps,
   type MaybeSignal,
@@ -78,7 +79,7 @@ type RootProps = ComponentProps<"div"> &
 
 function Root({
   value: valueProp,
-  defaultValue = "",
+  defaultValue,
   onValueChange,
   onValueCommit,
   onValueRevert,
@@ -113,7 +114,9 @@ function Root({
   const isDisabled = disabled ?? field?.disabled;
   const isReadOnly = readOnly ?? field?.readOnly;
 
-  const [value, setValue] = useControllable(valueProp, defaultValue, (next) =>
+  // 制御しているときは defaultValue が無いので、最初に渡された値に戻す
+  const initialValue = useInitial(valueProp);
+  const [value, setValue] = useControllable(valueProp, defaultValue ?? "", (next) =>
     onValueChange?.({ value: next }),
   );
   const [editing, setEdit] = useControllable(edit, defaultEdit, (next) =>
@@ -153,7 +156,7 @@ function Root({
         setEditing,
         config,
         behavior,
-        reset: () => setValue(defaultValue),
+        reset: () => setValue(defaultValue ?? initialValue ?? ""),
         activationMode,
         placeholder,
         maxLength,

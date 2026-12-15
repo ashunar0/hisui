@@ -86,7 +86,7 @@ type RootProps = Omit<ComponentProps<"div">, "defaultValue"> & {
 function Root({
   count,
   value: valueProp,
-  defaultValue = "",
+  defaultValue,
   onValueChange,
   onValueComplete,
   type = "numeric",
@@ -98,7 +98,9 @@ function Root({
 }: RootProps) {
   const generatedId = useId();
   const field = useContext(FieldContext);
-  const [valueState, setValueState] = useState(defaultValue);
+  const [valueState, setValueState] = useState(defaultValue ?? "");
+  // 制御しているときは defaultValue が無いので、最初に渡された値に戻す
+  const [initialValue] = useState(valueProp);
   const [draft, setDraft] = useState<string | null>(null);
   const [selection, setSelection] = useState<readonly [number, number]>([0, 0]);
   const value = valueProp ?? valueState;
@@ -112,10 +114,11 @@ function Root({
   // 全桁の値に戻っても、利用者が入力し終えたわけではないので onValueComplete は呼ばない
   const reset = () => {
     setDraft(null);
-    setSelection([defaultValue.length, defaultValue.length]);
-    if (defaultValue === value) return;
-    setValueState(defaultValue);
-    onValueChange?.({ value: defaultValue });
+    const next = defaultValue ?? initialValue ?? "";
+    setSelection([next.length, next.length]);
+    if (next === value) return;
+    setValueState(next);
+    onValueChange?.({ value: next });
   };
   return (
     <PinInputContext.Provider

@@ -1,5 +1,4 @@
 import { cloneElement, isValidElement, type Child } from "hono/jsx";
-import { cn } from "@/lib/utils";
 
 type SlotProps = {
   children?: Child;
@@ -28,9 +27,10 @@ function mergeProps(
       typeof value === "function" &&
       typeof slotValue === "function"
     ) {
+      // 子のものを先に呼ぶ。利用側が preventDefault したら、部品は動作しない
       merged[key] = (...args: unknown[]) => {
-        slotValue(...args);
         value(...args);
+        slotValue(...args);
       };
     } else if (value !== undefined) {
       merged[key] = value;
@@ -38,10 +38,13 @@ function mergeProps(
   }
   const [slotClass, childClass] = [classOf(slot), classOf(child)];
   delete merged.className;
+  delete merged.class;
   // signal の class は文字列として合わせられないので、子のものを優先する
-  merged.class =
+  const className =
     typeof slotClass === "string" && typeof childClass === "string"
-      ? cn(slotClass, childClass)
+      ? `${slotClass} ${childClass}`
       : (childClass ?? slotClass);
+  // undefined を渡すと、受け取った props を自分の class の後ろに広げる部品で、class が消える
+  if (className !== undefined) merged.class = className;
   return merged;
 }

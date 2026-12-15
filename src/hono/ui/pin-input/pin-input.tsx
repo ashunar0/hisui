@@ -5,6 +5,7 @@ import { onFormReset } from "../field-context/form-reset";
 import {
   useControllable,
   useElementRef,
+  useInitial,
   useOnce,
   type ComponentProps,
   type MaybeSignal,
@@ -75,7 +76,7 @@ type RootProps = ComponentProps<"div"> & {
 function Root({
   count,
   value: valueProp,
-  defaultValue = "",
+  defaultValue,
   onValueChange,
   onValueComplete,
   type = "numeric",
@@ -87,7 +88,9 @@ function Root({
 }: RootProps) {
   const generatedId = useId();
   const field = useContext(FieldContext);
-  const [value, change] = useControllable(valueProp, defaultValue, (next) =>
+  // 制御しているときは defaultValue が無いので、最初に渡された値に戻す
+  const initialValue = useInitial(valueProp);
+  const [value, change] = useControllable(valueProp, defaultValue ?? "", (next) =>
     onValueChange?.({ value: next }),
   );
   const complete = computed(() => value.value.length === count);
@@ -102,8 +105,9 @@ function Root({
   // 全桁の値に戻っても、利用者が入力し終えたわけではないので onValueComplete は呼ばない
   const reset = () => {
     draft.value = null;
-    selection.value = [defaultValue.length, defaultValue.length];
-    change(defaultValue);
+    const next = defaultValue ?? initialValue ?? "";
+    selection.value = [next.length, next.length];
+    change(next);
   };
   return (
     <PinInputContext.Provider

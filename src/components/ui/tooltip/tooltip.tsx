@@ -78,8 +78,8 @@ function Content({
       popover="manual"
       ref={(node) => {
         contentRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
+        if (typeof ref === "function") return ref(node);
+        if (ref) ref.current = node;
       }}
       data-scope="tooltip"
       data-part="content"

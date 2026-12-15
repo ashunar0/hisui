@@ -205,8 +205,8 @@ function HiddenInput({ ref, onChange, onClick, ...inputProps }: HiddenInputProps
       {...props}
       ref={(node) => {
         inputRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
+        if (typeof ref === "function") return ref(node);
+        if (ref) ref.current = node;
       }}
       id={inputId}
       type="file"

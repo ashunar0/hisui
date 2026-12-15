@@ -42,8 +42,9 @@ const ATTRIBUTES = {
   // Hono JSX の checked は、最初に描いたときの値になる
   defaultChecked: "checked",
 };
-// そのまま使えるもの。readOnly は、部品が真か undefined だけを渡すので、HTML としては同じになる
-const KEEP_ATTRIBUTES = new Set(["viewBox", "readOnly", "onClick"]);
+// そのまま使えるもの。readOnly は、部品が真か undefined だけを渡すので、HTML としては同じになる。
+// onChange は、checkbox と radio なら React と同じときに届く（テキストの入力欄では、入力するたびに届く）
+const KEEP_ATTRIBUTES = new Set(["viewBox", "readOnly", "onClick", "onChange"]);
 
 /** file は、例外に書く名前 */
 export function toHono(source, file) {

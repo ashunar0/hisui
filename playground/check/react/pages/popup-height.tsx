@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Combobox } from "@/components/ui/combobox";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Dialog } from "@/components/ui/dialog";
+import { Menu } from "@/components/ui/menu";
 import { Select, createListCollection } from "@/components/ui/select";
 import ColorD from "@/screens/docs/components/demos/color-picker/full";
 
@@ -28,7 +29,30 @@ const select = (
     </Select.Content>
   </Select.Root>
 );
+const menu = (children?: ReactNode) => (
+  <Menu.Root>
+    <Menu.Trigger>open</Menu.Trigger>
+    <Menu.Content>
+      {children}
+      {items.map((item) => (
+        <Menu.Item key={item} value={item}>{item}</Menu.Item>
+      ))}
+    </Menu.Content>
+  </Menu.Root>
+);
 const cases: Record<string, ReactNode> = {
+  menu: menu(),
+  menuSub: menu(
+    <Menu.Root>
+      <Menu.TriggerItem>sub</Menu.TriggerItem>
+      <Menu.Content>
+        {items.map((item) => (
+          <Menu.Item key={item} value={item}>{`sub ${item}`}</Menu.Item>
+        ))}
+      </Menu.Content>
+    </Menu.Root>,
+  ),
+  menuArrow: menu(<Menu.Arrow><Menu.ArrowTip /></Menu.Arrow>),
   select,
   combobox: (
     <Combobox.Root collection={collection}>

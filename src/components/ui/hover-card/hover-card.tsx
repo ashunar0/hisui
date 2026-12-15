@@ -80,8 +80,8 @@ function Content({
         popover="manual"
         ref={(node) => {
           contentRef.current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
+          if (typeof ref === "function") return ref(node);
+          if (ref) ref.current = node;
         }}
         // マウスやフォーカスがカードへ移っても閉じないように、Trigger と同じ動きを付ける
         onPointerEnter={(event) => {

@@ -86,6 +86,11 @@ export const scenarios = {
     path: path("controlled"),
     steps: [click("open d"), click("lock"), click("close d"), key("Escape"), key("Escape"), outside, click("lock"), key("Escape"), click("open d")],
   },
+  // 理由は dialog.mjs の escTwice と同じ
+  "制御 断る（Esc を続けて 2 回）": {
+    path: path("controlled"),
+    steps: [click("open d"), click("lock"), ["Esc 2 回", async (page) => { await page.keyboard.press("Escape"); await page.keyboard.press("Escape"); }], click("lock"), key("Escape"), click("open d")],
+  },
   "制御 外す": { path: path("controlled"), steps: [click("open d"), click("remove")] },
   "最初から開いて足し、外す": {
     path: path("mounted"),

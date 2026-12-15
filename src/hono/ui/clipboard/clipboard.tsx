@@ -47,12 +47,14 @@ function Root({
   const behavior = useOnce(createClipboardBehavior);
   const copied = signal(false);
   effect(() => behavior.dispose);
+  // 表示が戻るのはあとなので、その時点で最新のものを呼ぶ
+  const latestOnStatusChange = computed(() => onStatusChange);
   const status = computed(() => (copied.value ? copiedLabel : ""));
   const config = {
     timeout,
     setCopied: (next: boolean) => {
       copied.value = next;
-      onStatusChange?.({ copied: next });
+      latestOnStatusChange.peek()?.({ copied: next });
     },
   };
   return (
