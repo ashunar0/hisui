@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Filter, Search } from "lucide-react";
+import { Filter, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, createListCollection } from "@/components/ui/select";
 
@@ -46,17 +46,13 @@ export function RecentDealsToolbar({
             <Filter className="size-4 text-fg-muted" />
             <Select.ValueText placeholder="ステータス" />
           </div>
-          <Select.Indicator>
-            <ChevronDown className="size-4" />
-          </Select.Indicator>
+          <Select.Indicator />
         </Select.Trigger>
         <Select.Content>
           {STATUS_FILTER.items.map((item) => (
             <Select.Item key={item.value} item={item}>
               <Select.ItemText>{item.label}</Select.ItemText>
-              <Select.ItemIndicator>
-                <Check className="size-4" />
-              </Select.ItemIndicator>
+              <Select.ItemIndicator />
             </Select.Item>
           ))}
         </Select.Content>

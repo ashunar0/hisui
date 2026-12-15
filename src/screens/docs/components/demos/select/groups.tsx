@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
 import { useMemo } from "react";
 import { Select, createListCollection } from "@/components/ui/select";
 
@@ -24,9 +23,7 @@ export default function SelectGroupsDemo() {
       <Select.Control>
         <Select.Trigger className="w-56">
           <Select.ValueText placeholder="Pick produce" />
-          <Select.Indicator>
-            <ChevronDown className="size-4" />
-          </Select.Indicator>
+          <Select.Indicator />
         </Select.Trigger>
       </Select.Control>
       <Select.Content>
@@ -39,9 +36,7 @@ export default function SelectGroupsDemo() {
                 .map((i) => (
                   <Select.Item key={i.value} item={i}>
                     <Select.ItemText>{i.label}</Select.ItemText>
-                    <Select.ItemIndicator>
-                      <Check className="size-4" />
-                    </Select.ItemIndicator>
+                    <Select.ItemIndicator />
                   </Select.Item>
                 ))}
             </Select.ItemGroup>

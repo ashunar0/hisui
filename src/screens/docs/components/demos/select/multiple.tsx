@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Select, createListCollection } from "@/components/ui/select";
 
@@ -27,9 +26,7 @@ export default function SelectMultipleDemo() {
         <Select.Control>
           <Select.Trigger className="w-56">
             <Select.ValueText placeholder="Pick fruits" />
-            <Select.Indicator>
-              <ChevronDown className="size-4" />
-            </Select.Indicator>
+            <Select.Indicator />
           </Select.Trigger>
         </Select.Control>
         <Select.Content>
@@ -37,9 +34,7 @@ export default function SelectMultipleDemo() {
             {FRUITS.items.map((f) => (
               <Select.Item key={f.value} item={f}>
                 <Select.ItemText>{f.label}</Select.ItemText>
-                <Select.ItemIndicator>
-                  <Check className="size-4" />
-                </Select.ItemIndicator>
+                <Select.ItemIndicator />
               </Select.Item>
             ))}
           </Select.List>

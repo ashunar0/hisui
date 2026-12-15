@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, ChevronDown, X } from "lucide-react";
 import { useState } from "react";
 import { Select, createListCollection } from "@/components/ui/select";
 
@@ -26,13 +25,9 @@ export default function SelectClearableDemo() {
         <Select.Trigger className="w-48">
           <Select.ValueText placeholder="Pick one" />
           {hasValue ? (
-            <Select.ClearTrigger>
-              <X className="size-3.5" />
-            </Select.ClearTrigger>
+            <Select.ClearTrigger />
           ) : (
-            <Select.Indicator>
-              <ChevronDown className="size-4" />
-            </Select.Indicator>
+            <Select.Indicator />
           )}
         </Select.Trigger>
       </Select.Control>
@@ -41,9 +36,7 @@ export default function SelectClearableDemo() {
           {FRAMEWORKS.items.map((f) => (
             <Select.Item key={f.value} item={f}>
               <Select.ItemText>{f.label}</Select.ItemText>
-              <Select.ItemIndicator>
-                <Check className="size-4" />
-              </Select.ItemIndicator>
+              <Select.ItemIndicator />
             </Select.Item>
           ))}
         </Select.List>
