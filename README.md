@@ -38,21 +38,39 @@ npx hisui-ui add --all
 1. `registry/<name>.json` を fetch
 2. `registryDependencies` を再帰展開 (重複除去)
 3. 各 file を fetch + import alias を consumer 設定に書き換えて書き出し
-4. 累積した npm deps を 1 回でまとめて install
+4. 旧形式のファイル (`ui/<name>.tsx`) が残っていれば知らせ、削除するか確認
+5. 累積した npm deps を 1 回でまとめて install
+
+primitive は `paths.ui` の下に 1 つずつフォルダで書き出される。import は `@/components/ui/card` のように、フォルダ名までを書く。
+
+```
+src/components/ui/
+├── card/
+│   ├── card.tsx    card.css を import している
+│   ├── card.css    CSS で見た目を持つ primitive だけ
+│   └── index.ts    card.tsx を再 export
+└── styles/         共通の CSS（トークンなど）。CSS で見た目を持つ primitive を add すると書き出される
+```
+
+#### 旧形式 (`ui/<name>.tsx`) からの移行
+
+`ui/card.tsx` と `ui/card/index.ts` の両方があると、`@/components/ui/card` は `ui/card.tsx` に解決され、新しい primitive は使われない。`add` は追加した primitive（依存先を含む）の旧ファイルを見つけると一覧を表示し、削除するか確認する。既定は「削除しない」。CI など対話できない環境では、警告だけを表示して削除しない。
+
+旧ファイルを編集している場合は、変更を `ui/card/card.tsx` に移してから削除する。
 
 ## CSS で見た目を持つ primitive
 
 Badge / Card / Button（IconButton）/ Actions / Stack / Icon は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
-`hisui add badge card button` などを実行すると、TSX と一緒に次の CSS が `src/styles/` に書き出される。
+`hisui add badge card button` などを実行すると、TSX と一緒に次の CSS が `paths.ui`（既定は `src/components/ui/`）の下に書き出される。
 
 | ファイル | 中身 |
 |---|---|
-| `index.css` | 入口。レイヤーの順番（`hisui.reset` / `hisui.base` / `hisui`）の宣言と、`tokens.css`・`part.css` の読み込み |
-| `tokens.css` | `--hs-*` の custom property。Tailwind がなくても使える |
-| `components/part.css` | 部品の土台（box-sizing と書体） |
-| `components/badge.css` などの部品の CSS | `add` した部品の分だけ書き出される |
-| `tailwind.css` | `--hs-*` を Tailwind のテーマ（`bg-surface` など）に流す `@theme inline` |
+| `styles/index.css` | 入口。レイヤーの順番の宣言と、`tokens.css`・`part.css` の読み込み |
+| `styles/tokens.css` | `--hs-*` の custom property。Tailwind がなくても使える |
+| `styles/part.css` | 部品の土台（box-sizing と書体） |
+| `badge/badge.css` などの部品の CSS | `add` した部品の分だけ書き出される。部品の TSX が import する |
+| `styles/tailwind.css` | `--hs-*` を Tailwind のテーマ（`bg-surface` など）に流す `@theme inline` |
 
 ### 用意している値
 
@@ -78,18 +96,26 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 
 ### 読み込み方
 
-Tailwind v4 と一緒に使うときは、global css で `layer(components)` を付けて読み込む。
+global css で `styles/index.css` を 1 回だけ読み込む。パスは global css から `paths.ui` への相対パスにする。部品の CSS は TSX が import するので、部品を追加しても global css の変更は要らない。
 
 ```css
 @import "tailwindcss";
-@import "./styles/index.css" layer(components);
-@import "./styles/components/badge.css" layer(components);
-@import "./styles/components/card.css" layer(components);
-@import "./styles/components/button.css" layer(components);
-/* actions.css / stack.css / icon.css も、使う分だけ同じように読む */
+@import "./components/ui/styles/index.css";
 ```
 
-`layer(components)` を付けないと、hisui の CSS が Tailwind の utilities より後ろの層に並び、`className="p-0"` などで上書きできなくなる。レイヤーの外に書いた CSS は、詳細度に関係なく hisui の CSS に勝つ。
+Tailwind を使わない場合は、`@import "tailwindcss";` を省く。
+
+### レイヤーの順番
+
+hisui の CSS は、すべて `components.hisui` レイヤーに入っている。優先順位は低いほうから次のとおり。
+
+1. Tailwind の preflight（`base`）
+2. hisui（`components.hisui`）
+3. 利用側が `@layer components` に書いた CSS
+4. Tailwind の utilities（`className="p-0"` などで上書きできる）
+5. レイヤーの外に書いた CSS
+
+各 CSS の先頭で Tailwind v4 と同じ `@layer theme, base, components, utilities;` を宣言しているので、部品の CSS と global css のどちらが先に読み込まれても、この順番は変わらない。`@import` に `layer(components)` を付ける必要はない。
 
 `tailwind.css` は、`init` が入れる token block と同じ名前のテーマを定義する。token block を使っている間は読み込まない。
 
@@ -133,7 +159,7 @@ Tailwind v4 と一緒に使うときは、global css で `layer(components)` を
 | `framework` | `next` \| `vite` (auto-detected) |
 | `css` | token を append する global css の path |
 | `aliases.ui` / `aliases.lib` | 生成 file 内の import に使う alias |
-| `paths.ui` / `paths.lib` | file 配置先の filesystem path |
+| `paths.ui` / `paths.lib` | file 配置先の filesystem path。共通の CSS は `paths.ui` の下の `styles/` に入る |
 | `packageManager` | install 時に使う pm |
 
 手動編集して別 alias / 別 path に変えても OK。
@@ -168,7 +194,9 @@ hisui/
 └── src/
     ├── lib/{utils,slot}.ts    base utilities
     ├── index.css              token 全 255 行
-    └── components/ui/*.tsx    全 63 primitive (source of truth)
+    └── components/ui/
+        ├── <name>/            全 63 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css
+        └── styles/            共通の CSS (tokens / part / tailwind)
 ```
 
 ## License
