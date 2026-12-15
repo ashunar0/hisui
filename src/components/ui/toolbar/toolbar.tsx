@@ -6,7 +6,6 @@ import {
   type ComponentProps,
   type HTMLAttributes,
 } from "react";
-import { cn } from "@/lib/utils";
 import { Separator } from "../separator";
 import "./toolbar.css";
 
@@ -41,12 +40,11 @@ type ToolbarSeparatorProps = Omit<
 >;
 
 // 横に並べるときは縦線、縦に並べるときは横線になる
-function ToolbarSeparator({ className, ...props }: ToolbarSeparatorProps) {
+function ToolbarSeparator(props: ToolbarSeparatorProps) {
   const vertical = useContext(OrientationContext) === "vertical";
   return (
     <Separator
       orientation={vertical ? "horizontal" : "vertical"}
-      className={cn(vertical ? "my-1" : "mx-1 h-5", className)}
       {...props}
     />
   );
