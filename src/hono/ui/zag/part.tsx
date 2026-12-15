@@ -65,6 +65,9 @@ function write(element: HTMLElement, name: string, value: unknown) {
   else element.setAttribute(name, value === true ? "" : String(value));
 }
 
+const toClasses = (value: unknown) =>
+  typeof value === "string" ? value.split(/\s+/).filter(Boolean) : [];
+
 /** 変わった名前だけを渡す */
 function eachChange(before: Props, after: Props, run: (name: string) => void) {
   for (const name in after) if (before[name] !== after[name]) run(name);
@@ -112,6 +115,9 @@ export function usePart(
   const first = useOnce(() => toAttributes(merged.peek()));
   const handlers = useOnce(() => new Map<string, (event: Event) => void>());
   const props: Props = { ...first.attributes };
+  // 子の class が変わると Hono が全体を書き直すので、class だけは今の値を渡す
+  const now = merged.peek();
+  if (now.class || now.className) props.class = now.class ?? now.className;
   // Hono は、select に value があると、描き直すたびに最初の値を書き戻す。最初の選択は option の selected で表す
   if (tag === "select") delete props.value;
   const style = Object.entries(first.style);
@@ -133,6 +139,12 @@ export function usePart(
       return merged.subscribe((next) => {
         const after = toAttributes(next);
         eachChange(before.attributes, after.attributes, (name) => {
+          // asChild の子が自分で付けた class を消さないように、変わった分だけを入れ替える
+          if (name === "class") {
+            element.classList.remove(...toClasses(before.attributes.class));
+            element.classList.add(...toClasses(after.attributes.class));
+            return;
+          }
           // asChild の子に直接書いた属性は、そちらを優先する
           if (childProps.peek()[name] === undefined)
             write(element, name, after.attributes[name]);

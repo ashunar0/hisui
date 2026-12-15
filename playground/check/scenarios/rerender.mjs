@@ -10,6 +10,7 @@ export const snapshot = () => {
     `select ${[...form.querySelectorAll("select")].map((e) => [...e.selectedOptions].map((o) => o.value).join("+"))}`,
     `入力 ${[...form.querySelectorAll("input:not([hidden])")].map((e) => (e.matches("[type=radio],[type=checkbox]") ? e.checked : e.value))}`,
     `表示 ${[...form.querySelectorAll("[data-part=value-text],[data-part=preview],[data-part=item-text]")].filter((e) => e.checkVisibility()).map((e) => e.textContent)}`,
+    `class ${[...form.querySelectorAll("[class*=outer]")].map((e) => [...e.classList].sort().join("+"))}`,
   ].join(" | ");
 };
 
@@ -26,6 +27,7 @@ const scenario = (name, ...steps) => ({
   steps: [rerender, ...steps, rerender, rerender, reset, rerender, ...steps, rerender],
 });
 export const scenarios = {
+  "asChild の class": { path: path("asChild"), steps: [rerender, rerender] },
   Select: scenario("select", part("trigger"), option("cherry")),
   "Select 初期値": scenario("selectDefault", part("trigger"), option("cherry")),
   "Select 複数": scenario("selectMultiple", part("trigger"), option("cherry"), key("Escape")),

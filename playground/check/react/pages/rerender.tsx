@@ -1,6 +1,7 @@
 // 操作したあとに親を描き直しても、入力と選択が残るかを見る画面。操作は scenarios/rerender.mjs。
 // ?case=demo/<部品>/<デモ> は説明ページのデモ、?case=<部品> は下のフォーム
 import { useState, type ComponentType, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ColorPicker } from "@/components/ui/color-picker";
 import { Combobox } from "@/components/ui/combobox";
@@ -8,6 +9,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { Editable } from "@/components/ui/editable";
 import { Field } from "@/components/ui/field";
 import { FileUpload } from "@/components/ui/file-upload";
+import { Menu } from "@/components/ui/menu";
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PinInput } from "@/components/ui/pin-input";
@@ -44,7 +46,19 @@ const select = (props: object) => (
     <Select.HiddenSelect />
   </Select.Root>
 );
-const cases: Record<string, () => ReactNode> = {
+// 描き直した回数を受け取る
+const cases: Record<string, (count: number) => ReactNode> = {
+  asChild: (count) => (
+    <Menu.Root>
+      <Menu.Trigger asChild className={`outer-${count}`}>
+        <Button className="inner">親だけ変わる</Button>
+      </Menu.Trigger>
+      <Menu.Trigger asChild className={`outer-${count}`}>
+        <Button className={`inner-${count}`}>両方変わる</Button>
+      </Menu.Trigger>
+      <Menu.Trigger className={`outer-${count}`}>asChild なし</Menu.Trigger>
+    </Menu.Root>
+  ),
   select: () => select({}),
   selectDefault: () => select({ defaultValue: ["apple"] }),
   selectMultiple: () => select({ defaultValue: ["apple"], multiple: true }),
@@ -156,14 +170,31 @@ const demos = import.meta.glob<{ default: ComponentType }>([
 const load = Object.entries(demos).find(([path]) => path.endsWith(`/demos/${name.slice(5)}.tsx`))?.[1];
 const Demo = load && (await load()).default;
 
+// ?field=disabled,invalid で、フォームを囲む Field.Root に渡す
+const toField = (names: string) => Object.fromEntries(names.split(",").filter(Boolean).map((key) => [key, true]));
+const firstField = new URLSearchParams(location.search).get("field") ?? "";
+
 export default function Page() {
   const [count, setCount] = useState(0);
+  const [field, setField] = useState(firstField);
+  const [mounted, setMounted] = useState(true);
+  // scenarios から呼ぶ
+  Object.assign(window, { setField, setMounted });
   return (
     <>
       <button type="button" id="rerender" data-count={count} onClick={() => setCount(count + 1)}>
         再描画
       </button>
-      {Demo ? <Demo /> : <form>{cases[name]()}</form>}
+      {!mounted ? null : Demo ? (
+        <Demo />
+      ) : (
+        <form>
+          <Field.Root {...toField(field)}>
+            <Field.Label>label</Field.Label>
+            {cases[name](count)}
+          </Field.Root>
+        </form>
+      )}
     </>
   );
 }
