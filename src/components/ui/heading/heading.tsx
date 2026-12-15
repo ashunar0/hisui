@@ -1,6 +1,7 @@
-import type { ElementType, HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import type { HTMLAttributes } from "react";
+import "./heading.css";
 
+// 見た目は heading.css が data-* 属性に当てる。ここは属性を出すだけ
 type HeadingSize =
   | "xs"
   | "sm"
@@ -11,17 +12,6 @@ type HeadingSize =
   | "3xl"
   | "4xl";
 
-const sizeClasses: Record<HeadingSize, string> = {
-  xs: "text-sm",
-  sm: "text-base",
-  md: "text-lg",
-  lg: "text-xl",
-  xl: "text-2xl",
-  "2xl": "text-3xl",
-  "3xl": "text-4xl tracking-tight",
-  "4xl": "text-5xl tracking-tight",
-};
-
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
 type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
@@ -29,22 +19,9 @@ type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
   as?: HeadingTag;
 };
 
-function Heading({
-  size = "md",
-  as = "h2",
-  className,
-  ...props
-}: HeadingProps) {
-  const Tag = as as ElementType;
+function Heading({ size, as: Tag = "h2", ...props }: HeadingProps) {
   return (
-    <Tag
-      className={cn(
-        "font-semibold text-fg",
-        sizeClasses[size],
-        className,
-      )}
-      {...props}
-    />
+    <Tag data-size={size} {...props} data-scope="heading" data-part="root" />
   );
 }
 

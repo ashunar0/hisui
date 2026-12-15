@@ -1,6 +1,15 @@
 import type { CSSProperties, HTMLAttributes, SVGAttributes } from "react";
-import { cn } from "@/lib/utils";
+import {
+  ProgressCircle,
+  ProgressLabel,
+  ProgressProvider,
+  ProgressTrack,
+} from "../progress-bar";
+import "./progress.css";
 
+// 見た目は progress.css が data-* 属性に当てる。ここは属性と数値を出すだけ。
+// context を読む部品は progress-bar に分けている。ここに "use client" が付くと、
+// Next の Server Component から Progress.Root のように使えなくなるため
 type ProgressState = "loading" | "complete" | "indeterminate";
 
 type RootProps = HTMLAttributes<HTMLDivElement> & {
@@ -9,194 +18,66 @@ type RootProps = HTMLAttributes<HTMLDivElement> & {
   max?: number;
 };
 
-function Root({
-  value,
-  min = 0,
-  max = 100,
-  className,
-  style,
-  ...props
-}: RootProps) {
-  const percent =
-    value === null ? 0 : ((value - min) / (max - min)) * 100;
+function Root({ value, min = 0, max = 100, style, ...props }: RootProps) {
+  const percent = value === null ? 0 : ((value - min) / (max - min)) * 100;
   const state: ProgressState =
-    value === null
-      ? "indeterminate"
-      : percent >= 100
-        ? "complete"
-        : "loading";
+    value === null ? "indeterminate" : percent >= 100 ? "complete" : "loading";
   return (
-    <div
-      data-state={state}
-      style={{ ...style, "--progress": percent } as CSSProperties}
-      className={cn("group/progress flex flex-col gap-1.5", className)}
-      {...props}
-    />
+    <ProgressProvider value={value} min={min} max={max}>
+      <div
+        data-state={state}
+        {...props}
+        // Hono JSX は数値に px を付けるので、文字列で渡す
+        style={
+          { ...style, "--hs-progress-percent": `${percent}` } as CSSProperties
+        }
+        data-scope="progress"
+        data-part="root"
+      />
+    </ProgressProvider>
   );
 }
 
-function Label({
-  className,
-  ...props
-}: HTMLAttributes<HTMLSpanElement>) {
-  return (
-    <span
-      className={cn("text-xs font-medium text-fg-soft", className)}
-      {...props}
-    />
-  );
-}
-
-function ValueText({
-  className,
-  ...props
-}: HTMLAttributes<HTMLSpanElement>) {
-  return (
-    <span
-      className={cn("text-xs tabular-nums text-fg-muted", className)}
-      {...props}
-    />
-  );
+function ValueText(props: HTMLAttributes<HTMLSpanElement>) {
+  return <span {...props} data-scope="progress" data-part="value-text" />;
 }
 
 type ViewProps = HTMLAttributes<HTMLSpanElement> & {
+  /** Root がこの状態のときだけ表示する */
   state: ProgressState;
 };
 
-// Root の data-state が state と違うときは隠す。クラス名を Tailwind が見つけられるよう、全文を書き並べる
-const viewHiddenClasses: Record<ProgressState, string> = {
-  loading: "not-group-data-[state=loading]/progress:hidden",
-  complete: "not-group-data-[state=complete]/progress:hidden",
-  indeterminate: "not-group-data-[state=indeterminate]/progress:hidden",
-};
-
-function View({ state, className, ...props }: ViewProps) {
+function View({ state, ...props }: ViewProps) {
   return (
-    <span className={cn(viewHiddenClasses[state], className)} {...props} />
-  );
-}
-
-function Track({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "h-2 w-full overflow-hidden rounded-full bg-surface-sunken",
-        className,
-      )}
+    <span
       {...props}
+      data-when={state}
+      data-scope="progress"
+      data-part="view"
     />
   );
 }
 
-function Range({ className, style, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      style={{ width: "calc(var(--progress) * 1%)", ...style }}
-      className={cn(
-        "h-full bg-fg transition-[width] duration-300 ease-out",
-        "group-data-[state=indeterminate]/progress:!w-1/3 group-data-[state=indeterminate]/progress:bg-fg-muted group-data-[state=indeterminate]/progress:animate-pulse",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Range(props: HTMLAttributes<HTMLDivElement>) {
+  return <div {...props} data-scope="progress" data-part="range" />;
 }
 
-type CircleProps = SVGAttributes<SVGSVGElement> & {
-  size?: number;
-  thickness?: number;
-};
-
-function Circle({
-  size = 48,
-  thickness = 4,
-  className,
-  style,
-  children,
-  ...props
-}: CircleProps) {
-  const cx = size / 2;
-  const r = (size - thickness) / 2;
-  const c = 2 * Math.PI * r;
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      style={
-        {
-          "--cx": cx,
-          "--r": r,
-          "--c": c,
-          "--thickness": thickness,
-          ...style,
-        } as CSSProperties
-      }
-      className={cn("-rotate-90", className)}
-      {...props}
-    >
-      {children}
-    </svg>
-  );
+function CircleTrack(props: SVGAttributes<SVGCircleElement>) {
+  return <circle {...props} data-scope="progress" data-part="circle-track" />;
 }
 
-const CIRCLE_GEOM: CSSProperties = {
-  cx: "var(--cx)",
-  cy: "var(--cx)",
-  r: "var(--r)",
-  fill: "none",
-  strokeWidth: "var(--thickness)",
-};
-
-function CircleTrack({
-  className,
-  style,
-  ...props
-}: SVGAttributes<SVGCircleElement>) {
-  return (
-    <circle
-      style={{ ...CIRCLE_GEOM, ...style }}
-      className={cn("stroke-surface-sunken", className)}
-      {...props}
-    />
-  );
-}
-
-function CircleRange({
-  className,
-  style,
-  ...props
-}: SVGAttributes<SVGCircleElement>) {
-  return (
-    <circle
-      style={
-        {
-          ...CIRCLE_GEOM,
-          strokeDasharray: "var(--c)",
-          strokeDashoffset: "calc(var(--c) * (1 - var(--progress) / 100))",
-          strokeLinecap: "round",
-          transition: "stroke-dashoffset 300ms ease-out",
-          ...style,
-        } as CSSProperties
-      }
-      className={cn(
-        "stroke-fg",
-        "group-data-[state=indeterminate]/progress:stroke-fg-muted",
-        className,
-      )}
-      {...props}
-    />
-  );
+function CircleRange(props: SVGAttributes<SVGCircleElement>) {
+  return <circle {...props} data-scope="progress" data-part="circle-range" />;
 }
 
 export const Progress = {
   Root,
-  Label,
+  Label: ProgressLabel,
   ValueText,
   View,
-  Track,
+  Track: ProgressTrack,
   Range,
-  Circle,
+  Circle: ProgressCircle,
   CircleTrack,
   CircleRange,
 };

@@ -18,18 +18,18 @@ export const PARTS = [
   },
   {
     name: "Avatar.Image",
-    description: "img タグ。 src 渡せば load 試行、 失敗 / 未指定で Fallback に切替。",
+    description: "img タグ。 Fallback の上に重なる。 読み込みに失敗すると取り除かれ、 Fallback が見える。",
   },
   {
     name: "Avatar.Fallback",
     description:
-      "Image が失敗 / 未指定の時に表示。 name を渡すと 自動で initials 生成、 children でアイコン等にも差替可。",
+      "Image の下に置かれ、 Image が失敗 / 未指定 / 読み込み中の時に見える。 name を渡すと 自動で initials 生成、 children でアイコン等にも差替可。",
   },
 ];
 
 # Avatar
 
-ユーザーの顔写真 / initials を表示する円 (or 角丸 / 角あり) 枠。 Ark UI ベースで Image が失敗したら Fallback に自動切替。 name から initials を生成するのが ui-lab の便利機能。
+ユーザーの顔写真 / initials を表示する円 (or 角丸 / 角あり) 枠。 Image が失敗したら Fallback に自動切替 (JS が必要)。 Fallback は name から initials を生成できる。
 
 ## Usage
 
@@ -86,7 +86,7 @@ overlap して並べる典型パターン。 -space-x で重ね、 各 Root に 
 
 ## Anatomy
 
-Root の中に Image と Fallback を並べる。 Ark UI が状態を見て自動切替。
+Root の中に Image と Fallback を並べる。 Image は常に Fallback の上に重なる。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (

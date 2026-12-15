@@ -45,7 +45,13 @@
       [data-scope="switch"],
       [data-scope="radio-group"],
       [data-scope="segment-group"],
-      [data-scope="rating-group"]
+      [data-scope="rating-group"],
+      [data-scope="heading"],
+      [data-scope="kbd"],
+      [data-scope="empty"],
+      [data-scope="alert"],
+      [data-scope="progress"],
+      [data-scope="avatar"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -58,7 +64,13 @@
         [data-scope="switch"] *,
         [data-scope="radio-group"] *,
         [data-scope="segment-group"] *,
-        [data-scope="rating-group"] *
+        [data-scope="rating-group"] *,
+        [data-scope="heading"] *,
+        [data-scope="kbd"] *,
+        [data-scope="empty"] *,
+        [data-scope="alert"] *,
+        [data-scope="progress"] *,
+        [data-scope="avatar"] *
       )
     ) {
     font-family: var(--hs-font-sans);

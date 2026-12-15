@@ -7,10 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/separator/separator.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/separator/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [],
-  "registryDependencies": []
+  "registryDependencies": [
+    "styles"
+  ]
 }

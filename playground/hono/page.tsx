@@ -1,11 +1,16 @@
 // Hono JSX と React の両方で描画する確認用のページ。同じ tsx を 2 回ビルドする（server.mjs 参照）。
 // 値の初期値だけは書き方が違う（Hono JSX は HTML の属性のまま、React は defaultChecked / defaultValue）
+import { Alert } from "@/components/ui/alert";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog } from "@/components/ui/dialog";
+import { Empty } from "@/components/ui/empty";
 import { Field } from "@/components/ui/field";
+import { Heading } from "@/components/ui/heading";
 import { Icon } from "@/components/ui/icon";
 import { Fieldset } from "@/components/ui/fieldset";
 import { Input } from "@/components/ui/input";
@@ -15,6 +20,11 @@ import { RatingGroup } from "@/components/ui/rating-group";
 import { SegmentGroup } from "@/components/ui/segment-group";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { Kbd } from "@/components/ui/kbd";
+import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
@@ -255,6 +265,81 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </form>
           </Dialog.Content>
         </Dialog.Root>
+      </Case>
+      <Case id="heading">
+        <Heading as="h1" size="2xl">
+          大見出し
+        </Heading>
+        <Heading>見出し</Heading>
+      </Case>
+      <Case id="kbd">
+        <Kbd>⌘</Kbd> <Kbd>K</Kbd>
+      </Case>
+      <Case id="separator">
+        <Separator />
+        <div style={{ display: "flex", height: "40px" }}>
+          <Separator orientation="vertical" decorative={false} />
+        </div>
+      </Case>
+      <Case id="skeleton">
+        <Skeleton style={{ height: "16px" }} />
+      </Case>
+      <Case id="aspect-ratio">
+        <AspectRatio ratio={16 / 9} style={{ background: "var(--hs-color-active)" }} />
+      </Case>
+      <Case id="empty">
+        <Empty.Root>
+          <Empty.Icon>
+            <Plus />
+          </Empty.Icon>
+          <Empty.Title>書類がありません</Empty.Title>
+          <Empty.Description>新規作成から追加できます。</Empty.Description>
+          <Empty.Actions>
+            <Button size="sm">新規作成</Button>
+          </Empty.Actions>
+        </Empty.Root>
+      </Case>
+      <Case id="alert">
+        <Alert.Root tone="warning">
+          <Alert.Icon>
+            <Plus />
+          </Alert.Icon>
+          <Alert.Title>保存容量が残りわずかです</Alert.Title>
+          <Alert.Description>不要なファイルを削除してください。</Alert.Description>
+        </Alert.Root>
+      </Case>
+      <Case id="spinner">
+        <Spinner />
+      </Case>
+      <Case id="progress">
+        <Progress.Root value={65}>
+          <Progress.Label>アップロード</Progress.Label>
+          <Progress.View state="loading">処理中</Progress.View>
+          <Progress.View state="complete">完了</Progress.View>
+          <Progress.Track>
+            <Progress.Range />
+          </Progress.Track>
+        </Progress.Root>
+        <Progress.Root value={null}>
+          <Progress.Track aria-label="読み込み">
+            <Progress.Range />
+          </Progress.Track>
+        </Progress.Root>
+        <Progress.Root value={65}>
+          <Progress.Circle aria-label="進捗">
+            <Progress.CircleTrack />
+            <Progress.CircleRange />
+          </Progress.Circle>
+        </Progress.Root>
+      </Case>
+      <Case id="avatar">
+        <Avatar.Root>
+          <Avatar.Fallback name="Asahi K" />
+        </Avatar.Root>{" "}
+        <Avatar.Root size="xl" shape="rounded">
+          <Avatar.Image src="/not-found.png" alt="読み込めない画像" />
+          <Avatar.Fallback name="Asahi K" />
+        </Avatar.Root>
       </Case>
     </main>
   );

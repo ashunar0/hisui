@@ -19,7 +19,9 @@
     {
       "name": "alert",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "alert-dialog",
@@ -31,10 +33,20 @@
     {
       "name": "aspect-ratio",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "avatar",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar-image",
+        "styles"
+      ]
+    },
+    {
+      "name": "avatar-image",
       "dependencies": [],
       "registryDependencies": []
     },
@@ -56,6 +68,7 @@
       "name": "button",
       "dependencies": [],
       "registryDependencies": [
+        "spinner",
         "styles"
       ]
     },
@@ -177,7 +190,9 @@
     {
       "name": "empty",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "field",
@@ -214,7 +229,9 @@
     {
       "name": "heading",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "hover-card",
@@ -332,7 +349,17 @@
     {
       "name": "progress",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "progress-bar",
+        "styles"
+      ]
+    },
+    {
+      "name": "progress-bar",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "qr-code",
@@ -386,7 +413,9 @@
     {
       "name": "separator",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "sidebar",
@@ -401,7 +430,9 @@
     {
       "name": "skeleton",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "slider",
@@ -412,10 +443,10 @@
     },
     {
       "name": "spinner",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "splitter",

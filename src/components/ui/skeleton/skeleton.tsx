@@ -1,15 +1,14 @@
 import type { HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import "./skeleton.css";
 
-function Skeleton({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+// 見た目は skeleton.css が当てる。ここは属性を出すだけ
+function Skeleton(props: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        "animate-pulse rounded-md bg-surface-sunken",
-        className,
-      )}
       {...props}
+      data-scope="skeleton"
+      data-part="root"
     />
   );
 }

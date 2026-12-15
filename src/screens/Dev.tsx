@@ -90,7 +90,7 @@ export function Dev() {
 
       <Section
         title="Alert"
-        description="Inline message banner (Ark UI 非依存、HTML+CSS のみ)。Root / Icon / Title / Description / Actions を dot-namespace に export。variant は Badge と揃えて neutral / success / danger / warning / info の 5 種。grid [1.25rem 1fr] で左 icon + 右本文、 Actions は本文の下に折り返し。"
+        description="Inline message banner (Ark UI 非依存、HTML+CSS のみ)。Root / Icon / Title / Description / Actions を dot-namespace に export。tone は neutral / accent / success / danger / warning / info の 6 種。grid [1.25rem 1fr] で左 icon + 右本文、 Actions は本文の下に折り返し。"
       >
         <AlertDemo />
       </Section>
@@ -104,7 +104,7 @@ export function Dev() {
 
       <Section
         title="Aspect Ratio"
-        description="比率固定箱 (Ark UI 非依存、 inline style の aspect-ratio CSS だけ)。中身は absolute 配置できる relative container。common ratios (16:9 / 1:1 / 4:3 / 21:9 を grid で並べて比較) / video embed 風 (16:9 + center Play button + 下に title overlay gradient) の 2 パターン。"
+        description="比率固定箱 (Ark UI 非依存、 CSS の aspect-ratio だけ)。中身は absolute 配置できる relative container。common ratios (16:9 / 1:1 / 4:3 / 21:9 を grid で並べて比較) / video embed 風 (16:9 + center Play button + 下に title overlay gradient) の 2 パターン。"
       >
         <AspectRatioDemo />
       </Section>
@@ -405,7 +405,7 @@ export function Dev() {
 
       <Section
         title="Skeleton"
-        description="loading placeholder (Ark UI 非依存、 animate-pulse + bg-surface-sunken)。size / 形状は className で自由指定 (size-12 rounded-full で avatar、 h-3 w-40 で 1 行 text 等)。profile card (avatar + name + bio 2 行 + button) / table rows (5 行 + header、 width をずらして揺らぎ) / dashboard stat grid (4 widget、 label + 数字 + 補足) の 3 パターン。"
+        description="loading placeholder (Ark UI 非依存、 脈打つ bg-surface-sunken)。size / 形状は className で自由指定 (size-12 rounded-full で avatar、 h-3 w-40 で 1 行 text 等)。profile card (avatar + name + bio 2 行 + button) / table rows (5 行 + header、 width をずらして揺らぎ) / dashboard stat grid (4 widget、 label + 数字 + 補足) の 3 パターン。"
       >
         <SkeletonDemo />
       </Section>
@@ -419,7 +419,7 @@ export function Dev() {
 
       <Section
         title="Spinner"
-        description="loading spinner (lucide-react の Loader2 を animate-spin で回す薄ラッパー、 role=status + aria-label=Loading)。size は className の size-N で上書き、 色は text-N で追従。sizes (xs/sm/md/lg) / inline + text (banner と center placeholder) / button loading (各 variant で disabled state + Spinner で色追従) の 3 パターン。"
+        description="loading spinner (Lucide の Loader2 と同じ形を CSS で描く、 role=status + aria-label=Loading)。size は className の size-N で上書き、 色は text-N で追従。sizes (xs/sm/md/lg) / inline + text (banner と center placeholder) / button loading (各 variant で disabled state + Spinner で色追従) の 3 パターン。"
       >
         <SpinnerDemo />
       </Section>

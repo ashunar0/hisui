@@ -7,10 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/empty/empty.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/empty/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [],
-  "registryDependencies": []
+  "registryDependencies": [
+    "styles"
+  ]
 }

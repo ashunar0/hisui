@@ -60,7 +60,7 @@ src/components/ui/
 
 ## CSS で見た目を持つ primitive
 
-Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog / Textarea / PasswordInput / Fieldset / Switch / RadioGroup / SegmentGroup / RatingGroup は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
+Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog / Textarea / PasswordInput / Fieldset / Switch / RadioGroup / SegmentGroup / RatingGroup / Heading / Kbd / Separator / Skeleton / AspectRatio / Empty / Alert / Spinner / Progress / Avatar は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
 `hisui add badge card button` などを実行すると、TSX と一緒に部品の CSS が書き出される。`paths.ui`（既定は `src/components/ui/`）の下にある CSS は次のとおり。
 
@@ -97,6 +97,12 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Input | `data-flushed` | 付けると下線だけの形になる（`data-emphasis` より優先する） |
 | Textarea / PasswordInput | `data-size` / `data-emphasis` / `data-flushed` | Input と同じ（PasswordInput は `Root` の props で指定し、属性は入力欄に付く） |
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
+| Heading | `data-size` | xs 14px / sm 16px / **md 18px** / lg 20px / xl 24px / 2xl 30px / 3xl 36px / 4xl 48px |
+| Separator | `data-orientation` | **horizontal** / vertical |
+| Alert | `data-tone` | **neutral** / accent / success / danger / warning / info（accent の色は仮・あとで決める。今は teal） |
+| Progress | `data-state`（Root が値から決める） | loading / complete / indeterminate |
+| Avatar | `data-size` | xs 24px / sm 32px / **md 40px** / lg 48px / xl 64px / 2xl 80px |
+| Avatar | `data-shape` | **circle** / rounded / square |
 
 Checkbox / Input / Field / Dialog / Textarea / PasswordInput / Fieldset / Switch / RadioGroup / SegmentGroup / RatingGroup は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。
 

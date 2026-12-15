@@ -7,10 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/aspect-ratio/aspect-ratio.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/aspect-ratio/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [],
-  "registryDependencies": []
+  "registryDependencies": [
+    "styles"
+  ]
 }

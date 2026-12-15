@@ -26,7 +26,7 @@ function Variants() {
         description の grid 構成。
       </p>
       <div className="flex flex-col gap-3">
-        <Alert.Root variant="neutral">
+        <Alert.Root tone="neutral">
           <Alert.Icon>
             <Sparkles />
           </Alert.Icon>
@@ -35,7 +35,7 @@ function Variants() {
             Start projects faster with the updated onboarding template.
           </Alert.Description>
         </Alert.Root>
-        <Alert.Root variant="info">
+        <Alert.Root tone="info">
           <Alert.Icon>
             <Info />
           </Alert.Icon>
@@ -44,7 +44,7 @@ function Variants() {
             Dashboards will be read-only between 02:00 and 04:00 UTC.
           </Alert.Description>
         </Alert.Root>
-        <Alert.Root variant="success">
+        <Alert.Root tone="success">
           <Alert.Icon>
             <CheckCircle2 />
           </Alert.Icon>
@@ -53,7 +53,7 @@ function Variants() {
             Invoice #4271 was paid in full. A receipt has been emailed to you.
           </Alert.Description>
         </Alert.Root>
-        <Alert.Root variant="warning">
+        <Alert.Root tone="warning">
           <Alert.Icon>
             <AlertTriangle />
           </Alert.Icon>
@@ -63,7 +63,7 @@ function Variants() {
             at 100%.
           </Alert.Description>
         </Alert.Root>
-        <Alert.Root variant="danger">
+        <Alert.Root tone="danger">
           <Alert.Icon>
             <XCircle />
           </Alert.Icon>
@@ -85,7 +85,7 @@ function WithActions() {
         variant の色味を邪魔しないように。
       </p>
       <div className="flex flex-col gap-3">
-        <Alert.Root variant="info">
+        <Alert.Root tone="info">
           <Alert.Icon>
             <Info />
           </Alert.Icon>
@@ -102,7 +102,7 @@ function WithActions() {
             </Button>
           </Alert.Actions>
         </Alert.Root>
-        <Alert.Root variant="danger">
+        <Alert.Root tone="danger">
           <Alert.Icon>
             <AlertTriangle />
           </Alert.Icon>
@@ -129,13 +129,13 @@ function Minimal() {
         の banner 用途。
       </p>
       <div className="flex flex-col gap-3">
-        <Alert.Root variant="success">
+        <Alert.Root tone="success">
           <Alert.Icon>
             <CheckCircle2 />
           </Alert.Icon>
           <Alert.Title>Settings saved.</Alert.Title>
         </Alert.Root>
-        <Alert.Root variant="warning">
+        <Alert.Root tone="warning">
           <Alert.Icon>
             <AlertTriangle />
           </Alert.Icon>

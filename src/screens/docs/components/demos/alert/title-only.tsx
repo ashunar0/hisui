@@ -5,7 +5,7 @@ import { Alert } from "@/components/ui/alert";
 
 export default function AlertTitleOnlyDemo() {
   return (
-    <Alert.Root variant="info">
+    <Alert.Root tone="info">
       <Alert.Icon>
         <Info />
       </Alert.Icon>

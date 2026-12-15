@@ -1,6 +1,7 @@
 import type { HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import "./separator.css";
 
+// 見た目は separator.css が data-* 属性に当てる。ここは属性を出すだけ
 type Orientation = "horizontal" | "vertical";
 
 type SeparatorProps = HTMLAttributes<HTMLDivElement> & {
@@ -9,27 +10,18 @@ type SeparatorProps = HTMLAttributes<HTMLDivElement> & {
 };
 
 function Separator({
-  orientation = "horizontal",
+  orientation,
   decorative = true,
-  className,
   ...props
 }: SeparatorProps) {
-  const a11yProps = decorative
-    ? { role: "none" as const }
-    : {
-        role: "separator" as const,
-        "aria-orientation": orientation,
-      };
-
   return (
     <div
-      {...a11yProps}
-      className={cn(
-        "shrink-0 bg-border",
-        orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
-        className,
-      )}
+      role={decorative ? "none" : "separator"}
+      aria-orientation={decorative ? undefined : (orientation ?? "horizontal")}
+      data-orientation={orientation}
       {...props}
+      data-scope="separator"
+      data-part="root"
     />
   );
 }

@@ -1,83 +1,38 @@
 import type { HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import "./alert.css";
 
-type AlertVariant = "neutral" | "success" | "danger" | "warning" | "info";
+// 見た目は alert.css が data-* 属性に当てる。ここは属性を出すだけ
+type DivProps = HTMLAttributes<HTMLDivElement>;
 
-const VARIANT_CLASSES: Record<AlertVariant, string> = {
-  neutral:
-    "border-border bg-surface text-fg [&_[data-alert-icon]]:text-fg-muted",
-  success:
-    "border-success-border bg-success-subtle text-success-fg [&_[data-alert-icon]]:text-success-fg",
-  danger:
-    "border-danger-border bg-danger-subtle text-danger-fg [&_[data-alert-icon]]:text-danger-fg",
-  warning:
-    "border-warning-border bg-warning-subtle text-warning-fg [&_[data-alert-icon]]:text-warning-fg",
-  info:
-    "border-info-border bg-info-subtle text-info-fg [&_[data-alert-icon]]:text-info-fg",
-};
+type Tone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
 
-type RootProps = HTMLAttributes<HTMLDivElement> & {
-  variant?: AlertVariant;
-};
-
-function Root({ variant = "neutral", className, ...props }: RootProps) {
+// 急ぎの danger / warning だけ、読み上げに割り込む alert にする。ほかは区切りのよいところで読まれる status
+function Root({ tone, ...props }: DivProps & { tone?: Tone }) {
   return (
     <div
-      role="alert"
-      className={cn(
-        "grid grid-cols-[1.25rem_1fr] items-start gap-x-3 gap-y-1 rounded-md border p-4 text-sm",
-        VARIANT_CLASSES[variant],
-        className,
-      )}
+      role={tone === "danger" || tone === "warning" ? "alert" : "status"}
+      data-tone={tone}
       {...props}
+      data-scope="alert"
+      data-part="root"
     />
   );
 }
 
-function Icon({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
-  return (
-    <span
-      data-alert-icon
-      className={cn(
-        "col-start-1 row-start-1 flex size-5 items-center justify-center [&>svg]:size-5",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Icon(props: HTMLAttributes<HTMLSpanElement>) {
+  return <span {...props} data-scope="alert" data-part="icon" />;
 }
 
-function Title({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "col-start-2 font-medium leading-5 tracking-tight",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Title(props: DivProps) {
+  return <div {...props} data-scope="alert" data-part="title" />;
 }
 
-function Description({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn("col-start-2 text-sm leading-5 opacity-90", className)}
-      {...props}
-    />
-  );
+function Description(props: DivProps) {
+  return <div {...props} data-scope="alert" data-part="description" />;
 }
 
-function Actions({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "col-start-2 mt-2 flex flex-wrap items-center gap-2",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Actions(props: DivProps) {
+  return <div {...props} data-scope="alert" data-part="actions" />;
 }
 
 export const Alert = { Root, Icon, Title, Description, Actions };
