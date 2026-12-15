@@ -17,6 +17,7 @@ import { Popover } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Progress } from "@/components/ui/progress";
 // 真偽の props を、未指定 / false / true で並べる。部品を CSS に移したら、ここに足す
 const VALUES = [undefined, false, true];
@@ -126,6 +127,10 @@ export function Cases() {
               <Popover.CloseTrigger>c</Popover.CloseTrigger>
             </Popover.Content>
           </Popover.Root>
+          <Tooltip.Root disabled={b}>
+            <Tooltip.Trigger>t</Tooltip.Trigger>
+            <Tooltip.Content>c</Tooltip.Content>
+          </Tooltip.Root>
           <Tabs.Root defaultValue={b ? "b" : "a"}>
             <Tabs.List>
               <Tabs.Trigger value="a">a</Tabs.Trigger>

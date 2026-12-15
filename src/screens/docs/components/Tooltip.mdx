@@ -25,22 +25,18 @@ export const PARTS = [
   {
     name: "Tooltip.Content",
     description:
-      "中身。 内部で Portal + Positioner を自動 mount。 暗い吹き出し (bg-fg / text-bg)。",
+      "中身。 span 要素を書いた場所に描くので、 p の中にも置ける。 最前面に出るので overflow で切り取られない。 中に置けるのは文字と inline の要素だけ。",
   },
   {
     name: "Tooltip.Arrow",
     description:
-      "矢印の外枠。 --arrow-size と --arrow-background で大きさ / 色を制御。",
-  },
-  {
-    name: "Tooltip.ArrowTip",
-    description: "矢印の三角。 通常 Arrow の中に空タグで置く。",
+      "矢印。 Content の直下に置くと、出た側に合わせて向きが変わる。",
   },
 ];
 
 # Tooltip
 
-IconButton / Avatar など label 無しの UI に hover / focus で説明文を出す。 bg-fg / text-bg の暗い吹き出し + 矢印。 Portal で z-order を確実に上に。
+IconButton / Avatar など label 無しの UI に hover / focus で説明文を出す。 bg-fg / text-bg の暗い吹き出し。 タッチ操作では出ないので、 操作に必要な情報は画面に直接書く。
 
 ## Usage
 
@@ -67,7 +63,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 
 ## With arrow
 
-Arrow + ArrowTip を Content の中に置くと矢印が付く。 placement に追従して向き自動。
+Arrow を Content の直下に置くと矢印が付く。 placement に追従して向き自動。
 
 <Example code={TooltipWithArrowSource}>
   <TooltipWithArrowDemo />
@@ -99,7 +95,7 @@ form field の補足に小さな ? icon と組み合わせる定番。
 
 ## Anatomy
 
-Root 直下に Trigger と Content。 Content は中で Portal + Positioner を内蔵。
+Root 直下に Trigger と Content。 ほかの Tooltip が出ている間は、 openDelay を待たずに切り替わる。 Esc、 Trigger を押したとき、 スクロールしたときに閉じる。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -134,20 +130,28 @@ Root 直下に Trigger と Content。 Content は中で Portal + Positioner を�
       description: "controlled mode の表示状態。",
     },
     {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "uncontrolled mode の初期表示状態。",
+    },
+    {
       name: "onOpenChange",
       type: "(details: { open: boolean }) => void",
       description: "open 状態が変わった時に呼ばれる。",
     },
     {
       name: "positioning",
-      type: '{ placement?: "top" | "bottom" | "left" | "right" | ... }',
-      description: "Floating UI に渡す。 placement で出る向きを指定。",
+      type: "{ placement?: Placement }",
+      default: '{ placement: "bottom" }',
+      description:
+        "出す場所。 top / bottom / left / right と、 -start / -end 付き。 余白が無ければ収まる場所に出る。",
     },
     {
       name: "disabled",
       type: "boolean",
       default: "false",
-      description: "trigger で hover しても出ない。",
+      description: "true にすると出ない。",
     },
   ]}
 />

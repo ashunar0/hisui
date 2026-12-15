@@ -550,11 +550,9 @@
     },
     {
       "name": "tooltip",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "portal",
+        "popup",
         "styles"
       ]
     },

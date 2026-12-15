@@ -39,6 +39,7 @@ import { Switch } from "@/components/ui/switch";
 import { Table } from "@/components/ui/table";
 import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Toolbar } from "@/components/ui/toolbar";
 import type { ReactNode } from "react";
 
@@ -682,6 +683,21 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Case>
           )),
         )}
+        <Case id="tooltip" title="文の中の Tooltip（出すには JS が要る）">
+          <p>
+            これは
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <button type="button">用語</button>
+              </Tooltip.Trigger>
+              <Tooltip.Content>
+                <Tooltip.Arrow />
+                用語の説明
+              </Tooltip.Content>
+            </Tooltip.Root>
+            の説明です。
+          </p>
+        </Case>
         <Case id="mix-toolbar" title="縦向きの Toolbar と Separator">
           <Toolbar.Root orientation="vertical" aria-label="編集（縦）">
             <IconButton aria-label="追加">

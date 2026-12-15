@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Tooltip — content（<span popover>） / arrow / trigger
+
+   出す位置、開閉のアニメーション、arrow の向きは popup/popup.css。開閉は content の :popover-open で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="tooltip"][data-part="content"] {
+    padding: var(--hs-spacing) calc(var(--hs-spacing) * 2);
+    border: 0;
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-fg);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-bg);
+    /* 下にあるものの操作を妨げない */
+    pointer-events: none;
+  }
+
+  /* 面に枠が無いので、矢印の枠も描かない */
+  [data-scope="tooltip"][data-part="content"] > [data-part="arrow"] {
+    border-width: 0;
+  }
+}

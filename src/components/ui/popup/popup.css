@@ -1,5 +1,5 @@
 /* ==========================================================================
-   popup — 基準の要素の近くに浮かせて出す部品（Popover。Tooltip と HoverCard でも使う）の content / arrow
+   popup — 基準の要素の近くに浮かせて出す部品（Popover、Tooltip、HoverCard）の content / arrow
 
    popover 属性を持つ content に当てる（Ark UI の content には popover 属性が無いので当たらない）。
    data-placement : top / bottom（既定） / left / right。-start と -end を付けると、基準の端にそろえる

@@ -1,4 +1,4 @@
-// 基準の要素の近くに浮かせて出す部品（Popover。Tooltip と HoverCard でも使う）の動き。React にも Hono にも依存しない。
+// 基準の要素の近くに浮かせて出す部品（Popover、Tooltip、HoverCard）の動き。React にも Hono にも依存しない。
 // 置く場所は popup.css の anchor positioning、Esc と外側のクリックは popover 属性を持つ要素をブラウザが閉じる。
 // 「開いているか」の値は持たない。開閉の操作が来たら setOpen で頼み、値が決まったら sync で要素に反映する
 import { createEscapeWatch } from "../portal/escape-watch";
@@ -23,7 +23,7 @@ const triggerOf = (id: string) =>
   find(`[popovertarget="${id}"]:not([popovertargetaction="hide"])`);
 
 /** 位置の基準。data-popup-anchor が無ければ、開閉するボタン */
-const anchorOf = (id: string) =>
+export const anchorOf = (id: string) =>
   find(`[data-popup-anchor="${id}"]`) ?? triggerOf(id);
 
 const isShown = (element: HTMLElement) => element.matches(":popover-open");
