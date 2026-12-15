@@ -65,10 +65,9 @@ WebKit は、直す前の結果を見ていない。どれも `useFields` と `u
 | Toast の「待つ」 | 閉じた直後の、移動の途中を比べているため。位置が数 px ずれる。止まるまで待つと違いは 0 件 |
 | Dialog の `date&nonmodal outside` | 1 行目と同じ |
 
-HTML の違いは次の 3 つだけ。見た目と操作には関係しない。
+HTML の違いは次の 2 つだけ（TagsInput と ColorPicker は、main を取り込む前に比べた結果）。見た目と操作には関係しない。
 
 - TreeView の枝: React 版だけに、Collapsible の `id`、`data-collapsible`、`--height` などがある。React 版は、最初から開いている `branch-content` に `data-state` が付かない
-- DatePicker: 期間を選ぶときと、月や年の表から始めたとき、React 版は最初の日の表の `aria-label` が違う（「March 2025 - March 2025」など）。main を取り込む前の React 版と比べた結果で、取り込んだあとは比べ直していない
 - Toast の `root`: Hono 版だけに `dir="ltr"` がある
 
 ## lucide のアイコンの class が消える原因
