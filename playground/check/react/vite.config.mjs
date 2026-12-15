@@ -33,6 +33,13 @@ export default {
       resolveId: (id) => (id === "virtual:hisui.css" ? css : undefined),
     },
     !hono && react(),
+    // recharts は React 専用なので、Hono ではビルドできない
+    hono && {
+      name: "hisui-skip-chart",
+      enforce: "pre",
+      load: (id) =>
+        id.endsWith("/pages/chart.tsx") ? "export default () => null;" : undefined,
+    },
     tailwindcss(),
   ],
   ...(hono && { oxc: { jsx: { runtime: "automatic", importSource: "hono/jsx" } } }),
