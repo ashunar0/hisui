@@ -13,8 +13,15 @@ import {
   Loader2,
   X,
 } from "lucide-react";
-import type { ComponentProps } from "react";
+import {
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+  type ComponentProps,
+} from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
+import { modalStack } from "../portal";
 
 export const toaster = createToaster({
   placement: "bottom-end",
@@ -117,8 +124,71 @@ const iconByType = {
 
 type ToastType = keyof typeof iconByType;
 
+// モーダルの <dialog> を開くと、外にある Toast は後ろに隠れて押せなくなる。
+// そこで Toast を 1 つの入れ物に描き、入れ物ごと一番手前の Dialog へ移し、閉じたら body に戻す。
+// 中身は作り直さないので、表示中の Toast も aria-live の要素もそのまま残る
+function createToastHost() {
+  if (typeof document === "undefined") return null;
+  const element = document.createElement("div");
+  // 入れ物は大きさを持たない。popover の既定（画面全体に広がる枠）を消し、下の操作をふさがないようにする。
+  // 中の Toast は fixed で置かれるので、入れ物の大きさは関係ない
+  element.style.cssText =
+    "position:static;inset:auto;margin:0;padding:0;border:0;width:0;height:0;overflow:visible;background:none;color:inherit;";
+  return element;
+}
+
+function moveToastHost(element: HTMLElement) {
+  const modal = modalStack.top();
+  const parent = modal ?? document.body;
+  if (element.parentElement === parent) return;
+  parent.append(element);
+  if (modal && "showPopover" in element) {
+    // 最前面の層に出し、Dialog の開くアニメーション（transform）で位置がずれないようにする
+    element.popover = "manual";
+    element.showPopover();
+  } else {
+    element.removeAttribute("popover");
+  }
+}
+
+const subscribeNothing = () => () => {};
+
+function useToastHost() {
+  const [element] = useState(createToastHost);
+  const isClient = useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
+  useLayoutEffect(() => {
+    if (!element) return;
+    const place = () => moveToastHost(element);
+    place();
+    let timer = 0;
+    const unsubscribe = modalStack.subscribe(({ unmounting }) => {
+      window.clearTimeout(timer);
+      // 閉じるのと同時に出した Toast は、aria-live の要素が動かないうちに中身が入らないと、
+      // 読み上げられないおそれがある。閉じた Dialog はアニメーションの間は残るので、そのあとで移す
+      const closing =
+        !unmounting &&
+        element.parentElement !== document.body &&
+        !modalStack.has(element.parentElement);
+      if (closing) timer = window.setTimeout(place, 100);
+      else place();
+    });
+    return () => {
+      window.clearTimeout(timer);
+      unsubscribe();
+      element.remove();
+    };
+  }, [element]);
+  return isClient ? element : null;
+}
+
 export function Toaster() {
-  return (
+  const host = useToastHost();
+  if (!host) return null;
+  return createPortal(
     <ArkToaster toaster={toaster}>
       {(toast) => {
         const icon =
@@ -141,6 +211,7 @@ export function Toaster() {
           </Toast.Root>
         );
       }}
-    </ArkToaster>
+    </ArkToaster>,
+    host,
   );
 }
