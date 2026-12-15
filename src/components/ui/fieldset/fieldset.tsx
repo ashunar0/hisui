@@ -1,75 +1,78 @@
 "use client";
 
-import { Fieldset as ArkFieldset } from "@ark-ui/react/fieldset";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { createContext, useContext, useId, type ComponentProps } from "react";
 import { FieldsetDisabledContext } from "../field-context";
+import "./fieldset.css";
 
-function Root({
-  className,
-  ...props
-}: ComponentProps<typeof ArkFieldset.Root>) {
+// 見た目は fieldset.css が素の <fieldset> と <legend> に当てる。ここは id の結び付けと属性だけ
+const FieldsetContext = createContext<{
+  invalid?: boolean;
+  helperTextId?: string;
+  errorTextId?: string;
+}>({});
+
+type RootProps = ComponentProps<"fieldset"> & {
+  /** ErrorText を表示する */
+  invalid?: boolean;
+};
+
+function Root({ invalid, ...props }: RootProps) {
+  const id = useId();
+  const outerDisabled = useContext(FieldsetDisabledContext);
+  const helperTextId = `${id}-helper-text`;
+  const errorTextId = `${id}-error-text`;
   return (
-    <FieldsetDisabledContext.Provider value={props.disabled}>
-      <ArkFieldset.Root
-        className={cn(
-          "flex flex-col gap-4 rounded-md border border-border bg-surface p-4",
-          "data-disabled:opacity-60",
-          className,
-        )}
-        {...props}
-      />
+    <FieldsetDisabledContext.Provider value={props.disabled || outerDisabled}>
+      <FieldsetContext.Provider value={{ invalid, helperTextId, errorTextId }}>
+        <fieldset
+          // 中に HelperText があるかは描画の時点では分からないので、いつも指す。
+          // 指した先が無い id は、ブラウザが無視する
+          aria-describedby={
+            invalid ? `${errorTextId} ${helperTextId}` : helperTextId
+          }
+          data-invalid={invalid ? "" : undefined}
+          {...props}
+          data-scope="fieldset"
+          data-part="root"
+        />
+      </FieldsetContext.Provider>
     </FieldsetDisabledContext.Provider>
   );
 }
 
-function Legend({
-  className,
-  ...props
-}: ComponentProps<typeof ArkFieldset.Legend>) {
+function Legend(props: ComponentProps<"legend">) {
+  return <legend {...props} data-scope="fieldset" data-part="legend" />;
+}
+
+function HelperText(props: ComponentProps<"span">) {
   return (
-    <ArkFieldset.Legend
-      className={cn(
-        "px-1 text-sm font-semibold tracking-tight text-fg",
-        className,
-      )}
+    <span
+      id={useContext(FieldsetContext).helperTextId}
       {...props}
+      data-scope="fieldset"
+      data-part="helper-text"
     />
   );
 }
 
-function HelperText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkFieldset.HelperText>) {
+/** Root が invalid のときだけ表示する */
+function ErrorText(props: ComponentProps<"span">) {
+  const { invalid, errorTextId } = useContext(FieldsetContext);
+  if (!invalid) return null;
   return (
-    <ArkFieldset.HelperText
-      className={cn("-mt-2 text-xs text-fg-muted", className)}
+    <span
+      id={errorTextId}
+      aria-live="polite"
       {...props}
+      data-scope="fieldset"
+      data-part="error-text"
     />
   );
 }
-
-function ErrorText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkFieldset.ErrorText>) {
-  return (
-    <ArkFieldset.ErrorText
-      className={cn("text-xs text-red-500", className)}
-      {...props}
-    />
-  );
-}
-
-const Context = ArkFieldset.Context;
-const RootProvider = ArkFieldset.RootProvider;
 
 export const Fieldset = {
   Root,
-  RootProvider,
   Legend,
   HelperText,
   ErrorText,
-  Context,
 };

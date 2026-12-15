@@ -40,7 +40,8 @@
       [data-scope="input"],
       [data-scope="field"],
       [data-scope="textarea"],
-      [data-scope="password-input"]
+      [data-scope="password-input"],
+      [data-scope="fieldset"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -48,7 +49,8 @@
         [data-scope="button"] *,
         [data-scope="checkbox"] *,
         [data-scope="field"] *,
-        [data-scope="password-input"] *
+        [data-scope="password-input"] *,
+        [data-scope="fieldset"] *
       )
     ) {
     font-family: var(--hs-font-sans);
