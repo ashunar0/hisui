@@ -23,7 +23,8 @@ async function toDataUrl(
   background.setAttribute("width", "100%");
   background.setAttribute("height", "100%");
   background.setAttribute("fill", "white");
-  clone.prepend(background);
+  // prepend は、Cloudflare Workers の型（HTMLRewriter の Element）と重なり、型エラーになる
+  clone.insertBefore(background, clone.firstChild);
   const source = new XMLSerializer().serializeToString(clone);
   const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
   if (mimeType === "image/svg+xml") return url;

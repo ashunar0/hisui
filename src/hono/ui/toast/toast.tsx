@@ -121,7 +121,8 @@ const FRESH_TOAST =
 function moveToastHost(host: HTMLElement) {
   const parent = modalStack.top() ?? document.body;
   if (host.parentElement === parent) return;
-  parent.append(host);
+  // append は、Cloudflare Workers の型（HTMLRewriter の Element）と重なり、型エラーになる
+  parent.appendChild(host);
   // aria-live の要素は、中身が入ったまま移すと読み上げられないおそれがある。
   // Dialog の開閉と同時に出した Toast は、移し終わってから見せて、あとから入った中身として扱わせる
   const fresh = host.querySelectorAll<HTMLElement>(FRESH_TOAST);
