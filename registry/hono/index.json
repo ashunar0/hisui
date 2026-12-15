@@ -76,6 +76,16 @@
       ]
     },
     {
+      "name": "editable",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "styles"
+      ]
+    },
+    {
       "name": "empty",
       "dependencies": [],
       "registryDependencies": [
@@ -101,6 +111,15 @@
     },
     {
       "name": "fieldset",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "file-upload",
       "dependencies": [],
       "registryDependencies": [
         "field-context",
@@ -157,6 +176,16 @@
       "dependencies": [],
       "registryDependencies": [
         "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "number-input",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
         "styles"
       ]
     },
@@ -276,6 +305,15 @@
       ]
     },
     {
+      "name": "slider",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "spinner",
       "dependencies": [],
       "registryDependencies": [
@@ -333,17 +371,13 @@
     "command": "Hono 版はまだありません",
     "date-picker": "Hono 版はまだありません",
     "drawer": "Hono 版はまだありません",
-    "editable": "Hono 版はまだありません",
-    "file-upload": "Hono 版はまだありません",
     "hover-card": "Hono 版はまだありません",
     "listbox": "Hono 版はまだありません",
     "menu": "Hono 版はまだありません",
-    "number-input": "Hono 版はまだありません",
     "pagination": "Hono 版はまだありません",
     "pin-input": "Hono 版はまだありません",
     "select": "Hono 版はまだありません",
     "sidebar": "Hono 版はまだありません",
-    "slider": "Hono 版はまだありません",
     "splitter": "Hono 版はまだありません",
     "steps": "Hono 版はまだありません",
     "table": "Hono 版はまだありません",

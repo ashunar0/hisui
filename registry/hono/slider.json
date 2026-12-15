@@ -1,0 +1,30 @@
+{
+  "name": "slider",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/slider/index.ts",
+      "target": "src/components/ui/slider/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/slider/slider.tsx",
+      "target": "src/components/ui/slider/slider.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/slider/slider-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/slider/slider.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "styles"
+  ]
+}
