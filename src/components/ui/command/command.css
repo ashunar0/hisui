@@ -16,7 +16,6 @@
   [data-scope="dialog"][data-part="content"][data-command] {
     max-width: 32rem;
     padding: 0;
-    overflow: hidden;
   }
 
   /* ---- 検索欄。枠は control の下線だけにする ------------------------------------ */
@@ -57,7 +56,8 @@
 
   /* ---- 一覧 -------------------------------------------------------------- */
   [data-scope="listbox"][data-part="content"][data-command] {
-    max-height: calc(var(--hs-spacing) * 80);
+    /* 低い画面では、検索欄と余白を除いた高さまで */
+    max-height: min(var(--hs-spacing) * 80, 100dvh - var(--hs-spacing) * 20);
     padding: calc(var(--hs-spacing) * 2);
     border: 0;
     border-radius: 0;

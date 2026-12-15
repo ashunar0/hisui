@@ -15,11 +15,10 @@
     width: calc(100% - var(--hs-spacing) * 8);
     max-width: 28rem;
     height: fit-content;
-    max-height: none;
+    max-height: calc(100% - var(--hs-spacing) * 8);
     margin: auto;
     padding: calc(var(--hs-spacing) * 6);
-    /* 中で開く候補一覧が枠からはみ出せるように、切り取らない */
-    overflow: visible;
+    overflow: auto;
     border: 1px solid var(--hs-color-border);
     border-radius: var(--hs-radius-lg);
     background-color: var(--hs-color-surface);
@@ -87,9 +86,13 @@
     padding-right: var(--hs-dialog-scrollbar-width, 0);
   }
 
-  /* 中の候補一覧と Toast を描く先 */
+  /* 中の候補一覧と Toast を描く先。画面の左上に置いた大きさ 0 の固定の枠にし、位置の基準を content から画面に移す。
+     content がスクロールしても、中の候補一覧が切り取られない */
   [data-scope="dialog"][data-part="layer"] {
-    display: contents;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483647;
   }
 
   [data-scope="dialog"][data-part="title"] {

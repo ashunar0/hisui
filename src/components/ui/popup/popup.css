@@ -14,20 +14,22 @@
 @layer components.hisui.shared {
   [data-part="content"][popover] {
     --hs-popup-gutter: calc(var(--hs-spacing) * 2);
+    /* 100% は、基準の要素から画面の端まで。画面のおよそ半分より狭い側では、縮めずに「収まらない」と判定させ、広い側に出す */
+    --hs-popup-max-height: max(100% - var(--hs-popup-gutter) * 2, 50dvh - var(--hs-spacing) * 20);
 
     position: fixed;
     inset: auto;
     position-area: block-end;
-    /* 収まらなければ、反対側、逆の端ぞろえ、最後は真下か真上で画面の中に寄せる */
+    /* 収まらなければ、反対側、逆の端ぞろえ、最後は真下か真上で画面の中に寄せ、高さも収めてスクロールさせる。
+       Chromium は 6 つ目から後ろを使わないことがあるので、増やさない */
     position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --hs-popup-below, --hs-popup-above;
     margin: var(--hs-popup-gutter);
     /* 中身の幅で出す。fit-content だと、反対側に出る前に、狭い側で折り返して縮む */
     width: max-content;
     max-width: calc(100vw - var(--hs-spacing) * 4);
     height: auto;
-    max-height: none;
-    /* 矢印と、中で開く候補一覧が枠からはみ出せるように、切り取らない */
-    overflow: visible;
+    max-height: calc(100dvh - var(--hs-spacing) * 4);
+    overflow: auto;
     outline: none;
 
     /* 置いた場所に描くので、周りの文字の指定を受け継がないようにする */
@@ -72,15 +74,21 @@
   @position-try --hs-popup-below {
     position-area: block-end;
     margin: var(--hs-popup-gutter);
+    max-height: var(--hs-popup-max-height);
   }
   @position-try --hs-popup-above {
     position-area: block-start;
     margin: var(--hs-popup-gutter);
+    max-height: var(--hs-popup-max-height);
   }
 
-  /* 矢印の先が基準の要素に触れないよう、矢印の高さだけ離す */
+  /* 矢印の先が基準の要素に触れないよう、矢印の高さだけ離す。矢印は枠の外に描くので、切り取らない */
   [data-part="content"][popover]:has(> [data-part="arrow"]) {
     --hs-popup-gutter: calc(var(--hs-spacing) * 3);
+    --hs-popup-max-height: none;
+
+    max-height: none;
+    overflow: visible;
   }
 
   /* ---- placement --------------------------------------------------------- */

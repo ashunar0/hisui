@@ -21,6 +21,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/portal/layer-position.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/portal/modal-stack.ts",
       "type": "registry:ui"
     }

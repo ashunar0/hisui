@@ -91,7 +91,7 @@ modal=false で背景操作可能。 後ろの UI と並行に作業させる時
 
 Root の直下に Trigger と Content を置くだけ。 背面の幕と中央寄せは Content が持つ。
 
-Content に <code>overflow-hidden</code> を付けると、 中で開いた Select などの候補一覧も枠で切れる。 はみ出しを隠したいときは、 Content の中の要素に付ける。
+画面より高い中身は、 Content の中でスクロールする。 中で開いた Select などの候補一覧は切れない。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
