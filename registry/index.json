@@ -218,7 +218,9 @@
     {
       "name": "input",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "kbd",

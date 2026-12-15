@@ -1,55 +1,34 @@
-import type { InputHTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import type { ComponentProps } from "react";
+import "./input.css";
 
+// 見た目は input.css が当てる。ここは属性を出すだけ
 type InputVariant = "outline" | "subtle" | "flushed";
 type InputSize = "xs" | "sm" | "md" | "lg";
 
-type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
+type InputProps = Omit<ComponentProps<"input">, "size"> & {
   variant?: InputVariant;
   size?: InputSize;
   invalid?: boolean;
 };
 
-const sizeClasses: Record<InputSize, string> = {
-  xs: "h-7 text-xs",
-  sm: "h-8 text-sm",
-  md: "h-10 text-sm",
-  lg: "h-12 text-base",
-};
-
-const paddingClasses: Record<InputVariant, Record<InputSize, string>> = {
-  outline: { xs: "px-2", sm: "px-2.5", md: "px-3", lg: "px-4" },
-  subtle: { xs: "px-2", sm: "px-2.5", md: "px-3", lg: "px-4" },
-  flushed: { xs: "px-3", sm: "px-3", md: "px-3", lg: "px-3" },
-};
-
-const variantClasses: Record<InputVariant, string> = {
-  outline:
-    "rounded-sm border border-border bg-surface focus:ring-2 focus:ring-fg-subtle aria-invalid:border-danger-border aria-invalid:focus:ring-danger-border",
-  subtle:
-    "rounded-sm border border-transparent bg-hover focus:bg-surface focus:ring-2 focus:ring-fg-subtle aria-invalid:bg-danger-subtle aria-invalid:text-danger-fg",
-  flushed:
-    "rounded-none border-b border-border bg-transparent focus:border-fg-soft aria-invalid:border-danger-border",
-};
-
 function Input({
-  variant = "outline",
-  size = "md",
+  variant,
+  size,
   invalid,
-  className,
+  "aria-invalid": ariaInvalid,
   ...props
 }: InputProps) {
   return (
     <input
-      aria-invalid={invalid || props["aria-invalid"]}
-      className={cn(
-        "flex w-full py-2 text-fg placeholder:text-fg-subtle focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-        sizeClasses[size],
-        paddingClasses[variant][size],
-        variantClasses[variant],
-        className,
-      )}
+      aria-invalid={invalid || ariaInvalid}
+      // variant を契約のどの軸で表すかは決まっていない。暫定で、塗り方は data-emphasis、
+      // 下線だけの形は Input だけの切り替えなので data-flushed にしている
+      data-emphasis={variant === "subtle" ? "subtle" : undefined}
+      data-flushed={variant === "flushed" ? "" : undefined}
+      data-size={size}
       {...props}
+      data-scope="input"
+      data-part="root"
     />
   );
 }

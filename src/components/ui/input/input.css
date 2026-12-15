@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Input — <input data-scope="input" data-part="root">
+
+   Field の中の入力欄（data-scope="field" の input / textarea / select）も同じ見た目なので、ここで一緒に当てる。
+   Field だけの違いは field.css に書く
+
+   data-size      md（既定） / xs / sm / lg
+   data-emphasis  outline（既定） / subtle（仮。variant との対応は未定）
+   data-flushed   下線だけの形（仮。variant との対応は未定）
+
+   状態は標準の疑似クラスと aria で見る: :focus / :disabled / [aria-invalid="true"]
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  :is([data-scope="input"][data-part="root"], [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"])) {
+    --hs-input-bg: var(--hs-color-surface);
+    --hs-input-fg: var(--hs-color-fg);
+    --hs-input-border: var(--hs-color-border);
+    --hs-input-ring: var(--hs-color-fg-subtle);
+
+    display: block;
+    width: 100%;
+    height: var(--hs-input-height, 2.5rem);
+    margin: 0;
+    padding: calc(var(--hs-spacing) * 2) var(--hs-input-padding-x, calc(var(--hs-spacing) * 3));
+    font-size: var(--hs-input-font-size, var(--hs-text-sm));
+    line-height: var(--hs-input-leading, var(--hs-text-sm-leading));
+    border: 1px solid var(--hs-input-border);
+    border-radius: var(--hs-input-radius, var(--hs-radius-sm));
+    background-color: var(--hs-input-bg);
+    color: var(--hs-input-fg);
+  }
+  :is([data-scope="input"][data-part="root"], [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]))::placeholder {
+    color: var(--hs-color-fg-subtle);
+    opacity: 1;
+  }
+
+  /* ---- 塗り方 ------------------------------------------------------------ */
+  [data-scope="input"][data-part="root"][data-emphasis="subtle"] {
+    --hs-input-bg: var(--hs-color-hover);
+    --hs-input-border: transparent;
+  }
+  [data-scope="input"][data-part="root"][data-emphasis="subtle"]:focus {
+    --hs-input-bg: var(--hs-color-surface);
+  }
+  [data-scope="input"][data-part="root"][data-flushed] {
+    --hs-input-bg: transparent;
+    --hs-input-radius: 0;
+    border-width: 0 0 1px;
+  }
+  [data-scope="input"][data-part="root"][data-flushed]:focus:not([aria-invalid="true"]) {
+    --hs-input-border: var(--hs-color-fg-soft);
+  }
+
+  /* ---- size ------------------------------------------------------------ */
+  [data-scope="input"][data-part="root"][data-size="xs"] {
+    --hs-input-height: 1.75rem;
+    --hs-input-padding-x: calc(var(--hs-spacing) * 2);
+    --hs-input-font-size: var(--hs-text-xs);
+    --hs-input-leading: var(--hs-text-xs-leading);
+  }
+  [data-scope="input"][data-part="root"][data-size="sm"] {
+    --hs-input-height: 2rem;
+    --hs-input-padding-x: calc(var(--hs-spacing) * 2.5);
+  }
+  [data-scope="input"][data-part="root"][data-size="lg"] {
+    --hs-input-height: 3rem;
+    --hs-input-padding-x: calc(var(--hs-spacing) * 4);
+    --hs-input-font-size: var(--hs-text-base);
+    --hs-input-leading: var(--hs-text-base-leading);
+  }
+  /* 下線だけの形は、左右の余白を size で変えない */
+  [data-scope="input"][data-part="root"][data-flushed] {
+    --hs-input-padding-x: calc(var(--hs-spacing) * 3);
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  :is([data-scope="input"][data-part="root"], [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"]))[aria-invalid="true"] {
+    --hs-input-border: var(--hs-color-danger-border);
+    --hs-input-ring: var(--hs-color-danger-border);
+  }
+  /* subtle は枠が無いので、地と文字の色でエラーを示す */
+  [data-scope="input"][data-part="root"][data-emphasis="subtle"][aria-invalid="true"] {
+    --hs-input-bg: var(--hs-color-danger-subtle);
+    --hs-input-fg: var(--hs-color-danger-fg);
+    --hs-input-border: transparent;
+    --hs-input-ring: var(--hs-color-fg-subtle);
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  :is([data-scope="input"][data-part="root"], [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"])):focus {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-input-ring);
+  }
+  [data-scope="input"][data-part="root"][data-flushed]:focus {
+    box-shadow: none;
+  }
+  :is([data-scope="input"][data-part="root"], [data-scope="field"]:is([data-part="input"], [data-part="textarea"], [data-part="select"])):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
