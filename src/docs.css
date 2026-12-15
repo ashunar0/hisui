@@ -4,14 +4,8 @@
  * docs でしか使わないものをあちらに置くと全利用者の CSS に混入する。
  */
 
-/* hisui の CSS 層。Tailwind と併用するので components 層に入れる（utilities が勝つ） */
-@import "./styles/index.css" layer(components);
-@import "./styles/components/badge.css" layer(components);
-@import "./styles/components/card.css" layer(components);
-@import "./styles/components/actions.css" layer(components);
-@import "./styles/components/button.css" layer(components);
-@import "./styles/components/icon.css" layer(components);
-@import "./styles/components/stack.css" layer(components);
+/* hisui のトークンと部品の土台。部品の CSS は各部品の tsx が読み込む */
+@import "./components/ui/styles/index.css";
 
 .docs-prose > * + * {
   margin-top: 2rem;

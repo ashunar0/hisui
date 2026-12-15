@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from "react";
 import { Slot } from "@/lib/slot";
+import "./card.css";
 
 // 見た目は card.css が data-* 属性に当てる。ここは属性を出すだけ
 type DivProps = HTMLAttributes<HTMLDivElement>;

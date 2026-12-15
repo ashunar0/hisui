@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Dialog } from "./dialog";
+import { Dialog } from "../dialog";
 
 type RootProps = Omit<ComponentProps<typeof Dialog.Root>, "role">;
 

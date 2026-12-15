@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/file-upload.tsx",
+      "path": "src/components/ui/file-upload/file-upload.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/file-upload/index.ts",
       "type": "registry:ui"
     }
   ],

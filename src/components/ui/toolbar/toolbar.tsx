@@ -1,6 +1,6 @@
 import type { ComponentProps, HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
-import { Separator } from "./separator";
+import { Separator } from "../separator";
 
 type Orientation = "horizontal" | "vertical";
 

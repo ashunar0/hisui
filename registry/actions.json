@@ -3,12 +3,16 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/actions.tsx",
+      "path": "src/components/ui/actions/actions.tsx",
       "type": "registry:ui"
     },
     {
-      "path": "src/styles/components/actions.css",
+      "path": "src/components/ui/actions/actions.css",
       "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/actions/index.ts",
+      "type": "registry:ui"
     }
   ],
   "dependencies": [],

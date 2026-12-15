@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/pagination.tsx",
+      "path": "src/components/ui/pagination/pagination.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/pagination/index.ts",
       "type": "registry:ui"
     }
   ],

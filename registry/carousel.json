@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/carousel.tsx",
+      "path": "src/components/ui/carousel/carousel.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/carousel/index.ts",
       "type": "registry:ui"
     }
   ],

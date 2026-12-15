@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/kbd.tsx",
+      "path": "src/components/ui/kbd/kbd.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/kbd/index.ts",
       "type": "registry:ui"
     }
   ],

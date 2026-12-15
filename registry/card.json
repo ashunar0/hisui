@@ -3,12 +3,16 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/card.tsx",
+      "path": "src/components/ui/card/card.tsx",
       "type": "registry:ui"
     },
     {
-      "path": "src/styles/components/card.css",
+      "path": "src/components/ui/card/card.css",
       "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/card/index.ts",
+      "type": "registry:ui"
     }
   ],
   "dependencies": [],

@@ -3,12 +3,16 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/badge.tsx",
+      "path": "src/components/ui/badge/badge.tsx",
       "type": "registry:ui"
     },
     {
-      "path": "src/styles/components/badge.css",
+      "path": "src/components/ui/badge/badge.css",
       "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/badge/index.ts",
+      "type": "registry:ui"
     }
   ],
   "dependencies": [],

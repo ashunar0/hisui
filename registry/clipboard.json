@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/clipboard.tsx",
+      "path": "src/components/ui/clipboard/clipboard.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/clipboard/index.ts",
       "type": "registry:ui"
     }
   ],

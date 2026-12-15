@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/number-input.tsx",
+      "path": "src/components/ui/number-input/number-input.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/number-input/index.ts",
       "type": "registry:ui"
     }
   ],

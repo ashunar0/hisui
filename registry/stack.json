@@ -3,12 +3,16 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/stack.tsx",
+      "path": "src/components/ui/stack/stack.tsx",
       "type": "registry:ui"
     },
     {
-      "path": "src/styles/components/stack.css",
+      "path": "src/components/ui/stack/stack.css",
       "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/stack/index.ts",
+      "type": "registry:ui"
     }
   ],
   "dependencies": [],

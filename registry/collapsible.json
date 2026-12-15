@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/collapsible.tsx",
+      "path": "src/components/ui/collapsible/collapsible.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/collapsible/index.ts",
       "type": "registry:ui"
     }
   ],

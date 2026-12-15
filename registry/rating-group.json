@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/rating-group.tsx",
+      "path": "src/components/ui/rating-group/rating-group.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/rating-group/index.ts",
       "type": "registry:ui"
     }
   ],

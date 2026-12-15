@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/splitter.tsx",
+      "path": "src/components/ui/splitter/splitter.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/splitter/index.ts",
       "type": "registry:ui"
     }
   ],

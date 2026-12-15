@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/progress.tsx",
+      "path": "src/components/ui/progress/progress.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/progress/index.ts",
       "type": "registry:ui"
     }
   ],

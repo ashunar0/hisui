@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/menu.tsx",
+      "path": "src/components/ui/menu/menu.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/menu/index.ts",
       "type": "registry:ui"
     }
   ],

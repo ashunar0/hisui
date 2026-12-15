@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/toggle.tsx",
+      "path": "src/components/ui/toggle/toggle.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/toggle/index.ts",
       "type": "registry:ui"
     }
   ],

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readdir, readFile, writeFile } from "node:fs/promises";
-import { join, basename, extname } from "node:path";
+import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const UI_DIR = join(ROOT, "src/components/ui");
@@ -18,12 +18,15 @@ function hasUseClient(src) {
 }
 
 async function main() {
-  const files = (await readdir(UI_DIR)).filter((f) => extname(f) === ".tsx");
+  // styles は部品ではなく、共通の土台（トークンなど）が入っているフォルダ
+  const names = (await readdir(UI_DIR, { withFileTypes: true }))
+    .filter((e) => e.isDirectory() && e.name !== "styles")
+    .map((e) => e.name);
   let added = 0;
   let skipped = 0;
   let already = 0;
-  for (const file of files) {
-    const path = join(UI_DIR, file);
+  for (const name of names) {
+    const path = join(UI_DIR, name, `${name}.tsx`);
     const src = await readFile(path, "utf8");
     if (!needsUseClient(src)) {
       skipped++;
@@ -35,7 +38,7 @@ async function main() {
     }
     await writeFile(path, `"use client";\n\n${src}`);
     added++;
-    console.log(`+ ${basename(file, ".tsx")}`);
+    console.log(`+ ${name}`);
   }
   console.log(
     `\nadded ${added}, already ${already}, skipped (server-safe) ${skipped}`,

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 import { access, readdir, readFile, writeFile, mkdir } from "node:fs/promises";
-import { join, basename, extname } from "node:path";
+import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const UI_DIR = join(ROOT, "src/components/ui");
-const STYLES_COMPONENTS_DIR = join(ROOT, "src/styles/components");
+// 部品ではなく、共通の土台（トークンなど）が入っているフォルダ
+const STYLES_DIR_NAME = "styles";
 const REGISTRY_DIR = join(ROOT, "registry");
 
 const IMPORT_RE = /import\s+(?:type\s+)?(?:[^"']+?\s+from\s+)?["']([^"']+)["']/g;
@@ -19,10 +20,10 @@ const BASE_FILES = [
 
 // 部品の CSS が共通で使う土台。部品の CSS を持つ primitive は、これを registryDependencies に持つ
 const STYLES_FILES = [
-  { path: "src/styles/index.css", type: "registry:style" },
-  { path: "src/styles/tokens.css", type: "registry:style" },
-  { path: "src/styles/tailwind.css", type: "registry:style" },
-  { path: "src/styles/components/part.css", type: "registry:style" },
+  { path: "src/components/ui/styles/index.css", type: "registry:style" },
+  { path: "src/components/ui/styles/tokens.css", type: "registry:style" },
+  { path: "src/components/ui/styles/tailwind.css", type: "registry:style" },
+  { path: "src/components/ui/styles/part.css", type: "registry:style" },
 ];
 
 const BASE_DEPS = [
@@ -52,9 +53,9 @@ async function parseImports(filePath) {
     if (spec.startsWith("@/components/ui/")) {
       const name = spec.replace("@/components/ui/", "").split("/")[0];
       registryDeps.add(name);
-    } else if (spec.startsWith("./") && !spec.includes("/", 2)) {
-      // sibling primitive (e.g. "./dialog")
-      registryDeps.add(spec.replace("./", ""));
+    } else if (/^\.\.\/[^./]+$/.test(spec)) {
+      // sibling primitive (e.g. "../dialog")
+      registryDeps.add(spec.replace("../", ""));
     } else if (spec.startsWith("@/lib/")) {
       // base file, skip
     } else if (spec.startsWith("@/") || spec.startsWith(".")) {
@@ -77,22 +78,25 @@ async function exists(path) {
 }
 
 async function buildPrimitives() {
-  const entries = await readdir(UI_DIR);
-  const tsxFiles = entries.filter((f) => extname(f) === ".tsx");
+  const entries = await readdir(UI_DIR, { withFileTypes: true });
+  const names = entries
+    .filter((e) => e.isDirectory() && e.name !== STYLES_DIR_NAME)
+    .map((e) => e.name)
+    .sort();
   const items = [];
-  for (const file of tsxFiles) {
-    const name = basename(file, ".tsx");
-    const { deps, registryDeps } = await parseImports(join(UI_DIR, file));
-    const files = [{ path: `src/components/ui/${file}`, type: "registry:ui" }];
-    // 見た目を CSS に切り出した primitive は、src/styles/components/<name>.css も一緒に書き写す
-    if (await exists(join(STYLES_COMPONENTS_DIR, `${name}.css`))) {
-      files.push({
-        path: `src/styles/components/${name}.css`,
-        type: "registry:style",
-      });
+  for (const name of names) {
+    const dir = `src/components/ui/${name}`;
+    const { deps, registryDeps } = await parseImports(
+      join(UI_DIR, name, `${name}.tsx`),
+    );
+    const files = [{ path: `${dir}/${name}.tsx`, type: "registry:ui" }];
+    // 見た目を CSS に切り出した primitive は、<name>.css も一緒に配り、共通の土台に依存する
+    if (await exists(join(UI_DIR, name, `${name}.css`))) {
+      files.push({ path: `${dir}/${name}.css`, type: "registry:style" });
       registryDeps.push("styles");
       registryDeps.sort();
     }
+    files.push({ path: `${dir}/index.ts`, type: "registry:ui" });
     const manifest = {
       name,
       type: "registry:ui",

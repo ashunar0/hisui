@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/accordion.tsx",
+      "path": "src/components/ui/accordion/accordion.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/accordion/index.ts",
       "type": "registry:ui"
     }
   ],

@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/skeleton.tsx",
+      "path": "src/components/ui/skeleton/skeleton.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/skeleton/index.ts",
       "type": "registry:ui"
     }
   ],

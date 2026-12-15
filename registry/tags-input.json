@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/tags-input.tsx",
+      "path": "src/components/ui/tags-input/tags-input.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/tags-input/index.ts",
       "type": "registry:ui"
     }
   ],

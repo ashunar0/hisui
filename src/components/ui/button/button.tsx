@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes } from "react";
 import { Slot } from "@/lib/slot";
+import "./button.css";
 
 // 見た目は button.css が data-* 属性に当てる。ここは属性を出すだけ
 export type ButtonTone =

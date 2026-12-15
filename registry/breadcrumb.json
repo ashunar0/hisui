@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/breadcrumb.tsx",
+      "path": "src/components/ui/breadcrumb/breadcrumb.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/breadcrumb/index.ts",
       "type": "registry:ui"
     }
   ],

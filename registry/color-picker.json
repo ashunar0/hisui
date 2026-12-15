@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/color-picker.tsx",
+      "path": "src/components/ui/color-picker/color-picker.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/color-picker/index.ts",
       "type": "registry:ui"
     }
   ],

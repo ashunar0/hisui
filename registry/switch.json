@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/switch.tsx",
+      "path": "src/components/ui/switch/switch.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/switch/index.ts",
       "type": "registry:ui"
     }
   ],

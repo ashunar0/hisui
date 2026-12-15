@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import "./badge.css";
 
 // 見た目は badge.css が data-* 属性に当てる。ここは属性を出すだけ
 type Tone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";

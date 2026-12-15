@@ -3,12 +3,16 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/icon.tsx",
+      "path": "src/components/ui/icon/icon.tsx",
       "type": "registry:ui"
     },
     {
-      "path": "src/styles/components/icon.css",
+      "path": "src/components/ui/icon/icon.css",
       "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/icon/index.ts",
+      "type": "registry:ui"
     }
   ],
   "dependencies": [],

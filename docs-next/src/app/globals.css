@@ -1,11 +1,5 @@
 @import "../../../src/index.css";
-/* hisui の CSS 層。Tailwind と併用するので components 層に入れる（utilities が勝つ） */
-@import "../../../src/styles/index.css" layer(components);
-@import "../../../src/styles/components/badge.css" layer(components);
-@import "../../../src/styles/components/card.css" layer(components);
-@import "../../../src/styles/components/actions.css" layer(components);
-@import "../../../src/styles/components/button.css" layer(components);
-@import "../../../src/styles/components/icon.css" layer(components);
-@import "../../../src/styles/components/stack.css" layer(components);
+/* hisui のトークンと部品の土台。部品の CSS は各部品の tsx が読み込む */
+@import "../../../src/components/ui/styles/index.css";
 @source "../../../src/components/ui";
 @source "../../../src/screens/docs";

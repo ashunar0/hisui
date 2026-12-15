@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import "./stack.css";
 
 // 見た目は stack.css が data-* 属性に当てる。ここは属性を出すだけ。
 // 既定値（縦・gap md・折り返さない・align は縦で stretch / 横で center）は契約が決めている

@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/aspect-ratio.tsx",
+      "path": "src/components/ui/aspect-ratio/aspect-ratio.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/aspect-ratio/index.ts",
       "type": "registry:ui"
     }
   ],

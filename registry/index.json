@@ -17,16 +17,16 @@
       ]
     },
     {
+      "name": "alert",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
       "name": "alert-dialog",
       "dependencies": [],
       "registryDependencies": [
         "dialog"
       ]
-    },
-    {
-      "name": "alert",
-      "dependencies": [],
-      "registryDependencies": []
     },
     {
       "name": "aspect-ratio",
@@ -199,17 +199,17 @@
       "registryDependencies": []
     },
     {
-      "name": "icon-button",
-      "dependencies": [],
-      "registryDependencies": [
-        "button"
-      ]
-    },
-    {
       "name": "icon",
       "dependencies": [],
       "registryDependencies": [
         "styles"
+      ]
+    },
+    {
+      "name": "icon-button",
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
       ]
     },
     {
@@ -428,14 +428,14 @@
       "registryDependencies": []
     },
     {
-      "name": "toggle-group",
+      "name": "toggle",
       "dependencies": [
         "@ark-ui/react"
       ],
       "registryDependencies": []
     },
     {
-      "name": "toggle",
+      "name": "toggle-group",
       "dependencies": [
         "@ark-ui/react"
       ],

@@ -3,12 +3,16 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/button.tsx",
+      "path": "src/components/ui/button/button.tsx",
       "type": "registry:ui"
     },
     {
-      "path": "src/styles/components/button.css",
+      "path": "src/components/ui/button/button.css",
       "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/button/index.ts",
+      "type": "registry:ui"
     }
   ],
   "dependencies": [],

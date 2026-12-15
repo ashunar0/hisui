@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/hover-card.tsx",
+      "path": "src/components/ui/hover-card/hover-card.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/hover-card/index.ts",
       "type": "registry:ui"
     }
   ],

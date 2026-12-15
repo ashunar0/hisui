@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/radio-group.tsx",
+      "path": "src/components/ui/radio-group/radio-group.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/radio-group/index.ts",
       "type": "registry:ui"
     }
   ],

@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { Slot } from "@/lib/slot";
+import "./icon.css";
 
 // 子の svg（lucide-react のアイコンなど）に data-scope="icon" を付ける。見た目は icon.css
 type IconProps = {

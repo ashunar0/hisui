@@ -3,19 +3,19 @@
   "type": "registry:style",
   "files": [
     {
-      "path": "src/styles/index.css",
+      "path": "src/components/ui/styles/index.css",
       "type": "registry:style"
     },
     {
-      "path": "src/styles/tokens.css",
+      "path": "src/components/ui/styles/tokens.css",
       "type": "registry:style"
     },
     {
-      "path": "src/styles/tailwind.css",
+      "path": "src/components/ui/styles/tailwind.css",
       "type": "registry:style"
     },
     {
-      "path": "src/styles/components/part.css",
+      "path": "src/components/ui/styles/part.css",
       "type": "registry:style"
     }
   ],

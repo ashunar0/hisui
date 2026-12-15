@@ -1,8 +1,8 @@
 import { Search } from "lucide-react";
 import type { ComponentProps, HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
-import { Dialog } from "./dialog";
-import { Listbox, createListCollection } from "./listbox";
+import { Dialog } from "../dialog";
+import { Listbox, createListCollection } from "../listbox";
 
 const Root = Listbox.Root;
 const RootProvider = Listbox.RootProvider;

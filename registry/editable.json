@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/editable.tsx",
+      "path": "src/components/ui/editable/editable.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/editable/index.ts",
       "type": "registry:ui"
     }
   ],

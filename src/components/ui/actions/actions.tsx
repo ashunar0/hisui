@@ -1,4 +1,5 @@
 import type { HTMLAttributes } from "react";
+import "./actions.css";
 
 // ボタンを並べる行。見た目は actions.css
 type ActionsProps = HTMLAttributes<HTMLDivElement> & {

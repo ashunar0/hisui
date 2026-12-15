@@ -3,7 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
-      "path": "src/components/ui/alert.tsx",
+      "path": "src/components/ui/alert/alert.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/alert/index.ts",
       "type": "registry:ui"
     }
   ],
