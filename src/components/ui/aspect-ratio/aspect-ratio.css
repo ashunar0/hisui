@@ -1,0 +1,20 @@
+/* ==========================================================================
+   AspectRatio — <div data-scope="aspect-ratio" data-part="root">
+
+   比率は数値なので、属性ではなく --hs-aspect-ratio で受ける（style で渡す）
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="aspect-ratio"][data-part="root"] {
+    /* 入れ子にしたとき外側の比率を受け継がせないよう、root ごとに宣言する */
+    --hs-aspect-ratio: 1;
+
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: var(--hs-aspect-ratio);
+  }
+}

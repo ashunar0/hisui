@@ -104,7 +104,7 @@ export function Dev() {
 
       <Section
         title="Aspect Ratio"
-        description="比率固定箱 (Ark UI 非依存、 inline style の aspect-ratio CSS だけ)。中身は absolute 配置できる relative container。common ratios (16:9 / 1:1 / 4:3 / 21:9 を grid で並べて比較) / video embed 風 (16:9 + center Play button + 下に title overlay gradient) の 2 パターン。"
+        description="比率固定箱 (Ark UI 非依存、 CSS の aspect-ratio だけ)。中身は absolute 配置できる relative container。common ratios (16:9 / 1:1 / 4:3 / 21:9 を grid で並べて比較) / video embed 風 (16:9 + center Play button + 下に title overlay gradient) の 2 パターン。"
       >
         <AspectRatioDemo />
       </Section>

@@ -1,21 +1,24 @@
-import type { HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import type { CSSProperties, HTMLAttributes } from "react";
+import "./aspect-ratio.css";
 
+// 見た目は aspect-ratio.css が当てる。ここは属性と比率を出すだけ
 type AspectRatioProps = HTMLAttributes<HTMLDivElement> & {
   ratio?: number;
 };
 
-function AspectRatio({
-  ratio = 1,
-  className,
-  style,
-  ...props
-}: AspectRatioProps) {
+function AspectRatio({ ratio, style, ...props }: AspectRatioProps) {
   return (
     <div
-      className={cn("relative w-full overflow-hidden", className)}
-      style={{ aspectRatio: ratio, ...style }}
       {...props}
+      style={
+        {
+          // Hono JSX は数値に px を付けるので、文字列で渡す
+          ...(ratio === undefined ? {} : { "--hs-aspect-ratio": `${ratio}` }),
+          ...style,
+        } as CSSProperties
+      }
+      data-scope="aspect-ratio"
+      data-part="root"
     />
   );
 }

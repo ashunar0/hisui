@@ -31,7 +31,9 @@
     {
       "name": "aspect-ratio",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "avatar",

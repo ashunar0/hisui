@@ -1,5 +1,6 @@
 // Hono JSX と React の両方で描画する確認用のページ。同じ tsx を 2 回ビルドする（server.mjs 参照）。
 // 値の初期値だけは書き方が違う（Hono JSX は HTML の属性のまま、React は defaultChecked / defaultValue）
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -177,6 +178,9 @@ export function Page({ runtime }: { runtime: Runtime }) {
       </Case>
       <Case id="skeleton">
         <Skeleton style={{ height: "16px" }} />
+      </Case>
+      <Case id="aspect-ratio">
+        <AspectRatio ratio={16 / 9} style={{ background: "var(--hs-color-active)" }} />
       </Case>
     </main>
   );
