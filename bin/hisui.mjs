@@ -93,6 +93,23 @@ async function detectFramework(pkg) {
   return "unknown";
 }
 
+const RUNTIMES = ["react", "hono"];
+
+/** 部品を React 版と Hono 版のどちらで書き出すか。--runtime、今の hisui.json、package.json の順に見る */
+async function detectRuntime(pkg, args) {
+  const flag = args.indexOf("--runtime");
+  if (flag >= 0) {
+    const runtime = args[flag + 1];
+    if (!RUNTIMES.includes(runtime))
+      throw new Error(`--runtime must be one of: ${RUNTIMES.join(", ")}`);
+    return runtime;
+  }
+  if (await exists(join(cwd, CONFIG_FILE)))
+    return (await loadConfig()).runtime ?? "react";
+  const deps = { ...pkg?.dependencies, ...pkg?.devDependencies };
+  return deps.hono && !deps.react ? "hono" : "react";
+}
+
 const CSS_CANDIDATES = {
   next: ["src/app/globals.css", "app/globals.css", "src/styles/globals.css"],
   astro: ["src/styles/global.css", "src/styles/index.css", "src/index.css"],
@@ -208,7 +225,12 @@ async function loadConfig() {
       `${CONFIG_FILE} not found. Run \`npx hisui init\` first.`,
     );
   }
-  return JSON.parse(await readFile(path, "utf8"));
+  const config = JSON.parse(await readFile(path, "utf8"));
+  if (!RUNTIMES.includes(config.runtime ?? "react"))
+    throw new Error(
+      `unknown runtime "${config.runtime}" in ${CONFIG_FILE}. Use one of: ${RUNTIMES.join(", ")}`,
+    );
+  return config;
 }
 
 async function writeConfig(config) {
@@ -312,17 +334,28 @@ async function installDeps(deps, pm) {
 
 // ---------- registry ----------
 
-async function fetchManifest(name) {
-  return fetchJSON(`${REGISTRY_BASE}/registry/${name}.json`);
+/** runtime を書いていない hisui.json は React */
+function fetchManifest(name, runtime) {
+  const dir = runtime === "hono" ? "registry/hono" : "registry";
+  return fetchJSON(`${REGISTRY_BASE}/${dir}/${name}.json`);
 }
 
-async function resolveRegistryDeps(names) {
+/** Hono 版がまだ無い部品を頼まれたら、何も書き出さずに理由を出す */
+function checkAvailable(names, index) {
+  const reasons = names
+    .filter((name) => index.unavailable?.[name])
+    .map((name) => `  ${name}: ${index.unavailable[name]}`);
+  if (reasons.length > 0)
+    throw new Error(`not available for Hono:\n${reasons.join("\n")}`);
+}
+
+async function resolveRegistryDeps(names, runtime) {
   const seen = new Set();
   const result = [];
   async function walk(name) {
     if (seen.has(name)) return;
     seen.add(name);
-    const m = await fetchManifest(name);
+    const m = await fetchManifest(name, runtime);
     for (const dep of m.registryDependencies ?? []) {
       await walk(dep);
     }
@@ -399,7 +432,9 @@ async function warnMissingStyles(manifests, config) {
 
 // ---------- commands ----------
 
-async function cmdInit() {
+async function cmdInit(args) {
+  // hisui.json を上書きする前に読む
+  const runtime = await detectRuntime(await readPkg(), args);
   if (await exists(join(cwd, CONFIG_FILE))) {
     const overwrite = await prompt(
       `${CONFIG_FILE} already exists. Overwrite? (y/N)`,
@@ -419,6 +454,7 @@ async function cmdInit() {
 
   const framework = await detectFramework(pkg);
   log(`detected framework: ${framework}`);
+  log(`runtime: ${runtime}`);
 
   const cssDefault = await detectCssPath(framework);
   const cssPath = await prompt("global css path", cssDefault);
@@ -435,6 +471,8 @@ async function cmdInit() {
   const config = {
     $schema: `${REGISTRY_BASE}/registry/schema.json`,
     framework,
+    // 書かなければ React
+    ...(runtime === "hono" && { runtime }),
     css: cssPath,
     aliases,
     paths,
@@ -444,9 +482,9 @@ async function cmdInit() {
   ok(`wrote ${CONFIG_FILE}`);
 
   // Fetch init manifest + base files
-  const initManifest = await fetchManifest("init");
+  const initManifest = await fetchManifest("init", runtime);
   for (const file of initManifest.files) {
-    const target = resolveTargetPath(file.path, config);
+    const target = resolveTargetPath(file.target ?? file.path, config);
     const url = `${REGISTRY_BASE}/${file.path}`;
     const content = await fetchText(url);
 
@@ -496,8 +534,13 @@ async function cmdAdd(names) {
 
   let targets = names;
   if (names.includes("--all")) {
-    const index = await fetchJSON(`${REGISTRY_BASE}/registry/index.json`);
+    const index = await fetchManifest("index", config.runtime);
     targets = index.items.map((i) => i.name);
+    const skipped = Object.keys(index.unavailable ?? {});
+    if (skipped.length > 0)
+      warn(`not available for Hono, skipped: ${skipped.join(", ")}`);
+  } else if (config.runtime === "hono") {
+    checkAvailable(names, await fetchManifest("index", config.runtime));
   }
   if (targets.length === 0) {
     err("usage: hisui add <name...> | hisui add --all");
@@ -505,13 +548,13 @@ async function cmdAdd(names) {
   }
 
   log(`resolving: ${targets.join(", ")}`);
-  const manifests = await resolveRegistryDeps(targets);
+  const manifests = await resolveRegistryDeps(targets, config.runtime);
   log(`will install: ${manifests.map((m) => m.name).join(", ")}`);
 
   const allDeps = new Set();
   for (const m of manifests) {
     for (const file of m.files) {
-      const target = resolveTargetPath(file.path, config);
+      const target = resolveTargetPath(file.target ?? file.path, config);
       const content = await fetchText(`${REGISTRY_BASE}/${file.path}`);
       const transformed = transformImports(content, config.aliases);
       await mkdir(dirname(target), { recursive: true });
@@ -529,7 +572,11 @@ async function cmdAdd(names) {
 }
 
 async function cmdList(args) {
-  const index = await fetchJSON(`${REGISTRY_BASE}/registry/index.json`);
+  // init の前でも一覧を出せるようにする
+  const { runtime } = (await exists(join(cwd, CONFIG_FILE)))
+    ? await loadConfig()
+    : {};
+  const index = await fetchManifest("index", runtime);
   if (args.includes("--json")) {
     log(JSON.stringify(index, null, 2));
     return;
@@ -554,6 +601,8 @@ async function main() {
     log(`hisui-ui
 usage:
   hisui init                 setup hisui.json + base files + styles
+  hisui init --runtime hono  use Hono JSX instead of React (default when package.json
+                             has hono and no react)
   hisui add <name...>        add primitives (deps auto-resolved)
   hisui add --all            add all primitives
   hisui list                 list all available primitives (one per line)
@@ -564,7 +613,7 @@ env:
 `);
     return;
   }
-  if (cmd === "init") return cmdInit();
+  if (cmd === "init") return cmdInit(rest);
   if (cmd === "add") return cmdAdd(rest);
   if (cmd === "list" || cmd === "ls") return cmdList(rest);
   err(`unknown command: ${cmd}`);
