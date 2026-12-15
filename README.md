@@ -219,7 +219,7 @@ global css に `styles/` の `@import` が無い場合、`hisui add` は追加�
 
 ## 環境変数
 
-- `HISUI_REGISTRY` — registry base URL を上書き (default: `https://raw.githubusercontent.com/ashunar0/hisui/main`)。 ローカルの変更を試すときは、hisui のフォルダで `npx http-server -p 8080` などの HTTP サーバを起動し、`HISUI_REGISTRY=http://localhost:8080` を指定する（`file://` は使えない）
+- `HISUI_REGISTRY` — registry base URL を上書き (default: `https://raw.githubusercontent.com/ashunar0/hisui/main`)。 ローカルの変更を試すときは、hisui のフォルダで `python3 -m http.server 8080` などで HTTP サーバを起動し、`HISUI_REGISTRY=http://localhost:8080` を指定する（`file://` は使えない）
 
 ## Available primitives
 
