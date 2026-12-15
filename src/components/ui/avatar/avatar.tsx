@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import { AvatarImage } from "../avatar-image";
 import "./avatar.css";
 
@@ -8,7 +8,7 @@ import "./avatar.css";
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 type AvatarShape = "circle" | "rounded" | "square";
 
-type RootProps = HTMLAttributes<HTMLSpanElement> & {
+type RootProps = ComponentProps<"span"> & {
   size?: AvatarSize;
   shape?: AvatarShape;
 };
@@ -25,7 +25,7 @@ function Root({ size, shape, ...props }: RootProps) {
   );
 }
 
-type FallbackProps = HTMLAttributes<HTMLSpanElement> & {
+type FallbackProps = ComponentProps<"span"> & {
   name?: string;
 };
 

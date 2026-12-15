@@ -1,10 +1,10 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./separator.css";
 
 // 見た目は separator.css が data-* 属性に当てる。ここは属性を出すだけ
 type Orientation = "horizontal" | "vertical";
 
-type SeparatorProps = HTMLAttributes<HTMLDivElement> & {
+type SeparatorProps = ComponentProps<"div"> & {
   orientation?: Orientation;
   decorative?: boolean;
 };

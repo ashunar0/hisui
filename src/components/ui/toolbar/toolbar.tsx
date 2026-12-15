@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  type ComponentProps,
-  type HTMLAttributes,
-} from "react";
+import { createContext, useContext, type ComponentProps } from "react";
 import { Separator } from "../separator";
 import "./toolbar.css";
 
@@ -14,7 +9,7 @@ type Orientation = "horizontal" | "vertical";
 // 区切り線の向きを決めるために、Root の向きを渡す
 const OrientationContext = createContext<Orientation>("horizontal");
 
-type RootProps = HTMLAttributes<HTMLDivElement> & {
+type RootProps = ComponentProps<"div"> & {
   orientation?: Orientation;
 };
 

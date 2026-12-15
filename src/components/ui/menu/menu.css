@@ -12,9 +12,10 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
+@layer components.hisui.base, components.hisui.shared;
 
-@layer components.hisui {
+@layer components.hisui.shared {
   :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"])[data-part="content"] {
     /* Ark UI が positioner の z-index に写す */
     z-index: 50;

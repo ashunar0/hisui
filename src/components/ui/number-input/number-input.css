@@ -7,7 +7,7 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 
 @layer components.hisui {
   [data-scope="number-input"][data-part="root"] {
@@ -23,9 +23,7 @@
     color: var(--hs-color-fg-soft);
   }
 
-  /* input.css の値を変えるので、詳細度を 1 つ上げる（[data-part] の重ね書き）。
-     ページごとに CSS が分かれると、input.css が後に読まれることがあり、同じ詳細度だと負ける */
-  [data-scope="number-input"][data-part="control"][data-part] {
+  [data-scope="number-input"][data-part="control"] {
     --hs-input-height: 2.25rem;
     --hs-input-radius: var(--hs-radius-md);
 
@@ -35,7 +33,7 @@
     padding: 0;
     overflow: hidden;
   }
-  [data-scope="number-input"][data-part="control"][data-part]:has([aria-invalid="true"]) {
+  [data-scope="number-input"][data-part="control"]:has([aria-invalid="true"]) {
     --hs-input-border: var(--hs-color-danger-border-strong);
     --hs-input-ring: var(--hs-color-danger-border-strong);
   }

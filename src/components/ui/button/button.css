@@ -14,7 +14,7 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 
 @layer components.hisui {
   [data-scope="button"][data-part="root"] {
@@ -248,6 +248,12 @@
   [data-scope="button"][data-part="root"][data-loading]::before {
     content: "";
     background-color: var(--hs-color-fg-muted);
+  }
+  /* ハイコントラスト表示では背景色が消えて見えなくなるので、文字の色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="button"][data-part="root"][data-loading]::before {
+      background-color: CanvasText;
+    }
   }
   /* アイコンだけのボタンは、中身をくるくるに置き換える。Icon で包んでいない svg も隠すので、相手を選ばない */
   [data-scope="button"][data-part="root"][data-icon][data-loading] > * {

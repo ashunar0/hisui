@@ -4,7 +4,7 @@ import "./breadcrumb.css";
 // 見た目は breadcrumb.css が当てる。ここは属性を出すだけ
 type LiProps = ComponentProps<"li">;
 
-function Root(props: ComponentProps<"div">) {
+function Root(props: ComponentProps<"nav">) {
   return (
     <nav
       aria-label="Breadcrumb"

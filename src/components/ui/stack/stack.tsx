@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./stack.css";
 
 // 見た目は stack.css が data-* 属性に当てる。ここは属性を出すだけ。
@@ -7,7 +7,7 @@ type Gap = "none" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 type Align = "start" | "center" | "end" | "stretch" | "baseline";
 type Justify = "start" | "center" | "end" | "between";
 
-type StackProps = HTMLAttributes<HTMLDivElement> & {
+type StackProps = ComponentProps<"div"> & {
   /** 指定しなければ縦 */
   direction?: "row";
   gap?: Gap;
