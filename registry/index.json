@@ -450,10 +450,11 @@
     },
     {
       "name": "slider",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "styles"
+      ]
     },
     {
       "name": "spinner",

@@ -412,7 +412,7 @@ export function Dev() {
 
       <Section
         title="Slider"
-        description="MarkerGroup / Marker / DraggingIndicator / HiddenInput / Context / RootProvider も dot-namespace に export、Thumb で HiddenInput auto mount。volume (single + disabled) / price range + markers (2 thumb + $0/$25/.../$100 tick) / with DraggingIndicator (drag 中に値 bubble) の 3 パターン。"
+        description="MarkerGroup / Marker / DraggingIndicator / Context も dot-namespace に export。volume (single + disabled) / price range + markers (2 thumb + $0/$25/.../$100 tick) / with DraggingIndicator (drag 中に値 bubble) の 3 パターン。"
       >
         <SliderDemo />
       </Section>
