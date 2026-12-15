@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile, writeFile, mkdir, access } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -247,7 +247,7 @@ function dropDuplicateImports(tokens, existingCss) {
 }
 
 function resolveTargetPath(sourcePath, config) {
-  // sourcePath like "src/components/ui/button.tsx" or "src/lib/utils.ts" or "src/index.css"
+  // sourcePath like "src/components/ui/button/button.tsx" or "src/lib/utils.ts" or "src/index.css"
   if (sourcePath.startsWith("src/components/ui/")) {
     const rest = sourcePath.replace("src/components/ui/", "");
     return join(cwd, config.paths.ui, rest);
@@ -296,6 +296,47 @@ async function resolveRegistryDeps(names) {
   }
   for (const n of names) await walk(n);
   return result;
+}
+
+// ---------- legacy files ----------
+
+/**
+ * 旧形式 (ui/<name>.tsx) が残っていると、`@/components/ui/<name>` は
+ * ui/<name>/index.ts より先にそちらへ解決され、追加した部品が使われない。
+ * 利用側が手を入れている可能性があるので、確認なしでは消さない。
+ */
+async function handleLegacyFiles(manifests, config) {
+  const legacy = [];
+  for (const m of manifests) {
+    if (m.type !== "registry:ui") continue;
+    const path = join(cwd, config.paths.ui, `${m.name}.tsx`);
+    if (await exists(path)) legacy.push(path);
+  }
+  if (legacy.length === 0) return;
+
+  log("");
+  warn("old single-file primitives found:");
+  for (const path of legacy) log(`    ${path.replace(cwd + "/", "")}`);
+  log(
+    "  Imports resolve to these files before <name>/index.ts, so the new version is NOT used while they exist.",
+  );
+
+  const interactive = input.isTTY && output.isTTY && !process.env.CI;
+  if (interactive) {
+    log("  Any local changes in them will be lost if you delete them.");
+    const answer = await prompt(
+      `Delete ${legacy.length} old file(s)? (y/N)`,
+      "n",
+    );
+    if (/^y(es)?$/i.test(answer)) {
+      for (const path of legacy) {
+        await rm(path);
+        ok(`deleted ${path.replace(cwd + "/", "")}`);
+      }
+      return;
+    }
+  }
+  warn("kept the old files. Move your changes over and delete them yourself.");
 }
 
 // ---------- commands ----------
@@ -412,6 +453,8 @@ async function cmdAdd(names) {
     }
     for (const d of m.dependencies ?? []) allDeps.add(d);
   }
+
+  await handleLegacyFiles(manifests, config);
 
   await installDeps([...allDeps], pm);
   ok("add complete");
