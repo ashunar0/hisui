@@ -1,5 +1,3 @@
 @import "../../../src/index.css";
-/* hisui のトークンと部品の土台。部品の CSS は各部品の tsx が読み込む */
-@import "../../../src/components/ui/styles/index.css";
 @source "../../../src/components/ui";
 @source "../../../src/screens/docs";

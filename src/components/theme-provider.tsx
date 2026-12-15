@@ -54,8 +54,6 @@ export function ThemeProvider({
     root.classList.add("theme-switching");
     // hisui の CSS（src/components/ui/styles/tokens.css）は data-theme 属性で切り替わる
     root.dataset.theme = resolvedTheme;
-    // init の token block（index.css）の dark: と --color-* はまだ .dark クラスを見るので、併せて付ける
-    root.classList.toggle("dark", resolvedTheme === "dark");
     // 強制 reflow: transition 無効のまま新しい色を確定させてから再有効化する
     window.getComputedStyle(root).getPropertyValue("opacity");
     root.classList.remove("theme-switching");

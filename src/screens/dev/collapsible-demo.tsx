@@ -26,8 +26,8 @@ function ShowMoreText() {
           <Collapsible.Content>
             <p className="mt-2 text-sm leading-relaxed text-fg-soft">
               Tailwind v4 + Ark UI + lucide-react で構成。 semantic tokens (bg /
-              fg / surface / border / hover / ...) を index.css の @theme で定義、
-              .dark セレクタで上書き。 component 側は生の neutral-XXX を直接書かない。
+              fg / surface / border / hover / ...) を tokens.css で定義、
+              dark は data-theme 属性で切り替え。 component 側は生の neutral-XXX を直接書かない。
               一つずつ primitive を refactor して dot-namespace に揃え、 Ark UI
               の全 sub-component を export する方針。
             </p>

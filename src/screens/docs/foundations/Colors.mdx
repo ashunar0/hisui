@@ -3,7 +3,7 @@ import ColorsAccents from "./demos/colors/accents";
 
 # Colors
 
-色は raw な Tailwind palette を直接使わず、 用途を表す semantic token に必ず通す。 token は index.css の `@theme` と `.dark` に定義され、 light / dark の切替は token の値だけが入れ替わる。
+色は raw な Tailwind palette を直接使わず、 用途を表す semantic token に必ず通す。 token は `styles/tokens.css` に定義され、 dark の値は `data-theme="dark"` で切り替わる。 light / dark で入れ替わるのは token の値だけ。
 
 ## Surfaces
 

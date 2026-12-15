@@ -12,18 +12,20 @@ const IMPORT_RE = /import\s+(?:type\s+)?(?:[^"']+?\s+from\s+)?["']([^"']+)["']/g
 
 const NPM_IGNORE = new Set(["react", "react-dom", "react/jsx-runtime"]);
 
-const BASE_FILES = [
-  { path: "src/lib/utils.ts" },
-  { path: "src/lib/slot.ts" },
-  { path: "src/index.css" },
-];
-
 // 部品の CSS が共通で使う土台。部品の CSS を持つ primitive は、これを registryDependencies に持つ
 const STYLES_FILES = [
   { path: "src/components/ui/styles/index.css", type: "registry:style" },
   { path: "src/components/ui/styles/tokens.css", type: "registry:style" },
   { path: "src/components/ui/styles/tailwind.css", type: "registry:style" },
   { path: "src/components/ui/styles/part.css", type: "registry:style" },
+];
+
+const BASE_FILES = [
+  { path: "src/lib/utils.ts" },
+  { path: "src/lib/slot.ts" },
+  ...STYLES_FILES,
+  // 利用側の global css に入れる @import。パスは CLI が hisui.json に合わせて書き換える
+  { path: "src/index.css" },
 ];
 
 const BASE_DEPS = [
@@ -94,8 +96,13 @@ async function buildPrimitives() {
     if (await exists(join(UI_DIR, name, `${name}.css`))) {
       files.push({ path: `${dir}/${name}.css`, type: "registry:style" });
       registryDeps.push("styles");
-      registryDeps.sort();
+    } else if (
+      (await readFile(join(UI_DIR, name, `${name}.tsx`), "utf8")).includes("--hs-")
+    ) {
+      // TSX からトークンを直接参照している primitive も、共通の土台に依存する
+      registryDeps.push("styles");
     }
+    registryDeps.sort();
     files.push({ path: `${dir}/index.ts`, type: "registry:ui" });
     const manifest = {
       name,

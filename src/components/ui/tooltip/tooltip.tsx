@@ -53,7 +53,7 @@ function Arrow({
   return (
     <ArkTooltip.Arrow
       className={cn(
-        "[--arrow-size:6px] [--arrow-background:var(--color-fg)]",
+        "[--arrow-size:6px] [--arrow-background:var(--hs-color-fg)]",
         className,
       )}
       {...props}

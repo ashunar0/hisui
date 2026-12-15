@@ -13,7 +13,7 @@ export default function CollapsibleUsageDemo() {
         <Collapsible.Content>
           <p className="mt-2 text-fg-soft text-sm leading-relaxed">
             Tailwind v4 + Ark UI + lucide-react で構成。 semantic tokens
-            を index.css の @theme で定義、 .dark セレクタで上書き。
+            を tokens.css で定義、 dark は data-theme 属性で切り替え。
             primitive 側は生の neutral-XXX を直接書かない。
           </p>
         </Collapsible.Content>

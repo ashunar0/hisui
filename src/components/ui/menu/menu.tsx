@@ -175,7 +175,7 @@ function Arrow({
   return (
     <ArkMenu.Arrow
       className={cn(
-        "[--arrow-size:8px] [--arrow-background:var(--color-surface)]",
+        "[--arrow-size:8px] [--arrow-background:var(--hs-color-surface)]",
         className,
       )}
       {...props}

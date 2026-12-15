@@ -60,9 +60,9 @@ function Tooltip(props: ComponentProps<typeof RechartsTooltip>) {
   return (
     <RechartsTooltip
       cursor={{
-        stroke: "var(--color-border)",
+        stroke: "var(--hs-color-border)",
         strokeDasharray: "3 3",
-        fill: "var(--color-fg)",
+        fill: "var(--hs-color-fg)",
         fillOpacity: 0.04,
       }}
       content={TooltipContent}

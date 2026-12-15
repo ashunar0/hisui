@@ -9,8 +9,8 @@ export default function TypographyLeadingTracking() {
         </span>
         <p className="text-fg text-sm leading-relaxed">
           色は raw な Tailwind palette を直接使わず、 用途を表す semantic token
-          に必ず通す。 token は index.css の @theme と .dark に定義され、 light
-          / dark の切替は token の値だけが入れ替わる。
+          に必ず通す。 token は tokens.css に定義され、 light / dark
+          の切替は token の値だけが入れ替わる。
         </p>
       </div>
       <div className="flex flex-col gap-2 rounded-md border border-border p-4">
@@ -19,8 +19,8 @@ export default function TypographyLeadingTracking() {
         </span>
         <p className="text-fg text-sm leading-normal">
           色は raw な Tailwind palette を直接使わず、 用途を表す semantic token
-          に必ず通す。 token は index.css の @theme と .dark に定義され、 light
-          / dark の切替は token の値だけが入れ替わる。
+          に必ず通す。 token は tokens.css に定義され、 light / dark
+          の切替は token の値だけが入れ替わる。
         </p>
       </div>
       <div className="flex flex-col gap-2 rounded-md border border-border p-4">

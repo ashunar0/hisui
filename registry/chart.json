@@ -14,5 +14,7 @@
   "dependencies": [
     "recharts"
   ],
-  "registryDependencies": []
+  "registryDependencies": [
+    "styles"
+  ]
 }

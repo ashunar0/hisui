@@ -9,6 +9,22 @@
       "path": "src/lib/slot.ts"
     },
     {
+      "path": "src/components/ui/styles/index.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/styles/tokens.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/styles/tailwind.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/styles/part.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/index.css"
     }
   ],

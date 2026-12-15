@@ -79,7 +79,9 @@
       "dependencies": [
         "recharts"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "checkbox",
@@ -196,7 +198,9 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "icon",
@@ -220,7 +224,9 @@
     {
       "name": "kbd",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "list",
@@ -241,7 +247,9 @@
         "@ark-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "number-input",
@@ -279,7 +287,9 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "progress",
@@ -453,7 +463,9 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "tree-view",

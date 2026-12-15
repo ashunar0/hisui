@@ -1,11 +1,8 @@
 /*
  * このドキュメントサイト専用のスタイル。
- * index.css は `hisui init` で利用者のプロジェクトへ丸ごと配布されるため、
+ * index.css の中身は `hisui init` で利用者の global css に入るため、
  * docs でしか使わないものをあちらに置くと全利用者の CSS に混入する。
  */
-
-/* hisui のトークンと部品の土台。部品の CSS は各部品の tsx が読み込む */
-@import "./components/ui/styles/index.css";
 
 .docs-prose > * + * {
   margin-top: 2rem;

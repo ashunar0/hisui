@@ -18,7 +18,7 @@ const FAQ = [
     value: "tokens",
     question: "How are colors handled?",
     answer:
-      "semantic tokens (bg / fg / surface / border / hover / ...) を index.css の @theme で定義、.dark セレクタで上書き。コンポーネントは生の neutral-XXX を直接書かない。",
+      "semantic tokens (bg / fg / surface / border / hover / ...) を tokens.css で定義、dark は data-theme 属性で切り替え。コンポーネントは生の neutral-XXX を直接書かない。",
   },
   {
     value: "philosophy",

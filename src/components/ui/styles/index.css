@@ -1,4 +1,5 @@
 /* hisui の CSS の入口。トークンと部品の土台を読む。global css で 1 回だけ @import する。
+   Tailwind と使うときは tailwind.css も続けて @import する（init がどちらも入れる）。
    部品の CSS（card/card.css など）は、部品の tsx が自分で読み込む。
 
    hisui の CSS はすべて components.hisui の層に入れる。順番の宣言は Tailwind v4 が出すものと
