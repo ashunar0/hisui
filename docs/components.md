@@ -153,6 +153,7 @@ Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu �
 | `popup.tsx` | React の状態。`usePopup` と `usePopupContent` |
 
 - 開いたときに中へフォーカスを移すなら `<dialog popover="auto">`、移さないなら `<div popover="manual">` にする。`<dialog>` なら、最初の操作できる要素へブラウザがフォーカスを移す。`manual` は、Esc と外側のクリックでは閉じない
+- 開いたときのフォーカス先は、WebKit だけ `tabindex="-1"` のボタンも対象になる。TagsInput が先頭にあると、入力欄ではなくタグの削除ボタンに移る（未対応）
 - 位置の基準は、開閉するボタンの `popovertarget`。`popovertarget` を付けない部品（Tooltip など）では、基準の要素に `data-popup-anchor="<content の id>"` を付ける。このときは、閉じてもフォーカスを動かさない。`manual` と `data-popup-anchor` の組み合わせは、`popup-behavior.ts` を直接呼んで 3 ブラウザで試しただけで、部品としては作っていない
 - 最前面に出るので Portal は要らず、書いた場所に描く。`<dialog>` と `<div>` は `<p>` の中に置けない
 - 中で Select などを開けるように、content の先頭に `layer` を置き、`PortalContainerContext` に渡す（Dialog と同じ）
