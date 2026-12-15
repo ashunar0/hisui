@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            docs-next/pnpm-lock.yaml
+
+      # docs-next は ../src を読み、shiki などをルートの node_modules から解決するので、両方に入れる
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
+        working-directory: docs-next
+
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm build
+        working-directory: docs-next
+
+      # 生成し直して差分が出たら、コミットし忘れ。inject-use-client が src も書き換えるので src も見る
+      - run: pnpm build:registry
+      - name: registry に差分が無いことを確認
+        run: |
+          git add --intent-to-add registry src
+          git diff --exit-code -- registry src
