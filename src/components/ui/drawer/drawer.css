@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Drawer — content（<dialog>） / layer / title / description / trigger / close-trigger
+
+   data-placement : right（既定） / left / top / bottom。出てくる辺
+   背面の幕は content の ::backdrop。状態は open 属性と :modal で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="drawer"][data-part="content"] {
+    /* 閉じているときにずらす量。辺の外に隠れる向きにする */
+    --hs-drawer-offset: 100% 0;
+
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    width: 24rem;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    /* 中で開く候補一覧が枠からはみ出せるように、切り取らない */
+    overflow: visible;
+    border: 1px solid var(--hs-color-border);
+    border-right-width: 0;
+    background-color: var(--hs-color-surface);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.12), 0 0 4px rgba(0, 0, 0, 0.03);
+    outline: none;
+
+    /* 置いた場所に描くので、周りの文字の指定を受け継がないようにする */
+    font-family: var(--hs-font-sans);
+    font-size: var(--hs-text-base);
+    font-weight: 400;
+    line-height: var(--hs-leading-normal);
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    color: var(--hs-color-fg);
+
+    /* 閉じた状態。display と overlay の指定で、消えるアニメーションの間も表示を残す。
+       Firefox と Safari では残らず、すぐに消える（見劣りするだけなので補わない） */
+    translate: var(--hs-drawer-offset);
+    transition:
+      translate 250ms cubic-bezier(0.32, 0.72, 0, 1),
+      display 250ms allow-discrete,
+      overlay 250ms allow-discrete;
+  }
+  [data-scope="drawer"][data-part="content"][open] {
+    translate: none;
+  }
+  /* className の flex などで、閉じた Drawer が表示されないようにする */
+  [data-scope="drawer"][data-part="content"]:not([open]) {
+    display: none !important;
+    pointer-events: none;
+  }
+
+  /* ---- placement --------------------------------------------------------- */
+  [data-scope="drawer"][data-part="content"][data-placement="left"] {
+    --hs-drawer-offset: -100% 0;
+
+    inset: 0 auto 0 0;
+    border-width: 1px 1px 1px 0;
+  }
+  [data-scope="drawer"][data-part="content"]:is([data-placement="top"], [data-placement="bottom"]) {
+    width: auto;
+    height: 60vh;
+  }
+  [data-scope="drawer"][data-part="content"][data-placement="top"] {
+    --hs-drawer-offset: 0 -100%;
+
+    inset: 0 0 auto;
+    border-width: 0 1px 1px;
+    border-radius: 0 0 var(--hs-radius-xl) var(--hs-radius-xl);
+  }
+  [data-scope="drawer"][data-part="content"][data-placement="bottom"] {
+    --hs-drawer-offset: 0 100%;
+
+    inset: auto 0 0;
+    border-width: 1px 1px 0;
+    border-radius: var(--hs-radius-xl) var(--hs-radius-xl) 0 0;
+  }
+
+  [data-scope="drawer"][data-part="content"]::backdrop {
+    background-color: rgb(0 0 0 / 0.4);
+    opacity: 0;
+    transition:
+      opacity 200ms ease-out,
+      display 250ms allow-discrete,
+      overlay 250ms allow-discrete;
+  }
+  [data-scope="drawer"][data-part="content"][open]::backdrop {
+    opacity: 1;
+  }
+
+  /* 開いた瞬間の、アニメーションの始点 */
+  @starting-style {
+    [data-scope="drawer"][data-part="content"][open] {
+      translate: var(--hs-drawer-offset);
+    }
+    [data-scope="drawer"][data-part="content"][open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* モーダルを開いている間、背面をスクロールさせない。幅は dialog-behavior.ts が入れる */
+  :root:has([data-scope="drawer"][data-part="content"]:modal) {
+    overflow: hidden;
+    padding-right: var(--hs-dialog-scrollbar-width, 0);
+  }
+
+  /* 中の候補一覧と Toast を描く先 */
+  [data-scope="drawer"][data-part="layer"] {
+    display: contents;
+  }
+
+  [data-scope="drawer"][data-part="title"] {
+    margin: 0;
+    font-size: var(--hs-text-base);
+    line-height: var(--hs-text-base-leading);
+    font-weight: var(--hs-font-semibold);
+    color: var(--hs-color-fg);
+  }
+
+  [data-scope="drawer"][data-part="description"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-soft);
+  }
+}

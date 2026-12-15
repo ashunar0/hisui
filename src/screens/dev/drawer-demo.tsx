@@ -18,7 +18,7 @@ function RightSettings() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        right (default、 swipeDirection=end、 Settings / Cart 用、 Title + body +
+        right (default、 Settings / Cart 用、 Title + body +
         footer)
       </p>
       <div>
@@ -32,7 +32,7 @@ function RightSettings() {
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <div>
                 <Drawer.Title>Settings</Drawer.Title>
-                <Drawer.Description>右からスライド (end)</Drawer.Description>
+                <Drawer.Description>右からスライド</Drawer.Description>
               </div>
               <Drawer.CloseTrigger asChild>
                 <IconButton emphasis="ghost" size="sm" aria-label="Close">
@@ -46,7 +46,7 @@ function RightSettings() {
                 Description + 中身 + 下にアクション。
               </p>
               <p className="mt-3">
-                swipeDirection="end" がデフォルト。LTR では右からスライドイン。
+                placement="right" がデフォルト。右からスライドイン。
               </p>
             </div>
             <div className="flex justify-end gap-2 border-t border-border px-5 py-4">
@@ -70,10 +70,10 @@ function LeftMobileNav() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        left (swipeDirection=start、 mobile nav drawer 用、 nav list)
+        left (placement=left、 mobile nav drawer 用、 nav list)
       </p>
       <div>
-        <Drawer.Root swipeDirection="start">
+        <Drawer.Root placement="left">
           <Drawer.Trigger asChild>
             <Button emphasis="outline" size="sm">
               Open menu
@@ -110,28 +110,24 @@ function BottomSheet() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        bottom sheet (swipeDirection=up、 Grabber + GrabberIndicator で iOS 風、
-        スワイプダウンで閉じる)
+        bottom sheet (placement=bottom)
       </p>
       <div>
-        <Drawer.Root swipeDirection="up">
+        <Drawer.Root placement="bottom">
           <Drawer.Trigger asChild>
             <Button emphasis="outline" size="sm">
               Share booking link
             </Button>
           </Drawer.Trigger>
           <Drawer.Content>
-            <Drawer.Grabber>
-              <Drawer.GrabberIndicator />
-            </Drawer.Grabber>
-            <div className="px-5 pb-2">
+            <div className="px-5 pt-4 pb-2">
               <Drawer.Title>Share booking link</Drawer.Title>
               <Drawer.Description>
-                下からスライド。スワイプダウンで閉じれる。
+                下からスライド。
               </Drawer.Description>
             </div>
             <div className="flex-1 overflow-auto px-5 py-4 text-sm text-fg-soft">
-              <p>iOS 風 bottom sheet。Grabber を上にして掴める感を出す。</p>
+              <p>外側のクリックか Esc で閉じる。</p>
             </div>
             <div className="flex justify-end gap-2 border-t border-border px-5 py-4">
               <Drawer.CloseTrigger asChild>

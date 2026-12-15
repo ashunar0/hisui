@@ -1,4 +1,4 @@
-// Dialog の動き。React にも Hono にも依存しない。
+// Dialog と Drawer の動き。React にも Hono にも依存しない。
 // 「開いているか」の値は持たない。開閉の操作が来たら setOpen で頼み、値が決まったら sync で <dialog> に反映する
 import { createEscapeWatch } from "../portal/escape-watch";
 import { modalStack } from "../portal/modal-stack";
@@ -28,9 +28,7 @@ function runsCommand(element: HTMLElement) {
 }
 
 const layerOf = (element: HTMLElement) =>
-  element.querySelector<HTMLElement>(
-    ':scope > [data-scope="dialog"][data-part="layer"]',
-  );
+  element.querySelector<HTMLElement>(':scope > [data-part="layer"]');
 
 /** Dialog 1 つにつき 1 回だけ呼び、描き直しても同じものを使う */
 export function createDialogBehavior() {

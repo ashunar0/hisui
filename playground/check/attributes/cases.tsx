@@ -4,6 +4,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Dialog } from "@/components/ui/dialog";
+import { Drawer } from "@/components/ui/drawer";
 import { Field } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
 import { Input } from "@/components/ui/input";
@@ -113,6 +114,12 @@ export function Cases() {
               <Dialog.CloseTrigger>c</Dialog.CloseTrigger>
             </Dialog.Content>
           </Dialog.Root>
+          <Drawer.Root modal={b}>
+            <Drawer.Trigger>t</Drawer.Trigger>
+            <Drawer.Content>
+              <Drawer.CloseTrigger>c</Drawer.CloseTrigger>
+            </Drawer.Content>
+          </Drawer.Root>
           <Popover.Root>
             <Popover.Trigger>t</Popover.Trigger>
             <Popover.Content>

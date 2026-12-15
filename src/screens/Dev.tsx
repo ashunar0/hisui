@@ -216,7 +216,7 @@ export function Dev() {
 
       <Section
         title="Drawer"
-        description="Slide-over panel。Backdrop / Positioner / RootProvider も dot-namespace に export。right (default、 Settings + body + footer) / left (mobile nav) / bottom sheet (Grabber + GrabberIndicator で iOS 風、スワイプダウンで閉じる) の 3 パターン。swipeDirection で位置と animation を切替。"
+        description="Slide-over panel。素の dialog 要素。right (default、 Settings + body + footer) / left (mobile nav) / bottom sheet の 3 パターン。placement で位置と animation を切替。"
       >
         <DrawerDemo />
       </Section>

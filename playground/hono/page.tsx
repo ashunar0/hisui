@@ -13,6 +13,7 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Dialog } from "@/components/ui/dialog";
+import { Drawer } from "@/components/ui/drawer";
 import { Empty } from "@/components/ui/empty";
 import { Field } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
@@ -498,6 +499,20 @@ export function Page({ runtime }: { runtime: Runtime }) {
               詳細設定
             </Collapsible.Trigger>
           </Collapsible.Root>
+        </Case>
+        <Case id="drawer" title="Drawer（JS なしでも開閉する）">
+          <Drawer.Root placement="left">
+            <Drawer.Trigger asChild>
+              <Button emphasis="outline">メニュー</Button>
+            </Drawer.Trigger>
+            <Drawer.Content>
+              <Drawer.Title>メニュー</Drawer.Title>
+              <Drawer.Description>移動先を選択してください</Drawer.Description>
+              <Drawer.CloseTrigger asChild>
+                <Button>閉じる</Button>
+              </Drawer.CloseTrigger>
+            </Drawer.Content>
+          </Drawer.Root>
         </Case>
         <Case id="dialog" title="Dialog">
           <Dialog.Root>

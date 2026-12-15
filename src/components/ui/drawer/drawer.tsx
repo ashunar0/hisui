@@ -1,151 +1,265 @@
 "use client";
 
-import { Drawer as ArkDrawer } from "@ark-ui/react/drawer";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
-import { Portal } from "../portal";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { Slot } from "@/lib/slot";
+import { PortalContainerContext } from "../portal";
+import {
+  createDialogBehavior,
+  type ClosedBy,
+  type DialogBehavior,
+  type DialogConfig,
+} from "../dialog/dialog-behavior";
+import "./drawer.css";
+
+// 素の <dialog> で作る。見た目は drawer.css、開閉やフォーカスの動きは Dialog と同じ dialog-behavior.ts。
+// ここは、open の値を持つことと、HTML を出すことだけをする
+type Placement = "right" | "left" | "top" | "bottom";
+
+type DrawerContextValue = Omit<DialogConfig, "role"> & {
+  placement?: Placement;
+  titleId: string;
+  descriptionId: string;
+  open: boolean;
+  behavior: DialogBehavior;
+};
+
+const DrawerContext = createContext<DrawerContextValue | null>(null);
+
+function useDrawer() {
+  const context = useContext(DrawerContext);
+  if (!context) throw new Error("Drawer の部品は Drawer.Root の中に置く");
+  return context;
+}
+
+type RootProps = {
+  /** Content の id。Trigger の commandfor などもこれに合わせる。省略すると自動で付ける */
+  id?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (details: { open: boolean }) => void;
+  /** false にすると、背景を操作できるまま開く */
+  modal?: boolean;
+  /** 出てくる辺。既定は right */
+  placement?: Placement;
+  /**
+   * 閉じる操作。any は Esc と外側のクリック、closerequest は Esc だけ、none はどちらでも閉じない。
+   * 既定は any。非モーダルは closerequest
+   */
+  closedby?: ClosedBy;
+  children?: ReactNode;
+};
 
 function Root({
-  swipeDirection = "end",
-  ...props
-}: ComponentProps<typeof ArkDrawer.Root>) {
-  return <ArkDrawer.Root swipeDirection={swipeDirection} {...props} />;
-}
-
-function Trigger(props: ComponentProps<typeof ArkDrawer.Trigger>) {
-  return <ArkDrawer.Trigger {...props} />;
-}
-
-function CloseTrigger(props: ComponentProps<typeof ArkDrawer.CloseTrigger>) {
-  return <ArkDrawer.CloseTrigger {...props} />;
-}
-
-function Backdrop({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDrawer.Backdrop>) {
+  id,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  modal = true,
+  placement,
+  closedby = modal ? "any" : "closerequest",
+  children,
+}: RootProps) {
+  const generatedId = useId();
+  const contentId = id ?? generatedId;
+  const [behavior] = useState(createDialogBehavior);
+  const [openState, setOpenState] = useState(defaultOpen);
+  const open = openProp ?? openState;
+  const setOpen = (next: boolean) => {
+    if (next === open) return;
+    setOpenState(next);
+    onOpenChange?.({ open: next });
+  };
   return (
-    <ArkDrawer.Backdrop
-      className={cn(
-        "fixed inset-0 z-40 bg-black/40",
-        "data-[state=open]:animate-fade-in",
-        "data-[state=closed]:animate-fade-out",
-        className,
-      )}
+    <DrawerContext.Provider
+      value={{
+        id: contentId,
+        titleId: `${contentId}-title`,
+        descriptionId: `${contentId}-description`,
+        open,
+        setOpen,
+        modal,
+        placement,
+        closedby,
+        behavior,
+      }}
+    >
+      {children}
+    </DrawerContext.Provider>
+  );
+}
+
+// command / commandfor は、React の型にまだ無い
+const invoker = (command: "show-modal" | "close", id: string): object => ({
+  command,
+  commandfor: id,
+});
+
+type TriggerProps = ComponentProps<"button"> & { asChild?: boolean };
+
+function Trigger({ asChild = false, onClick, ...props }: TriggerProps) {
+  const drawer = useDrawer();
+  const { id, open, modal, behavior } = drawer;
+  const Comp = asChild ? Slot : "button";
+  return (
+    <Comp
+      {...(asChild ? {} : { type: "button" })}
+      aria-haspopup="dialog"
+      aria-expanded={open ? "true" : "false"}
+      aria-controls={id}
+      data-scope="drawer"
+      data-part="trigger"
+      // 非モーダルで開く command は無い
+      {...(modal ? invoker("show-modal", id) : {})}
       {...props}
+      onClick={(event: MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event);
+        behavior.onTriggerClick(event.nativeEvent, event.currentTarget, drawer);
+      }}
     />
   );
 }
 
-function Positioner({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDrawer.Positioner>) {
+function CloseTrigger({ asChild = false, onClick, ...props }: TriggerProps) {
+  const drawer = useDrawer();
+  const Comp = asChild ? Slot : "button";
   return (
-    <ArkDrawer.Positioner
-      className={cn("fixed inset-0 z-50", className)}
+    <Comp
+      {...(asChild ? {} : { type: "button" })}
+      data-scope="drawer"
+      data-part="close-trigger"
+      {...invoker("close", drawer.id)}
       {...props}
+      onClick={(event: MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event);
+        drawer.behavior.onCloseTriggerClick(
+          event.nativeEvent,
+          event.currentTarget,
+          drawer,
+        );
+      }}
     />
   );
 }
 
 function Content({
-  className,
+  ref,
   children,
+  onCancel,
+  onClose,
+  onKeyDown,
   ...props
-}: ComponentProps<typeof ArkDrawer.Content>) {
+}: ComponentProps<"dialog">) {
+  const drawer = useDrawer();
+  const { id, placement, modal, open, behavior } = drawer;
+  const contentRef = useRef<HTMLDialogElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (contentRef.current) return behavior.attach(contentRef.current);
+  }, [behavior]);
+  // 描き直すたびに呼ぶと、<form method="dialog"> で閉じてから close イベントが届くまでの間に、また開いてしまう
+  useLayoutEffect(
+    () => behavior.sync(open, { id, modal }),
+    [behavior, open, id, modal],
+  );
+
+  // React は command イベントを扱わないので、直接受ける
+  useEffect(() => {
+    const element = contentRef.current;
+    const onCommand = (event: Event) => behavior.onCommand(event, drawer);
+    element?.addEventListener("command", onCommand);
+    return () => element?.removeEventListener("command", onCommand);
+  });
+
   return (
-    <Portal>
-      <Backdrop />
-      <Positioner>
-        <ArkDrawer.Content
-          className={cn(
-            "fixed flex flex-col border border-border bg-surface shadow-[0_1px_0_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.12),0_0_4px_rgba(0,0,0,0.03)] focus:outline-none",
-            "data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:w-96 data-[swipe-direction=right]:border-r-0",
-            "data-[swipe-direction=right]:data-[state=open]:animate-slide-in-right data-[swipe-direction=right]:data-[state=closed]:animate-slide-out-right",
-            "data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:w-96 data-[swipe-direction=left]:border-l-0",
-            "data-[swipe-direction=left]:data-[state=open]:animate-slide-in-left data-[swipe-direction=left]:data-[state=closed]:animate-slide-out-left",
-            "data-[swipe-direction=up]:bottom-0 data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:h-[60vh] data-[swipe-direction=up]:rounded-t-xl data-[swipe-direction=up]:border-b-0",
-            "data-[swipe-direction=up]:data-[state=open]:animate-slide-in-up data-[swipe-direction=up]:data-[state=closed]:animate-slide-out-down",
-            "data-[swipe-direction=down]:top-0 data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:h-[60vh] data-[swipe-direction=down]:rounded-b-xl data-[swipe-direction=down]:border-t-0",
-            "data-[swipe-direction=down]:data-[state=open]:animate-slide-in-down data-[swipe-direction=down]:data-[state=closed]:animate-slide-out-up",
-            className,
-          )}
-          {...props}
-        >
-          {children}
-        </ArkDrawer.Content>
-      </Positioner>
-    </Portal>
+    <PortalContainerContext.Provider value={layerRef}>
+      <dialog
+        id={id}
+        aria-labelledby={props["aria-label"] ? undefined : drawer.titleId}
+        aria-describedby={drawer.descriptionId}
+        closedby={drawer.closedby}
+        data-placement={placement}
+        {...props}
+        ref={(node) => {
+          contentRef.current = node;
+          if (typeof ref === "function") ref(node);
+          else if (ref) ref.current = node;
+        }}
+        onCancel={(event) => {
+          onCancel?.(event);
+          behavior.onCancel(event.nativeEvent, drawer);
+        }}
+        onClose={(event) => {
+          onClose?.(event);
+          behavior.onClose(event.nativeEvent, drawer);
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          behavior.onKeyDown(event.nativeEvent, drawer);
+        }}
+        data-scope="drawer"
+        data-part="content"
+      >
+        {/* 中で開く候補一覧と Toast を描く先。末尾に足すと、className の gap や space-y で
+            余白が増えるので、先頭にレイアウトに影響しない入れ物を置く */}
+        <div ref={layerRef} data-scope="drawer" data-part="layer" />
+        {children}
+      </dialog>
+    </PortalContainerContext.Provider>
   );
 }
 
-function Title({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDrawer.Title>) {
+function Title(props: ComponentProps<"h2">) {
   return (
-    <ArkDrawer.Title
-      className={cn("text-base font-semibold text-fg", className)}
+    <h2
+      id={useDrawer().titleId}
       {...props}
+      data-scope="drawer"
+      data-part="title"
     />
   );
 }
 
-function Description({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDrawer.Description>) {
+function Description(props: ComponentProps<"div">) {
   return (
-    <ArkDrawer.Description
-      className={cn("text-sm text-fg-soft", className)}
+    <div
+      id={useDrawer().descriptionId}
       {...props}
+      data-scope="drawer"
+      data-part="description"
     />
   );
 }
 
-function Grabber({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDrawer.Grabber>) {
-  return (
-    <ArkDrawer.Grabber
-      className={cn(
-        "mx-auto flex h-5 cursor-grab items-center justify-center",
-        "data-dragging:cursor-grabbing",
-        className,
-      )}
-      {...props}
-    />
-  );
+/** 開閉の状態を読む */
+function Context({
+  children,
+}: {
+  children: (
+    context: Pick<DrawerContextValue, "open" | "setOpen">,
+  ) => ReactNode;
+}) {
+  const { open, setOpen } = useDrawer();
+  return children({ open, setOpen });
 }
-
-function GrabberIndicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDrawer.GrabberIndicator>) {
-  return (
-    <ArkDrawer.GrabberIndicator
-      className={cn("h-1.5 w-12 rounded-full bg-fg-subtle", className)}
-      {...props}
-    />
-  );
-}
-
-const Context = ArkDrawer.Context;
-const RootProvider = ArkDrawer.RootProvider;
 
 export const Drawer = {
   Root,
-  RootProvider,
   Trigger,
-  Backdrop,
-  Positioner,
   Content,
   Title,
   Description,
-  Grabber,
-  GrabberIndicator,
   CloseTrigger,
   Context,
 };
