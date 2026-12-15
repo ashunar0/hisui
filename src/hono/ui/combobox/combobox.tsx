@@ -7,6 +7,7 @@ import type { InputProps } from "../input";
 import { Portal, type PortalProps } from "../portal";
 import {
   createListCollection,
+  useFields,
   useMachine,
   usePart,
   type CollectionItem,
@@ -188,9 +189,9 @@ function ItemIndicator(props: PartProps<"div">) {
   return usePart("div", () => api.value.getItemIndicatorProps(item.value), props);
 }
 
-/** 状態を読む、外から変える。状態が変わるたびに、この中だけが描き直される */
+/** 状態を読む、外から変える。読んだ値が変わると、この中だけが描き直される */
 function Context({ children }: { children: (api: combobox.Api) => Child }) {
-  return <>{children(useCombobox().value)}</>;
+  return <>{children(useFields(useCombobox()))}</>;
 }
 
 /** 項目の状態を読む */
@@ -199,7 +200,9 @@ function ItemContext({
 }: {
   children: (state: combobox.ItemState) => Child;
 }) {
-  return <>{children(useCombobox().value.getItemState(useItem().value))}</>;
+  const api = useCombobox();
+  const item = useItem();
+  return <>{children(useFields(computed(() => api.value.getItemState(item.value))))}</>;
 }
 
 type ListCollectionOptions<T extends CollectionItem> = Omit<
