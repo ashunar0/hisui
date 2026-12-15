@@ -48,6 +48,20 @@ function Controlled() {
   );
 }
 
+// 数字を含む変更だけを断る
+function Refuse() {
+  const [value, setValue] = useState("abc");
+  return (
+    <Box
+      value={value}
+      onValueChange={(d) => {
+        log(`req:${d.value}`);
+        if (!/\d/.test(d.value)) setValue(d.value);
+      }}
+    />
+  );
+}
+
 const cases: Record<string, ReactNode> = {
   basic: <Box defaultValue="abc" />,
   bare: <Box defaultValue="abc" buttons={false} />,
@@ -60,6 +74,7 @@ const cases: Record<string, ReactNode> = {
   readonly: <Box defaultValue="abc" readOnly />,
   open: <Box defaultValue="abc" defaultEdit />,
   controlled: <Controlled />,
+  refuse: <Refuse />,
   form: (
     <form
       onSubmit={(event) => {

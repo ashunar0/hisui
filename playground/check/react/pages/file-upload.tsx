@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
 import { FileUpload } from "@/components/ui/file-upload";
-import { log } from "../log";
+import { current, log } from "../log";
 
 type BoxProps = Parameters<typeof FileUpload.Root>[0];
 const Box = ({ children, ...props }: BoxProps) => (
@@ -24,7 +24,7 @@ const Box = ({ children, ...props }: BoxProps) => (
     <FileUpload.ItemGroup>
       <FileUpload.Context>
         {(api) =>
-          api.acceptedFiles.map((file) => (
+          current(api.acceptedFiles).map((file) => (
             <FileUpload.Item key={file.name} file={file}>
               <FileUpload.ItemPreview type="image/*">
                 <FileUpload.ItemPreviewImage />
@@ -51,7 +51,7 @@ const AsChild = () => (
     <FileUpload.Context>
       {(api) => (
         <>
-          {api.acceptedFiles.map((file) => (
+          {current(api.acceptedFiles).map((file) => (
             <FileUpload.Item key={file.name} file={file}>
               <FileUpload.ItemName />
               <FileUpload.ItemSizeText />
@@ -60,7 +60,7 @@ const AsChild = () => (
               </FileUpload.ItemDeleteTrigger>
             </FileUpload.Item>
           ))}
-          {api.acceptedFiles.length > 0 && (
+          {current(api.acceptedFiles).length > 0 && (
             <FileUpload.ClearTrigger asChild>
               <Button>クリア</Button>
             </FileUpload.ClearTrigger>

@@ -1,7 +1,11 @@
-// Popover、Tabs、Menu の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
-import { signal } from "hono/jsx/signal";
+// Popover、Tabs、Menu と、入力の部品の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
+import { computed, signal } from "hono/jsx/signal";
 import { Button } from "@/components/ui/button";
+import { Editable } from "@/components/ui/editable";
+import { FileUpload } from "@/components/ui/file-upload";
+import { NumberInput } from "@/components/ui/number-input";
 import { Popover } from "@/components/ui/popover";
+import { Slider } from "@/components/ui/slider";
 import { Tabs } from "./a/tabs";
 import { Menu } from "./zag/menu";
 
@@ -127,6 +131,84 @@ function RemovablePopover() {
   );
 }
 
+// 入力の部品に signal を渡す。入力やドラッグをしても、この部品は描き直されない
+function ControlledInputs() {
+  const volume = signal([40]);
+  const count = signal("5");
+  const name = signal("abc");
+  const edit = signal(false);
+  const files = signal<File[]>([]);
+  const locked = signal(false);
+  const summary = computed(
+    () =>
+      `${volume.value} / ${count.value} / ${name.value} / ${files.value.map((file) => file.name)}`,
+  );
+  return (
+    <section data-case="inputs" style={box}>
+      <Slider.Root
+        value={volume}
+        onValueChange={(details) => locked.value || (volume.value = details.value)}
+        onValueChangeEnd={(details) => log(`end:${details.value}`)}
+      >
+        <Slider.Label>音量</Slider.Label>
+        <Slider.ValueText />
+        <Slider.Control>
+          <Slider.Track>
+            <Slider.Range />
+          </Slider.Track>
+          <Slider.Thumb />
+        </Slider.Control>
+      </Slider.Root>
+      <NumberInput.Root
+        value={count}
+        max={10}
+        onValueChange={(details) => locked.value || (count.value = details.value)}
+      >
+        <NumberInput.Label>個数</NumberInput.Label>
+        <NumberInput.Control>
+          <NumberInput.Input />
+          <NumberInput.Stepper />
+        </NumberInput.Control>
+      </NumberInput.Root>
+      <Editable.Root
+        value={name}
+        onValueChange={(details) => locked.value || (name.value = details.value)}
+        edit={edit}
+        onEditChange={(details) => (edit.value = details.edit)}
+      >
+        <Editable.Label>名前</Editable.Label>
+        <Editable.Area>
+          <Editable.Preview />
+          <Editable.Input />
+        </Editable.Area>
+      </Editable.Root>
+      <FileUpload.Root
+        maxFiles={3}
+        acceptedFiles={files}
+        onFileAccept={(details) => locked.value || (files.value = details.files)}
+      >
+        <FileUpload.Trigger asChild>
+          <Button>ファイルを選択</Button>
+        </FileUpload.Trigger>
+        <FileUpload.HiddenInput />
+      </FileUpload.Root>
+      <button onClick={() => (locked.value = !locked.value)}>変更を断る</button>
+      <button
+        onClick={() => {
+          volume.value = [90];
+          count.value = "3";
+          name.value = "外";
+          edit.value = true;
+          files.value = [];
+        }}
+      >
+        外から変更
+      </button>
+      <span data-testid="inputs">{summary}</span>
+    </section>
+  );
+}
+
 export function Demo() {
   return (
     <div>
@@ -152,6 +234,7 @@ export function Demo() {
       <ControlledPopover />
       <RemovableMenu />
       <ControlledMenu />
+      <ControlledInputs />
     </div>
   );
 }

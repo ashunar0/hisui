@@ -92,6 +92,10 @@ export const scenarios = {
     path: path("controlled"),
     steps: [click(0.75), button("set 90"), button("lock"), click(0.2), key("ArrowLeft")],
   },
+  "範囲を変える": {
+    path: path("scale"),
+    steps: [button("max 50"), button("max 100"), button("max 200"), click(0.5)],
+  },
   フォーム: { path: path("form"), steps: [button("送信"), click(0.75), button("送信"), button("リセット"), button("送信")] },
   Field: {
     path: path("field"),

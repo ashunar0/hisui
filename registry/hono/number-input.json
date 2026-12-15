@@ -1,0 +1,31 @@
+{
+  "name": "number-input",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/number-input/index.ts",
+      "target": "src/components/ui/number-input/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/number-input/number-input.tsx",
+      "target": "src/components/ui/number-input/number-input.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/number-input/number-input-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/number-input/number-input.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "input",
+    "styles"
+  ]
+}

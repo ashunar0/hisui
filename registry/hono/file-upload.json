@@ -1,0 +1,30 @@
+{
+  "name": "file-upload",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/file-upload/file-upload.tsx",
+      "target": "src/components/ui/file-upload/file-upload.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/file-upload/index.ts",
+      "target": "src/components/ui/file-upload/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/file-upload/file-upload-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/file-upload/file-upload.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "styles"
+  ]
+}

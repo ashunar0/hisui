@@ -55,6 +55,27 @@ function Controlled() {
   );
 }
 
+// 値はそのままで、max だけを変える。値と max を一緒にも変える
+function Scale() {
+  const [max, setMax] = useState(100);
+  const [value, setValue] = useState([80]);
+  return (
+    <>
+      <Box value={value} max={max} onValueChange={(d) => setValue(d.value)} />
+      <Button onClick={() => setMax(50)}>max 50</Button>
+      <Button onClick={() => setMax(100)}>max 100</Button>
+      <Button
+        onClick={() => {
+          setMax(200);
+          setValue([150]);
+        }}
+      >
+        max 200
+      </Button>
+    </>
+  );
+}
+
 const cases: Record<string, ReactNode> = {
   basic: <Box defaultValue={[40]} />,
   step: <Box defaultValue={[40]} step={20} />,
@@ -72,6 +93,7 @@ const cases: Record<string, ReactNode> = {
     </div>
   ),
   controlled: <Controlled />,
+  scale: <Scale />,
   form: (
     <form
       onSubmit={(event) => {
