@@ -1,0 +1,123 @@
+/* ==========================================================================
+   PinInput — root / label / control / input / cell（<span>。1 桁分のマス）
+
+   input は 1 つだけで、透明にして control 全体に重ねる。文字は cell に描く
+   data-complete（control）  全桁が入力されている
+   data-active（cell）       選択範囲に入っているマス。input にフォーカスがある間だけ輪を出す
+   状態は input の標準の疑似クラスと aria で見る: :focus / :disabled / [aria-invalid="true"]
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="pin-input"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+
+  [data-scope="pin-input"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+
+  [data-scope="pin-input"][data-part="control"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+    width: fit-content;
+    /* 右から左に書く言語でも、コードは左から並べる */
+    direction: ltr;
+  }
+
+  [data-scope="pin-input"][data-part="input"] {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    /* 16px より小さいと、iOS がフォーカスしたときに拡大する */
+    font-size: var(--hs-text-base);
+    color: transparent;
+    caret-color: transparent;
+    /* ハイコントラスト表示でも、透明のままにする */
+    forced-color-adjust: none;
+    cursor: text;
+  }
+  [data-scope="pin-input"][data-part="input"]::selection {
+    background-color: transparent;
+    color: transparent;
+  }
+  /* 自動入力の背景色と文字色は上書きできないので、変わるのを遅らせて出さない */
+  [data-scope="pin-input"][data-part="input"]:autofill {
+    -webkit-text-fill-color: transparent;
+    transition: background-color 99999s;
+  }
+
+  [data-scope="pin-input"][data-part="cell"] {
+    --hs-pin-input-ring: var(--hs-color-fg-subtle);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--hs-spacing) * 10);
+    height: calc(var(--hs-spacing) * 10);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    font-size: var(--hs-text-base);
+    line-height: var(--hs-text-base-leading);
+    font-weight: var(--hs-font-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--hs-color-fg);
+    /* 点滅するカーソルと薄くしたマスは input より手前に描かれるので、押しても input に届くようにする */
+    pointer-events: none;
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  [data-scope="pin-input"][data-part="control"][data-complete] > [data-scope="pin-input"][data-part="cell"] {
+    border-color: var(--hs-color-fg);
+  }
+  [data-scope="pin-input"][data-part="input"]:disabled {
+    cursor: not-allowed;
+  }
+  [data-scope="pin-input"][data-part="input"]:disabled ~ [data-scope="pin-input"][data-part="cell"] {
+    opacity: 0.5;
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="pin-input"][data-part="input"]:focus ~ [data-scope="pin-input"][data-part="cell"][data-active] {
+    outline: 2px solid transparent;
+    border-color: var(--hs-color-fg);
+    box-shadow: 0 0 0 2px var(--hs-pin-input-ring);
+  }
+  /* フォーカスの枠の色にも勝つように、[data-part="cell"] を重ねて詳細度を上げている */
+  [data-scope="pin-input"][data-part="input"][aria-invalid="true"] ~ [data-scope="pin-input"][data-part="cell"][data-part="cell"] {
+    --hs-pin-input-ring: var(--hs-color-danger-border-strong);
+    border-color: var(--hs-color-danger-border-strong);
+  }
+
+  /* 空のマスに出すカーソル */
+  [data-scope="pin-input"][data-part="input"]:focus ~ [data-scope="pin-input"][data-part="cell"][data-active]:empty::before {
+    content: "";
+    height: 1em;
+    border-left: 1px solid;
+    animation: hs-pin-input-caret 1s step-end infinite;
+  }
+  @keyframes hs-pin-input-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}

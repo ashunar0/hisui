@@ -105,11 +105,10 @@
     },
     {
       "name": "clipboard",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "collapsible",
@@ -325,11 +324,10 @@
     },
     {
       "name": "pin-input",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "styles"
       ]
     },
     {
@@ -372,9 +370,11 @@
     {
       "name": "qr-code",
       "dependencies": [
-        "@ark-ui/react"
+        "uqr"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "radio-group",
@@ -430,12 +430,10 @@
     },
     {
       "name": "sidebar",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "icon",
-        "icon-button"
+        "icon-button",
+        "styles"
       ]
     },
     {
@@ -476,11 +474,10 @@
     },
     {
       "name": "steps",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "switch",
@@ -535,17 +532,17 @@
     },
     {
       "name": "toggle",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "toggle-group",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "toolbar",

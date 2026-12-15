@@ -5,17 +5,15 @@ import { PinInput } from "@/components/ui/pin-input";
 
 export default function PinInputWithSubmitDemo() {
   return (
-    <PinInput.Root>
+    <PinInput.Root count={5}>
       <PinInput.Label>Verify code (5 digits)</PinInput.Label>
       <PinInput.Control>
-        {Array.from({ length: 5 }).map((_, i) => (
-          <PinInput.Input key={i} index={i} />
-        ))}
+        <PinInput.Input />
       </PinInput.Control>
       <PinInput.Context>
         {(api) => {
-          const filled = api.value.filter(Boolean).length;
-          const total = api.value.length;
+          const filled = api.value.length;
+          const total = api.count;
           return (
             <div className="mt-1 flex items-center justify-between gap-3">
               <span className="text-fg-muted text-[11px]">

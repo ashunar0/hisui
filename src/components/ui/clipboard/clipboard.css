@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Clipboard — root / label / control / input / trigger / indicator / value-text / status
+
+   data-copied（trigger、indicator）  コピーできた。timeout のあとで外れる
+   status は、コピーできたことを読み上げるための文。画面には出さない
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="clipboard"][data-part="root"] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+
+  [data-scope="clipboard"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+
+  [data-scope="clipboard"][data-part="control"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+
+  [data-scope="clipboard"][data-part="input"] {
+    flex: 1;
+    min-width: 0;
+    height: calc(var(--hs-spacing) * 9);
+    margin: 0;
+    padding: 0 calc(var(--hs-spacing) * 3);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg);
+  }
+
+  [data-scope="clipboard"][data-part="trigger"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--hs-spacing) * 9);
+    height: calc(var(--hs-spacing) * 9);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    font-size: inherit;
+    line-height: inherit;
+    color: var(--hs-color-fg-soft);
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="clipboard"][data-part="trigger"]:hover {
+    background-color: var(--hs-color-hover);
+    color: var(--hs-color-fg);
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  [data-scope="clipboard"]:is([data-part="input"], [data-part="trigger"]):disabled {
+    background-color: var(--hs-color-surface);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="clipboard"][data-part="input"]:focus,
+  [data-scope="clipboard"][data-part="trigger"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  [data-scope="clipboard"][data-part="value-text"] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-soft);
+  }
+
+  [data-scope="clipboard"][data-part="status"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---- 既定のアイコン（Lucide の Copy / Check と同じ形） --------------------- */
+  [data-scope="clipboard"][data-part="indicator"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  [data-scope="clipboard"][data-part="indicator"]:empty::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2' ry='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="clipboard"][data-part="indicator"][data-copied]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+  /* ハイコントラスト表示では背景色が消えるので、文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="clipboard"][data-part="indicator"]:empty::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}

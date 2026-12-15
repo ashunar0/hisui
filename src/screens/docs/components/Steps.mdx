@@ -24,17 +24,17 @@ export const PARTS = [
   {
     name: "Steps.Trigger",
     description:
-      "step 切替 button。 Indicator + Label を中に。 current 中は cursor:default で click 無効化。",
+      "step 切替 button。 Indicator + Label を中に。 現在 step に aria-current=step が付く。",
   },
   {
     name: "Steps.Indicator",
     description:
-      "丸い番号 / Check icon の表示。 data-current / data-complete で見た目切替。",
+      "丸い番号 / Check icon の表示。 現在 step と完了済 step で塗りつぶし。",
   },
   {
     name: "Steps.CompleteIndicator",
     description:
-      "完了済 step で Check icon を出す helper。 group-data-[complete]:block で表示制御済み。",
+      "完了済 step で Check icon を出す helper。 Indicator の中に置くと、 完了済 step では番号の代わりに表示される。",
   },
   {
     name: "Steps.Separator",
@@ -56,7 +56,7 @@ export const PARTS = [
   {
     name: "Steps.Progress",
     description:
-      'Context API の text 表示 ("Step N of Total" 等) を出す helper。',
+      '"Step N of Total" 等の text を置く枠。 現在 step は Context から取る。',
   },
 ];
 
@@ -85,6 +85,7 @@ import { Steps } from "@/components/ui/steps";
       <Steps.Trigger>
         <Steps.Indicator>
           <Steps.CompleteIndicator />
+          <span>1</span>
         </Steps.Indicator>
       </Steps.Trigger>
       <Steps.Separator />
@@ -168,7 +169,7 @@ Root の中に List (Item × N) と Content × N と CompletedContent、 Prev / 
       name: "linear",
       type: "boolean",
       default: "false",
-      description: "true で完了済以外の step を click で飛ばせない。",
+      description: "true で Trigger から移動できなくなり、 Prev / NextTrigger だけで進める。",
     },
   ]}
 />

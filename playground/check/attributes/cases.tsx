@@ -2,6 +2,7 @@ import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Clipboard } from "@/components/ui/clipboard";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
@@ -9,13 +10,19 @@ import { Fieldset } from "@/components/ui/fieldset";
 import { Input } from "@/components/ui/input";
 import { Pagination } from "@/components/ui/pagination";
 import { PasswordInput } from "@/components/ui/password-input";
+import { PinInput } from "@/components/ui/pin-input";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { RatingGroup } from "@/components/ui/rating-group";
 import { SegmentGroup } from "@/components/ui/segment-group";
+import { Sidebar } from "@/components/ui/sidebar";
+import { Steps } from "@/components/ui/steps";
 import { Popover } from "@/components/ui/popover";
+import { QrCode } from "@/components/ui/qr-code";
 import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { Toggle } from "@/components/ui/toggle";
+import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
 import { NumberInput } from "@/components/ui/number-input";
 import { Slider } from "@/components/ui/slider";
@@ -164,6 +171,58 @@ export function Cases() {
             <Carousel.Indicator index={1} />
             <Carousel.AutoplayTrigger />
           </Carousel.Root>
+          <Toggle.Root defaultPressed={b} disabled={b}>
+            <Toggle.Indicator fallback="off">on</Toggle.Indicator>
+          </Toggle.Root>
+          <ToggleGroup.Root defaultValue={b ? ["a"] : []} multiple={b} disabled={b}>
+            <ToggleGroup.Item value="a">a</ToggleGroup.Item>
+          </ToggleGroup.Root>
+          <Steps.Root count={2} defaultStep={b ? 1 : 0} linear={b}>
+            <Steps.List>
+              <Steps.Item index={0}>
+                <Steps.Trigger>
+                  <Steps.Indicator>
+                    <Steps.CompleteIndicator />
+                  </Steps.Indicator>
+                </Steps.Trigger>
+                <Steps.Separator />
+              </Steps.Item>
+              <Steps.Item index={1}>
+                <Steps.Trigger>b</Steps.Trigger>
+              </Steps.Item>
+            </Steps.List>
+            <Steps.Content index={0}>a</Steps.Content>
+            <Steps.Content index={1}>b</Steps.Content>
+            <Steps.PrevTrigger>p</Steps.PrevTrigger>
+            <Steps.NextTrigger asChild>
+              <Button>n</Button>
+            </Steps.NextTrigger>
+          </Steps.Root>
+          <PinInput.Root count={2} defaultValue={b ? "12" : "1"} invalid={b} disabled={b} mask={b} otp={b}>
+            <PinInput.Label>l</PinInput.Label>
+            <PinInput.Control>
+              <PinInput.Input readOnly={b} required={b} />
+            </PinInput.Control>
+          </PinInput.Root>
+          <QrCode.Root value="a">
+            <QrCode.Frame>
+              <QrCode.Pattern />
+            </QrCode.Frame>
+          </QrCode.Root>
+          <Clipboard.Root value="a">
+            <Clipboard.Input disabled={b} />
+            <Clipboard.Trigger disabled={b}>
+              <Clipboard.Indicator />
+            </Clipboard.Trigger>
+          </Clipboard.Root>
+          <Sidebar.Provider>
+            <Sidebar.Root>
+              <Sidebar.MenuButton active={b} href="#">
+                a
+              </Sidebar.MenuButton>
+            </Sidebar.Root>
+            <Sidebar.Trigger disabled={b} />
+          </Sidebar.Provider>
         </section>
       ))}
     </div>

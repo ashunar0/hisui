@@ -26,7 +26,7 @@ function ViewSwitcher() {
       <p className="text-xs text-fg-muted">
         single (排他、 icon + text、 List / Grid 切替)
       </p>
-      <ToggleGroup.Root defaultValue={["list"]}>
+      <ToggleGroup.Root aria-label="View" defaultValue={["list"]}>
         <ToggleGroup.Item value="list">
           <List className="size-4" strokeWidth={2.25} />
           List
@@ -46,7 +46,7 @@ function TextAlign() {
       <p className="text-xs text-fg-muted">
         single icons (排他、 icon only + aria-label、 text align)
       </p>
-      <ToggleGroup.Root defaultValue={["left"]}>
+      <ToggleGroup.Root aria-label="Text align" defaultValue={["left"]}>
         <ToggleGroup.Item value="left" aria-label="Align left">
           <AlignLeft className="size-4" strokeWidth={2.25} />
         </ToggleGroup.Item>
@@ -67,7 +67,7 @@ function TextStyleMultiple() {
       <p className="text-xs text-fg-muted">
         multiple (複数選択可、 Bold + Italic 同時に on、 text style)
       </p>
-      <ToggleGroup.Root multiple defaultValue={["bold"]}>
+      <ToggleGroup.Root aria-label="Text style" multiple defaultValue={["bold"]}>
         <ToggleGroup.Item value="bold" aria-label="Bold">
           <Bold className="size-4" strokeWidth={2.5} />
         </ToggleGroup.Item>

@@ -7,10 +7,10 @@ export function ClipboardDemo() {
         <span className="text-xs text-fg-muted">
           install command (Label + Input + Trigger)
         </span>
-        <Clipboard.Root defaultValue="pnpm add @ark-ui/react" className="w-80">
+        <Clipboard.Root value="pnpm add @ark-ui/react" className="w-80">
           <Clipboard.Label>Install command</Clipboard.Label>
           <Clipboard.Control>
-            <Clipboard.Input readOnly />
+            <Clipboard.Input />
             <Clipboard.Trigger>
               <Clipboard.Indicator />
             </Clipboard.Trigger>
@@ -22,7 +22,7 @@ export function ClipboardDemo() {
         <span className="text-xs text-fg-muted">
           inline share URL (pill style)
         </span>
-        <Clipboard.Root defaultValue="https://ui-lab.dev/booking/abc-123">
+        <Clipboard.Root value="https://ui-lab.dev/booking/abc-123">
           <Clipboard.Control className="w-fit rounded-full border border-border bg-surface py-1 pl-3 pr-1.5">
             <span className="font-mono text-xs text-fg-soft">
               ui-lab.dev/booking/abc-123
@@ -39,7 +39,7 @@ export function ClipboardDemo() {
           code block + ValueText + Copy button
         </span>
         <Clipboard.Root
-          defaultValue={`import { Carousel } from "@/components/ui/carousel";`}
+          value={`import { Carousel } from "@/components/ui/carousel";`}
           className="w-full max-w-md gap-3 rounded-md border border-border bg-surface p-3"
         >
           <Clipboard.Label className="text-xs text-fg-muted">

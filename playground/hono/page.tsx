@@ -11,6 +11,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Clipboard } from "@/components/ui/clipboard";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Dialog } from "@/components/ui/dialog";
 import { Empty } from "@/components/ui/empty";
@@ -24,20 +25,26 @@ import { Kbd } from "@/components/ui/kbd";
 import { List } from "@/components/ui/list";
 import { Pagination } from "@/components/ui/pagination";
 import { PasswordInput } from "@/components/ui/password-input";
+import { PinInput } from "@/components/ui/pin-input";
 import { Popover } from "@/components/ui/popover";
 import { Progress } from "@/components/ui/progress";
+import { QrCode } from "@/components/ui/qr-code";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { RatingGroup } from "@/components/ui/rating-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { SegmentGroup } from "@/components/ui/segment-group";
 import { Separator } from "@/components/ui/separator";
+import { Sidebar } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { Stack } from "@/components/ui/stack";
+import { Steps } from "@/components/ui/steps";
 import { Switch } from "@/components/ui/switch";
 import { Table } from "@/components/ui/table";
 import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { Toggle } from "@/components/ui/toggle";
+import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Toolbar } from "@/components/ui/toolbar";
 import { NumberInput } from "@/components/ui/number-input";
 import { Slider } from "@/components/ui/slider";
@@ -155,6 +162,31 @@ export function Page({ runtime }: { runtime: Runtime }) {
               保存
             </Button>
           </Toolbar.Root>
+        </Case>
+        <Case id="toggle" title="Toggle">
+          <Toggle.Root>オフ</Toggle.Root>{" "}
+          <Toggle.Root defaultPressed>オン</Toggle.Root>{" "}
+          <Toggle.Root disabled>無効</Toggle.Root>
+        </Case>
+        <Case id="toggle-group" title="ToggleGroup">
+          <ToggleGroup.Root aria-label="表示" defaultValue={["list"]}>
+            <ToggleGroup.Item value="list">一覧</ToggleGroup.Item>
+            <ToggleGroup.Item value="grid">格子</ToggleGroup.Item>
+            <ToggleGroup.Item value="card" disabled>
+              カード
+            </ToggleGroup.Item>
+          </ToggleGroup.Root>
+        </Case>
+        <Case id="clipboard" title="Clipboard">
+          <Clipboard.Root value="https://example.com">
+            <Clipboard.Label>共有リンク</Clipboard.Label>
+            <Clipboard.Control>
+              <Clipboard.Input />
+              <Clipboard.Trigger>
+                <Clipboard.Indicator />
+              </Clipboard.Trigger>
+            </Clipboard.Control>
+          </Clipboard.Root>
         </Case>
       </Group>
       <Group title="フォーム">
@@ -278,6 +310,16 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </FileUpload.Dropzone>
             <FileUpload.HiddenInput />
           </FileUpload.Root>
+        </Case>
+        <Case id="pin-input" title="PinInput">
+          <Field.Root invalid>
+            <Field.Label>確認コード</Field.Label>
+            <PinInput.Root count={6} defaultValue="123">
+              <PinInput.Control>
+                <PinInput.Input name="code" />
+              </PinInput.Control>
+            </PinInput.Root>
+          </Field.Root>
         </Case>
         <Case id="textarea" title="Textarea">
           <Textarea placeholder="outline" />
@@ -470,6 +512,20 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Progress.Circle>
           </Progress.Root>
         </Case>
+        <Case id="qr-code" title="QrCode">
+          <QrCode.Root value="https://example.com" encoding={{ ecc: "H" }}>
+            <QrCode.Center>
+              <QrCode.Frame>
+                <QrCode.Pattern />
+              </QrCode.Frame>
+              <QrCode.Overlay>
+                <Icon>
+                  <Plus />
+                </Icon>
+              </QrCode.Overlay>
+            </QrCode.Center>
+          </QrCode.Root>
+        </Case>
         <Case id="skeleton" title="Skeleton">
           <Skeleton style={{ height: "16px" }} />
         </Case>
@@ -598,6 +654,57 @@ export function Page({ runtime }: { runtime: Runtime }) {
             <Pagination.NextTrigger />
           </Pagination.Root>
         </Case>
+        <Case id="sidebar" title="Sidebar">
+          <Sidebar.Provider>
+            <div style={{ display: "flex", height: "240px", overflow: "hidden" }}>
+              <Sidebar.Root>
+                <Sidebar.Header>見出し</Sidebar.Header>
+                <Sidebar.Content>
+                  <Sidebar.Group label="分類">
+                    <Sidebar.MenuItem>
+                      <Sidebar.MenuButton active href="#x">
+                        今のページ
+                      </Sidebar.MenuButton>
+                    </Sidebar.MenuItem>
+                    <Sidebar.MenuItem>
+                      <Sidebar.MenuButton href="#x">別のページ</Sidebar.MenuButton>
+                      <Sidebar.MenuAction aria-label="その他">…</Sidebar.MenuAction>
+                    </Sidebar.MenuItem>
+                  </Sidebar.Group>
+                </Sidebar.Content>
+              </Sidebar.Root>
+              <Sidebar.Trigger />
+            </div>
+          </Sidebar.Provider>
+        </Case>
+        {(["horizontal", "vertical"] as const).map((orientation) => (
+          <Case
+            key={orientation}
+            id={`steps-${orientation}`}
+            title={`Steps（${orientation}）`}
+          >
+            <Steps.Root count={3} defaultStep={1} orientation={orientation}>
+              <Steps.List>
+                {[0, 1, 2].map((index) => (
+                  <Steps.Item key={index} index={index}>
+                    <Steps.Trigger>
+                      <Steps.Indicator>
+                        <Steps.CompleteIndicator />
+                        <span>{index + 1}</span>
+                      </Steps.Indicator>
+                    </Steps.Trigger>
+                    {index < 2 && <Steps.Separator />}
+                  </Steps.Item>
+                ))}
+              </Steps.List>
+              <Steps.Content index={0}>中身 1</Steps.Content>
+              <Steps.Content index={1}>中身 2</Steps.Content>
+              <Steps.NextTrigger asChild>
+                <Button size="sm">次へ</Button>
+              </Steps.NextTrigger>
+            </Steps.Root>
+          </Case>
+        ))}
       </Group>
       <Group title="レイアウト">
         <Case id="aspect-ratio" title="AspectRatio">

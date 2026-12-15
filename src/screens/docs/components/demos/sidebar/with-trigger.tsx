@@ -8,7 +8,7 @@ export default function SidebarWithTriggerDemo() {
     <div className="relative h-72 overflow-hidden rounded-lg border border-border">
       <Sidebar.Provider>
         <div className="flex h-full">
-          <Sidebar.Root className="[--sidebar-w:12rem]">
+          <Sidebar.Root className="[--hs-sidebar-width:12rem]">
             <Sidebar.Header>
               <span className="font-semibold text-sm">Workspace</span>
             </Sidebar.Header>

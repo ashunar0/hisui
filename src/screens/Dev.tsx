@@ -167,7 +167,7 @@ export function Dev() {
 
       <Section
         title="Clipboard"
-        description="RootProvider も dot-namespace に export。Indicator は default で Copy → Check の icon 差替を内蔵。install command (Label + Input + Trigger) / inline URL pill (Trigger を size-6 border-0 で minimal 化) / code block + ValueText (Label + ValueText で full text 表示 + 下に Copy text button) の 3 パターン。"
+        description="Indicator は default で Copy → Check の icon 差替を内蔵。install command (Label + Input + Trigger) / inline URL pill (Trigger を size-6 border-0 で minimal 化) / code block + ValueText (Label + ValueText で full text 表示 + 下に Copy text button) の 3 パターン。"
       >
         <ClipboardDemo />
       </Section>
@@ -328,7 +328,7 @@ export function Dev() {
 
       <Section
         title="Pin Input"
-        description="Context / RootProvider も dot-namespace に export。OTP 6 digits (otp prop で autocomplete) / masked PIN 4 digits (mask で •) / with submit (Context render-prop で全桁埋まるまで Verify を disable + counter 表示) の 3 パターン。"
+        description="Context も dot-namespace に export。見た目はマスだが、 入力欄は 1 つ。OTP 6 digits (otp prop で autocomplete) / masked PIN 4 digits (mask で •) / with submit (Context render-prop で全桁埋まるまで Verify を disable + counter 表示) の 3 パターン。"
       >
         <PinInputDemo />
       </Section>
@@ -349,7 +349,7 @@ export function Dev() {
 
       <Section
         title="QR Code"
-        description="RootProvider も dot-namespace に export。Center wrapper で Overlay 中央配置 (DownloadTrigger と同居しても center ズレない)。basic share URL (size-48 + URL text) / logo overlay + download (encoding.ecc=H で誤り訂正、 2FA setup 風 + Download PNG) / compact inline ticket (size-24 small QR + 横に event info) の 3 パターン。"
+        description="Center wrapper で Overlay 中央配置 (DownloadTrigger と同居しても center ズレない)。basic share URL (size-48 + URL text) / logo overlay + download (encoding.ecc=H で誤り訂正、 2FA setup 風 + Download PNG) / compact inline ticket (size-24 small QR + 横に event info) の 3 パターン。"
       >
         <QrCodeDemo />
       </Section>
@@ -398,7 +398,7 @@ export function Dev() {
 
       <Section
         title="Sidebar"
-        description="app layout の左サイドバー (Ark UI 非依存、 shadcn 流の compound primitive、 Chakra UI に同名 primitive 無し)。 SidebarContext + useSidebar で open/setOpen/toggle を持ち、 default は viewport ≥ 1024px (--lg breakpoint) で open。 sub-component: Provider / Root (aside、 transition-margin-left で開閉) / Trigger (IconButton + PanelLeft、 toggle 起動) / Header / Content (nav) / Footer / Group (label 付き section) / MenuItem (relative wrapper、 group/menu-item で hover action 連動) / MenuButton (active state で bg-surface-sunken + 太字) / MenuAction (hover で opacity 100、 kebab button)。 basic (Header + Content + Footer + MenuButton) / with Trigger (header に Sidebar.Trigger 置いて開閉) / with MenuAction + Menu (kebab で context menu) の 3 パターン。"
+        description="app layout の左サイドバー (Ark UI 非依存、 shadcn 流の compound primitive、 Chakra UI に同名 primitive 無し)。 SidebarContext + useSidebar で open/setOpen/toggle を持ち、 default は viewport ≥ 1024px (--lg breakpoint) で open。 sub-component: Provider / Root (aside、 transition-margin-left で開閉) / Trigger (IconButton + PanelLeft、 toggle 起動) / Header / Content (nav) / Footer / Group (label 付き section) / MenuItem (relative wrapper、 hover で MenuAction を出す) / MenuButton (active state で bg-surface-sunken + 太字) / MenuAction (hover で opacity 100、 kebab button)。 basic (Header + Content + Footer + MenuButton) / with Trigger (header に Sidebar.Trigger 置いて開閉) / with MenuAction + Menu (kebab で context menu) の 3 パターン。"
       >
         <SidebarDemo />
       </Section>
@@ -440,7 +440,7 @@ export function Dev() {
 
       <Section
         title="Steps"
-        description="Progress / Context / ItemContext / RootProvider も dot-namespace に export。Root / List / Item / Separator に orientation=vertical 対応。horizontal wizard (Account / Profile / Confirm + CompletedContent) / compact + counter (number only + Context で step N / total) / vertical sidebar (onboarding 左 nav 風) の 3 パターン。"
+        description="Progress / Context も dot-namespace に export。Root / List / Item / Separator に orientation=vertical 対応。horizontal wizard (Account / Profile / Confirm + CompletedContent) / compact + counter (number only + Context で step N / total) / vertical sidebar (onboarding 左 nav 風) の 3 パターン。"
       >
         <StepsDemo />
       </Section>
@@ -489,14 +489,14 @@ export function Dev() {
 
       <Section
         title="Toggle"
-        description="single press toggle button (ToggleGroup の単独版)。Root / Indicator / Context を dot-namespace に export。pressed は data-[state=on]:bg-fg + text-bg。text label (default / pressed / disabled の 3 並び) / Indicator で icon swap (defaultPressed=true で Bell、 off で BellOff、 Notifications) / icon-only formatting buttons (Bold / Italic / Underline を toolbar 風に並べる、 size-8 border-0、 aria-label) の 3 パターン。"
+        description="single press toggle button (ToggleGroup の単独版)。Root / Indicator / Context を dot-namespace に export。pressed は aria-pressed で bg-fg + text-bg。text label (default / pressed / disabled の 3 並び) / Indicator で icon swap (defaultPressed=true で Bell、 off で BellOff、 Notifications) / icon-only formatting buttons (Bold / Italic / Underline を toolbar 風に並べる、 size-8 border-0、 aria-label) の 3 パターン。"
       >
         <ToggleDemo />
       </Section>
 
       <Section
         title="Toggle Group"
-        description="segmented button group。Context / RootProvider も dot-namespace に export。view switcher (single 排他、 icon + text) / text align (single icons + aria-label) / text style (multiple、 Bold+Italic 同時 on) の 3 パターン。pressed は bg-fg + text-bg。"
+        description="segmented button group。Context も dot-namespace に export。view switcher (single 排他、 icon + text) / text align (single icons + aria-label) / text style (multiple、 Bold+Italic 同時 on) の 3 パターン。pressed は bg-fg + text-bg。"
       >
         <ToggleGroupDemo />
       </Section>

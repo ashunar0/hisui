@@ -5,7 +5,7 @@ import { Clipboard } from "@/components/ui/clipboard";
 export default function ClipboardCodeSnippetDemo() {
   return (
     <Clipboard.Root
-      defaultValue={`import { Carousel } from "@/components/ui/carousel";`}
+      value={`import { Carousel } from "@/components/ui/carousel";`}
       className="w-full max-w-md gap-3 rounded-md border border-border bg-surface p-3"
     >
       <Clipboard.Label className="text-fg-muted text-xs">
