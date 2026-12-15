@@ -41,6 +41,33 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.0.1
         version: 6.0.2(vite@8.0.16(@types/node@24.13.1)(jiti@2.7.0))
+      '@zag-js/collection':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/combobox':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/core':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/listbox':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/menu':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/select':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/types':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/utils':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/vanilla':
+        specifier: 1.49.2
+        version: 1.49.2
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -1077,6 +1104,9 @@ packages:
 
   '@zag-js/utils@1.49.2':
     resolution: {integrity: sha512-+1jluFi5Ubl6/293Ec0WPgiT/TP1WA2rnKl/iBHrYWsOAnGTRNjPVH+B9QEf90+oc7dmBQANCvpFWISXz03JfQ==}
+
+  '@zag-js/vanilla@1.49.2':
+    resolution: {integrity: sha512-kN2ASofuWSmbN2ebcZWBBICMX0iFu8Ee1wBekm+R4EORqrSPWW955arYfZK9YPRvfoOUEaWlDMI1DCA+YQeVGw==}
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -3450,6 +3480,13 @@ snapshots:
       csstype: 3.2.4
 
   '@zag-js/utils@1.49.2': {}
+
+  '@zag-js/vanilla@1.49.2':
+    dependencies:
+      '@zag-js/core': 1.49.2
+      '@zag-js/store': 1.49.2
+      '@zag-js/types': 1.49.2
+      '@zag-js/utils': 1.49.2
 
   acorn-jsx@5.3.2(acorn@8.16.0):
     dependencies:
