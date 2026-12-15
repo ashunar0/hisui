@@ -1,0 +1,25 @@
+{
+  "name": "spinner",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/spinner/index.ts",
+      "target": "src/components/ui/spinner/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/spinner/spinner.tsx",
+      "target": "src/components/ui/spinner/spinner.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/spinner/spinner.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

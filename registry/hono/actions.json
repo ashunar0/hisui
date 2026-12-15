@@ -1,0 +1,25 @@
+{
+  "name": "actions",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/actions/actions.tsx",
+      "target": "src/components/ui/actions/actions.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/actions/index.ts",
+      "target": "src/components/ui/actions/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/actions/actions.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

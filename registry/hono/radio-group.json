@@ -1,0 +1,26 @@
+{
+  "name": "radio-group",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/radio-group/index.ts",
+      "target": "src/components/ui/radio-group/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/radio-group/radio-group.tsx",
+      "target": "src/components/ui/radio-group/radio-group.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/radio-group/radio-group.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "styles"
+  ]
+}

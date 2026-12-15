@@ -1,0 +1,21 @@
+{
+  "name": "progress-bar",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/progress-bar/index.ts",
+      "target": "src/components/ui/progress-bar/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/progress-bar/progress-bar.tsx",
+      "target": "src/components/ui/progress-bar/progress-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

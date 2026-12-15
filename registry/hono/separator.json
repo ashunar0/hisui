@@ -1,0 +1,25 @@
+{
+  "name": "separator",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/separator/index.ts",
+      "target": "src/components/ui/separator/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/separator/separator.tsx",
+      "target": "src/components/ui/separator/separator.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/separator/separator.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

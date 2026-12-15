@@ -1,0 +1,25 @@
+{
+  "name": "skeleton",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/skeleton/index.ts",
+      "target": "src/components/ui/skeleton/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/skeleton/skeleton.tsx",
+      "target": "src/components/ui/skeleton/skeleton.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/skeleton/skeleton.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

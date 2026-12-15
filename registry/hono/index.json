@@ -1,0 +1,317 @@
+{
+  "name": "hisui",
+  "items": [
+    {
+      "name": "actions",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "alert",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "badge",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "button",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "spinner",
+        "styles"
+      ]
+    },
+    {
+      "name": "card",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "empty",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "field",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "styles",
+        "textarea"
+      ]
+    },
+    {
+      "name": "field-context",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "fieldset",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "heading",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "hono-jsx",
+      "dependencies": [],
+      "registryDependencies": []
+    },
+    {
+      "name": "icon",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "icon-button",
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ]
+    },
+    {
+      "name": "input",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "list",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "portal",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx"
+      ]
+    },
+    {
+      "name": "progress",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "progress-bar",
+        "styles"
+      ]
+    },
+    {
+      "name": "progress-bar",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "qr-code",
+      "dependencies": [
+        "uqr"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "rating-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "radio-group",
+        "styles"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "segment-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "radio-group",
+        "styles"
+      ]
+    },
+    {
+      "name": "separator",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "spinner",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "stack",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "switch",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "textarea",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "input",
+        "styles"
+      ]
+    },
+    {
+      "name": "toolbar",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "separator",
+        "styles"
+      ]
+    }
+  ],
+  "unavailable": {
+    "accordion": "Hono 版はまだありません",
+    "alert-dialog": "dialog の Hono 版がまだ無いため、使えません",
+    "avatar": "avatar-image の Hono 版がまだ無いため、使えません",
+    "avatar-image": "Hono 版はまだありません",
+    "carousel": "Hono 版はまだありません",
+    "chart": "recharts が React 専用のため、Hono 版はありません",
+    "checkbox": "Hono 版はまだありません",
+    "clipboard": "Hono 版はまだありません",
+    "collapsible": "Hono 版はまだありません",
+    "color-picker": "Hono 版はまだありません",
+    "combobox": "Hono 版はまだありません",
+    "command": "Hono 版はまだありません",
+    "date-picker": "Hono 版はまだありません",
+    "dialog": "Hono 版はまだありません",
+    "drawer": "Hono 版はまだありません",
+    "editable": "Hono 版はまだありません",
+    "file-upload": "Hono 版はまだありません",
+    "hover-card": "Hono 版はまだありません",
+    "listbox": "Hono 版はまだありません",
+    "menu": "Hono 版はまだありません",
+    "number-input": "Hono 版はまだありません",
+    "pagination": "Hono 版はまだありません",
+    "password-input": "Hono 版はまだありません",
+    "pin-input": "Hono 版はまだありません",
+    "popover": "Hono 版はまだありません",
+    "popup": "Hono 版はまだありません",
+    "select": "Hono 版はまだありません",
+    "sidebar": "Hono 版はまだありません",
+    "slider": "Hono 版はまだありません",
+    "splitter": "Hono 版はまだありません",
+    "steps": "Hono 版はまだありません",
+    "table": "Hono 版はまだありません",
+    "tabs": "Hono 版はまだありません",
+    "tags-input": "Hono 版はまだありません",
+    "toast": "Hono 版はまだありません",
+    "toggle": "Hono 版はまだありません",
+    "toggle-group": "Hono 版はまだありません",
+    "tooltip": "Hono 版はまだありません",
+    "tree-view": "Hono 版はまだありません"
+  }
+}

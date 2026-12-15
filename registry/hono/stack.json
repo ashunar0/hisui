@@ -1,0 +1,25 @@
+{
+  "name": "stack",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/stack/index.ts",
+      "target": "src/components/ui/stack/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/stack/stack.tsx",
+      "target": "src/components/ui/stack/stack.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/stack/stack.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}
