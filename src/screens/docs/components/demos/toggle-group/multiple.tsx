@@ -5,7 +5,7 @@ import { ToggleGroup } from "@/components/ui/toggle-group";
 
 export default function ToggleGroupMultipleDemo() {
   return (
-    <ToggleGroup.Root multiple defaultValue={["bold"]}>
+    <ToggleGroup.Root aria-label="Text style" multiple defaultValue={["bold"]}>
       <ToggleGroup.Item value="bold" aria-label="Bold">
         <Bold className="size-4" />
       </ToggleGroup.Item>

@@ -5,7 +5,7 @@ import { ToggleGroup } from "@/components/ui/toggle-group";
 
 export default function ToggleGroupIconTextDemo() {
   return (
-    <ToggleGroup.Root defaultValue={["center"]}>
+    <ToggleGroup.Root aria-label="Text align" defaultValue={["center"]}>
       <ToggleGroup.Item value="left">
         <AlignLeft className="size-4" />
         Left

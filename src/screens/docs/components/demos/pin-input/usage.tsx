@@ -4,12 +4,10 @@ import { PinInput } from "@/components/ui/pin-input";
 
 export default function PinInputUsageDemo() {
   return (
-    <PinInput.Root>
+    <PinInput.Root count={4}>
       <PinInput.Label>Verification code</PinInput.Label>
       <PinInput.Control>
-        {Array.from({ length: 4 }).map((_, i) => (
-          <PinInput.Input key={i} index={i} />
-        ))}
+        <PinInput.Input />
       </PinInput.Control>
     </PinInput.Root>
   );

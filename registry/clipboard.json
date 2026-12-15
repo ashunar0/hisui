@@ -7,13 +7,20 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/clipboard/clipboard-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/clipboard/clipboard.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/clipboard/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
 }

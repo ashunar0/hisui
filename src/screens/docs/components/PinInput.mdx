@@ -13,41 +13,36 @@ export const PARTS = [
   {
     name: "PinInput.Root",
     description:
-      "外枠。 value (string[]) で各桁の値、 onValueChange で更新。 otp / mask / type で挙動 modifier。",
+      "外枠。 count で桁数、 value (string) で値、 onValueChange で更新。 otp / mask / type で挙動 modifier。",
   },
   {
     name: "PinInput.Label",
-    description: "見出し。 aria-labelledby に自動接続。",
+    description: "見出し。 Input に自動接続。",
   },
   {
     name: "PinInput.Control",
     description:
-      "Input N 個を並べる枠。 flex で横並び gap-2。 OTP の桁数だけ Input を入れる。",
+      "Input を置く枠。 count の数だけマスを自動で並べる。",
   },
   {
     name: "PinInput.Input",
     description:
-      "1 桁分の box。 index 必須 (0 始まり)。 paste で全桁に分配、 文字入力で自動で次へ focus 移動。",
-  },
-  {
-    name: "PinInput.HiddenInput",
-    description:
-      "form submit 用の隠し input。 value 結合した文字列が name 経由で送られる。 Root 内に自動 mount。",
+      "全桁で 1 つの input。 マスに重なる。 name / required / readOnly などはここに渡す。",
   },
   {
     name: "PinInput.Context",
     description:
-      "render-prop で api.value (string[]) / api.complete (boolean) を取れる。 submit gate / 進捗表示に。",
+      "render-prop で api.value (string) / api.count / api.complete (boolean) を取れる。 submit gate / 進捗表示に。",
   },
 ];
 
 # PinInput
 
-OTP / PIN / 認証コード入力用の桁ごと box。 paste で全桁に分配、 入力毎に次の box へ自動 focus、 全桁埋まると onValueComplete が発火。 otp 属性で iOS / Android の SMS 自動入力にも対応。
+OTP / PIN / 認証コードの入力欄。 見た目は桁ごとのマスで、 input は 1 つ。 paste では受け付けない文字 (空白やハイフンなど) を除いて入り、 全桁埋まると onValueComplete が発火。 otp 属性で iOS / Android の SMS 自動入力にも対応。
 
 ## Usage
 
-桁数分の Input を Control 内に並べるだけの最小形。
+count に桁数を渡すだけの最小形。
 
 <Example code={PinInputUsageSource}>
   <PinInputUsageDemo />
@@ -60,12 +55,10 @@ import { PinInput } from "@/components/ui/pin-input";
 ```
 
 ```tsx
-<PinInput.Root>
+<PinInput.Root count={N}>
   <PinInput.Label />
   <PinInput.Control>
-    {Array.from({ length: N }).map((_, i) => (
-      <PinInput.Input key={i} index={i} />
-    ))}
+    <PinInput.Input name="..." />
   </PinInput.Control>
 </PinInput.Root>
 ```
@@ -96,7 +89,7 @@ Context render-prop で api.complete / api.value を取って、 全桁埋まる
 
 ## Anatomy
 
-Root の中に Label / Control / (Context 任意)。 Control の中に Input を桁数分。
+Root の中に Label / Control / (Context 任意)。 Control の中に Input を 1 つ。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -114,24 +107,29 @@ Root の中に Label / Control / (Context 任意)。 Control の中に Input を
 <PropsTable
   rows={[
     {
+      name: "count",
+      type: "number",
+      description: "必須。 桁数。",
+    },
+    {
       name: "value",
-      type: "string[]",
-      description: "controlled mode の各桁の値。 桁数 = array 長。",
+      type: "string",
+      description: "controlled mode の値。",
     },
     {
       name: "defaultValue",
-      type: "string[]",
+      type: "string",
       description: "uncontrolled mode の初期値。",
     },
     {
       name: "onValueChange",
-      type: "(details: { value: string[]; valueAsString: string }) => void",
-      description: "入力毎に呼ばれる。",
+      type: "(details: { value: string }) => void",
+      description: "入力毎に呼ばれる。 全角の英数字は半角で届く。",
     },
     {
       name: "onValueComplete",
-      type: "(details: { value: string[]; valueAsString: string }) => void",
-      description: "全桁埋まった瞬間に呼ばれる。 verify 自動発火に。",
+      type: "(details: { value: string }) => void",
+      description: "全桁埋まった時と、 埋まったまま値が変わった時に呼ばれる。 verify 自動発火に。",
     },
     {
       name: "otp",
@@ -153,22 +151,10 @@ Root の中に Label / Control / (Context 任意)。 Control の中に Input を
       description: "受け付ける文字種。 numeric=数字のみ、 alphanumeric=英数。",
     },
     {
-      name: "placeholder",
-      type: "string",
-      default: '""',
-      description: "空桁の表示。 ui-lab default は空文字 (ui がきれい)。",
-    },
-    {
-      name: "blurOnComplete",
-      type: "boolean",
-      default: "false",
-      description: "全桁埋まったら blur。 自動 submit 系で UX に影響。",
-    },
-    {
       name: "disabled",
       type: "boolean",
       default: "false",
-      description: "全 input 無効化。",
+      description: "入力を無効化。",
     },
   ]}
 />

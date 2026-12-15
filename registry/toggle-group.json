@@ -7,12 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/toggle-group/toggle-group.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/toggle-group/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
 }
