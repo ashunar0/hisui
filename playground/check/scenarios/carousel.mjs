@@ -43,7 +43,7 @@ export const snapshot = () => {
     `見えている ${seen}`,
     `表示 ${find("progress-text").textContent}`,
     `印 ${dots.findIndex((e) => e.matches("[aria-current=true], [data-current]"))}`,
-    `押せない ${["prev", "next"].filter((n) => find(`${n}-trigger`)?.disabled)}`,
+    `押せない ${["prev", "next"].filter((n) => find(`${n}-trigger`)?.matches(":disabled, [aria-disabled=true]"))}`,
     `再生 ${find("autoplay-trigger")?.getAttribute("aria-label") ?? "-"}`,
     `フォーカス ${focused.dataset.part ?? focused.textContent.slice(0, 6)}`,
     `log ${(window.log ?? []).join()}`,
@@ -64,6 +64,15 @@ export const scenarios = {
   キー: {
     path: path("basic"),
     steps: [focus, key("ArrowRight"), key("ArrowRight"), key("ArrowLeft"), key("End"), key("Home")],
+  },
+  "端のボタン": {
+    path: path("basic"),
+    steps: [
+      step("次へ にフォーカス", (page) => page.locator("[data-part=next-trigger]").focus()),
+      key("Enter"), key("Enter"), key("Enter"), key("Enter"), key("Shift+Tab"),
+      step("前へ にフォーカス", (page) => page.locator("[data-part=prev-trigger]").focus()),
+      key("Space"), key("Space"), key("Space"), key("Space"),
+    ],
   },
   Tab: { path: path("basic"), steps: [["Tab", (page) => page.keyboard.press("Tab")], ["Tab", (page) => page.keyboard.press("Tab")], ["Tab", (page) => page.keyboard.press("Tab")]] },
   スクロール: { path: path("basic"), steps: [wheel(400, 0), part("next"), wheel(-800, 0)] },

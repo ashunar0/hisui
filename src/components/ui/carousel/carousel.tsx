@@ -264,7 +264,8 @@ function MoveTrigger({
       type="button"
       aria-label={direction > 0 ? "Next slide" : "Previous slide"}
       aria-controls={carousel.groupId}
-      disabled={next === undefined}
+      // disabled にすると、押したボタンからフォーカスが外れる
+      aria-disabled={next === undefined ? "true" : undefined}
       {...props}
       onClick={(event: MouseEvent<HTMLButtonElement>) => {
         onClick?.(event);

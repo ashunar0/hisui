@@ -5,7 +5,7 @@
    data-orientation : horizontal（既定） / vertical（item-group に高さを指定して使う）
    data-snap（item）               ページの先頭になるスライド。ここで止まる
    data-playing（autoplay-trigger） 自動再生している
-   状態は標準の属性で見る: indicator の [aria-current="true"] / trigger の :disabled / item の [inert]
+   状態は標準の属性で見る: indicator の [aria-current="true"] / trigger の :disabled と [aria-disabled="true"] / item の [inert]
 
    --hs-carousel-gap       スライドの間隔（既定は 0）。使う側が root に指定する
    --hs-carousel-per-page  1 ページに見せる数。tsx が style に書く
@@ -100,10 +100,10 @@
     width: 2rem;
     height: 2rem;
   }
-  [data-scope="carousel"]:is([data-part="prev-trigger"], [data-part="next-trigger"], [data-part="autoplay-trigger"]):hover:enabled {
+  [data-scope="carousel"]:is([data-part="prev-trigger"], [data-part="next-trigger"], [data-part="autoplay-trigger"]):hover:enabled:not([aria-disabled="true"]) {
     background-color: var(--hs-color-surface);
   }
-  [data-scope="carousel"]:is([data-part="prev-trigger"], [data-part="next-trigger"]):disabled {
+  [data-scope="carousel"]:is([data-part="prev-trigger"], [data-part="next-trigger"]):is(:disabled, [aria-disabled="true"]) {
     cursor: not-allowed;
     opacity: 0.4;
   }
