@@ -276,6 +276,8 @@ hisui/
 │   ├── init.json              base files manifest
 │   └── <name>.json            各 primitive の manifest
 ├── playground/hono/           Hono JSX で同じ部品を表示する確認用のページ (配布の対象外)
+├── playground/check/          変更前後や React と Hono の違いを比べるスクリプト (配布の対象外)
+├── docs/components.md         部品の書き方、残りの部品の分け方、確かめ方
 ├── scripts/
 │   ├── build-registry.mjs     registry JSON 生成
 │   └── inject-use-client.mjs  必要 primitive に "use client" 注入
