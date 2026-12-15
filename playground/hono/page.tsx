@@ -256,7 +256,7 @@ export function Page({ runtime }: { runtime: Runtime }) {
         <List.Root as="ol">
           <List.Item>番号付き</List.Item>
         </List.Root>
-        <List.Root variant="plain">
+        <List.Root unmarked>
           <List.Item>
             <List.Indicator>
               <Plus />

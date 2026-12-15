@@ -1,8 +1,8 @@
 /* ==========================================================================
    List — root（<ul> / <ol>） / item / indicator
 
-   data-variant  marker（既定） / plain（行頭の印なし）
-   data-ordered  番号付き（<ol>）
+   data-unmarked  行頭の印を消す
+   data-ordered   番号付き（<ol>）
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
@@ -20,7 +20,7 @@
   [data-scope="list"][data-part="root"][data-ordered] {
     list-style-type: decimal;
   }
-  [data-scope="list"][data-part="root"][data-variant="plain"] {
+  [data-scope="list"][data-part="root"][data-unmarked] {
     padding-left: 0;
     list-style-type: none;
   }

@@ -100,8 +100,7 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Table | `data-size` | sm / **md** / lg |
 | Table | `data-striped` / `data-sticky-header` / `data-static` | 付けると有効（`data-striped` は 1 行おきに塗る。`data-static` は行の hover の色を消す） |
 | Toolbar | `data-orientation` | **horizontal** / vertical |
-| List | `data-variant` | **marker** / plain |
-| List | `data-ordered` | 付けると番号付きになる |
+| List | `data-ordered` / `data-unmarked` | 付けると有効（番号付きにする / 行頭の印を消す） |
 
 Checkbox / Input / Field / Dialog / Accordion / Collapsible / Breadcrumb / Pagination / Table / List / ScrollArea / Toolbar は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。
 

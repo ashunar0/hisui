@@ -6,7 +6,7 @@ import { List } from "@/components/ui/list";
 
 export default function ListWithIndicatorDemo() {
   return (
-    <List.Root variant="plain">
+    <List.Root unmarked>
       <List.Item>
         <List.Indicator>
           <Check />

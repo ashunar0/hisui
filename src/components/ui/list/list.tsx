@@ -3,15 +3,15 @@ import "./list.css";
 
 // 見た目は list.css が当てる。ここは属性を出すだけ
 type ListRootProps = OlHTMLAttributes<HTMLOListElement> & {
-  /** plain は行頭の印を消す。List.Indicator でアイコンを置くときに使う */
-  variant?: "marker" | "plain";
+  /** 行頭の印を消す。List.Indicator でアイコンを置くときに使う */
+  unmarked?: boolean;
   as?: "ul" | "ol";
 };
 
-function Root({ variant, as: Tag = "ul", ...props }: ListRootProps) {
+function Root({ unmarked, as: Tag = "ul", ...props }: ListRootProps) {
   return (
     <Tag
-      data-variant={variant}
+      data-unmarked={unmarked ? "" : undefined}
       data-ordered={Tag === "ol" ? "" : undefined}
       {...(props as HTMLAttributes<HTMLElement>)}
       data-scope="list"
