@@ -1,0 +1,27 @@
+{
+  "name": "drawer",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/drawer/drawer.tsx",
+      "target": "src/components/ui/drawer/drawer.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/drawer/index.ts",
+      "target": "src/components/ui/drawer/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/drawer/drawer.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dialog",
+    "hono-jsx",
+    "portal",
+    "styles"
+  ]
+}

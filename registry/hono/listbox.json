@@ -18,7 +18,6 @@
     }
   ],
   "dependencies": [
-    "@zag-js/collection",
     "@zag-js/listbox"
   ],
   "registryDependencies": [

@@ -1,6 +1,8 @@
-// Popover、Tabs、Menu と、入力の部品の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
+// Popover、Tabs、Tooltip、Carousel、Menu と、入力の部品の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
 import { computed, signal, type ReadonlySignal } from "hono/jsx/signal";
 import { Button } from "@/components/ui/button";
+import { Carousel } from "@/components/ui/carousel";
+import { Combobox } from "@/components/ui/combobox";
 import { Editable } from "@/components/ui/editable";
 import { FileUpload } from "@/components/ui/file-upload";
 import { Listbox, createListCollection } from "@/components/ui/listbox";
@@ -8,7 +10,8 @@ import { Menu } from "@/components/ui/menu";
 import { NumberInput } from "@/components/ui/number-input";
 import { Popover } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
-import { Tabs } from "./a/tabs";
+import { Tabs } from "@/components/ui/tabs";
+import { Tooltip } from "@/components/ui/tooltip";
 
 const box = { margin: "24px 0", maxWidth: "320px" };
 
@@ -134,6 +137,50 @@ function FilterableListbox() {
   );
 }
 
+function ComboboxFruits({ collection }: { collection: ReadonlySignal<Collection> }) {
+  return (
+    <>
+      {collection.value.items.map((item) => (
+        <Combobox.Item key={item.value} item={item}>
+          <Combobox.ItemText>{item.label}</Combobox.ItemText>
+        </Combobox.Item>
+      ))}
+    </>
+  );
+}
+
+// useListCollection を使わずに、collection を signal のまま渡す
+function ControlledCombobox() {
+  const query = signal("");
+  const value = signal<string[]>([]);
+  const collection = computed(() =>
+    createListCollection({
+      items: fruits.filter((item) => item.value.includes(query.value)),
+    }),
+  );
+  return (
+    <section data-case="combobox" style={box}>
+      <Combobox.Root
+        collection={collection}
+        value={value}
+        onInputValueChange={(details) => (query.value = details.inputValue.toLowerCase())}
+        onValueChange={(details) => (value.value = details.value)}
+      >
+        <Combobox.Label>好きな果物</Combobox.Label>
+        <Combobox.Control>
+          <Combobox.Input />
+          <Combobox.ClearTrigger />
+        </Combobox.Control>
+        <Combobox.Content>
+          <Combobox.Empty>なし</Combobox.Empty>
+          <ComboboxFruits collection={collection} />
+        </Combobox.Content>
+      </Combobox.Root>
+      <button onClick={() => (value.value = ["banana"])}>Banana にする</button>
+    </section>
+  );
+}
+
 function ControlledPopover() {
   const open = signal(false);
   const locked = signal(false);
@@ -181,6 +228,64 @@ function RemovablePopover() {
           </Popover.Content>
         </Popover.Root>
       )}
+    </section>
+  );
+}
+
+// 開閉は signal なので描き直されず、無効は値なので描き直される。hover-behavior.ts には、どちらも届く必要がある
+function ControlledTooltip() {
+  const open = signal(false);
+  const disabled = signal(false);
+  return (
+    <section data-case="tooltip-controlled" style={box}>
+      <button onClick={() => (disabled.value = !disabled.value)}>
+        Tooltip の無効を切り替え
+      </button>
+      <Tooltip.Root
+        open={open}
+        disabled={disabled.value}
+        openDelay={0}
+        closeDelay={0}
+        onOpenChange={(details) => {
+          log(`t:${details.open}`);
+          open.value = details.open;
+        }}
+      >
+        <Tooltip.Trigger>制御 Tooltip</Tooltip.Trigger>
+        <Tooltip.Content>説明の文</Tooltip.Content>
+      </Tooltip.Root>
+    </section>
+  );
+}
+
+function ControlledCarousel() {
+  const page = signal(0);
+  const locked = signal(false);
+  return (
+    <section data-case="carousel-controlled" style={box}>
+      <Carousel.Root
+        slideCount={3}
+        page={page}
+        onPageChange={(details) => {
+          log(`c:${details.page}`);
+          if (!locked.peek()) page.value = details.page;
+        }}
+      >
+        <Carousel.ItemGroup>
+          {[0, 1, 2].map((index) => (
+            <Carousel.Item key={index} index={index}>
+              <div style={{ height: "60px" }}>スライド {index}</div>
+            </Carousel.Item>
+          ))}
+        </Carousel.ItemGroup>
+        <Carousel.PrevTrigger />
+        <Carousel.NextTrigger />
+        <Carousel.ProgressText />
+      </Carousel.Root>
+      <button onClick={() => (page.value = 2)}>最後のスライド</button>
+      <button onClick={() => (locked.value = !locked.value)}>
+        スライドを固定
+      </button>
     </section>
   );
 }
@@ -288,7 +393,10 @@ export function Demo() {
       <ControlledPopover />
       <RemovableMenu />
       <ControlledMenu />
+      <ControlledTooltip />
+      <ControlledCarousel />
       <FilterableListbox />
+      <ControlledCombobox />
       <ControlledInputs />
     </div>
   );

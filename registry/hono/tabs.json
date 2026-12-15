@@ -1,0 +1,29 @@
+{
+  "name": "tabs",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/tabs/index.ts",
+      "target": "src/components/ui/tabs/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/tabs/tabs.tsx",
+      "target": "src/components/ui/tabs/tabs.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/tabs/tabs-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/tabs/tabs.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

@@ -85,6 +85,7 @@ export function usePart(
     asChild?: boolean;
     children?: Child;
     role?: string;
+    [name: `data-${string}`]: unknown;
     // 部品ごとに要素の型が違うので、ここでは見ない
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ref?: Ref<any>;

@@ -92,6 +92,14 @@
       ]
     },
     {
+      "name": "carousel",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "checkbox",
       "dependencies": [],
       "registryDependencies": [
@@ -117,9 +125,44 @@
       ]
     },
     {
+      "name": "combobox",
+      "dependencies": [
+        "@zag-js/combobox"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "menu",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
+      "name": "command",
+      "dependencies": [],
+      "registryDependencies": [
+        "dialog",
+        "hono-jsx",
+        "listbox",
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [
+        "hono-jsx",
+        "portal",
+        "styles"
+      ]
+    },
+    {
+      "name": "drawer",
+      "dependencies": [],
+      "registryDependencies": [
+        "dialog",
         "hono-jsx",
         "portal",
         "styles"
@@ -191,6 +234,16 @@
       "registryDependencies": []
     },
     {
+      "name": "hover-card",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "popup",
+        "portal",
+        "styles"
+      ]
+    },
+    {
       "name": "icon",
       "dependencies": [],
       "registryDependencies": [
@@ -232,7 +285,6 @@
     {
       "name": "listbox",
       "dependencies": [
-        "@zag-js/collection",
         "@zag-js/listbox"
       ],
       "registryDependencies": [
@@ -382,6 +434,21 @@
       ]
     },
     {
+      "name": "select",
+      "dependencies": [
+        "@zag-js/select"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "menu",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "separator",
       "dependencies": [],
       "registryDependencies": [
@@ -457,6 +524,14 @@
       ]
     },
     {
+      "name": "tabs",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "textarea",
       "dependencies": [],
       "registryDependencies": [
@@ -491,8 +566,18 @@
       ]
     },
     {
+      "name": "tooltip",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "popup",
+        "styles"
+      ]
+    },
+    {
       "name": "zag",
       "dependencies": [
+        "@zag-js/collection",
         "@zag-js/core",
         "@zag-js/types",
         "@zag-js/utils",
@@ -504,20 +589,12 @@
     }
   ],
   "unavailable": {
-    "carousel": "Hono 版はまだありません",
     "chart": "recharts が React 専用のため、Hono 版はありません",
     "color-picker": "Hono 版はまだありません",
-    "combobox": "Hono 版はまだありません",
-    "command": "Hono 版はまだありません",
     "date-picker": "Hono 版はまだありません",
-    "drawer": "Hono 版はまだありません",
-    "hover-card": "Hono 版はまだありません",
-    "select": "Hono 版はまだありません",
     "splitter": "Hono 版はまだありません",
-    "tabs": "Hono 版はまだありません",
     "tags-input": "Hono 版はまだありません",
     "toast": "Hono 版はまだありません",
-    "tooltip": "Hono 版はまだありません",
     "tree-view": "Hono 版はまだありません"
   }
 }

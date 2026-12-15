@@ -1,0 +1,27 @@
+{
+  "name": "hover-card",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/hover-card/hover-card.tsx",
+      "target": "src/components/ui/hover-card/hover-card.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/hover-card/index.ts",
+      "target": "src/components/ui/hover-card/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/hover-card/hover-card.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "popup",
+    "portal",
+    "styles"
+  ]
+}
