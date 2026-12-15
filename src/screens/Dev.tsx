@@ -307,7 +307,7 @@ export function Dev() {
 
       <Section
         title="Number Input"
-        description="IncrementTrigger / DecrementTrigger / Scrubber / ValueText / Context / RootProvider も dot-namespace に export。quantity (default vertical stepper、 min/max/step/disabled) / cart style (− Input + 横並び) / scrubbable (Label に Scrubber 被せて drag で値変更、 ValueText で current 表示) の 3 パターン。"
+        description="IncrementTrigger / DecrementTrigger / ValueText / Context も dot-namespace に export。quantity (default vertical stepper、 min/max/step/disabled) / cart style (− Input + 横並び) / ValueText で current 表示 の 3 パターン。"
       >
         <NumberInputDemo />
       </Section>

@@ -4,22 +4,18 @@ import NumberInputBasicDemo from "./demos/number-input/basic";
 import NumberInputBasicSource from "./demos/number-input/basic?raw";
 import NumberInputCartDemo from "./demos/number-input/cart";
 import NumberInputCartSource from "./demos/number-input/cart?raw";
-import NumberInputCurrencyDemo from "./demos/number-input/currency";
-import NumberInputCurrencySource from "./demos/number-input/currency?raw";
 import NumberInputRangeStepDemo from "./demos/number-input/range-step";
 import NumberInputRangeStepSource from "./demos/number-input/range-step?raw";
-import NumberInputScrubbableDemo from "./demos/number-input/scrubbable";
-import NumberInputScrubbableSource from "./demos/number-input/scrubbable?raw";
 
 export const PARTS = [
   {
     name: "NumberInput.Root",
     description:
-      "外枠。 value / defaultValue で値、 min / max / step で範囲、 formatOptions で表示 format。",
+      "外枠。 value / defaultValue で値、 min / max / step で範囲。 name / required / invalid も受ける。",
   },
   {
     name: "NumberInput.Label",
-    description: "見出し。 aria-labelledby に自動接続。",
+    description: "見出し。 Input に自動接続。",
   },
   {
     name: "NumberInput.Control",
@@ -29,7 +25,7 @@ export const PARTS = [
   {
     name: "NumberInput.Input",
     description:
-      "数値 text 入力。 tabular-nums で桁揃え。 invalid な文字は弾く。 keyboard ↑↓ で step。",
+      "数値の入力欄。 数字以外は受け付けず、 全角の数字と桁区切りの , は半角の数字に直す。 ↑↓ で step、 Shift + ↑↓ で 10 倍、 Home / End で min / max。 スマホのキーボードは inputMode で変更 (既定は decimal)。",
   },
   {
     name: "NumberInput.IncrementTrigger / DecrementTrigger",
@@ -39,23 +35,18 @@ export const PARTS = [
   {
     name: "NumberInput.Stepper",
     description:
-      "+ / − を縦並びで内蔵した helper component (ui-lab 独自)。 default の右端表示用。",
-  },
-  {
-    name: "NumberInput.Scrubber",
-    description:
-      "Label 等に被せると drag で値変更 (Figma / Photoshop 風)。 cursor=ew-resize。",
+      "+ / − を縦並びで内蔵した helper component。 default の右端表示用。",
   },
   {
     name: "NumberInput.ValueText",
     description:
-      "現在値の text 表示。 format された string をそのまま出す。",
+      "現在値の text 表示。 children で上書き可。",
   },
 ];
 
 # NumberInput
 
-数値専用の text input。 keyboard ↑↓ / Stepper button / Scrubber drag / mouse wheel で値変更。 min / max / step で範囲を制約、 formatOptions で通貨 / 単位 / 小数桁の format。
+数値専用の text input。 keyboard ↑↓ / Stepper button で値変更。 min / max / step で範囲を制約する。
 
 ## Usage
 
@@ -97,22 +88,6 @@ min / max / step で値の範囲と刻みを制御。 端で Stepper が自動 d
   <NumberInputCartDemo />
 </Example>
 
-## Scrubbable label
-
-Scrubber で Label を wrap、 drag で値変更。 Figma / Photoshop の数値 input 風。 ValueText で current 表示。
-
-<Example code={NumberInputScrubbableSource}>
-  <NumberInputScrubbableDemo />
-</Example>
-
-## Currency format
-
-formatOptions で通貨 / 単位 / 小数桁を整形。 keyboard 入力中は raw、 blur で format される。
-
-<Example code={NumberInputCurrencySource}>
-  <NumberInputCurrencyDemo />
-</Example>
-
 ## Anatomy
 
 Root の中に Label / Control。 Control の中に Input と Stepper (+ / −) を並べる。
@@ -145,36 +120,23 @@ Root の中に Label / Control。 Control の中に Input と Stepper (+ / −) 
     {
       name: "onValueChange",
       type: "(details: { value: string; valueAsNumber: number }) => void",
-      description: "入力 / step 毎に呼ばれる。",
+      description: "入力 / step 毎に呼ばれる。 空や入力途中の \"-\" では valueAsNumber が NaN。",
     },
     {
       name: "min",
       type: "number",
-      description: "最小値。 < min は弾く。",
+      description: "最小値。 下回る入力は、 blur か Enter で min になる。",
     },
     {
       name: "max",
       type: "number",
-      description: "最大値。 > max は弾く。",
+      description: "最大値。 上回る入力は、 blur か Enter で max になる。",
     },
     {
       name: "step",
       type: "number",
       default: "1",
-      description: "刻み幅。 ↑↓ / Stepper / Scrubber 全てで使う。",
-    },
-    {
-      name: "allowMouseWheel",
-      type: "boolean",
-      default: "false",
-      description:
-        "true で focus 中の mouse wheel で step。 誤操作防ぐため default は false。",
-    },
-    {
-      name: "formatOptions",
-      type: "Intl.NumberFormatOptions",
-      description:
-        "通貨 / 単位 / 小数桁等。 例: { style: 'currency', currency: 'USD' }。",
+      description: "刻み幅。 ↑↓ / Stepper で使う。",
     },
     {
       name: "disabled",
