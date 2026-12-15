@@ -328,7 +328,7 @@ export function Dev() {
 
       <Section
         title="Pin Input"
-        description="Context / RootProvider も dot-namespace に export。OTP 6 digits (otp prop で autocomplete) / masked PIN 4 digits (mask で •) / with submit (Context render-prop で全桁埋まるまで Verify を disable + counter 表示) の 3 パターン。"
+        description="Context も dot-namespace に export。見た目はマスだが、 入力欄は 1 つ。OTP 6 digits (otp prop で autocomplete) / masked PIN 4 digits (mask で •) / with submit (Context render-prop で全桁埋まるまで Verify を disable + counter 表示) の 3 パターン。"
       >
         <PinInputDemo />
       </Section>

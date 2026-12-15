@@ -323,11 +323,10 @@
     },
     {
       "name": "pin-input",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "styles"
       ]
     },
     {
