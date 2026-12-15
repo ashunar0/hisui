@@ -13,6 +13,7 @@ export const snapshot = () => {
     `ボタン ${[...document.querySelectorAll("[data-scope=number-input] button, [data-scope=toast] button")].map((e) => e.getAttribute("aria-label"))}`,
     `通知の場所 ${[...document.querySelectorAll("[data-scope=toast][data-part=group]")].map((e) => e.getAttribute("aria-label"))}`,
     ...[...document.querySelectorAll("output")].map((e) => e.textContent),
+    ...[...document.querySelectorAll("[data-own]")].map((e) => `class ${e.className}`),
     `log ${(window.log ?? []).join()}`,
   ].join(" | ");
 };
@@ -33,8 +34,8 @@ export const scenarios = {
   },
   "readOnly の Checkbox": readOnly("checkbox", text("a"), key("Space")),
   "readOnly の Switch": readOnly("switch", text("a"), key("Space")),
-  "readOnly の RadioGroup": readOnly("radio", text("b"), key("ArrowDown")),
-  "readOnly の SegmentGroup": readOnly("segment", text("b"), key("ArrowDown")),
+  "readOnly の RadioGroup": readOnly("radio", text("b"), key("Space"), key("ArrowDown")),
+  "readOnly の SegmentGroup": readOnly("segment", text("b"), key("Space"), key("ArrowDown")),
   "readOnly の RatingGroup": readOnly("rating"),
   "Stepper の中身": { path: path("stepper"), steps: [["増やす", (page) => page.locator("[data-part=increment-trigger]").click()]] },
   "readOnly をやめたあと": {
@@ -57,6 +58,7 @@ export const scenarios = {
       ["外側を押す", (page) => page.mouse.click(900, 700)],
     ],
   },
+  "Slot の className": { path: path("slotClass"), steps: [] },
   "無効な Accordion": { path: path("accordion"), steps: [["押す", (page) => page.getByText("a", { exact: true }).click({ force: true })], key("Tab")] },
   Toast: { path: path("toast"), steps: [button("toast")] },
 };

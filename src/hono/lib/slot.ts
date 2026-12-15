@@ -38,10 +38,13 @@ function mergeProps(
   }
   const [slotClass, childClass] = [classOf(slot), classOf(child)];
   delete merged.className;
+  delete merged.class;
   // signal の class は文字列として合わせられないので、子のものを優先する
-  merged.class =
+  const className =
     typeof slotClass === "string" && typeof childClass === "string"
       ? `${slotClass} ${childClass}`
       : (childClass ?? slotClass);
+  // undefined を渡すと、受け取った props を自分の class の後ろに広げる部品で、class が消える
+  if (className !== undefined) merged.class = className;
   return merged;
 }

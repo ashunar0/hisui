@@ -1,5 +1,5 @@
 // 部品をまたぐ決まり。ref の後片付け、asChild で渡したボタンの preventDefault、フォームのリセット、Field の readOnly
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -21,6 +21,7 @@ import { Switch } from "@/components/ui/switch";
 import { Toaster, toaster } from "@/components/ui/toast";
 import { Tooltip } from "@/components/ui/tooltip";
 import { log } from "../log";
+import { checkedAtFirst } from "../runtime";
 
 // React 19 の、後片付けを返す ref
 const tracked = (name: string) => (node: Element | null) => {
@@ -138,7 +139,17 @@ const choices = (Group: typeof RadioGroup | typeof SegmentGroup) => (
   </Group.Root>
 );
 
+// 受け取った props を、自分の className の後ろに広げる部品（lucide のアイコンなど）
+const Own = (props: ComponentProps<"i">) => <i data-own className="own" {...props} />;
+
 const cases: Record<string, ReactNode> = {
+  slotClass: (
+    <>
+      <Button asChild><Own /></Button>
+      <Button asChild className={undefined}><Own /></Button>
+      <Button asChild className="a p-2"><Own className="b p-4" /></Button>
+    </>
+  ),
   refs: <Refs />,
   prevented: (
     <>
@@ -171,7 +182,7 @@ const cases: Record<string, ReactNode> = {
       </HoverCard.Content>
     </HoverCard.Root>
   ),
-  checkbox: <Checkbox.Root><Checkbox.Control defaultChecked onChange={() => log("checkbox")} /><Checkbox.Label>a</Checkbox.Label></Checkbox.Root>,
+  checkbox: <Checkbox.Root><Checkbox.Control {...checkedAtFirst} onChange={() => log("checkbox")} /><Checkbox.Label>a</Checkbox.Label></Checkbox.Root>,
   switch: <Switch.Root><Switch.Control onChange={() => log("switch")} /><Switch.Label>a</Switch.Label></Switch.Root>,
   radio: choices(RadioGroup),
   segment: choices(SegmentGroup),

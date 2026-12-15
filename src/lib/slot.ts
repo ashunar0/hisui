@@ -26,7 +26,8 @@ function mergeProps(
   const merged: Record<string, unknown> = { ...slot };
   for (const [key, value] of Object.entries(child)) {
     if (key === "className") {
-      merged.className = [slot.className, value].filter(Boolean).join(" ");
+      merged.className =
+        [slot.className, value].filter(Boolean).join(" ") || undefined;
     } else if (
       key.startsWith("on") &&
       typeof value === "function" &&
@@ -43,5 +44,7 @@ function mergeProps(
       merged[key] = value;
     }
   }
+  // undefined を渡すと、受け取った props を自分の className の後ろに広げる部品で、className が消える
+  if (merged.className === undefined) delete merged.className;
   return merged;
 }
