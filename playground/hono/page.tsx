@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog } from "@/components/ui/dialog";
+import { Empty } from "@/components/ui/empty";
 import { Field } from "@/components/ui/field";
 import { Heading } from "@/components/ui/heading";
 import { Icon } from "@/components/ui/icon";
@@ -181,6 +182,18 @@ export function Page({ runtime }: { runtime: Runtime }) {
       </Case>
       <Case id="aspect-ratio">
         <AspectRatio ratio={16 / 9} style={{ background: "var(--hs-color-active)" }} />
+      </Case>
+      <Case id="empty">
+        <Empty.Root>
+          <Empty.Icon>
+            <Plus />
+          </Empty.Icon>
+          <Empty.Title>書類がありません</Empty.Title>
+          <Empty.Description>新規作成から追加できます。</Empty.Description>
+          <Empty.Actions>
+            <Button size="sm">新規作成</Button>
+          </Empty.Actions>
+        </Empty.Root>
       </Case>
     </main>
   );

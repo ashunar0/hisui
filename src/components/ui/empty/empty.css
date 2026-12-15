@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Empty — root / icon / title / description / actions
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="empty"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--hs-spacing) * 3);
+    padding: calc(var(--hs-spacing) * 12);
+    border: 1px dashed var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    text-align: center;
+  }
+
+  /* ---- part ------------------------------------------------------------ */
+  [data-scope="empty"][data-part="icon"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    background-color: var(--hs-color-surface-sunken);
+    color: var(--hs-color-fg-muted);
+  }
+  /* Icon で包んでいない svg や Spinner も同じ大きさにする。[data-scope] は、部品が自分で持つ大きさに勝たせるため */
+  [data-scope="empty"][data-part="icon"] > *,
+  [data-scope="empty"][data-part="icon"] > [data-scope] {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  [data-scope="empty"][data-part="title"] {
+    margin: 0;
+    font-size: var(--hs-text-base);
+    line-height: var(--hs-text-base-leading);
+    font-weight: var(--hs-font-semibold);
+    letter-spacing: -0.025em;
+    color: var(--hs-color-fg);
+  }
+
+  [data-scope="empty"][data-part="description"] {
+    max-width: 24rem;
+    margin: 0;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-muted);
+  }
+
+  [data-scope="empty"][data-part="actions"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--hs-spacing) * 2);
+    margin-top: calc(var(--hs-spacing) * 2);
+  }
+}

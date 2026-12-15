@@ -1,64 +1,27 @@
 import type { HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import "./empty.css";
 
-function Root({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border bg-surface p-12 text-center",
-        className,
-      )}
-      {...props}
-    />
-  );
+// 見た目は empty.css が当てる。ここは属性を出すだけ
+type DivProps = HTMLAttributes<HTMLDivElement>;
+
+function Root(props: DivProps) {
+  return <div {...props} data-scope="empty" data-part="root" />;
 }
 
-function Icon({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "flex size-12 items-center justify-center rounded-full bg-surface-sunken text-fg-muted [&>svg]:size-6",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Icon(props: DivProps) {
+  return <div {...props} data-scope="empty" data-part="icon" />;
 }
 
-function Title({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return (
-    <h3
-      className={cn(
-        "text-base font-semibold tracking-tight text-fg",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Title(props: HTMLAttributes<HTMLHeadingElement>) {
+  return <h3 {...props} data-scope="empty" data-part="title" />;
 }
 
-function Description({
-  className,
-  ...props
-}: HTMLAttributes<HTMLParagraphElement>) {
-  return (
-    <p
-      className={cn("max-w-sm text-sm text-fg-muted", className)}
-      {...props}
-    />
-  );
+function Description(props: HTMLAttributes<HTMLParagraphElement>) {
+  return <p {...props} data-scope="empty" data-part="description" />;
 }
 
-function Actions({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "mt-2 flex flex-wrap items-center justify-center gap-2",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Actions(props: DivProps) {
+  return <div {...props} data-scope="empty" data-part="actions" />;
 }
 
 export const Empty = { Root, Icon, Title, Description, Actions };
