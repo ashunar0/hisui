@@ -49,6 +49,11 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Toolbar } from "@/components/ui/toolbar";
+import { NumberInput } from "@/components/ui/number-input";
+import { Slider } from "@/components/ui/slider";
+import { Editable } from "@/components/ui/editable";
+import { FileUpload } from "@/components/ui/file-upload";
+import { Carousel } from "@/components/ui/carousel";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
@@ -254,6 +259,60 @@ export function Page({ runtime }: { runtime: Runtime }) {
               </PasswordInput.Control>
             </PasswordInput.Root>
           </Field.Root>
+        </Case>
+        <Case id="number-input" title="NumberInput">
+          <NumberInput.Root defaultValue="5" min={0} max={10}>
+            <NumberInput.Label>個数</NumberInput.Label>
+            <NumberInput.Control>
+              <NumberInput.Input />
+              <NumberInput.Stepper />
+            </NumberInput.Control>
+          </NumberInput.Root>
+        </Case>
+        <Case id="slider" title="Slider">
+          <Slider.Root defaultValue={[20, 80]}>
+            <Slider.Label>価格</Slider.Label>
+            <Slider.ValueText />
+            <Slider.Control>
+              <Slider.Track>
+                <Slider.Range />
+              </Slider.Track>
+              <Slider.Thumb index={0} aria-label="最低価格" />
+              <Slider.Thumb index={1} aria-label="最高価格" />
+            </Slider.Control>
+            <Slider.MarkerGroup>
+              <Slider.Marker value={0}>0</Slider.Marker>
+              <Slider.Marker value={50}>50</Slider.Marker>
+              <Slider.Marker value={100}>100</Slider.Marker>
+            </Slider.MarkerGroup>
+          </Slider.Root>
+        </Case>
+        <Case id="editable" title="Editable">
+          {[false, true].map((edit) => (
+            <Editable.Root key={String(edit)} defaultValue="企画書" edit={edit}>
+              <Editable.Label>名前</Editable.Label>
+              <Editable.Area>
+                <Editable.Preview />
+                <Editable.Input />
+              </Editable.Area>
+              <Editable.Control>
+                <Editable.EditTrigger />
+                <Editable.SubmitTrigger />
+                <Editable.CancelTrigger />
+              </Editable.Control>
+            </Editable.Root>
+          ))}
+        </Case>
+        <Case id="file-upload" title="FileUpload">
+          <FileUpload.Root accept="image/*" maxFiles={3}>
+            <FileUpload.Label>画像</FileUpload.Label>
+            <FileUpload.Dropzone>
+              <FileUpload.Trigger asChild>
+                <Button size="sm">ファイルを選択</Button>
+              </FileUpload.Trigger>
+            </FileUpload.Dropzone>
+            <FileUpload.HiddenInput />
+          </FileUpload.Root>
         </Case>
         <Case id="pin-input" title="PinInput">
           <Field.Root invalid>
@@ -764,6 +823,27 @@ export function Page({ runtime }: { runtime: Runtime }) {
               </Popover.CloseTrigger>
             </Popover.Content>
           </Popover.Root>
+        </Case>
+        <Case id="carousel" title="Carousel">
+          <Carousel.Root slideCount={2} aria-label="お知らせ" autoplay>
+            <Carousel.ItemGroup>
+              {[0, 1].map((index) => (
+                <Carousel.Item key={index} index={index}>
+                  <div style={{ height: "120px", padding: "12px" }}>スライド {index + 1}</div>
+                </Carousel.Item>
+              ))}
+            </Carousel.ItemGroup>
+            <Carousel.Control>
+              <Carousel.PrevTrigger />
+              <Carousel.NextTrigger />
+            </Carousel.Control>
+            <Carousel.IndicatorGroup>
+              <Carousel.Indicator index={0} />
+              <Carousel.Indicator index={1} />
+            </Carousel.IndicatorGroup>
+            <Carousel.AutoplayTrigger />
+            <Carousel.ProgressText />
+          </Carousel.Root>
         </Case>
         {([undefined, "plain"] as const).map((emphasis) =>
           (["horizontal", "vertical"] as const).map((orientation) => (

@@ -11,6 +11,10 @@
       "path": "src/hono/generated/field-context/index.ts",
       "target": "src/components/ui/field-context/index.ts",
       "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/field-context/form-reset.ts",
+      "type": "registry:ui"
     }
   ],
   "dependencies": [],

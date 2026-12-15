@@ -16,8 +16,8 @@ const SLIDES = [
     dark: "dark:from-emerald-950/60 dark:to-emerald-900/30",
   },
   {
-    title: "Ark UI under the hood",
-    description: "Headless state machines, your skin on top.",
+    title: "Web standards inside",
+    description: "Scroll snap and native buttons.",
     accent: "from-amber-200 to-amber-50",
     dark: "dark:from-amber-950/60 dark:to-amber-900/30",
   },
@@ -31,7 +31,7 @@ const SLIDES = [
 
 export default function CarouselHeroDemo() {
   return (
-    <Carousel.Root slideCount={SLIDES.length}>
+    <Carousel.Root slideCount={SLIDES.length} aria-label="Features">
       <Carousel.ItemGroup>
         {SLIDES.map((slide, i) => (
           <Carousel.Item key={slide.title} index={i}>

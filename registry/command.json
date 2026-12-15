@@ -7,15 +7,18 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/command/command.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/command/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": [],
   "registryDependencies": [
     "dialog",
-    "listbox"
+    "listbox",
+    "styles"
   ]
 }

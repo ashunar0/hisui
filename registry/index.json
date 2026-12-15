@@ -81,11 +81,10 @@
     },
     {
       "name": "carousel",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "chart",
@@ -145,12 +144,11 @@
     },
     {
       "name": "command",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "dialog",
-        "listbox"
+        "listbox",
+        "styles"
       ]
     },
     {
@@ -184,12 +182,11 @@
     },
     {
       "name": "editable",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "input",
+        "styles"
       ]
     },
     {
@@ -224,11 +221,10 @@
     },
     {
       "name": "file-upload",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "styles"
       ]
     },
     {
@@ -305,12 +301,11 @@
     },
     {
       "name": "number-input",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "input",
+        "styles"
       ]
     },
     {
@@ -452,10 +447,11 @@
     },
     {
       "name": "slider",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "styles"
+      ]
     },
     {
       "name": "spinner",
@@ -531,11 +527,11 @@
     {
       "name": "toast",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
       "registryDependencies": [
-        "portal"
+        "portal",
+        "styles"
       ]
     },
     {

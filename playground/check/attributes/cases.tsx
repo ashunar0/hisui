@@ -27,6 +27,11 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
+import { NumberInput } from "@/components/ui/number-input";
+import { Slider } from "@/components/ui/slider";
+import { Editable } from "@/components/ui/editable";
+import { FileUpload } from "@/components/ui/file-upload";
+import { Carousel } from "@/components/ui/carousel";
 // 真偽の props を、未指定 / false / true で並べる。部品を CSS に移したら、ここに足す
 const VALUES = [undefined, false, true];
 export function Cases() {
@@ -153,6 +158,36 @@ export function Cases() {
             <Tabs.Content value="a">a</Tabs.Content>
             <Tabs.Content value="b">b</Tabs.Content>
           </Tabs.Root>
+          <NumberInput.Root defaultValue="1" disabled={b} invalid={b} readOnly={b} required={b}>
+            <NumberInput.Input />
+            <NumberInput.Stepper />
+          </NumberInput.Root>
+          <Slider.Root defaultValue={[1]} disabled={b} invalid={b} readOnly={b}>
+            <Slider.Thumb index={0} />
+          </Slider.Root>
+          <Editable.Root defaultValue="a" edit={b} disabled={b} invalid={b} readOnly={b} required={b}>
+            <Editable.Preview />
+            <Editable.Input />
+            <Editable.EditTrigger />
+            <Editable.SubmitTrigger />
+          </Editable.Root>
+          <FileUpload.Root disabled={b} invalid={b} required={b} maxFiles={b ? 2 : 1}>
+            <FileUpload.Dropzone>
+              <FileUpload.Trigger>t</FileUpload.Trigger>
+            </FileUpload.Dropzone>
+            <FileUpload.ClearTrigger>c</FileUpload.ClearTrigger>
+            <FileUpload.HiddenInput />
+          </FileUpload.Root>
+          <Carousel.Root slideCount={2} loop={b} autoplay={b}>
+            <Carousel.ItemGroup>
+              <Carousel.Item index={0}>0</Carousel.Item>
+              <Carousel.Item index={1}>1</Carousel.Item>
+            </Carousel.ItemGroup>
+            <Carousel.PrevTrigger />
+            <Carousel.Indicator index={0} />
+            <Carousel.Indicator index={1} />
+            <Carousel.AutoplayTrigger />
+          </Carousel.Root>
           <Toggle.Root defaultPressed={b} disabled={b}>
             <Toggle.Indicator fallback="off">on</Toggle.Indicator>
           </Toggle.Root>

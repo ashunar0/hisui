@@ -1,26 +1,26 @@
 "use client";
 
-import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import {
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
   type TooltipContentProps,
 } from "recharts";
-import { cn } from "@/lib/utils";
+import "./chart.css";
 
-type ContainerProps = HTMLAttributes<HTMLDivElement> & {
+// グラフ本体は recharts。枠とツールチップの見た目は chart.css
+type ContainerProps = ComponentProps<"div"> & {
   children: ReactElement;
   aspect?: number;
 };
 
 function Container({
-  className,
   children,
   aspect = 16 / 9,
   ...props
 }: ContainerProps) {
   return (
-    <div className={cn("w-full text-sm", className)} {...props}>
+    <div {...props} data-scope="chart" data-part="root">
       <ResponsiveContainer width="100%" aspect={aspect}>
         {children}
       </ResponsiveContainer>
@@ -31,22 +31,28 @@ function Container({
 function TooltipContent({ active, payload, label }: TooltipContentProps) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-md border border-border bg-surface px-3 py-2 shadow-md">
+    <div data-scope="chart" data-part="tooltip">
       {label !== undefined && label !== "" && (
-        <div className="mb-1.5 font-medium text-fg-muted text-xs">{label}</div>
+        <div data-scope="chart" data-part="tooltip-label">
+          {label}
+        </div>
       )}
-      <ul className="flex flex-col gap-1">
+      <ul data-scope="chart" data-part="tooltip-list">
         {payload.map((item) => (
           <li
             key={`${item.dataKey}`}
-            className="flex items-center gap-2 text-sm"
+            data-scope="chart"
+            data-part="tooltip-item"
           >
             <span
-              className="size-2 rounded-sm"
+              data-scope="chart"
+              data-part="tooltip-swatch"
               style={{ background: item.color }}
             />
-            <span className="text-fg-soft">{item.name}</span>
-            <span className="ml-3 font-medium text-fg tabular-nums">
+            <span data-scope="chart" data-part="tooltip-name">
+              {item.name}
+            </span>
+            <span data-scope="chart" data-part="tooltip-value">
               {item.value}
             </span>
           </li>
@@ -59,6 +65,7 @@ function TooltipContent({ active, payload, label }: TooltipContentProps) {
 function Tooltip(props: ComponentProps<typeof RechartsTooltip>) {
   return (
     <RechartsTooltip
+      // CSS に書くと、利用側が cursor で渡した色より強くなるので、ここで渡す
       cursor={{
         stroke: "var(--hs-color-border)",
         strokeDasharray: "3 3",

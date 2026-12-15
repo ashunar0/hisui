@@ -6,7 +6,7 @@ export function NumberInputDemo() {
     <div className="flex flex-col gap-8">
       <Quantity />
       <CartStyle />
-      <Scrubbable />
+      <WithValueText />
     </div>
   );
 }
@@ -69,19 +69,12 @@ function CartStyle() {
   );
 }
 
-function Scrubbable() {
+function WithValueText() {
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-xs text-fg-muted">
-        scrubbable (Scrubber を Label に被せて drag で値変更、 Figma / Photoshop 風、
-        ValueText で current value を別途表示)
-      </p>
+      <p className="text-xs text-fg-muted">ValueText で現在の値を別に表示</p>
       <NumberInput.Root defaultValue="16" min={0} max={200} step={1}>
-        <NumberInput.Scrubber>
-          <NumberInput.Label className="cursor-ew-resize underline decoration-dotted decoration-fg-muted underline-offset-4">
-            Font size (drag me)
-          </NumberInput.Label>
-        </NumberInput.Scrubber>
+        <NumberInput.Label>Font size</NumberInput.Label>
         <NumberInput.Control>
           <NumberInput.Input />
           <NumberInput.Stepper />

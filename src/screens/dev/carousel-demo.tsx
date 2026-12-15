@@ -14,8 +14,8 @@ const HERO_SLIDES = [
     dark: "dark:from-emerald-950/60 dark:to-emerald-900/30",
   },
   {
-    title: "Ark UI under the hood",
-    description: "Headless state machines, your skin on top.",
+    title: "Web standards inside",
+    description: "Scroll snap and native buttons.",
     accent: "from-amber-200 to-amber-50",
     dark: "dark:from-amber-950/60 dark:to-amber-900/30",
   },
@@ -45,7 +45,7 @@ export function CarouselDemo() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <span className="text-xs text-fg-muted">hero slider</span>
-        <Carousel.Root slideCount={HERO_SLIDES.length}>
+        <Carousel.Root slideCount={HERO_SLIDES.length} aria-label="Features">
           <Carousel.ItemGroup>
             {HERO_SLIDES.map((slide, i) => (
               <Carousel.Item key={i} index={i}>
@@ -76,7 +76,7 @@ export function CarouselDemo() {
         <span className="text-xs text-fg-muted">
           image gallery + ProgressText counter
         </span>
-        <Carousel.Root slideCount={GALLERY.length}>
+        <Carousel.Root slideCount={GALLERY.length} aria-label="Gallery">
           <div className="flex items-center justify-between border-b border-border px-4 py-2">
             <span className="text-sm font-medium text-fg">Featured</span>
             <Carousel.ProgressText />
@@ -106,6 +106,7 @@ export function CarouselDemo() {
           autoplay + AutoplayTrigger (Play / Pause toggle)
         </span>
         <Carousel.Root
+          aria-label="Announcements"
           slideCount={ANNOUNCEMENTS.length}
           loop
           autoplay={{ delay: 3000 }}

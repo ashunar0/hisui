@@ -1,8 +1,10 @@
-import { Search } from "lucide-react";
-import type { ComponentProps, HTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import type { ComponentProps } from "react";
 import { Dialog } from "../dialog";
 import { Listbox, createListCollection } from "../listbox";
+import "./command.css";
+
+// 動きと基本の見た目は Dialog と Listbox のもの。
+// data-command は、Command だけの違いを command.css で上書きするための印
 
 const Root = Listbox.Root;
 const RootProvider = Listbox.RootProvider;
@@ -13,88 +15,32 @@ const ItemIndicator = Listbox.ItemIndicator;
 const Context = Listbox.Context;
 const ItemContext = Listbox.ItemContext;
 
-function Item({
-  className,
-  ...props
-}: ComponentProps<typeof Listbox.Item>) {
-  return (
-    <Listbox.Item
-      className={cn("justify-start gap-2 px-2 py-2", className)}
-      {...props}
-    />
-  );
+function Item(props: ComponentProps<typeof Listbox.Item>) {
+  return <Listbox.Item {...props} data-command="" />;
 }
 
-function Empty({
-  className,
-  ...props
-}: ComponentProps<typeof Listbox.Empty>) {
-  return (
-    <Listbox.Empty
-      className={cn("py-6 text-center text-sm text-fg-muted", className)}
-      {...props}
-    />
-  );
+function Empty(props: ComponentProps<typeof Listbox.Empty>) {
+  return <Listbox.Empty {...props} data-command="" />;
 }
 
-function Input({
-  className,
-  ...props
-}: ComponentProps<typeof Listbox.Input>) {
+function Input(props: ComponentProps<typeof Listbox.Input>) {
   return (
-    <div className="flex items-center gap-2 border-b border-border px-3">
-      <Search className="size-4 shrink-0 text-fg-muted" />
-      <Listbox.Input
-        className={cn(
-          "h-11 flex-1 rounded-none border-0 bg-transparent px-0 text-sm text-fg outline-none placeholder:text-fg-muted focus:border-0 focus:ring-0",
-          className,
-        )}
-        {...props}
-      />
+    <div data-scope="command" data-part="control">
+      <Listbox.Input {...props} data-command="" />
     </div>
   );
 }
 
-function List({
-  className,
-  ...props
-}: ComponentProps<typeof Listbox.Content>) {
-  return (
-    <Listbox.Content
-      className={cn(
-        "max-h-80 rounded-none border-0 bg-transparent p-2",
-        className,
-      )}
-      {...props}
-    />
-  );
+function List(props: ComponentProps<typeof Listbox.Content>) {
+  return <Listbox.Content {...props} data-command="" />;
 }
 
-function Shortcut({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
-  return (
-    <span
-      className={cn(
-        "ml-auto flex items-center gap-1 text-xs text-fg-muted",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Shortcut(props: ComponentProps<"span">) {
+  return <span {...props} data-scope="command" data-part="shortcut" />;
 }
 
-function DialogContent({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof Dialog.Content>) {
-  return (
-    <Dialog.Content
-      className={cn("max-w-lg overflow-hidden p-0", className)}
-      {...props}
-    >
-      {children}
-    </Dialog.Content>
-  );
+function DialogContent(props: ComponentProps<typeof Dialog.Content>) {
+  return <Dialog.Content {...props} data-command="" />;
 }
 
 export const Command = {

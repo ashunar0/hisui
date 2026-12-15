@@ -11,10 +11,10 @@ const CHANNELS = [
 ];
 
 const PIE_COLORS = [
-  "var(--color-emerald-500)",
-  "var(--color-sky-500)",
-  "var(--color-amber-500)",
-  "var(--color-rose-500)",
+  "var(--hs-color-success-solid)",
+  "var(--hs-color-info-solid)",
+  "var(--hs-color-warning-solid)",
+  "var(--hs-color-danger-solid)",
 ];
 
 export default function ChartPieDemo() {
@@ -29,7 +29,7 @@ export default function ChartPieDemo() {
             innerRadius="55%"
             outerRadius="80%"
             strokeWidth={2}
-            stroke="var(--color-surface)"
+            stroke="var(--hs-color-surface)"
           >
             {CHANNELS.map((c, i) => (
               <Cell key={c.name} fill={PIE_COLORS[i % PIE_COLORS.length]} />

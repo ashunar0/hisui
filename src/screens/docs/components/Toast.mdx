@@ -21,7 +21,7 @@ export const PARTS = [
   {
     name: "Toast.Root",
     description:
-      "1 つの toast 表面。 --x / --y / --opacity を translate と opacity に流すのが必須 (Ark UI の地雷)。",
+      "1 つの toast 表面。 type に合わせて data-tone (success / danger / warning / info) が付き、 icon の色が変わる。",
   },
   {
     name: "Toast.Title / Description",
@@ -35,7 +35,7 @@ export const PARTS = [
   },
   {
     name: "Toast.CloseTrigger",
-    description: "× で閉じる button。 default で X icon が入る。",
+    description: "× で閉じる button。 中身を省略すると X icon が入る。",
   },
 ];
 
@@ -70,7 +70,7 @@ toaster.create({
 createToaster で singleton を作り、 Toaster component を root に置く。 ui-lab では既にやってある。
 
 ```tsx
-// components/ui/toast.tsx
+// components/ui/toast/toast.tsx
 export const toaster = createToaster({ placement: "bottom-end", max: 3 });
 
 // App.tsx
@@ -133,7 +133,7 @@ App root に Toaster を 1 つ mount し、 toaster.create() で imperative に�
     {
       name: "type",
       type: '"success" | "error" | "warning" | "info" | "loading"',
-      description: "icon と意味を決める。 省略で neutral (icon 無し)。",
+      description: "icon と色を決める。 省略すると info になる。 ここに無い値を渡すと例外になる。",
     },
     {
       name: "duration",

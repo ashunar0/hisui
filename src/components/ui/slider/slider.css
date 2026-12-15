@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Slider — root / label / value-text / control / track / range / input / thumb / marker-group / marker / dragging-indicator
+
+   data-orientation : horizontal（既定） / vertical（下が最小）。root、control、marker-group に付ける
+   data-state       : marker の under-value（選んだ範囲より下） / at-value / over-value
+   状態は input（透明な <input type="range">）で見る
+     :focus-visible :active（ドラッグ中） :disabled [aria-invalid="true"]
+
+   --hs-slider-*（0〜1）は tsx が style に書く
+     position : thumb と marker の位置 / start と end : range の両端 / from と to : input が受け持つ範囲
+   つまみの中心は、ブラウザの <input type="range"> と同じく、両端から半径の分だけ内側を動く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="slider"][data-part="root"] {
+    --hs-slider-thumb: 1rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="slider"][data-part="root"]:has([data-part="input"]:disabled) {
+    opacity: 0.5;
+  }
+
+  [data-scope="slider"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+  [data-scope="slider"][data-part="value-text"] {
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-variant-numeric: tabular-nums;
+    color: var(--hs-color-fg-muted);
+  }
+
+  [data-scope="slider"][data-part="control"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--hs-spacing) * 1.5);
+    user-select: none;
+  }
+  /* 縦向きは、行の向きを変えるだけで、中の inline の指定がそのまま縦になる。rtl で下から始まる */
+  [data-scope="slider"][data-part="control"][data-orientation="vertical"] {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    align-self: start;
+    height: 10rem;
+  }
+
+  [data-scope="slider"][data-part="track"] {
+    position: relative;
+    inline-size: 100%;
+    block-size: calc(var(--hs-spacing) * 2);
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--hs-color-surface-sunken);
+  }
+  [data-scope="slider"][data-part="range"] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(var(--hs-slider-start) * 100%) calc((1 - var(--hs-slider-end)) * 100%);
+    background-color: var(--hs-color-fg);
+  }
+
+  /* ---- 操作を受ける透明な input ---------------------------------------------- */
+  [data-scope="slider"][data-part="input"] {
+    /* つまみが 1 つだけのときは、全体を受け持つ */
+    --hs-slider-clip-start: calc(var(--hs-slider-from, -1) * (100% - var(--hs-slider-thumb)) + var(--hs-slider-thumb) / 2);
+    --hs-slider-clip-end: calc((1 - var(--hs-slider-to, 2)) * (100% - var(--hs-slider-thumb)) + var(--hs-slider-thumb) / 2);
+
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    appearance: none;
+    cursor: pointer;
+    clip-path: inset(0 var(--hs-slider-clip-end) 0 var(--hs-slider-clip-start));
+  }
+  [data-scope="slider"][data-part="input"]:dir(rtl) {
+    clip-path: inset(0 var(--hs-slider-clip-start) 0 var(--hs-slider-clip-end));
+  }
+  [data-scope="slider"][data-part="control"][data-orientation="vertical"] > [data-scope="slider"][data-part="input"] {
+    writing-mode: inherit;
+    direction: inherit;
+    clip-path: inset(var(--hs-slider-clip-end) 0 var(--hs-slider-clip-start) 0);
+  }
+  /* つまみの大きさは、描いているものとそろえる。ずれると、つかんだときに値が動く */
+  [data-scope="slider"][data-part="input"]::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--hs-slider-thumb);
+    height: var(--hs-slider-thumb);
+    cursor: grab;
+  }
+  [data-scope="slider"][data-part="input"]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--hs-slider-thumb);
+    height: var(--hs-slider-thumb);
+    border: 0;
+    cursor: grab;
+  }
+  [data-scope="slider"][data-part="input"]:active,
+  [data-scope="slider"][data-part="input"]:active::-webkit-slider-thumb {
+    cursor: grabbing;
+  }
+  [data-scope="slider"][data-part="input"]:active::-moz-range-thumb {
+    cursor: grabbing;
+  }
+  [data-scope="slider"][data-part="input"]:disabled {
+    cursor: not-allowed;
+  }
+  [data-scope="slider"][data-part="input"]:disabled::-webkit-slider-thumb {
+    cursor: not-allowed;
+  }
+  [data-scope="slider"][data-part="input"]:disabled::-moz-range-thumb {
+    cursor: not-allowed;
+  }
+
+  /* ---- 見えるつまみ --------------------------------------------------------- */
+  [data-scope="slider"][data-part="thumb"] {
+    position: absolute;
+    inset-inline-start: calc(var(--hs-slider-position) * (100% - var(--hs-slider-thumb)));
+    width: var(--hs-slider-thumb);
+    height: var(--hs-slider-thumb);
+    border: 2px solid var(--hs-color-fg);
+    border-radius: 9999px;
+    background-color: var(--hs-color-surface);
+    pointer-events: none;
+  }
+  /* 重なったときは、操作しているほうを手前に出す */
+  [data-scope="slider"][data-part="input"]:is(:focus, :active) + [data-scope="slider"][data-part="thumb"] {
+    z-index: 1;
+  }
+  [data-scope="slider"][data-part="input"]:focus-visible + [data-scope="slider"][data-part="thumb"] {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+  [data-scope="slider"][data-part="input"][aria-invalid="true"] + [data-scope="slider"][data-part="thumb"] {
+    border-color: var(--hs-color-danger-border-strong);
+  }
+
+  [data-scope="slider"][data-part="dragging-indicator"] {
+    position: absolute;
+    bottom: calc(100% + var(--hs-spacing) * 2);
+    left: 50%;
+    display: none;
+    translate: -50%;
+    padding: var(--hs-spacing) calc(var(--hs-spacing) * 2);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-fg);
+    box-shadow: var(--hs-shadow-mid);
+    writing-mode: horizontal-tb;
+    direction: ltr;
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-weight: var(--hs-font-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--hs-color-bg);
+  }
+  [data-scope="slider"][data-part="input"]:active:enabled + [data-scope="slider"][data-part="thumb"] > [data-scope="slider"][data-part="dragging-indicator"] {
+    display: block;
+  }
+
+  /* ---- 目盛り --------------------------------------------------------------- */
+  [data-scope="slider"][data-part="marker-group"] {
+    position: relative;
+    height: 1rem;
+    user-select: none;
+  }
+  /* 幅を 0 にして、つまみの中心の位置に文字の真ん中をそろえる */
+  [data-scope="slider"][data-part="marker"] {
+    position: absolute;
+    inset-inline-start: calc(var(--hs-slider-position) * (100% - var(--hs-slider-thumb)) + var(--hs-slider-thumb) / 2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0;
+    font-size: 0.625rem;
+    line-height: 1rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="slider"][data-part="marker"][data-state="under-value"] {
+    color: var(--hs-color-fg-soft);
+  }
+  [data-scope="slider"][data-part="marker-group"][data-orientation="vertical"] {
+    align-self: start;
+    width: 2rem;
+    height: 10rem;
+  }
+  [data-scope="slider"][data-part="marker-group"][data-orientation="vertical"] > [data-scope="slider"][data-part="marker"] {
+    inset-inline-start: 0;
+    bottom: calc(var(--hs-slider-position) * (100% - var(--hs-slider-thumb)) + var(--hs-slider-thumb) / 2);
+    width: auto;
+    height: 0;
+  }
+
+  /* ハイコントラスト表示では背景色が消えるので、溝と選んだ範囲をシステムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="slider"][data-part="track"] {
+      border: 1px solid CanvasText;
+    }
+    [data-scope="slider"][data-part="range"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+  }
+}

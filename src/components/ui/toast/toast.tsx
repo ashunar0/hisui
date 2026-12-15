@@ -4,15 +4,8 @@ import {
   Toast as ArkToast,
   Toaster as ArkToaster,
   createToaster,
+  useToastContext,
 } from "@ark-ui/react/toast";
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  Info,
-  Loader2,
-  X,
-} from "lucide-react";
 import {
   useLayoutEffect,
   useState,
@@ -20,86 +13,69 @@ import {
   type ComponentProps,
 } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "@/lib/utils";
 import { modalStack } from "../portal";
+import "./toast.css";
+
+// 動きは Ark UI（Zag.js）、見た目は toast.css。
+// data-scope と data-part は Ark UI も付けるが、{...props} の後ろにも書く（理由は menu.tsx と同じ）
 
 export const toaster = createToaster({
   placement: "bottom-end",
   max: 3,
 });
 
-function Root({
-  className,
-  ...props
-}: ComponentProps<typeof ArkToast.Root>) {
+// Ark UI の type を、ほかの部品と同じ data-tone に直す。loading は既定（neutral）。type を省略すると、Zag.js が info にする
+const TONE_BY_TYPE: Record<string, string | undefined> = {
+  success: "success",
+  error: "danger",
+  warning: "warning",
+  info: "info",
+};
+
+function Root(props: ComponentProps<typeof ArkToast.Root>) {
+  const { type } = useToastContext();
   return (
     <ArkToast.Root
-      className={cn(
-        "flex w-80 gap-3 rounded-md border border-border bg-surface p-4",
-        "shadow-[0_1px_0_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.08),0_0_4px_rgba(0,0,0,0.03)]",
-        "[translate:var(--x)_var(--y)] opacity-[var(--opacity)]",
-        "transition-[opacity,translate,scale] duration-200 ease-out",
-        className,
-      )}
+      data-tone={type && TONE_BY_TYPE[type]}
       {...props}
+      data-scope="toast"
+      data-part="root"
     />
   );
 }
 
-function Title({
-  className,
-  ...props
-}: ComponentProps<typeof ArkToast.Title>) {
-  return (
-    <ArkToast.Title
-      className={cn("text-sm font-medium text-fg", className)}
-      {...props}
-    />
-  );
+function Title(props: ComponentProps<typeof ArkToast.Title>) {
+  return <ArkToast.Title {...props} data-scope="toast" data-part="title" />;
 }
 
-function Description({
-  className,
-  ...props
-}: ComponentProps<typeof ArkToast.Description>) {
+function Description(props: ComponentProps<typeof ArkToast.Description>) {
   return (
     <ArkToast.Description
-      className={cn("text-xs text-fg-muted", className)}
       {...props}
+      data-scope="toast"
+      data-part="description"
     />
   );
 }
 
-function ActionTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkToast.ActionTrigger>) {
+function ActionTrigger(props: ComponentProps<typeof ArkToast.ActionTrigger>) {
   return (
     <ArkToast.ActionTrigger
-      className={cn(
-        "shrink-0 cursor-pointer self-center rounded-sm px-2 py-1 text-xs font-medium text-fg outline-none transition-colors",
-        "hover:bg-hover focus-visible:ring-2 focus-visible:ring-fg/30",
-        className,
-      )}
       {...props}
+      data-scope="toast"
+      data-part="action-trigger"
     />
   );
 }
 
-function CloseTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkToast.CloseTrigger>) {
+/** 閉じるボタン。中身が無ければ CSS が × を描く */
+function CloseTrigger(props: ComponentProps<typeof ArkToast.CloseTrigger>) {
   return (
     <ArkToast.CloseTrigger
-      className={cn(
-        "shrink-0 cursor-pointer self-center rounded-sm text-fg-muted transition-colors hover:text-fg",
-        className,
-      )}
       {...props}
-    >
-      <X className="size-4" />
-    </ArkToast.CloseTrigger>
+      data-scope="toast"
+      data-part="close-trigger"
+    />
   );
 }
 
@@ -113,16 +89,6 @@ export const Toast = {
   CloseTrigger,
   Context,
 };
-
-const iconByType = {
-  success: <CheckCircle2 className="size-4 text-success-fg" />,
-  error: <AlertCircle className="size-4 text-danger-fg" />,
-  warning: <AlertTriangle className="size-4 text-warning-fg" />,
-  info: <Info className="size-4 text-info-fg" />,
-  loading: <Loader2 className="size-4 animate-spin text-fg-muted" />,
-} as const;
-
-type ToastType = keyof typeof iconByType;
 
 // モーダルの <dialog> を開くと、外にある Toast は後ろに隠れて押せなくなる。
 // そこで Toast を 1 つの入れ物に描き、入れ物ごと一番手前の Dialog へ移し、閉じたら body に戻す。
@@ -179,27 +145,22 @@ export function Toaster() {
   if (!host) return null;
   return createPortal(
     <ArkToaster toaster={toaster}>
-      {(toast) => {
-        const icon =
-          toast.type && toast.type in iconByType
-            ? iconByType[toast.type as ToastType]
-            : null;
-        return (
-          <Toast.Root>
-            {icon ? <div className="pt-0.5">{icon}</div> : null}
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              {toast.title ? <Toast.Title>{toast.title}</Toast.Title> : null}
-              {toast.description ? (
-                <Toast.Description>{toast.description}</Toast.Description>
-              ) : null}
-            </div>
-            {toast.action ? (
-              <Toast.ActionTrigger>{toast.action.label}</Toast.ActionTrigger>
+      {(toast) => (
+        <Toast.Root>
+          {/* 絵柄は、root の data-type を見て CSS が描く */}
+          <span data-scope="toast" data-part="icon" />
+          <div data-scope="toast" data-part="body">
+            {toast.title ? <Toast.Title>{toast.title}</Toast.Title> : null}
+            {toast.description ? (
+              <Toast.Description>{toast.description}</Toast.Description>
             ) : null}
-            <Toast.CloseTrigger />
-          </Toast.Root>
-        );
-      }}
+          </div>
+          {toast.action ? (
+            <Toast.ActionTrigger>{toast.action.label}</Toast.ActionTrigger>
+          ) : null}
+          <Toast.CloseTrigger />
+        </Toast.Root>
+      )}
     </ArkToaster>,
     host,
   );

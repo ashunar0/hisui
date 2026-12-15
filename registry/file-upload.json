@@ -7,14 +7,21 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/file-upload/file-upload-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/file-upload/file-upload.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/file-upload/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "field-context"
+    "field-context",
+    "styles"
   ]
 }

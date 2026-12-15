@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Toast — group / root / icon / body / title / description / action-trigger / close-trigger
+
+   data-tone  neutral（既定） / success / danger / warning / info。Root が、Ark UI の type から付ける（error は danger、loading は既定）
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにする。icon と body は hisui が足した要素
+     root : data-type = success / error / warning / info / loading（toaster.create で省略すると info）、
+            data-state = open / closed、data-placement、data-side、data-align
+   積む位置は、Ark UI が group と root の style に書く。root の --x / --y / --opacity は、ここで当てないと動かない
+
+   tone が決める色は root の変数に入れ、icon がそれを読む
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="toast"][data-part="root"] {
+    --hs-toast-icon: var(--hs-color-fg-muted);
+
+    display: flex;
+    gap: calc(var(--hs-spacing) * 3);
+    width: calc(var(--hs-spacing) * 80);
+    padding: calc(var(--hs-spacing) * 4);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    box-shadow: var(--hs-shadow-floating);
+
+    /* body の直下か、開いている Dialog の中に描くので、周りの文字の指定に頼らない */
+    font-family: var(--hs-font-sans);
+    font-size: var(--hs-text-base);
+    line-height: var(--hs-leading-normal);
+    text-align: start;
+
+    opacity: var(--opacity);
+    translate: var(--x) var(--y);
+    transition:
+      opacity 200ms cubic-bezier(0, 0, 0.2, 1),
+      translate 200ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  /* ---- tone ------------------------------------------------------------ */
+  [data-scope="toast"][data-part="root"][data-tone="success"] {
+    --hs-toast-icon: var(--hs-color-success-fg);
+  }
+  [data-scope="toast"][data-part="root"][data-tone="danger"] {
+    --hs-toast-icon: var(--hs-color-danger-fg);
+  }
+  [data-scope="toast"][data-part="root"][data-tone="warning"] {
+    --hs-toast-icon: var(--hs-color-warning-fg);
+  }
+  [data-scope="toast"][data-part="root"][data-tone="info"] {
+    --hs-toast-icon: var(--hs-color-info-fg);
+  }
+
+  /* ---- icon（Lucide の CircleCheck / CircleAlert / TriangleAlert / Info / LoaderCircle と同じ形） ---- */
+  /* 絵柄が決まっているのは 5 つの type だけ。toaster.update でほかの type にしたときは出さない */
+  [data-scope="toast"][data-part="icon"] {
+    display: none;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-top: calc(var(--hs-spacing) * 0.5);
+    background-color: var(--hs-toast-icon);
+    mask: var(--hs-toast-icon-shape) center / contain no-repeat;
+  }
+  [data-scope="toast"][data-part="root"]:is([data-type="success"], [data-type="error"], [data-type="warning"], [data-type="info"], [data-type="loading"]) > [data-scope="toast"][data-part="icon"] {
+    display: block;
+  }
+  [data-scope="toast"][data-part="root"][data-type="success"] {
+    --hs-toast-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E");
+  }
+  [data-scope="toast"][data-part="root"][data-type="error"] {
+    --hs-toast-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E");
+  }
+  [data-scope="toast"][data-part="root"][data-type="warning"] {
+    --hs-toast-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01'/%3E%3C/svg%3E");
+  }
+  [data-scope="toast"][data-part="root"][data-type="info"] {
+    --hs-toast-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+  }
+  [data-scope="toast"][data-part="root"][data-type="loading"] {
+    --hs-toast-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-6.219-8.56'/%3E%3C/svg%3E");
+  }
+  /* 「視差効果を減らす」設定でも止めない。止めると、処理中だと分からなくなるため（spinner.css と同じ） */
+  [data-scope="toast"][data-part="root"][data-type="loading"] > [data-scope="toast"][data-part="icon"] {
+    animation: hs-toast-spin 1s linear infinite;
+  }
+  @keyframes hs-toast-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ---- part ------------------------------------------------------------ */
+  [data-scope="toast"][data-part="body"] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--hs-spacing);
+    min-width: 0;
+  }
+  [data-scope="toast"][data-part="title"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="toast"][data-part="description"] {
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    color: var(--hs-color-fg-muted);
+  }
+
+  [data-scope="toast"]:is([data-part="action-trigger"], [data-part="close-trigger"]) {
+    flex-shrink: 0;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hs-radius-sm);
+    background-color: transparent;
+    cursor: pointer;
+    transition-property: color, background-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="toast"][data-part="action-trigger"] {
+    padding: var(--hs-spacing) calc(var(--hs-spacing) * 2);
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="toast"][data-part="action-trigger"]:hover {
+    background-color: var(--hs-color-hover);
+  }
+  [data-scope="toast"][data-part="close-trigger"] {
+    font-size: inherit;
+    line-height: inherit;
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="toast"][data-part="close-trigger"]:hover {
+    color: var(--hs-color-fg);
+  }
+  /* Lucide の X と同じ形 */
+  [data-scope="toast"][data-part="close-trigger"]:empty::before {
+    content: "";
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="toast"]:is([data-part="root"], [data-part="action-trigger"], [data-part="close-trigger"]):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  /* ハイコントラスト表示では背景色が置き換わってアイコンが消えるので、文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="toast"][data-part="icon"],
+    [data-scope="toast"][data-part="close-trigger"]:empty::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

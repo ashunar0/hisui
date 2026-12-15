@@ -146,7 +146,7 @@ export function Dev() {
 
       <Section
         title="Carousel"
-        description="RootProvider / AutoplayTrigger / AutoplayIndicator / ProgressText も dot-namespace に export。hero slider (4 枚、Prev/Next + Indicator) / image gallery + ProgressText counter (2 / 4 表示) / autoplay + AutoplayTrigger (AutoplayIndicator で Play/Pause icon 切替、loop=true で auto cycle) の 3 パターン。Indicator は data-current で長方形に伸びる。"
+        description="AutoplayTrigger / ProgressText も dot-namespace に export。hero slider (4 枚、Prev/Next + Indicator) / image gallery + ProgressText counter (2 / 4 表示) / autoplay + AutoplayTrigger (Play/Pause icon 切替、loop=true で auto cycle) の 3 パターン。今の位置の Indicator は長方形に伸びる。"
       >
         <CarouselDemo />
       </Section>
@@ -223,7 +223,7 @@ export function Dev() {
 
       <Section
         title="Editable"
-        description="RootProvider も dot-namespace に export。focus mode (click → edit、 blur で auto save) / with Edit / Submit / Cancel trigger (Ark が editing 状態で自動 swap) / dblclick + Context (Context render-prop で editing を判別、 heading style + 右に edit pencil button + helper text を editing 状態で出し分け) の 3 パターン。"
+        description="focus mode (click → edit、 blur で auto save) / with Edit / Submit / Cancel trigger (編集中かどうかで自動 swap) / dblclick + Context (Context render-prop で editing を判別、 heading style + 右に edit pencil button + helper text を editing 状態で出し分け) の 3 パターン。"
       >
         <EditableDemo />
       </Section>
@@ -307,7 +307,7 @@ export function Dev() {
 
       <Section
         title="Number Input"
-        description="IncrementTrigger / DecrementTrigger / Scrubber / ValueText / Context / RootProvider も dot-namespace に export。quantity (default vertical stepper、 min/max/step/disabled) / cart style (− Input + 横並び) / scrubbable (Label に Scrubber 被せて drag で値変更、 ValueText で current 表示) の 3 パターン。"
+        description="IncrementTrigger / DecrementTrigger / ValueText / Context も dot-namespace に export。quantity (default vertical stepper、 min/max/step/disabled) / cart style (− Input + 横並び) / ValueText で current 表示 の 3 パターン。"
       >
         <NumberInputDemo />
       </Section>
@@ -412,7 +412,7 @@ export function Dev() {
 
       <Section
         title="Slider"
-        description="MarkerGroup / Marker / DraggingIndicator / HiddenInput / Context / RootProvider も dot-namespace に export、Thumb で HiddenInput auto mount。volume (single + disabled) / price range + markers (2 thumb + $0/$25/.../$100 tick) / with DraggingIndicator (drag 中に値 bubble) の 3 パターン。"
+        description="MarkerGroup / Marker / DraggingIndicator / Context も dot-namespace に export。volume (single + disabled) / price range + markers (2 thumb + $0/$25/.../$100 tick) / with DraggingIndicator (drag 中に値 bubble) の 3 パターン。"
       >
         <SliderDemo />
       </Section>

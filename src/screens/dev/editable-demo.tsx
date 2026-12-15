@@ -19,7 +19,7 @@ export function EditableDemo() {
 
       <div className="flex flex-col gap-2">
         <span className="text-xs text-fg-muted">
-          with Edit / Submit / Cancel trigger (Ark が editing 状態で auto swap)
+          with Edit / Submit / Cancel trigger (編集中かどうかで auto swap)
         </span>
         <Editable.Root defaultValue="ぼくのチーム" placeholder="チーム名" className="w-80">
           <Editable.Label>Team name</Editable.Label>
@@ -49,7 +49,7 @@ export function EditableDemo() {
               <>
                 <Editable.Area className="group items-center gap-2">
                   <Editable.Preview className="text-2xl font-semibold tracking-tight" />
-                  <Editable.Input className="h-10 text-2xl font-semibold tracking-tight" />
+                  <Editable.Input aria-label="Document name" className="h-10 text-2xl font-semibold tracking-tight" />
                   {!api.editing && (
                     <button
                       type="button"

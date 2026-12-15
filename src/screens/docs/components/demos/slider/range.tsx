@@ -14,8 +14,8 @@ export default function SliderRangeDemo() {
           <Slider.Track>
             <Slider.Range />
           </Slider.Track>
-          <Slider.Thumb index={0} />
-          <Slider.Thumb index={1} />
+          <Slider.Thumb index={0} aria-label="Minimum price" />
+          <Slider.Thumb index={1} aria-label="Maximum price" />
         </Slider.Control>
       </Slider.Root>
     </div>

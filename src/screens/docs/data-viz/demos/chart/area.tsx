@@ -20,17 +20,17 @@ export default function ChartAreaDemo() {
         data={REVENUE}
         margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
       >
-        <CartesianGrid stroke="var(--color-border)" vertical={false} />
+        <CartesianGrid stroke="var(--hs-color-border)" vertical={false} />
         <XAxis
           dataKey="date"
           axisLine={false}
           tickLine={false}
-          tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+          tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
         />
         <YAxis
           axisLine={false}
           tickLine={false}
-          tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+          tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
           tickFormatter={(v: number) => `$${v}k`}
         />
         <Chart.Tooltip />
@@ -38,8 +38,8 @@ export default function ChartAreaDemo() {
           dataKey="value"
           name="Revenue"
           type="monotone"
-          stroke="var(--color-emerald-600)"
-          fill="var(--color-emerald-500)"
+          stroke="var(--hs-color-success-solid)"
+          fill="var(--hs-color-success-solid)"
           fillOpacity={0.15}
           strokeWidth={2}
         />
