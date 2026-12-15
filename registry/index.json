@@ -155,11 +155,13 @@
     {
       "name": "date-picker",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
       "registryDependencies": [
-        "portal"
+        "field-context",
+        "input",
+        "portal",
+        "styles"
       ]
     },
     {

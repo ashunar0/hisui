@@ -1,153 +1,262 @@
 "use client";
 
 import { DatePicker as ArkDatePicker } from "@ark-ui/react/date-picker";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { useContext, type ComponentProps } from "react";
+import { FieldContext, useFieldDescribedBy } from "../field-context";
 import { Portal } from "../portal";
+// 入力欄の見た目は Input と同じなので、CSS を共有する
+import "../input/input.css";
+import "./date-picker.css";
 
-function Root({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.Root>) {
+// 動きは Ark UI（Zag.js）、見た目は date-picker.css と input.css。
+// data-scope と data-part は Ark UI も付けるが、見た目のある部品では {...props} の後ろにも書く（理由は menu.tsx と同じ）
+
+type RootProps = ComponentProps<typeof ArkDatePicker.Root>;
+
+// Field.Root の値を渡す。range では入力欄が 2 つになり、ids が番号を受け取る関数なので、useArkFieldProps は使えない
+function useFieldProps(props: RootProps): RootProps {
+  const field = useContext(FieldContext);
+  if (!field) return props;
+  // 1 つ目の入力欄を Field.Label と結び付ける。2 つ目からは番号を付けて、id の重複を避ける
+  const numbered = (id: string | undefined, index: number) =>
+    index === 0 ? id! : `${id}-${index}`;
+  return {
+    ...props,
+    disabled: props.disabled ?? field.disabled,
+    invalid: props.invalid ?? field.invalid,
+    required: props.required ?? field.required,
+    readOnly: props.readOnly ?? field.readOnly,
+    ids: {
+      label: (index) => numbered(field.labelId, index),
+      input: (index) => numbered(field.controlId, index),
+      ...props.ids,
+    },
+  };
+}
+
+function Root(props: RootProps) {
   return (
     <ArkDatePicker.Root
-      className={cn("flex flex-col gap-2", className)}
-      {...props}
+      {...useFieldProps(props)}
+      data-scope="date-picker"
+      data-part="root"
     />
   );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.Label>) {
+function Label(props: ComponentProps<typeof ArkDatePicker.Label>) {
   return (
     <ArkDatePicker.Label
-      className={cn("text-sm font-medium text-fg-soft", className)}
       {...props}
+      data-scope="date-picker"
+      data-part="label"
     />
   );
 }
 
-function Control({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.Control>) {
+function Control(props: ComponentProps<typeof ArkDatePicker.Control>) {
   return (
     <ArkDatePicker.Control
-      className={cn("flex items-center gap-2", className)}
       {...props}
+      data-scope="date-picker"
+      data-part="control"
     />
   );
 }
 
-function Input({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.Input>) {
+function Input(props: ComponentProps<typeof ArkDatePicker.Input>) {
+  const field = useContext(FieldContext);
   return (
     <ArkDatePicker.Input
-      className={cn(
-        "flex h-10 min-w-0 flex-1 rounded-sm border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-fg-subtle",
-        className,
-      )}
+      aria-describedby={useFieldDescribedBy()}
+      // Label の for が指すのは 1 つ目の入力欄だけなので、2 つ目からはここで名前を付ける
+      aria-labelledby={props.index ? field?.labelId : undefined}
       {...props}
+      data-scope="date-picker"
+      data-part="input"
     />
   );
 }
 
-function Trigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.Trigger>) {
+function Trigger(props: ComponentProps<typeof ArkDatePicker.Trigger>) {
   return (
     <ArkDatePicker.Trigger
-      className={cn(
-        "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border bg-surface text-fg-soft transition-colors hover:bg-hover hover:text-fg",
-        className,
-      )}
       {...props}
+      data-scope="date-picker"
+      data-part="trigger"
     />
   );
 }
 
-function Content({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.Content>) {
+function ClearTrigger(props: ComponentProps<typeof ArkDatePicker.ClearTrigger>) {
+  return (
+    <ArkDatePicker.ClearTrigger
+      {...props}
+      data-scope="date-picker"
+      data-part="clear-trigger"
+    />
+  );
+}
+
+function PresetTrigger(props: ComponentProps<typeof ArkDatePicker.PresetTrigger>) {
+  return (
+    <ArkDatePicker.PresetTrigger
+      {...props}
+      data-scope="date-picker"
+      data-part="preset-trigger"
+    />
+  );
+}
+
+function ValueText(props: ComponentProps<typeof ArkDatePicker.ValueText>) {
+  return (
+    <ArkDatePicker.ValueText
+      {...props}
+      data-scope="date-picker"
+      data-part="value-text"
+    />
+  );
+}
+
+function Positioner(props: ComponentProps<typeof ArkDatePicker.Positioner>) {
+  return (
+    <ArkDatePicker.Positioner
+      {...props}
+      data-scope="date-picker"
+      data-part="positioner"
+    />
+  );
+}
+
+function Content(props: ComponentProps<typeof ArkDatePicker.Content>) {
   return (
     <Portal>
-      <ArkDatePicker.Positioner className="z-50!">
+      <Positioner>
         <ArkDatePicker.Content
-          className={cn(
-            "rounded-md border border-border bg-surface p-3 shadow-[0_1px_0_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.08),0_0_4px_rgba(0,0,0,0.03)] focus:outline-none",
-            "data-[state=open]:animate-menu-open",
-            className,
-          )}
           {...props}
+          data-scope="date-picker"
+          data-part="content"
         />
-      </ArkDatePicker.Positioner>
+      </Positioner>
     </Portal>
   );
 }
 
-const navTriggerCls =
-  "inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-soft hover:bg-hover";
-const viewTriggerCls =
-  "cursor-pointer rounded-md px-2 py-1 text-sm font-semibold text-fg hover:bg-hover";
-const dayCellCls = cn(
-  "group mx-auto flex size-9 cursor-pointer items-center justify-center text-sm",
-  "focus:outline-none",
-);
-const dayCellInnerCls = cn(
-  "flex size-8 items-center justify-center rounded-full text-fg-soft transition-colors",
-  "group-hover:bg-hover",
-  "group-data-selected:bg-fg group-data-selected:font-medium group-data-selected:text-bg",
-  "group-data-today:ring-2 group-data-today:ring-fg/20",
-  "group-data-outside-range:text-fg-subtle",
-  "group-data-unavailable:cursor-not-allowed group-data-unavailable:opacity-40",
-  "group-focus-visible:ring-2 group-focus-visible:ring-fg/20",
-);
-const gridCellCls = cn(
-  "mx-auto flex h-10 w-16 cursor-pointer items-center justify-center rounded-md text-sm text-fg-soft transition-colors",
-  "hover:bg-hover",
-  "data-selected:bg-fg data-selected:font-medium data-selected:text-bg",
-  "focus:outline-none focus-visible:ring-2 focus-visible:ring-fg/20",
-);
+function View(props: ComponentProps<typeof ArkDatePicker.View>) {
+  return (
+    <ArkDatePicker.View
+      {...props}
+      data-scope="date-picker"
+      data-part="view"
+    />
+  );
+}
+
+function ViewControl(props: ComponentProps<typeof ArkDatePicker.ViewControl>) {
+  return (
+    <ArkDatePicker.ViewControl
+      {...props}
+      data-scope="date-picker"
+      data-part="view-control"
+    />
+  );
+}
+
+function ViewTrigger(props: ComponentProps<typeof ArkDatePicker.ViewTrigger>) {
+  return (
+    <ArkDatePicker.ViewTrigger
+      {...props}
+      data-scope="date-picker"
+      data-part="view-trigger"
+    />
+  );
+}
+
+/** 中身が無ければ CSS が矢印を描く */
+function PrevTrigger(props: ComponentProps<typeof ArkDatePicker.PrevTrigger>) {
+  return (
+    <ArkDatePicker.PrevTrigger
+      {...props}
+      data-scope="date-picker"
+      data-part="prev-trigger"
+    />
+  );
+}
+
+/** 中身が無ければ CSS が矢印を描く */
+function NextTrigger(props: ComponentProps<typeof ArkDatePicker.NextTrigger>) {
+  return (
+    <ArkDatePicker.NextTrigger
+      {...props}
+      data-scope="date-picker"
+      data-part="next-trigger"
+    />
+  );
+}
+
+function Table(props: ComponentProps<typeof ArkDatePicker.Table>) {
+  return (
+    <ArkDatePicker.Table
+      {...props}
+      data-scope="date-picker"
+      data-part="table"
+    />
+  );
+}
+
+function TableHeader(props: ComponentProps<typeof ArkDatePicker.TableHeader>) {
+  return (
+    <ArkDatePicker.TableHeader
+      {...props}
+      data-scope="date-picker"
+      data-part="table-header"
+    />
+  );
+}
+
+function TableCell(props: ComponentProps<typeof ArkDatePicker.TableCell>) {
+  return (
+    <ArkDatePicker.TableCell
+      {...props}
+      data-scope="date-picker"
+      data-part="table-cell"
+    />
+  );
+}
+
+function TableCellTrigger(props: ComponentProps<typeof ArkDatePicker.TableCellTrigger>) {
+  return (
+    <ArkDatePicker.TableCellTrigger
+      {...props}
+      data-scope="date-picker"
+      data-part="table-cell-trigger"
+    />
+  );
+}
 
 function ViewHeader() {
   return (
-    <ArkDatePicker.ViewControl className="flex items-center justify-between">
-      <ArkDatePicker.PrevTrigger className={navTriggerCls}>
-        <ChevronLeft className="size-4" />
-      </ArkDatePicker.PrevTrigger>
-      <ArkDatePicker.ViewTrigger className={viewTriggerCls}>
+    <ViewControl>
+      <PrevTrigger />
+      <ViewTrigger>
         <ArkDatePicker.RangeText />
-      </ArkDatePicker.ViewTrigger>
-      <ArkDatePicker.NextTrigger className={navTriggerCls}>
-        <ChevronRight className="size-4" />
-      </ArkDatePicker.NextTrigger>
-    </ArkDatePicker.ViewControl>
+      </ViewTrigger>
+      <NextTrigger />
+    </ViewControl>
   );
 }
 
 function DayView() {
   return (
-    <ArkDatePicker.View view="day" className="flex flex-col gap-3">
+    <View view="day">
       <ViewHeader />
-      <ArkDatePicker.Table className="border-collapse">
+      <Table>
         <ArkDatePicker.TableHead>
           <ArkDatePicker.TableRow>
             <ArkDatePicker.Context>
               {(api) =>
                 api.weekDays.map((day) => (
-                  <ArkDatePicker.TableHeader
-                    key={day.short}
-                    className="py-1 text-center text-xs font-medium text-fg-muted"
-                  >
-                    {day.narrow}
-                  </ArkDatePicker.TableHeader>
+                  <TableHeader key={day.short}>{day.narrow}</TableHeader>
                 ))
               }
             </ArkDatePicker.Context>
@@ -159,31 +268,25 @@ function DayView() {
               api.weeks.map((week, i) => (
                 <ArkDatePicker.TableRow key={i}>
                   {week.map((day, j) => (
-                    <ArkDatePicker.TableCell
-                      key={j}
-                      value={day}
-                      className="p-0"
-                    >
-                      <ArkDatePicker.TableCellTrigger className={dayCellCls}>
-                        <span className={dayCellInnerCls}>{day.day}</span>
-                      </ArkDatePicker.TableCellTrigger>
-                    </ArkDatePicker.TableCell>
+                    <TableCell key={j} value={day}>
+                      <TableCellTrigger>{day.day}</TableCellTrigger>
+                    </TableCell>
                   ))}
                 </ArkDatePicker.TableRow>
               ))
             }
           </ArkDatePicker.Context>
         </ArkDatePicker.TableBody>
-      </ArkDatePicker.Table>
-    </ArkDatePicker.View>
+      </Table>
+    </View>
   );
 }
 
 function MonthView() {
   return (
-    <ArkDatePicker.View view="month" className="flex flex-col gap-3">
+    <View view="month">
       <ViewHeader />
-      <ArkDatePicker.Table className="border-collapse">
+      <Table>
         <ArkDatePicker.TableBody>
           <ArkDatePicker.Context>
             {(api) =>
@@ -192,59 +295,46 @@ function MonthView() {
                 .map((months, i) => (
                   <ArkDatePicker.TableRow key={i}>
                     {months.map((month, j) => (
-                      <ArkDatePicker.TableCell
-                        key={j}
-                        value={month.value}
-                        className="p-0"
-                      >
-                        <ArkDatePicker.TableCellTrigger
-                          className={gridCellCls}
-                        >
-                          {month.label}
-                        </ArkDatePicker.TableCellTrigger>
-                      </ArkDatePicker.TableCell>
+                      <TableCell key={j} value={month.value}>
+                        <TableCellTrigger>{month.label}</TableCellTrigger>
+                      </TableCell>
                     ))}
                   </ArkDatePicker.TableRow>
                 ))
             }
           </ArkDatePicker.Context>
         </ArkDatePicker.TableBody>
-      </ArkDatePicker.Table>
-    </ArkDatePicker.View>
+      </Table>
+    </View>
   );
 }
 
 function YearView() {
   return (
-    <ArkDatePicker.View view="year" className="flex flex-col gap-3">
+    <View view="year">
       <ViewHeader />
-      <ArkDatePicker.Table className="border-collapse">
+      <Table>
         <ArkDatePicker.TableBody>
           <ArkDatePicker.Context>
             {(api) =>
               api.getYearsGrid({ columns: 4 }).map((years, i) => (
                 <ArkDatePicker.TableRow key={i}>
                   {years.map((year, j) => (
-                    <ArkDatePicker.TableCell
-                      key={j}
-                      value={year.value}
-                      className="p-0"
-                    >
-                      <ArkDatePicker.TableCellTrigger className={gridCellCls}>
-                        {year.label}
-                      </ArkDatePicker.TableCellTrigger>
-                    </ArkDatePicker.TableCell>
+                    <TableCell key={j} value={year.value}>
+                      <TableCellTrigger>{year.label}</TableCellTrigger>
+                    </TableCell>
                   ))}
                 </ArkDatePicker.TableRow>
               ))
             }
           </ArkDatePicker.Context>
         </ArkDatePicker.TableBody>
-      </ArkDatePicker.Table>
-    </ArkDatePicker.View>
+      </Table>
+    </View>
   );
 }
 
+/** 日、月、年の 3 つの表。表示中の 1 つのほかは hidden になる */
 function Calendar() {
   return (
     <>
@@ -255,72 +345,19 @@ function Calendar() {
   );
 }
 
-function ClearTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.ClearTrigger>) {
-  return (
-    <ArkDatePicker.ClearTrigger
-      className={cn(
-        "inline-flex size-5 cursor-pointer items-center justify-center rounded text-fg-muted hover:bg-hover hover:text-fg",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function PresetTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.PresetTrigger>) {
-  return (
-    <ArkDatePicker.PresetTrigger
-      className={cn(
-        "cursor-pointer rounded-md px-2 py-1 text-left text-sm text-fg-soft hover:bg-hover hover:text-fg",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function ValueText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkDatePicker.ValueText>) {
-  return (
-    <ArkDatePicker.ValueText
-      className={cn("text-sm text-fg", className)}
-      {...props}
-    />
-  );
-}
-
-const Context = ArkDatePicker.Context;
-const RootProvider = ArkDatePicker.RootProvider;
-const Positioner = ArkDatePicker.Positioner;
-const View = ArkDatePicker.View;
-const ViewControl = ArkDatePicker.ViewControl;
-const ViewTrigger = ArkDatePicker.ViewTrigger;
-const NextTrigger = ArkDatePicker.NextTrigger;
-const PrevTrigger = ArkDatePicker.PrevTrigger;
-const RangeText = ArkDatePicker.RangeText;
-const Table = ArkDatePicker.Table;
-const TableHead = ArkDatePicker.TableHead;
-const TableHeader = ArkDatePicker.TableHeader;
-const TableBody = ArkDatePicker.TableBody;
-const TableRow = ArkDatePicker.TableRow;
-const TableCell = ArkDatePicker.TableCell;
-const TableCellTrigger = ArkDatePicker.TableCellTrigger;
-const MonthSelect = ArkDatePicker.MonthSelect;
-const YearSelect = ArkDatePicker.YearSelect;
-const WeekNumberHeaderCell = ArkDatePicker.WeekNumberHeaderCell;
-const WeekNumberCell = ArkDatePicker.WeekNumberCell;
-
 export const DatePicker = {
+  // 見た目を持たない部品は、Ark UI のものをそのまま出す
+  RootProvider: ArkDatePicker.RootProvider,
+  Context: ArkDatePicker.Context,
+  RangeText: ArkDatePicker.RangeText,
+  TableHead: ArkDatePicker.TableHead,
+  TableBody: ArkDatePicker.TableBody,
+  TableRow: ArkDatePicker.TableRow,
+  MonthSelect: ArkDatePicker.MonthSelect,
+  YearSelect: ArkDatePicker.YearSelect,
+  WeekNumberHeaderCell: ArkDatePicker.WeekNumberHeaderCell,
+  WeekNumberCell: ArkDatePicker.WeekNumberCell,
   Root,
-  RootProvider,
   Label,
   Control,
   Input,
@@ -336,17 +373,8 @@ export const DatePicker = {
   ViewTrigger,
   PrevTrigger,
   NextTrigger,
-  RangeText,
   Table,
-  TableHead,
   TableHeader,
-  TableBody,
-  TableRow,
   TableCell,
   TableCellTrigger,
-  MonthSelect,
-  YearSelect,
-  WeekNumberHeaderCell,
-  WeekNumberCell,
-  Context,
 };

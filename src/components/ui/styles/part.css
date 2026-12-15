@@ -70,7 +70,8 @@
       [data-scope="select"],
       [data-scope="combobox"],
       [data-scope="tags-input"],
-      [data-scope="tree-view"]
+      [data-scope="tree-view"],
+      [data-scope="date-picker"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -101,7 +102,8 @@
         [data-scope="select"] *,
         [data-scope="combobox"] *,
         [data-scope="tags-input"] *,
-        [data-scope="tree-view"] *
+        [data-scope="tree-view"] *,
+        [data-scope="date-picker"] *
       )
     ) {
     font-family: var(--hs-font-sans);
