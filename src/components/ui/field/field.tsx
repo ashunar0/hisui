@@ -84,7 +84,8 @@ function Label({ onClick, ...props }: ComponentProps<"label">) {
         if (event.defaultPrevented) return;
         // Select のように、ボタンを操作する部品では、ラベルを押すとボタンも押されて開いてしまう。フォーカスだけを移す。
         // for の指す要素が無いとき（入力欄を置かない ColorPicker）は、このラベルを名前にしている要素を探す
-        const { id, control: labelled } = event.currentTarget;
+        const { id, control: labelled } =
+          event.currentTarget as HTMLLabelElement;
         const control =
           labelled ?? document.querySelector(`[aria-labelledby~="${id}"]`);
         if (!(control instanceof HTMLButtonElement)) return;
