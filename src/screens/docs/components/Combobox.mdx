@@ -30,12 +30,12 @@ export const PARTS = [
   {
     name: "Combobox.Trigger",
     description:
-      "右端の chevron。 click で Content 開閉。 data-state=open で 180° 回転。",
+      "右端の chevron。 click で Content 開閉。 data-state=open で 180° 回転。 中身を省略すると既定の矢印を表示。",
   },
   {
     name: "Combobox.ClearTrigger",
     description:
-      "入力値を一括 clear する × button。 値があるときだけ自動表示。",
+      "入力値を一括 clear する × button。 値があるときだけ自動表示。 中身を省略すると × を表示。",
   },
   {
     name: "Combobox.Content",
@@ -171,6 +171,24 @@ Root の中に Label と Control (Input + Trigger + ClearTrigger)、 Content (Em
       type: "boolean",
       default: "false",
       description: "全体無効化。",
+    },
+    {
+      name: "emphasis",
+      type: '"outline" | "subtle"',
+      default: '"outline"',
+      description: "Control の塗り方。 Input と同じ。",
+    },
+    {
+      name: "flushed",
+      type: "boolean",
+      default: "false",
+      description: "下線だけの形にする。 Input と同じ。",
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      default: "false",
+      description: "エラー表示。 枠が赤くなる。 Field.Root の invalid も受け継ぐ。",
     },
   ]}
 />
