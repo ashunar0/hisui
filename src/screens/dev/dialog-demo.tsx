@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 
 export function DialogDemo() {
   return (
@@ -110,11 +108,11 @@ function FormDialog() {
             >
               <Field.Root>
                 <Field.Label>Name</Field.Label>
-                <Input placeholder="Acme launch" />
+                <Field.Input placeholder="Acme launch" />
               </Field.Root>
               <Field.Root>
                 <Field.Label>Description</Field.Label>
-                <Textarea placeholder="Short summary" rows={3} />
+                <Field.Textarea placeholder="Short summary" rows={3} />
               </Field.Root>
               <div className="mt-2 flex justify-end gap-2">
                 <Dialog.CloseTrigger asChild>

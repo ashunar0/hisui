@@ -117,14 +117,14 @@ function Composed() {
       <div className="flex flex-col gap-4">
         <Field.Root className="max-w-sm">
           <Field.Label>Email</Field.Label>
-          <Input type="email" placeholder="you@example.com" />
+          <Field.Input type="email" placeholder="you@example.com" />
           <Field.HelperText>
             通知を受け取るアドレス。 後で変更可能。
           </Field.HelperText>
         </Field.Root>
         <Field.Root invalid className="max-w-sm">
           <Field.Label>Email</Field.Label>
-          <Input type="email" defaultValue="not-an-email" />
+          <Field.Input type="email" defaultValue="not-an-email" />
           <Field.ErrorText>有効な email を入力してください。</Field.ErrorText>
         </Field.Root>
         <div className="relative max-w-sm">

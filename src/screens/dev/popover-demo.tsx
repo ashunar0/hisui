@@ -49,7 +49,7 @@ function QuickAddPopover() {
             >
               <Field.Root>
                 <Field.Label>Title</Field.Label>
-                <Input placeholder="Ship the new dashboard" autoFocus />
+                <Field.Input placeholder="Ship the new dashboard" autoFocus />
               </Field.Root>
               <div className="flex justify-end gap-2">
                 <Popover.CloseTrigger asChild>

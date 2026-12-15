@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
   onSubmit: (data: { name: string; email: string; note: string }) => void;
@@ -23,7 +21,7 @@ export function BookingForm({ onSubmit }: Props) {
     >
       <Field.Root>
         <Field.Label>お名前</Field.Label>
-        <Input
+        <Field.Input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="山田 太郎"
@@ -32,7 +30,7 @@ export function BookingForm({ onSubmit }: Props) {
       </Field.Root>
       <Field.Root>
         <Field.Label>メールアドレス</Field.Label>
-        <Input
+        <Field.Input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -42,7 +40,7 @@ export function BookingForm({ onSubmit }: Props) {
       </Field.Root>
       <Field.Root>
         <Field.Label>メモ (任意)</Field.Label>
-        <Textarea
+        <Field.Textarea
           value={note}
           onChange={(e) => setNote(e.target.value)}
           rows={4}

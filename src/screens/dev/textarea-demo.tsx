@@ -75,7 +75,7 @@ function States() {
       <div className="flex flex-col gap-3">
         <Field.Root invalid className="max-w-md">
           <Field.Label>Bio</Field.Label>
-          <Textarea defaultValue="@" invalid />
+          <Field.Textarea defaultValue="@" invalid />
           <Field.ErrorText>Bio は @ で始められません。</Field.ErrorText>
         </Field.Root>
         <Textarea

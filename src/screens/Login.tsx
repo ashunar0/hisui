@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Stack } from "@/components/ui/stack";
 
@@ -20,7 +19,7 @@ export function Login() {
         <Stack className="w-full">
           <Field.Root className="gap-0">
             <Field.Label>メールアドレス</Field.Label>
-            <Input
+            <Field.Input
               type="email"
               flushed
               placeholder="name@example.com"
