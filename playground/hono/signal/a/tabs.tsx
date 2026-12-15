@@ -4,8 +4,8 @@ import { computed, signal, type ReadonlySignal } from "hono/jsx/signal";
 import {
   onTabsKeyDown,
   type TabsConfig,
-} from "@/components/ui/tabs/tabs-behavior";
-import "@/components/ui/tabs/tabs.css";
+} from "../../../../src/components/ui/tabs/tabs-behavior";
+import "../../../../src/components/ui/tabs/tabs.css";
 import { read, type MaybeSignal, type Props } from "../props";
 
 type Emphasis = "subtle" | "plain";
