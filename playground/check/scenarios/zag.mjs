@@ -8,6 +8,22 @@ const openByKey = async (page) => {
   await page.keyboard.press("Enter");
 };
 
+const inZag = (selector) => (page) =>
+  page.locator(`[data-case=zag] ${selector}`).first().click();
+const day = (page) =>
+  page.locator("[data-part=table-cell-trigger][data-value='2025-03-12']:visible").click();
+// 追加、選択、開閉、削除を 1 回ずつ
+const zagInputs = [
+  ["タグの入力欄", inZag("[data-scope=tags-input][data-part=input]")],
+  ["b", (page) => page.keyboard.type("b")],
+  key("Enter"),
+  ["日付", inZag("[data-scope=date-picker][data-part=trigger]")],
+  ["12 日", day],
+  key("Escape"),
+  ["東京", inZag("[data-part=branch-control]")],
+  ["削除", inZag("[data-part=item-delete-trigger]")],
+];
+
 export const snapshot = () => {
   const label = (element) =>
     element === document.body ? "body" : element.textContent.slice(0, 8);
@@ -26,6 +42,7 @@ export const snapshot = () => {
     `expanded ${visible("[aria-haspopup=menu]").map((e) => e.getAttribute("aria-expanded"))}`,
     `一覧 ${visible("[data-scope=listbox][data-part=item], [data-scope=listbox][data-part=empty]").map((e) => `${e.textContent}${e.dataset.state === "checked" ? "✓" : ""}${"highlighted" in e.dataset ? "*" : ""}`)}`,
     `combobox ${document.querySelector("[data-scope=combobox][data-part=input]").value} / ${[...document.querySelectorAll("[data-scope=combobox]:is([data-part=item], [data-part=empty])")].filter((e) => e.checkVisibility()).map((e) => `${e.textContent}${"highlighted" in e.dataset ? "*" : ""}`)}`,
+    `Zag ${document.querySelector("[data-testid=zag]").textContent} 入力 ${[...document.querySelectorAll("[data-case=zag] input")].map((e) => e.value)} 行 ${visible("[data-scope=tree-view][data-part=item], [data-scope=tree-view][data-part=branch-control]").filter((e) => e.checkVisibility()).map((e) => e.textContent)}`,
     `選んだもの ${document.querySelector("[data-testid=selected]").textContent}`,
   ].join(" | ");
 };
@@ -103,6 +120,15 @@ export const scenarios = {
       ],
       ["戻す", button("表示の切り替え")],
       ["開く", button("メニュー")],
+    ],
+  },
+  "TagsInput、DatePicker、TreeView（制御）": {
+    path: "",
+    steps: [
+      ...zagInputs,
+      ["変更を断る", button("Zag の変更を断る")],
+      ...zagInputs,
+      ["外から変える", button("Zag を外から変更")],
     ],
   },
 };
