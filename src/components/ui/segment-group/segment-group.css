@@ -55,7 +55,7 @@
   }
 
   [data-scope="segment-group"][data-part="item"] {
-    --hs-segment-ring: var(--hs-color-fg-subtle);
+    --hs-segment-group-ring: var(--hs-color-fg-subtle);
 
     position: relative;
     z-index: 10;
@@ -104,12 +104,12 @@
     box-shadow: 0 0 0 1px var(--hs-color-danger-border-strong);
   }
   [data-scope="segment-group"][data-part="root"][aria-invalid="true"] > [data-scope="segment-group"][data-part="item"] {
-    --hs-segment-ring: var(--hs-color-danger-border-strong);
+    --hs-segment-group-ring: var(--hs-color-danger-border-strong);
   }
   /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
   [data-scope="segment-group"][data-part="item-input"]:focus-visible {
     outline: 2px solid transparent;
-    box-shadow: 0 0 0 2px var(--hs-segment-ring);
+    box-shadow: 0 0 0 2px var(--hs-segment-group-ring);
   }
 
   /* ---- anchor positioning に未対応のブラウザ ------------------------------- */

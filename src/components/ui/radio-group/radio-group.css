@@ -46,7 +46,7 @@
   }
 
   [data-scope="radio-group"][data-part="item-control"] {
-    --hs-radio-ring: var(--hs-color-fg-subtle);
+    --hs-radio-group-ring: var(--hs-color-fg-subtle);
 
     appearance: none;
     display: flex;
@@ -82,13 +82,13 @@
 
   /* ---- state ----------------------------------------------------------- */
   [data-scope="radio-group"][data-part="root"][aria-invalid="true"] [data-scope="radio-group"][data-part="item-control"] {
-    --hs-radio-ring: var(--hs-color-danger-border-strong);
+    --hs-radio-group-ring: var(--hs-color-danger-border-strong);
     border-color: var(--hs-color-danger-border-strong);
   }
   /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
   [data-scope="radio-group"][data-part="item-control"]:focus-visible {
     outline: 2px solid transparent;
-    box-shadow: 0 0 0 2px var(--hs-radio-ring);
+    box-shadow: 0 0 0 2px var(--hs-radio-group-ring);
   }
 
   /* ハイコントラスト表示では背景色が消えて印が見えないので、ブラウザの既定の見た目に戻す */

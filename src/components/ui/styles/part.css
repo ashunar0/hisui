@@ -29,7 +29,8 @@
      周りの文字サイズを受け継ぐ前提で作られているので、ここで持たせると見た目が変わる。
      部品を CSS に移したら、ここに data-scope を足す。
      Icon は文の中に置く部品なので、文字サイズを持たせない（足さない）。
-     並べるための箱（Stack、Actions）も、自分では文字を持たないので足さない（12px の補足の中の Stack が
+     Separator、Skeleton、Spinner、AspectRatio のように、文字を持たない部品も足さない。
+     並べるための箱（Stack、Actions、Toolbar、ScrollArea）も、自分では文字を持たないので足さない（12px の補足の中の Stack が
      16px に変わらないように）。起点かどうかを見るときも、箱は無いものとして扱う
      （Stack の中の Card は、Stack の外の Card と同じく起点として文字組みを持つ） */
   :where(
