@@ -12,6 +12,8 @@ README と `docs/components.md` に移す内容。移したら、このファイ
 | `Tabs.Context` の `value`、`Carousel.Context` の `page` と `playing`、`Tooltip.Context` などの `open` | signal。`.value` で読む。`pageCount` は値 |
 | Tooltip の `closeDelay={0}` | すき間なく並んだ隣の Tooltip に移ると、`openDelay` の分だけ待つ。React 版はすぐに表示する。既定の 100 ミリ秒なら同じ動作 |
 
+Tooltip と HoverCard の `open` を制御するときは、値ではなく signal を渡すよう勧める。理由は「残っている問題」の 1 つ目。
+
 ## components.md に足す内容
 
 「共通の関数」の表の下にある「`useHoverPopup` は、`popup/popup.tsx` にまだ無い」を消し、次を足す。
@@ -56,7 +58,7 @@ effect(() => {
 2. **props を effect の中で直接読むと、`disabled` の変化に気づかない。** 下の例の A がその書き方。型エラーも警告も出ない。`hisui-hono.md` にある「effect の中で props を読んでも、変化を追わない」と同じ問題で、今回は Tooltip の設定と Carousel の `delay` で 2 回当たった
 3. **子の要素の開閉を待てない。** 親の effect が先に動くので、`Content` の effect に開閉を任せると `update` のほうが先になる。そこで、親の側でも `sync` を呼んだ。同じ値で 2 回呼んでも何も起きないので、書けた方法
 
-3 は、`sync` を外した版も 3 ブラウザで試した。HoverCard の操作 144 件（うち約 12 件は、まだ無い Select を使うため途中まで）では、違いが出なかった。今の `hover-behavior.ts` では順番が逆でも問題が見つかっていないが、取り決めに合わせて残した。
+3 は、`sync` を外した版も 3 ブラウザで試した。HoverCard の操作 144 件（Select を使う 12 件は途中まで）では、違いが出なかった。今の `hover-behavior.ts` では順番が逆でも問題が見つかっていないが、取り決めに合わせて残した。
 
 書きやすかった点もある。`setOpen` が常に最新の値を見るので、待っている間に再描画されても、古い `open` を使う心配が無い。Carousel では、ページが変わっても属性と文字だけが変わり、React 版で要った「最新の値を入れておく ref」が無くなった。
 
@@ -120,9 +122,15 @@ B は、毎回新しいオブジェクトになることを利用している。
 
 `closeDelay={0}` の Tooltip で、React 版と違う動作になる原因。Hono の不具合ではなく、React から移すときに当たる違い。
 
-## React 版と共有の JS に残っている問題
+### 既にある候補に当たったもの
 
-- **利用側が閉じるのを断っているときに、Esc を 2 回続けて押すと、Drawer だけが閉じて `open` は `true` のまま残る。** React 版でも同じ。3 ブラウザの Hono 版と、Chromium の React 版で確かめた。推測: 間にほかの操作が無いと、ブラウザは 2 回目の Esc を止めさせない。`dialog-behavior.ts` は Dialog と共有なので、Dialog でも起きる見込み
+「複数の要素を返す部品を再描画すると、要素が入れ直される」（`hono-basic.md`）に、Tooltip と HoverCard で当たった。`Root` が Trigger と Content の 2 つの要素を返すので、`open` を値で制御すると当たりやすい。
+
+## 残っている問題
+
+- **Tooltip と HoverCard の `open` を値で制御し、その部品のすぐ後ろに別の要素があると、React 版と違う動作になる。** 開くときに Trigger が入れ直され、3 ブラウザでフォーカスが外れる。WebKit では、マウスを離しても閉じない。原因は上の Hono の不具合で、部品の側では直していない。signal で制御するか、制御しなければ起きない。同じ置き方の Popover、Drawer、Dialog、Tabs、Carousel は React 版と同じだった
+
+- 共有の JS の問題。**利用側が閉じるのを断っているときに、Esc を 2 回続けて押すと、Drawer だけが閉じて `open` は `true` のまま残る。** React 版でも同じ。3 ブラウザの Hono 版と、Chromium の React 版で確かめた。推測: 間にほかの操作が無いと、ブラウザは 2 回目の Esc を止めさせない。`dialog-behavior.ts` は Dialog と共有なので、Dialog でも起きる見込み
 - `operate.mjs` では、この問題が見つからない。手順の間に `page.evaluate` を呼ぶと起きなくなるため（Chromium で確かめた）
 
 ## 確かめたこと
@@ -132,12 +140,14 @@ React 版と Hono 版に同じ操作をして、Chromium / Firefox / WebKit で�
 | 部品 | 件数 | 違い |
 |---|---|---|
 | Tabs | 66 | 0 |
-| Drawer | 102 | 18。すべて、まだ無い Select、Combobox、Menu を中に置く画面 |
-| Tooltip | 150 | 5。すべて「ほかの Tooltip へ移る」。上の `closeDelay={0}` の違い |
-| HoverCard | 144 | 10。すべて、まだ無い Select を中に置く画面 |
-| Carousel | 96 | 1。WebKit の自動再生。スライドが動いている途中を記録したもので、繰り返すと 0 件のときもある。React 版のほうが途中だったこともあり、ページの番号と `onPageChange` の回数は同じ |
-| signal で制御（`samples.mjs`） | 24 | 0 |
+| Drawer | 114 | 18。すべて、まだ無い Select、Combobox、Toast を中に置く画面 |
+| Tooltip | 150 | 4〜5。すべて「ほかの Tooltip へ移る」。上の `closeDelay={0}` の違い |
+| HoverCard | 156 | 9。すべて、まだ無い Select を中に置く画面 |
+| Carousel | 96 | 1。WebKit の自動再生。スライドが動いている途中を記録したもので、繰り返すと 0 件のときもある。ページの番号と `onPageChange` の回数は同じ |
+| signal で制御（`samples.mjs`） | 30 | 0 |
 | signal で制御（`signal.mjs`） | 30 | 0 |
+
+Firefox の HoverCard では、カードの中のボタンを押す手順が、React 版でも失敗することがある。「マウス カードの中にフォーカスを置いて閉じる」は、3 つのビルドで 4 回ずつ繰り返してすべて成功し、動作も同じだった。
 
 - Hono 版だけで全部の操作をして、`pageerror` と `console.error` が 0 件
 - Carousel の動きを減らす設定: 最初から有効、途中で切り替え、有効なまま再生ボタンを押す、の 3 つで React 版と同じ
@@ -147,4 +157,4 @@ React 版と Hono 版に同じ操作をして、Chromium / Firefox / WebKit で�
 
 - 実機の Safari、読み上げソフト、指でのスワイプ
 - 使い捨てのプロジェクトでの `hisui add`。`playground/check` は、目録のとおりに並べたファイルでビルドしている
-- Drawer と HoverCard の中の Select など。Hono 版ができたら `scenarios/drawer.mjs` と `scenarios/hover-card.mjs` を流し直す
+- Drawer と HoverCard の中の Select、Combobox、Toast。Hono 版ができたら `scenarios/drawer.mjs` と `scenarios/hover-card.mjs` を流し直す
