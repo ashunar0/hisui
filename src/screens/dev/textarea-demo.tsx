@@ -47,7 +47,7 @@ function Sizes() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        4 sizes (xs / sm / md / lg)。 min-h-16 / 20 / 24 / 32 にスケール (resize-y
+        4 sizes (xs / sm / md / lg)。 min-h-16 / 20 / 20 / 32 にスケール (resize-y
         で下方向に伸ばせる)。
       </p>
       <div className="flex flex-col gap-3">

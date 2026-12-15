@@ -11,21 +11,14 @@
 @layer components.hisui {
   :is([data-scope="textarea"][data-part="root"], [data-scope="field"][data-part="textarea"]) {
     height: auto;
-    min-height: var(--hs-textarea-min-height, 6rem);
+    min-height: var(--hs-textarea-min-height, 5rem);
     resize: vertical;
   }
 
   [data-scope="textarea"][data-part="root"][data-size="xs"] {
     --hs-textarea-min-height: 4rem;
   }
-  [data-scope="textarea"][data-part="root"][data-size="sm"] {
-    --hs-textarea-min-height: 5rem;
-  }
   [data-scope="textarea"][data-part="root"][data-size="lg"] {
     --hs-textarea-min-height: 8rem;
-  }
-  /* Field の中は、単体の md より低い */
-  [data-scope="field"][data-part="textarea"] {
-    --hs-textarea-min-height: 5rem;
   }
 }
