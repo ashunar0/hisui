@@ -165,6 +165,10 @@
   --hs-color-accent-fg: var(--hs-teal-700);
   --hs-color-accent-solid: var(--hs-teal-700);
   --hs-color-accent-solid-fg: var(--hs-white);
+
+  /* ---- L2 semantic: 影 -------------------------------------------------
+     選択中の項目の下に敷く面（SegmentGroup）用。dark では地が暗いので濃くする */
+  --hs-shadow-indicator: var(--hs-shadow-mid);
 }
 
 [data-theme="dark"] {
@@ -218,4 +222,6 @@
   --hs-color-accent-fg: var(--hs-teal-400);
   --hs-color-accent-solid: var(--hs-teal-500);
   --hs-color-accent-solid-fg: var(--hs-teal-950);
+
+  --hs-shadow-indicator: 0 1px 0 rgba(0, 0, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.4), 0 0 4px rgba(0, 0, 0, 0.2);
 }

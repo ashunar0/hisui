@@ -368,10 +368,11 @@
     },
     {
       "name": "segment-group",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "radio-group",
+        "styles"
+      ]
     },
     {
       "name": "select",

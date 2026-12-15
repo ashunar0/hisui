@@ -13,27 +13,27 @@ export const PARTS = [
   {
     name: "SegmentGroup.Root",
     description:
-      "外枠。 value / onValueChange で選択 item を管理。 sunken bg の rounded container。 single radio 風 (常に 1 つ選択)。",
+      "外枠。 value / onChange で選択 item を管理。 sunken bg の rounded container。 single radio 風 (常に 1 つ選択)。",
   },
   {
     name: "SegmentGroup.Indicator",
     description:
-      "選択中 item の下に浮かぶ surface 矩形。 Item の位置に追従して滑らかに transition。",
+      "選択中 item の下に浮かぶ surface 矩形。 Item の位置に追従して滑らかに transition (位置は CSS の anchor positioning で決まる)。",
   },
   {
     name: "SegmentGroup.Item",
     description:
-      "1 つの segment。 value 必須。 内部 ItemHiddenInput を自動 mount。 click で選択。",
+      "1 つの segment。 value 必須。 見えない <input type=\"radio\"> を重ねた <label>。",
   },
   {
     name: "SegmentGroup.ItemText",
-    description: "Item 内の label text。 a11y のため Item の主 text を wrap する。",
+    description: "Item 内の label text。",
   },
 ];
 
 # SegmentGroup
 
-iOS 風の segmented control。 常に 1 つだけ選択された single radio で、 選択中 item の下に浮かぶ Indicator が滑らかに追従する。 ToggleGroup と違って bordered ではなく sunken 背景、 view switcher / time period などに向く。
+iOS 風の segmented control。 常に 1 つだけ選択された single radio で、 選択中 item の下に浮かぶ Indicator が滑らかに追従する (Firefox と、 anchor positioning に未対応のブラウザでは、 スライドせずに切り替わる)。 ToggleGroup と違って bordered ではなく sunken 背景、 view switcher / time period などに向く。
 
 ## Usage
 
@@ -104,7 +104,7 @@ Root の中に Indicator (1 つ) と Item 群を並べる。 Indicator は absol
     {
       name: "value",
       type: "string",
-      description: "controlled mode の選択 value。 single 選択固定 (string 1 つ)。",
+      description: "controlled mode の選択 value。 single 選択固定 (string 1 つ)。 未選択は null。",
     },
     {
       name: "defaultValue",
@@ -112,9 +112,9 @@ Root の中に Indicator (1 つ) と Item 群を並べる。 Indicator は absol
       description: "uncontrolled mode の初期選択。",
     },
     {
-      name: "onValueChange",
-      type: "(details: { value: string }) => void",
-      description: "選択が変わった時に呼ばれる。",
+      name: "onChange",
+      type: "(event: ChangeEvent<HTMLInputElement>) => void",
+      description: "選択が変わった時に呼ばれる。 値は event.target.value で読む。",
     },
     {
       name: "orientation",
@@ -131,7 +131,7 @@ Root の中に Indicator (1 つ) と Item 群を並べる。 Indicator は absol
     {
       name: "name",
       type: "string",
-      description: "form 内で送信する hidden input の name。",
+      description: "フォームで送る名前。 省略すると自動で付く。",
     },
     {
       name: "Item.value",

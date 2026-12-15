@@ -20,9 +20,7 @@ export function Example({ code, children, html }: ExampleProps) {
     <div className="flex flex-col gap-3">
       <SegmentGroup.Root
         value={view}
-        onValueChange={(d) =>
-          d.value && setView(d.value as "preview" | "code")
-        }
+        onChange={(e) => setView(e.target.value as "preview" | "code")}
         className="w-fit"
       >
         <SegmentGroup.Indicator />

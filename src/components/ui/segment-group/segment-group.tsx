@@ -1,103 +1,80 @@
 "use client";
 
-import { SegmentGroup as ArkSegmentGroup } from "@ark-ui/react/segment-group";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { useContext, type ComponentProps } from "react";
+// 1 つだけ選べる radio なので、値の受け渡しは RadioGroup と共有する
+import {
+  RadioGroupContext,
+  RadioItemContext,
+  useRadioGroupRoot,
+  useRadioInputProps,
+  type RadioGroupRootProps,
+  type RadioItemProps,
+} from "../radio-group";
+import "./segment-group.css";
 
-function Root({
-  className,
-  orientation = "horizontal",
-  ...props
-}: ComponentProps<typeof ArkSegmentGroup.Root>) {
+// 見た目は segment-group.css が当てる。動く背景の位置も CSS の anchor positioning で決める
+function Root(props: RadioGroupRootProps) {
+  const { context, rootProps } = useRadioGroupRoot(props);
   return (
-    <ArkSegmentGroup.Root
-      orientation={orientation}
-      className={cn(
-        "relative inline-flex w-fit items-center gap-1 rounded-lg bg-surface-sunken p-1",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
-        className,
-      )}
+    <RadioGroupContext.Provider value={context}>
+      <div {...rootProps} data-scope="segment-group" data-part="root" />
+    </RadioGroupContext.Provider>
+  );
+}
+
+function Label(props: ComponentProps<"span">) {
+  return (
+    <span
+      id={useContext(RadioGroupContext).labelId}
       {...props}
+      data-scope="segment-group"
+      data-part="label"
     />
   );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSegmentGroup.Label>) {
+/** 選択中の Item の下に敷く背景 */
+function Indicator(props: ComponentProps<"span">) {
   return (
-    <ArkSegmentGroup.Label
-      className={cn("text-sm font-medium text-fg-soft", className)}
+    <span
+      aria-hidden="true"
       {...props}
+      data-scope="segment-group"
+      data-part="indicator"
     />
   );
 }
 
-function Indicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSegmentGroup.Indicator>) {
+// 見えない radio を Item 全体に重ねる
+function ItemInput() {
   return (
-    <ArkSegmentGroup.Indicator
-      className={cn(
-        "absolute top-[var(--top)] left-[var(--left)] h-[var(--height)] w-[var(--width)] rounded-md bg-surface",
-        "shadow-[0_1px_0_rgba(0,0,0,0.04),0_4px_8px_rgba(0,0,0,0.06),0_0_4px_rgba(0,0,0,0.03)]",
-        "dark:shadow-[0_1px_0_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.4),0_0_4px_rgba(0,0,0,0.2)]",
-        "transition-[left,top,width,height] duration-200 ease-out",
-        className,
-      )}
-      {...props}
+    <input
+      {...useRadioInputProps({})}
+      data-scope="segment-group"
+      data-part="item-input"
     />
   );
 }
 
-function Item({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkSegmentGroup.Item>) {
+function Item({ value, disabled, children, ...props }: RadioItemProps) {
   return (
-    <ArkSegmentGroup.Item
-      className={cn(
-        "relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted outline-none transition-colors",
-        "hover:text-fg-soft",
-        "focus-visible:ring-2 focus-visible:ring-fg/20",
-        "data-[state=checked]:text-fg",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:text-fg-muted",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <ArkSegmentGroup.ItemHiddenInput />
-    </ArkSegmentGroup.Item>
+    <RadioItemContext.Provider value={{ value, disabled }}>
+      <label {...props} data-scope="segment-group" data-part="item">
+        <ItemInput />
+        {children}
+      </label>
+    </RadioItemContext.Provider>
   );
 }
 
-function ItemText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSegmentGroup.ItemText>) {
-  return <ArkSegmentGroup.ItemText className={cn(className)} {...props} />;
+function ItemText(props: ComponentProps<"span">) {
+  return <span {...props} data-scope="segment-group" data-part="item-text" />;
 }
-
-const ItemControl = ArkSegmentGroup.ItemControl;
-const ItemHiddenInput = ArkSegmentGroup.ItemHiddenInput;
-const Context = ArkSegmentGroup.Context;
-const ItemContext = ArkSegmentGroup.ItemContext;
-const RootProvider = ArkSegmentGroup.RootProvider;
 
 export const SegmentGroup = {
   Root,
-  RootProvider,
   Label,
   Indicator,
   Item,
   ItemText,
-  ItemControl,
-  ItemHiddenInput,
-  Context,
-  ItemContext,
 };
