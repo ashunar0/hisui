@@ -6,7 +6,7 @@ README とコードのコメントに書いてあることは繰り返さず、�
 
 - 使う側から見た仕様（CSS のファイル、属性の値、対応ブラウザ）: [README.md](../README.md)
 - 0.2.0 から変わったこと: [migration-0.3.md](migration-0.3.md) / 残っている問題: [known-issues.md](known-issues.md)
-- Hono 版の生成と配布: [notes/hisui-hono.md](notes/hisui-hono.md)
+- Hono 版の書き方: [components-hono.md](components-hono.md)
 - 属性の取り決め: kohaku の[マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md)
 
 ## 3 層に分ける
@@ -66,7 +66,7 @@ readOnly={readOnly || undefined}
 ```
 
 利用側が渡した `aria-*` は、変換せずそのまま通す。Hono のブラウザ側で使う人には、文字列で渡してもらう。
-推測: `autoFocus={false}` など、大文字を含む真偽の属性は、Hono のサーバー側で `readOnly` と同じ問題が起きる。
+`autoFocus={false}` や `noValidate={false}` など、大文字を含む真偽の属性は、Hono のサーバー側で `readOnly` と同じ問題が起きる。
 
 ### CSS ファイル
 
@@ -199,40 +199,11 @@ Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu �
 
 - **値を持たない。** 開いているかどうかは tsx が持つ。操作が来たら `setOpen` で頼み、値が変わったら tsx が `sync` を呼んで DOM に反映する。利用側が値を渡して制御できるのは、このため
 - **設定は、呼ぶたびに引数で渡す。** 作るときに渡すと、描き直したあとも古い `modal` や `onOpenChange` を使ってしまう
-- **1 つの部品につき 1 回だけ作る。** React は `useState(createDialogBehavior)`、Hono は `signal(createDialogBehavior()).peek()`
+- **1 つの部品につき 1 回だけ作る。** React は `useState(createDialogBehavior)`、Hono は `useOnce(createDialogBehavior)`
 - **`sync` は、値が変わったときと、`setOpen` で頼んだあとだけ呼ぶ。** 利用側が断ると、値は変わらないのに要素だけが閉じていることがある（Esc を続けて 2 回押したときなど）。頼んだ回数を `requests` で数え、値に合わせ直す。描き直すたびに呼ぶと、`<form method="dialog">` で閉じてから `close` イベントが届くまでの間に、また開いてしまう
 - **後片付けは、要素が DOM から消える前でも後でも動くようにする。** React の `useLayoutEffect` の後片付けは消える前、Hono の effect の後片付けは消えた後に動く。DOM から消えたあとは、ブラウザがフォーカスを戻さないので、戻す先を自分で覚えておく
 - **イベントは素の `Event` を受け取る。** React からは `event.nativeEvent` を渡す。`currentTarget` は React の根元の要素になるので使わない
 - **JSX のハンドラの中から呼ぶ。** `addEventListener` で付けると、Hono では描き直しのあとに利用側のハンドラより先に動き、`preventDefault` で止められなくなる。React が扱わない `command` イベントだけは `addEventListener` を使う
-
-## Hono 版の書き方
-
-Hono 5.0.3 の `hono/jsx/signal` で書く。手本は `src/hono/ui/`。
-
-置き場所、部品の分類、生成の仕組みは [notes/hisui-hono.md](notes/hisui-hono.md) にある。
-
-### 踏みやすい間違い
-
-| 間違い | 起きること | 正しい書き方 |
-|---|---|---|
-| effect の中ですぐに DOM を触る | 最初は要素がまだ無い。更新のときも、signal を読む順番によっては更新前の DOM を見る | signal を読んでから、DOM の処理だけを `queueMicrotask` に入れる |
-| `queueMicrotask` の中で signal を読む | 変化を追わない | 外で読んで、変数に入れる |
-| `ref` の関数をその場で書き、後片付けを返す | 描き直すたびに後片付けが動き、開いている Dialog が閉じる | `signal(関数).peek()` に入れて固定する |
-| `ref={signal}` | 型エラーも例外も出ないまま、要素が入らない | 関数で受け取る |
-| `{open && <p />}` | signal そのものは常に真なので、いつも表示される | `{open.value && <p />}` |
-| `onBlur` で、中の要素からフォーカスが外れたことを見る | 親まで伝わらない（React では伝わる） | `onFocusOut` |
-| `aria-expanded={真偽の signal}` | `""` か属性なしになる | `computed(() => (open.value ? "true" : "false"))` |
-| `let` や、その場で作った関数に値を残す | 描き直すと消える | `signal` か `signal(...).peek()` |
-| effect の中で props を読む | props が変わっても動かない | `computed(() => props)` を通して読む |
-| `useLayoutEffect` で最初に DOM を触る | 要素がページに入る前に動き、`showModal()` が例外になる | 上の effect と `queueMicrotask` |
-| `hydrateRoot` で DOM が引き継がれると思う | 中身を全部描き直すので、入力中の文字やフォーカスが消える | 5.0.3 では避けられない。hono の PR #5619 が扱っている |
-
-値と signal のどちらでも受け取る props は、`read(latest.value.open) ?? openState.value` の形で書く（`playground/hono/signal/props.ts`）。
-コンポーネントの外で作った signal は、サーバーの全リクエストで共有される。5.0.3 は、サーバーでの書き込みを無視して警告を出す。
-
-### Zag.js をつなぐ
-
-作り方は [notes/hono-zag.md](notes/hono-zag.md) にある。`src/hono/ui/zag/` を使い、手本は `listbox/` と `menu/`。
 
 ## 確かめ方
 
@@ -301,5 +272,3 @@ README の `HISUI_REGISTRY` の手順で、手元の registry を読ませる。
 | 浮かせて出す部品 | `popover/`（共通の部分は `popup/`） |
 | Ark UI の部品に CSS を当てる | `menu/` |
 | 中身が空のときに描くアイコン | `pagination/pagination.css` |
-| Hono の signal 版 | `src/hono/ui/`（リポジトリのルートから） |
-| Zag.js と signal | `src/hono/ui/listbox/listbox.tsx`、`src/hono/ui/menu/menu.tsx` |

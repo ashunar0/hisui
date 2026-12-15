@@ -16,8 +16,24 @@
 - Slider: 右から左に書く向きで、WebKit だけ ← で値が減る（ブラウザの動作）
 - PinInput、Slider、Editable、Carousel は、JS が無いと操作した結果が表示に反映されない
 
+- DatePicker は、フォームをリセットしても値が戻らない。Zag.js に処理が無い
+- ColorPicker の `FormatSelect` は、フォームをリセットすると、実際の書式と違う項目が表示されることがある（React 版だけ）
+- サーバーで `toaster.create` を呼ぶと、表示されないままメモリに残る。ブラウザだけで呼ぶ
+
+### Hono 版
+
+DatePicker のほかは、原因が Hono 5.0.3 にある。詳しくは [hono-feedback.md](hono-feedback.md)。
+
+- PinInput を値で制御し、その部品が複数の要素を返していて、後ろに別の要素があると、1 文字入力するたびにフォーカスが外れる。signal で制御すれば起きない
+- Tooltip と HoverCard の `open` を値で制御し、すぐ後ろに別の要素があると、開くときに Trigger のフォーカスが外れる。WebKit では、マウスを離しても閉じない。signal で制御すれば起きない
+- `Context` の中のボタンは、押してから離すまでの間に中が再描画されると、クリックが届かない可能性がある。比較のシナリオの範囲では起きていない
+- Radio、Switch と、`checked` に値を渡した Checkbox は、`onChange` で値を変えなくても、選択された見た目のままになる
+- `hydrateRoot` はサーバーで描いた中身を作り直すので、読み込みの途中で入力した文字とフォーカスが消える
+- DatePicker の入力欄に不正な文字を足して Enter を押すと、年が 9999 になることがある（React 版は入力した文字のまま）。原因は調べていない
+
 ## 確かめていないこと
 
 - 実機の Safari、iOS、Android、読み上げソフト、Windows のハイコントラスト表示
 - Firefox と WebKit での日本語入力の変換、ファイルの実際のドラッグ、指でのスワイプ
+- Hono 版: HonoX、`hono/jsx/dom` を `jsxImportSource` にした構成、`@zag-js/*` の 1.49.2 以外のバージョン、Cloudflare への実際のデプロイ（`wrangler dev` では動く）
 - Next のプロジェクトでの `hisui add`（`docs-next` を除く）

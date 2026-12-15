@@ -4,6 +4,7 @@ React component registry。 Web 標準の要素と CSS で組んだ 66 個の pr
 
 - **66 primitive** + 5 foundations (Colors / Typography / Spacing / Shadow / Radius)
 - **Next.js (App Router) + Vite** 両対応 (framework 自動判定)
+- **Hono JSX 版**: Chart 以外を `hono/jsx` でも使える（[使い方](#hono-jsx-で使う)）
 - **`"use client"` 自動付与**: 必要な primitive にのみ注入済 (server-safe 24 個は plain)
 - 依存も自動 install (pnpm / yarn / npm / bun 自動検出)
 

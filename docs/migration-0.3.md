@@ -19,6 +19,14 @@
 
 新しい `lib/slot.ts` は `lib/utils.ts` の `cn` を使わない。`cn` を自分のコードで使っていなければ、`lib/utils.ts` と `clsx`、`tailwind-merge` を削除してよい。`lib/slot.ts` を以前のままにする場合は、3 つとも残す。`hisui` が利用側の `lib/utils.ts` を変更したり削除したりすることはない。
 
+### Hono JSX 版
+
+0.3.0 から、Chart 以外の部品を Hono JSX でも使える。使い方と React 版との違いは、[README の「Hono JSX で使う」](../README.md#hono-jsx-で使う)にある。
+
+- CLI は 0.3.0 以降を使う。0.2.0 は `hisui.json` の `runtime` を読まず、Hono のプロジェクトにも React 版を書き出す。`npx hisui-ui@0.3.0 init` のように、バージョンを付けて実行する
+- 0.2.0 で書き出した React 版が残っているときは、`hisui init --runtime hono` を実行してから、使う部品を `add` し直す。`react`、`react-dom`、`@ark-ui/react` は、ほかで使っていなければ削除してよい
+- React のプロジェクトには影響しない。`package.json` に `react` があれば、これまでどおり React 版になる
+
 ## 型検査では見つからない変更
 
 - **className での Ark UI の状態の指定。** 標準の要素に替えた部品には、`data-state` や `data-disabled` が付かない。`data-[state=open]:` などは、`open:`、`checked:`、`disabled:`、`aria-*:` に替える
