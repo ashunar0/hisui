@@ -63,6 +63,10 @@
   [data-scope="button"][data-part="root"]:hover {
     background-color: var(--hs-button-bg-hover);
   }
+  [data-scope="button"][data-part="root"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
 
   /* ---- tone ------------------------------------------------------------ */
   /* accent の色は仮・あとで決める（tokens.css 参照） */
