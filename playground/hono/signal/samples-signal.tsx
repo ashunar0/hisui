@@ -1,6 +1,7 @@
 // Popover、Tabs、Menu と、入力の部品の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
 import { computed, signal, type ReadonlySignal } from "hono/jsx/signal";
 import { Button } from "@/components/ui/button";
+import { Combobox } from "@/components/ui/combobox";
 import { Editable } from "@/components/ui/editable";
 import { FileUpload } from "@/components/ui/file-upload";
 import { Listbox, createListCollection } from "@/components/ui/listbox";
@@ -130,6 +131,50 @@ function FilterableListbox() {
         </Listbox.Content>
       </Listbox.Root>
       <button onClick={() => (value.value = ["cherry"])}>Cherry にする</button>
+    </section>
+  );
+}
+
+function ComboboxFruits({ collection }: { collection: ReadonlySignal<Collection> }) {
+  return (
+    <>
+      {collection.value.items.map((item) => (
+        <Combobox.Item key={item.value} item={item}>
+          <Combobox.ItemText>{item.label}</Combobox.ItemText>
+        </Combobox.Item>
+      ))}
+    </>
+  );
+}
+
+// useListCollection を使わずに、collection を signal のまま渡す
+function ControlledCombobox() {
+  const query = signal("");
+  const value = signal<string[]>([]);
+  const collection = computed(() =>
+    createListCollection({
+      items: fruits.filter((item) => item.value.includes(query.value)),
+    }),
+  );
+  return (
+    <section data-case="combobox" style={box}>
+      <Combobox.Root
+        collection={collection}
+        value={value}
+        onInputValueChange={(details) => (query.value = details.inputValue.toLowerCase())}
+        onValueChange={(details) => (value.value = details.value)}
+      >
+        <Combobox.Label>好きな果物</Combobox.Label>
+        <Combobox.Control>
+          <Combobox.Input />
+          <Combobox.ClearTrigger />
+        </Combobox.Control>
+        <Combobox.Content>
+          <Combobox.Empty>なし</Combobox.Empty>
+          <ComboboxFruits collection={collection} />
+        </Combobox.Content>
+      </Combobox.Root>
+      <button onClick={() => (value.value = ["banana"])}>Banana にする</button>
     </section>
   );
 }
@@ -289,6 +334,7 @@ export function Demo() {
       <RemovableMenu />
       <ControlledMenu />
       <FilterableListbox />
+      <ControlledCombobox />
       <ControlledInputs />
     </div>
   );

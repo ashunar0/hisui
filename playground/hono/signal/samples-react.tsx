@@ -1,6 +1,7 @@
 // samples-signal.tsx と同じ画面の React 版。動作を見比べるために置いている
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Combobox } from "@/components/ui/combobox";
 import { Editable } from "@/components/ui/editable";
 import { FileUpload } from "@/components/ui/file-upload";
 import { Listbox, createListCollection } from "@/components/ui/listbox";
@@ -115,6 +116,39 @@ function FilterableListbox() {
         </Listbox.Content>
       </Listbox.Root>
       <button onClick={() => setValue(["cherry"])}>Cherry にする</button>
+    </section>
+  );
+}
+
+function ControlledCombobox() {
+  const [query, setQuery] = useState("");
+  const [value, setValue] = useState<string[]>([]);
+  const collection = createListCollection({
+    items: fruits.filter((item) => item.value.includes(query)),
+  });
+  return (
+    <section data-case="combobox" style={box}>
+      <Combobox.Root
+        collection={collection}
+        value={value}
+        onInputValueChange={(details) => setQuery(details.inputValue.toLowerCase())}
+        onValueChange={(details) => setValue(details.value)}
+      >
+        <Combobox.Label>好きな果物</Combobox.Label>
+        <Combobox.Control>
+          <Combobox.Input />
+          <Combobox.ClearTrigger />
+        </Combobox.Control>
+        <Combobox.Content>
+          <Combobox.Empty>なし</Combobox.Empty>
+          {collection.items.map((item) => (
+            <Combobox.Item key={item.value} item={item}>
+              <Combobox.ItemText>{item.label}</Combobox.ItemText>
+            </Combobox.Item>
+          ))}
+        </Combobox.Content>
+      </Combobox.Root>
+      <button onClick={() => setValue(["banana"])}>Banana にする</button>
     </section>
   );
 }
@@ -271,6 +305,7 @@ export function Demo() {
       <RemovableMenu />
       <ControlledMenu />
       <FilterableListbox />
+      <ControlledCombobox />
       <ControlledInputs />
     </div>
   );
