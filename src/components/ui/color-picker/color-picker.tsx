@@ -4,6 +4,7 @@ import { ColorPicker as ArkColorPicker } from "@ark-ui/react/color-picker";
 import { Portal } from "@ark-ui/react/portal";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 function Root({
   className,
@@ -12,7 +13,7 @@ function Root({
   return (
     <ArkColorPicker.Root
       className={cn("flex flex-col gap-1.5", className)}
-      {...props}
+      {...useArkFieldProps(props, "input")}
     />
   );
 }
@@ -359,9 +360,12 @@ function Swatch({
   );
 }
 
-const HiddenInput = ArkColorPicker.HiddenInput;
 const Context = ArkColorPicker.Context;
 const RootProvider = ArkColorPicker.RootProvider;
+
+function HiddenInput(props: ComponentProps<typeof ArkColorPicker.HiddenInput>) {
+  return <ArkColorPicker.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
+}
 
 export const ColorPicker = {
   Root,

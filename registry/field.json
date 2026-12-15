@@ -7,13 +7,18 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/field/field.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/field/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "input",
+    "styles"
+  ]
 }

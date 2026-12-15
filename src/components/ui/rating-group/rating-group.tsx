@@ -4,6 +4,7 @@ import { RatingGroup as ArkRatingGroup } from "@ark-ui/react/rating-group";
 import { Star } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 function Root({
   className,
@@ -12,7 +13,7 @@ function Root({
   return (
     <ArkRatingGroup.Root
       className={cn("flex flex-col gap-1.5", className)}
-      {...props}
+      {...useArkFieldProps(props, "hiddenInput", "invalid")}
     />
   );
 }
@@ -76,7 +77,10 @@ function Item({
 const Context = ArkRatingGroup.Context;
 const ItemContext = ArkRatingGroup.ItemContext;
 const RootProvider = ArkRatingGroup.RootProvider;
-const HiddenInput = ArkRatingGroup.HiddenInput;
+
+function HiddenInput(props: ComponentProps<typeof ArkRatingGroup.HiddenInput>) {
+  return <ArkRatingGroup.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
+}
 
 export const RatingGroup = {
   Root,

@@ -3,20 +3,23 @@
 import { Fieldset as ArkFieldset } from "@ark-ui/react/fieldset";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { FieldsetDisabledContext } from "../field-context";
 
 function Root({
   className,
   ...props
 }: ComponentProps<typeof ArkFieldset.Root>) {
   return (
-    <ArkFieldset.Root
-      className={cn(
-        "flex flex-col gap-4 rounded-md border border-border bg-surface p-4",
-        "data-disabled:opacity-60",
-        className,
-      )}
-      {...props}
-    />
+    <FieldsetDisabledContext.Provider value={props.disabled}>
+      <ArkFieldset.Root
+        className={cn(
+          "flex flex-col gap-4 rounded-md border border-border bg-surface p-4",
+          "data-disabled:opacity-60",
+          className,
+        )}
+        {...props}
+      />
+    </FieldsetDisabledContext.Provider>
   );
 }
 

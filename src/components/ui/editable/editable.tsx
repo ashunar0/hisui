@@ -4,6 +4,7 @@ import { Editable as ArkEditable } from "@ark-ui/react/editable";
 import { Check, Pencil, X } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 function Root({
   className,
@@ -12,7 +13,7 @@ function Root({
   return (
     <ArkEditable.Root
       className={cn("flex flex-col gap-1.5", className)}
-      {...props}
+      {...useArkFieldProps(props, "input")}
     />
   );
 }
@@ -64,6 +65,7 @@ function Input({
 }: ComponentProps<typeof ArkEditable.Input>) {
   return (
     <ArkEditable.Input
+      aria-describedby={useFieldDescribedBy()}
       className={cn(
         "flex h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-2 text-sm text-fg outline-none transition-colors",
         "focus:border-fg focus:ring-2 focus:ring-fg/20",

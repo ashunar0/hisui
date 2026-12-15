@@ -8,6 +8,7 @@ import {
 } from "@ark-ui/react/select";
 import { type ComponentProps, createContext, useContext } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 type SelectSize = "xs" | "sm" | "md" | "lg";
 
@@ -27,7 +28,7 @@ function Root<T extends CollectionItem>({
     <SelectSizeContext.Provider value={size}>
       <ArkSelect.Root
         className={cn("flex flex-col gap-2", className)}
-        {...props}
+        {...useArkFieldProps(props, "hiddenSelect")}
       />
     </SelectSizeContext.Provider>
   );
@@ -241,10 +242,13 @@ function ItemText({
 }
 
 const ItemIndicator = ArkSelect.ItemIndicator;
-const HiddenSelect = ArkSelect.HiddenSelect;
 const Context = ArkSelect.Context;
 const ItemContext = ArkSelect.ItemContext;
 const RootProvider = ArkSelect.RootProvider;
+
+function HiddenSelect(props: ComponentProps<typeof ArkSelect.HiddenSelect>) {
+  return <ArkSelect.HiddenSelect aria-describedby={useFieldDescribedBy()} {...props} />;
+}
 
 export const Select = {
   Root,

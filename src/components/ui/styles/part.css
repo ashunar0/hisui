@@ -37,13 +37,15 @@
       [data-scope="card"],
       [data-scope="button"],
       [data-scope="checkbox"],
-      [data-scope="input"]
+      [data-scope="input"],
+      [data-scope="field"]
     ):where(
       :not(
         [data-scope="badge"] *,
         [data-scope="card"] *,
         [data-scope="button"] *,
-        [data-scope="checkbox"] *
+        [data-scope="checkbox"] *,
+        [data-scope="field"] *
       )
     ) {
     font-family: var(--hs-font-sans);

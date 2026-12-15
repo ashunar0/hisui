@@ -3,6 +3,7 @@
 import { PinInput as ArkPinInput } from "@ark-ui/react/pin-input";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 function Root({
   className,
@@ -13,7 +14,7 @@ function Root({
     <ArkPinInput.Root
       placeholder={placeholder}
       className={cn("flex flex-col gap-1.5", className)}
-      {...props}
+      {...useArkFieldProps(props, "hiddenInput")}
     />
   );
 }
@@ -61,9 +62,12 @@ function Input({
   );
 }
 
-const HiddenInput = ArkPinInput.HiddenInput;
 const Context = ArkPinInput.Context;
 const RootProvider = ArkPinInput.RootProvider;
+
+function HiddenInput(props: ComponentProps<typeof ArkPinInput.HiddenInput>) {
+  return <ArkPinInput.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
+}
 
 export const PinInput = {
   Root,

@@ -87,6 +87,7 @@
       "name": "checkbox",
       "dependencies": [],
       "registryDependencies": [
+        "field-context",
         "styles"
       ]
     },
@@ -111,14 +112,18 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "combobox",
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "command",
@@ -158,7 +163,9 @@
         "@ark-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "empty",
@@ -167,10 +174,16 @@
     },
     {
       "name": "field",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "input",
+        "styles"
+      ]
+    },
+    {
+      "name": "field-context",
+      "dependencies": [],
       "registryDependencies": []
     },
     {
@@ -178,14 +191,18 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "file-upload",
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "heading",
@@ -258,7 +275,9 @@
         "@ark-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "pagination",
@@ -274,14 +293,18 @@
         "@ark-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "pin-input",
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "popover",
@@ -317,7 +340,9 @@
         "@ark-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "scroll-area",
@@ -338,7 +363,9 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "separator",
@@ -401,7 +428,9 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "table",
@@ -423,7 +452,9 @@
         "@ark-ui/react",
         "lucide-react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "field-context"
+      ]
     },
     {
       "name": "textarea",

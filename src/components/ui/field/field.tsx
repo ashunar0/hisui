@@ -1,131 +1,199 @@
 "use client";
 
-import { Field as ArkField } from "@ark-ui/react/field";
-import { ChevronDown } from "lucide-react";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import { useContext, useId, type ComponentProps } from "react";
+import {
+  FieldContext,
+  FieldsetDisabledContext,
+  useFieldControlProps,
+} from "../field-context";
+// 入力欄の見た目は単体の Input と同じなので、CSS を共有する
+import "../input/input.css";
+import "./field.css";
 
-function Root({ className, ...props }: ComponentProps<typeof ArkField.Root>) {
-  return (
-    <ArkField.Root
-      className={cn("flex flex-col gap-2", className)}
-      {...props}
-    />
-  );
+// 見た目は field.css と input.css が当てる。ここは id の結び付けと属性だけ。
+// context と useId だけで組み、DOM を読まない（サーバー側の描画だけでも結び付くように）
+type RootProps = Omit<ComponentProps<"div">, "id"> & {
+  /** 入力欄の id。Label の for などもこれに合わせる。省略すると自動で付ける */
+  id?: string;
+  disabled?: boolean;
+  invalid?: boolean;
+  required?: boolean;
+  readOnly?: boolean;
+};
+
+// 真偽の属性は、真なら空文字で付け、偽なら付けない
+const flag = (value: boolean | undefined) => (value ? "" : undefined);
+
+function useField() {
+  return useContext(FieldContext);
 }
 
-function Label({ className, ...props }: ComponentProps<typeof ArkField.Label>) {
-  return (
-    <ArkField.Label
-      className={cn("text-sm font-medium text-fg-soft", className)}
-      {...props}
-    />
-  );
-}
-
-function HelperText({
-  className,
+function Root({
+  id,
+  disabled,
+  invalid,
+  required,
+  readOnly,
   ...props
-}: ComponentProps<typeof ArkField.HelperText>) {
+}: RootProps) {
+  const generatedId = useId();
+  const controlId = id ?? generatedId;
+  const fieldsetDisabled = useContext(FieldsetDisabledContext);
+  const isDisabled = disabled ?? fieldsetDisabled;
+  const helperTextId = `${controlId}-helper-text`;
+  const errorTextId = `${controlId}-error-text`;
   return (
-    <ArkField.HelperText
-      className={cn("text-xs text-fg-muted", className)}
+    <FieldContext.Provider
+      value={{
+        controlId,
+        labelId: `${controlId}-label`,
+        helperTextId,
+        errorTextId,
+        // 中に HelperText があるかは描画の時点では分からないので、いつも指す。
+        // 指した先が無い id は、ブラウザが無視する
+        describedBy: invalid ? `${errorTextId} ${helperTextId}` : helperTextId,
+        disabled: isDisabled,
+        invalid,
+        required,
+        readOnly,
+      }}
+    >
+      <div
+        data-disabled={flag(isDisabled)}
+        data-invalid={flag(invalid)}
+        data-readonly={flag(readOnly)}
+        {...props}
+        data-scope="field"
+        data-part="root"
+      />
+    </FieldContext.Provider>
+  );
+}
+
+function Label(props: ComponentProps<"label">) {
+  const field = useField();
+  return (
+    <label
+      id={field?.labelId}
+      htmlFor={field?.controlId}
       {...props}
+      data-scope="field"
+      data-part="label"
     />
   );
 }
 
-function ErrorText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkField.ErrorText>) {
+function HelperText(props: ComponentProps<"span">) {
   return (
-    <ArkField.ErrorText
-      className={cn("text-xs text-red-600 dark:text-red-400", className)}
+    <span
+      id={useField()?.helperTextId}
       {...props}
+      data-scope="field"
+      data-part="helper-text"
     />
   );
 }
 
+/** Root が invalid のときだけ表示する */
+function ErrorText(props: ComponentProps<"span">) {
+  const field = useField();
+  if (!field?.invalid) return null;
+  return (
+    <span
+      id={field.errorTextId}
+      aria-live="polite"
+      {...props}
+      data-scope="field"
+      data-part="error-text"
+    />
+  );
+}
+
+/** Root が required のときだけ表示する */
 function RequiredIndicator({
-  className,
   children = "*",
   ...props
-}: ComponentProps<typeof ArkField.RequiredIndicator>) {
+}: ComponentProps<"span">) {
+  if (!useField()?.required) return null;
   return (
-    <ArkField.RequiredIndicator
-      className={cn("ml-0.5 text-red-600 dark:text-red-400", className)}
+    <span
+      aria-hidden="true"
       {...props}
+      data-scope="field"
+      data-part="required-indicator"
     >
       {children}
-    </ArkField.RequiredIndicator>
+    </span>
   );
 }
 
-const disabledCls =
-  "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-surface-sunken data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:bg-surface-sunken";
-
-function Input({ className, ...props }: ComponentProps<typeof ArkField.Input>) {
+// 見た目は単体の Input（outline / md）と同じ
+function Input({
+  invalid: invalidProp,
+  ...rest
+}: ComponentProps<"input"> & { invalid?: boolean }) {
+  const fieldReadOnly = useField()?.readOnly;
+  const {
+    invalid,
+    "aria-invalid": ariaInvalid,
+    ...props
+  } = useFieldControlProps({ invalid: invalidProp, ...rest });
   return (
-    <ArkField.Input
-      className={cn(
-        "flex h-10 w-full rounded-sm border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-fg-subtle",
-        "aria-invalid:border-red-500 aria-invalid:focus:ring-red-500/30",
-        disabledCls,
-        className,
-      )}
+    <input
+      aria-invalid={invalid || ariaInvalid}
       {...props}
+      readOnly={props.readOnly ?? fieldReadOnly}
+      data-scope="field"
+      data-part="input"
     />
   );
 }
 
 function Textarea({
-  className,
-  ...props
-}: ComponentProps<typeof ArkField.Textarea>) {
+  invalid: invalidProp,
+  ...rest
+}: ComponentProps<"textarea"> & { invalid?: boolean }) {
+  const fieldReadOnly = useField()?.readOnly;
+  const {
+    invalid,
+    "aria-invalid": ariaInvalid,
+    ...props
+  } = useFieldControlProps({ invalid: invalidProp, ...rest });
   return (
-    <ArkField.Textarea
-      className={cn(
-        "flex min-h-20 w-full rounded-sm border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-fg-subtle",
-        "aria-invalid:border-red-500 aria-invalid:focus:ring-red-500/30",
-        disabledCls,
-        className,
-      )}
+    <textarea
+      aria-invalid={invalid || ariaInvalid}
       {...props}
+      readOnly={props.readOnly ?? fieldReadOnly}
+      data-scope="field"
+      data-part="textarea"
     />
   );
 }
 
+// 矢印は、select の ::after が使えないので外側の枠に描く
 function Select({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkField.Select>) {
+  invalid: invalidProp,
+  ...rest
+}: ComponentProps<"select"> & { invalid?: boolean }) {
+  const {
+    invalid,
+    "aria-invalid": ariaInvalid,
+    ...props
+  } = useFieldControlProps({ invalid: invalidProp, ...rest });
   return (
-    <div className="relative w-full">
-      <ArkField.Select
-        className={cn(
-          "flex h-10 w-full cursor-pointer appearance-none rounded-sm border border-border bg-surface py-2 pl-3 pr-9 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-fg-subtle",
-          "aria-invalid:border-red-500",
-          disabledCls,
-          className,
-        )}
+    <div data-scope="field" data-part="select-control">
+      <select
+        aria-invalid={invalid || ariaInvalid}
         {...props}
-      >
-        {children}
-      </ArkField.Select>
-      <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-fg-muted" />
+        data-scope="field"
+        data-part="select"
+      />
     </div>
   );
 }
 
-const Context = ArkField.Context;
-const RootProvider = ArkField.RootProvider;
-const Item = ArkField.Item;
-
 export const Field = {
   Root,
-  RootProvider,
   Label,
   HelperText,
   ErrorText,
@@ -133,6 +201,4 @@ export const Field = {
   Input,
   Textarea,
   Select,
-  Item,
-  Context,
 };

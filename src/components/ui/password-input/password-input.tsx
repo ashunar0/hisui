@@ -4,6 +4,7 @@ import { PasswordInput as ArkPasswordInput } from "@ark-ui/react/password-input"
 import { Eye, EyeOff } from "lucide-react";
 import { createContext, useContext, type ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 type InputVariant = "outline" | "subtle" | "flushed";
 type InputSize = "xs" | "sm" | "md" | "lg";
@@ -28,7 +29,7 @@ function Root({
     <PasswordInputContext.Provider value={{ variant, size }}>
       <ArkPasswordInput.Root
         className={cn("flex w-full flex-col gap-2", className)}
-        {...props}
+        {...useArkFieldProps(props, "input")}
       />
     </PasswordInputContext.Provider>
   );
@@ -87,6 +88,7 @@ function Input({
   const { variant, size } = useContext(PasswordInputContext);
   return (
     <ArkPasswordInput.Input
+      aria-describedby={useFieldDescribedBy()}
       className={cn(
         "flex w-full py-2 text-fg placeholder:text-fg-subtle focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
         sizeClasses[size],

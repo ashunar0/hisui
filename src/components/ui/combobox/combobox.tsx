@@ -2,13 +2,17 @@
 
 import {
   Combobox as ArkCombobox,
+  type CollectionItem,
   useListCollection,
 } from "@ark-ui/react/combobox";
 import { Portal, type PortalProps } from "@ark-ui/react/portal";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
-const Root = ArkCombobox.Root;
+function Root<T extends CollectionItem>(props: ArkCombobox.RootProps<T>) {
+  return <ArkCombobox.Root {...useArkFieldProps(props, "input")} />;
+}
 
 function Label({
   className,
@@ -45,6 +49,7 @@ function Input({
 }: ComponentProps<typeof ArkCombobox.Input>) {
   return (
     <ArkCombobox.Input
+      aria-describedby={useFieldDescribedBy()}
       className={cn(
         "h-full flex-1 bg-transparent px-3 text-sm text-fg placeholder:text-fg-subtle focus:outline-none",
         className,

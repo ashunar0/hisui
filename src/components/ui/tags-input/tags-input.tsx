@@ -4,6 +4,7 @@ import { TagsInput as ArkTagsInput } from "@ark-ui/react/tags-input";
 import { X } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 function Root({
   className,
@@ -12,7 +13,7 @@ function Root({
   return (
     <ArkTagsInput.Root
       className={cn("flex flex-col gap-1.5", className)}
-      {...props}
+      {...useArkFieldProps(props, "hiddenInput")}
     />
   );
 }
@@ -145,7 +146,10 @@ function ClearTrigger({
 const Context = ArkTagsInput.Context;
 const ItemContext = ArkTagsInput.ItemContext;
 const RootProvider = ArkTagsInput.RootProvider;
-const HiddenInput = ArkTagsInput.HiddenInput;
+
+function HiddenInput(props: ComponentProps<typeof ArkTagsInput.HiddenInput>) {
+  return <ArkTagsInput.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
+}
 
 export const TagsInput = {
   Root,

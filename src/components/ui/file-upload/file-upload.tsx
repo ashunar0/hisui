@@ -3,10 +3,14 @@
 import { FileUpload as ArkFileUpload } from "@ark-ui/react/file-upload";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
-const Root = ArkFileUpload.Root;
+function Root(props: ComponentProps<typeof ArkFileUpload.Root>) {
+  return (
+    <ArkFileUpload.Root {...useArkFieldProps(props, "hiddenInput", "readOnly")} />
+  );
+}
 const RootProvider = ArkFileUpload.RootProvider;
-const HiddenInput = ArkFileUpload.HiddenInput;
 const Label = ArkFileUpload.Label;
 const Context = ArkFileUpload.Context;
 const ClearTrigger = ArkFileUpload.ClearTrigger;
@@ -40,6 +44,10 @@ function Dropzone({
       {...props}
     />
   );
+}
+
+function HiddenInput(props: ComponentProps<typeof ArkFileUpload.HiddenInput>) {
+  return <ArkFileUpload.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
 }
 
 export const FileUpload = {

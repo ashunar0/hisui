@@ -55,9 +55,9 @@ async function parseImports(filePath) {
     if (spec.startsWith("@/components/ui/")) {
       const name = spec.replace("@/components/ui/", "").split("/")[0];
       registryDeps.add(name);
-    } else if (/^\.\.\/[^./]+$/.test(spec)) {
-      // sibling primitive (e.g. "../dialog")
-      registryDeps.add(spec.replace("../", ""));
+    } else if (/^\.\.\/[^./]+(\/[^/]+\.css)?$/.test(spec)) {
+      // sibling primitive (e.g. "../dialog"、CSS だけを使うなら "../input/input.css")
+      registryDeps.add(spec.split("/")[1]);
     } else if (spec.startsWith("@/lib/")) {
       // base file, skip
     } else if (spec.startsWith("@/") || spec.startsWith(".")) {

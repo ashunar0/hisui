@@ -1,11 +1,13 @@
 "use client";
 
 import {
+  useContext,
   useEffect,
   useRef,
   type ComponentProps,
   type HTMLAttributes,
 } from "react";
+import { FieldContext, useFieldControlProps } from "../field-context";
 import "./checkbox.css";
 
 // 見た目は checkbox.css が素の <input type="checkbox"> に当てる。状態は :checked などの疑似クラスで見る
@@ -20,13 +22,12 @@ function Root(props: ComponentProps<"label">) {
   return <label {...props} data-scope="checkbox" data-part="root" />;
 }
 
-function Control({
-  indeterminate = false,
-  invalid,
-  ref,
-  "aria-invalid": ariaInvalid,
-  ...props
-}: ControlProps) {
+function Control({ indeterminate = false, ref, ...rest }: ControlProps) {
+  const {
+    invalid,
+    "aria-invalid": ariaInvalid,
+    ...props
+  } = useFieldControlProps(rest);
   const inputRef = useRef<HTMLInputElement | null>(null);
   // クリックするとブラウザが indeterminate を外すので、描画のたびに props の値に合わせる
   useEffect(() => {
@@ -52,10 +53,32 @@ function Label(props: HTMLAttributes<HTMLSpanElement>) {
   return <span {...props} data-scope="checkbox" data-part="label" />;
 }
 
-// 並べるだけ。名前は aria-label か aria-labelledby で渡す
+// 並べるだけ。名前は、Field の中なら Field.Label、外なら aria-label か aria-labelledby で付ける
 function Group(props: HTMLAttributes<HTMLDivElement>) {
+  const field = useContext(FieldContext);
+  const group = (
+    <div
+      role="group"
+      aria-labelledby={field?.labelId}
+      aria-describedby={field?.describedBy}
+      {...props}
+      data-scope="checkbox"
+      data-part="group"
+    />
+  );
+  if (!field) return group;
+  // Field の id と required は 1 つの入力欄のものなので、複数の Control には渡さない
   return (
-    <div role="group" {...props} data-scope="checkbox" data-part="group" />
+    <FieldContext.Provider
+      value={{
+        ...field,
+        controlId: undefined,
+        describedBy: undefined,
+        required: undefined,
+      }}
+    >
+      {group}
+    </FieldContext.Provider>
   );
 }
 

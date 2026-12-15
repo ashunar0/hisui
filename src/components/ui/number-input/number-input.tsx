@@ -4,6 +4,7 @@ import { NumberInput as ArkNumberInput } from "@ark-ui/react/number-input";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 function Root({
   className,
@@ -12,7 +13,7 @@ function Root({
   return (
     <ArkNumberInput.Root
       className={cn("flex flex-col gap-1.5", className)}
-      {...props}
+      {...useArkFieldProps(props, "input")}
     />
   );
 }
@@ -52,6 +53,7 @@ function Input({
 }: ComponentProps<typeof ArkNumberInput.Input>) {
   return (
     <ArkNumberInput.Input
+      aria-describedby={useFieldDescribedBy()}
       className={cn(
         "h-full min-w-0 flex-1 bg-transparent px-3 text-sm tabular-nums text-fg placeholder:text-fg-subtle focus:outline-none",
         className,

@@ -3,6 +3,7 @@
 import { Switch as ArkSwitch } from "@ark-ui/react/switch";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 
 function Root({
   className,
@@ -16,9 +17,9 @@ function Root({
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
-      {...props}
+      {...useArkFieldProps(props, "hiddenInput")}
     >
-      <ArkSwitch.HiddenInput />
+      <HiddenInput />
       {children}
     </ArkSwitch.Root>
   );
@@ -68,9 +69,12 @@ function Label({
   );
 }
 
-const HiddenInput = ArkSwitch.HiddenInput;
 const Context = ArkSwitch.Context;
 const RootProvider = ArkSwitch.RootProvider;
+
+function HiddenInput(props: ComponentProps<typeof ArkSwitch.HiddenInput>) {
+  return <ArkSwitch.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
+}
 
 export const Switch = {
   Root,

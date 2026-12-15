@@ -35,7 +35,7 @@ export const PARTS = [
   {
     name: "Field.HelperText",
     description:
-      "label 下の補足。 aria-describedby に自動接続。 invalid 時は ErrorText に切替わる。",
+      "label 下の補足。 aria-describedby に自動接続。 invalid 時は下に ErrorText が加わる。",
   },
   {
     name: "Field.ErrorText",
@@ -85,7 +85,7 @@ required を Root に渡すと、 Label 内の RequiredIndicator が表示され
 
 ## Invalid + ErrorText
 
-invalid=true で HelperText が隠れて ErrorText が出る。 aria-invalid も自動。
+invalid=true で ErrorText が出る。 aria-invalid も自動。
 
 <Example code={fieldInvalid.code} html={fieldInvalid.html}>
   <FieldInvalidDemo />
@@ -145,7 +145,7 @@ Root に state を渡し、 中に Label + Input/Textarea/Select + HelperText + 
       type: "boolean",
       default: "false",
       description:
-        "aria-invalid + ErrorText 表示。 HelperText は隠れて ErrorText が出る。",
+        "aria-invalid + ErrorText 表示。",
     },
     {
       name: "required",
@@ -160,9 +160,10 @@ Root に state を渡し、 中に Label + Input/Textarea/Select + HelperText + 
       description: "Input/Textarea を readonly に。",
     },
     {
-      name: "ids",
-      type: "{ control?: string; label?: string; ... }",
-      description: "a11y id を上書きしたい時用 (普通は自動)。",
+      name: "id",
+      type: "string",
+      description:
+        "入力欄の id。 Label の for などもこれに合わせる。 省略すると自動で付く。",
     },
   ]}
 />
