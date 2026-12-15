@@ -4,13 +4,15 @@ import {
   createContext,
   useContext,
   useId,
+  useLayoutEffect,
+  useRef,
   useState,
   type ComponentProps,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { onTabsKeyDown, type TabsConfig } from "./tabs-behavior";
+import { onTabsKeyDown, watchTabStop, type TabsConfig } from "./tabs-behavior";
 import "./tabs.css";
 
 // 素の button と role で作る。見た目は tabs.css、キーボード操作は tabs-behavior.ts。
@@ -31,8 +33,13 @@ function useTabs() {
   return context;
 }
 
-const triggerId = (id: string, value: string) => `${id}-trigger-${value}`;
-const contentId = (id: string, value: string) => `${id}-content-${value}`;
+// aria-controls などは空白で区切って複数の id を書くので、id に空白を入れない
+const idPart = (value: string) =>
+  value.replace(/\s/g, (space) => `_${space.charCodeAt(0)}_`);
+const triggerId = (id: string, value: string) =>
+  `${id}-trigger-${idPart(value)}`;
+const contentId = (id: string, value: string) =>
+  `${id}-content-${idPart(value)}`;
 
 type RootProps = Omit<ComponentProps<"div">, "defaultValue"> &
   Partial<Pick<TabsConfig, "orientation" | "activationMode">> & {
@@ -75,14 +82,23 @@ function Root({
   );
 }
 
-function List({ onKeyDown, ...props }: ComponentProps<"div">) {
+function List({ ref, onKeyDown, ...props }: ComponentProps<"div">) {
   const tabs = useTabs();
+  const listRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (listRef.current) return watchTabStop(listRef.current);
+  }, []);
   return (
     <div
       role="tablist"
       aria-orientation={tabs.orientation}
       data-emphasis={tabs.emphasis}
       {...props}
+      ref={(node) => {
+        listRef.current = node;
+        if (typeof ref === "function") return ref(node);
+        if (ref) ref.current = node;
+      }}
       onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
         onKeyDown?.(event);
         onTabsKeyDown(event.nativeEvent, event.currentTarget, tabs);
@@ -119,7 +135,7 @@ function Trigger({ value, onClick, ...props }: TriggerProps) {
       aria-selected={selected ? "true" : "false"}
       // 選択中でない content は隠れていて、読み上げソフトが移れない
       aria-controls={selected ? contentId(id, value) : undefined}
-      // Tab で止まるのは選択中のタブだけ。ほかへは矢印キーで移る
+      // Tab で止まるのは選択中のタブだけ。ほかへは矢印キーで移る。選択中のタブに止まれないときは watchTabStop が決める
       tabIndex={selected || current === undefined ? 0 : -1}
       onClick={(event: MouseEvent<HTMLButtonElement>) => {
         onClick?.(event);

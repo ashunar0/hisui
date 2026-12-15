@@ -1,4 +1,4 @@
-// Tabs のキーボード操作。React にも Hono にも依存しない。選択中の値は持たず、setValue で頼む
+// Tabs のキーボード操作と、Tab で止まる所。React にも Hono にも依存しない。選択中の値は持たず、setValue で頼む
 
 /** 描き直しで変わるので、呼ぶたびに最新のものを渡す */
 export type TabsConfig = {
@@ -44,4 +44,27 @@ export function onTabsKeyDown(
   tabs[next].focus();
   const value = tabs[next].dataset.value;
   if (activationMode === "automatic" && value !== undefined) setValue(value);
+}
+
+/**
+ * Tab で止まるタブを、いつも 1 つにする。選択中のタブが無いか無効なら、先頭の押せるタブにする。
+ * role="tablist" の要素に 1 回だけ呼ぶ。返す関数でやめる
+ */
+export function watchTabStop(list: HTMLElement) {
+  const update = () => {
+    const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const enabled = tabs.filter((tab) => !tab.matches(":disabled"));
+    const stop =
+      enabled.find((tab) => tab.ariaSelected === "true") ?? enabled[0];
+    for (const tab of tabs) tab.tabIndex = tab === stop ? 0 : -1;
+  };
+  update();
+  // タブが増減したとき、無効になったとき、選択が変わったとき
+  const observer = new MutationObserver(update);
+  observer.observe(list, {
+    subtree: true,
+    childList: true,
+    attributeFilter: ["disabled", "aria-selected"],
+  });
+  return () => observer.disconnect();
 }

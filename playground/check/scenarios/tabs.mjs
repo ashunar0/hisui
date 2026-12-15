@@ -26,6 +26,7 @@ export const snapshot = () => {
   });
   const linked = all("[role=tab][aria-selected=true]").map((e) => {
     const panel = document.getElementById(e.getAttribute("aria-controls"));
+    if (/\s/.test(e.id)) return "id に空白";
     return panel
       ? `${label(panel)}${panel.getAttribute("aria-labelledby") === e.id ? "" : "（名前が違う）"}`
       : "-";
@@ -66,6 +67,15 @@ export const scenarios = {
     steps: [key("Tab"), key("ArrowRight"), key("Tab"), key("Shift+Tab")],
   },
   "選択なし": { path: path("empty"), steps: [key("Tab"), tab("D"), key("ArrowLeft")] },
+  "無い値を選択中": { path: path("missing"), steps: [key("Tab"), key("ArrowRight"), key("Tab"), key("Shift+Tab")] },
+  "無効なタブを選択中": { path: path("selectedDisabled"), steps: [key("Tab"), key("ArrowLeft")] },
+  "空白のある値と、選択中のタブが変わるとき": {
+    path: path("changing"),
+    steps: [
+      tab("タブ1"), tab("タブ2"), button("無い値"), button("前"), key("Tab"), button("最初の値"), button("無効"), button("前"), key("Tab"),
+      button("無効"), button("前"), key("Tab"), button("減らす"), button("前"), key("Tab"),
+    ],
+  },
   制御: {
     path: path("controlled"),
     steps: [tab("D"), button("set D"), tab("A"), button("set D"), button("lock"), tab("A"), key("ArrowLeft")],
