@@ -1,4 +1,4 @@
-// Popover、Tabs、入力の部品の、React 版と Hono 版。playground/hono で pnpm dev を起動し、
+// Popover、Tabs、Tooltip、Carousel、入力の部品の、React 版と Hono 版。playground/hono で pnpm dev を起動し、
 // 1 つ目に http://localhost:5340/signal/samples-react、2 つ目に http://localhost:5340/signal/samples を渡す
 const button = (name) => [
   name,
@@ -13,6 +13,18 @@ const outside = ["外側", (page) => page.mouse.click(1000, 700)];
 const focus = (name) => [
   `${name} にフォーカス`,
   (page) => page.getByRole("button", { name, exact: true }).focus(),
+];
+const hover = (name) => [
+  `${name} に乗せる`,
+  (page) => page.getByRole("button", { name, exact: true }).hover(),
+];
+const away = ["離れる", (page) => page.mouse.move(1000, 700)];
+const carousel = (name) => [
+  name,
+  async (page) => {
+    await page.getByRole("button", { name, exact: true }).click();
+    await page.waitForTimeout(700);
+  },
 ];
 
 export const snapshot = () => {
@@ -35,6 +47,8 @@ export const snapshot = () => {
     `背景 ${all("[data-part=indicator]").map(box)}`,
     `popover ${all("[popover]").map(box)} 矢印 ${all("[popover] > [data-part=arrow]").map((e) => `${e.dataset.side} ${box(e)}`)}`,
     `expanded ${all("[aria-haspopup=dialog]").map((e) => e.getAttribute("aria-expanded"))}`,
+    `説明 ${all("[aria-describedby]").map((e) => document.getElementById(e.getAttribute("aria-describedby"))?.textContent)}`,
+    `スライド ${all("[data-part=progress-text]").map((e) => e.textContent)} 左端 ${all("[data-part=item-group]").map((e) => Math.round(e.scrollLeft))} inert ${all("[data-part=item]").map((e) => e.inert)}`,
     `入力 ${[...document.querySelectorAll("[data-case=inputs] input")].map((e) => (e.files ? [...e.files].map((f) => f.name) : e.value))} / ${document.querySelector("[data-testid=inputs]").textContent}`,
     `log ${(window.log ?? []).join()}`,
   ].join(" | ");
@@ -103,5 +117,13 @@ export const scenarios = {
   "popover（開いたまま外す）": {
     path: "",
     steps: [button("Popover"), button("Popover を外す")],
+  },
+  "tooltip（制御）": {
+    path: "",
+    steps: [hover("制御 Tooltip"), away, hover("制御 Tooltip"), button("Tooltip の無効を切り替え"), hover("制御 Tooltip"), button("Tooltip の無効を切り替え"), hover("制御 Tooltip"), key("Escape")],
+  },
+  "carousel（制御）": {
+    path: "",
+    steps: [carousel("最後のスライド"), carousel("Previous slide"), carousel("スライドを固定"), carousel("Next slide"), carousel("スライドを固定"), carousel("Next slide")],
   },
 };

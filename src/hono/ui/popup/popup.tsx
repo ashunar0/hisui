@@ -1,13 +1,19 @@
 import { useId, type Child } from "hono/jsx";
-import { effect, signal, type ReadonlySignal } from "hono/jsx/signal";
+import { computed, effect, signal, type ReadonlySignal } from "hono/jsx/signal";
 import {
   afterUpdate,
   useControllable,
   useElementRef,
   useOnce,
+  type ComponentProps,
   type MaybeSignal,
   type Ref,
 } from "../hono-jsx";
+import {
+  createHoverBehavior,
+  type HoverBehavior,
+  type HoverConfig,
+} from "./hover-behavior";
 import {
   createPopupBehavior,
   type PopupBehavior,
@@ -16,7 +22,7 @@ import {
 import "./popup.css";
 
 // 基準の要素の近くに浮かせて出す部品（Popover、Tooltip、HoverCard）の、Hono 側の状態。
-// 位置とアニメーションは popup.css、開閉の動きは popup-behavior.ts
+// 位置とアニメーションは popup.css、開閉の動きは popup-behavior.ts、マウスを乗せて出す動きは hover-behavior.ts
 
 type Side = "top" | "bottom" | "left" | "right";
 export type Placement = Side | `${Side}-start` | `${Side}-end`;
@@ -76,4 +82,85 @@ export function usePopupContent<E extends HTMLElement>(
     return afterUpdate(() => behavior.sync(isOpen, id));
   });
   return useElementRef(ref, (element: E) => behavior.attach(element, id));
+}
+
+export type HoverPopupRootProps = PopupRootProps & {
+  /** マウスを乗せてから出るまでの時間（ミリ秒） */
+  openDelay?: number;
+  /** 離れてから閉じるまでの時間（ミリ秒） */
+  closeDelay?: number;
+  /** true にすると出さない */
+  disabled?: boolean;
+};
+
+export type HoverPopup = Popup & { hover: HoverBehavior };
+
+/** マウスを乗せるかフォーカスすると出る部品（Tooltip と HoverCard）の状態 */
+export function useHoverPopup({
+  kind,
+  openDelay,
+  closeDelay,
+  disabled = false,
+  ...props
+}: HoverPopupRootProps &
+  Pick<HoverConfig, "kind" | "openDelay" | "closeDelay">): HoverPopup {
+  const popup = usePopup(props);
+  const { id, open, setOpen, behavior } = popup;
+  const hover = useOnce(createHoverBehavior);
+  // computed は、open が変わったときと、描き直したときに作り直される。描き直さずに open だけが
+  // 変わることも、open が同じまま disabled などが変わることもあるので、両方で effect を動かす
+  const config = computed<HoverConfig>(() => ({
+    id,
+    open: open.value,
+    setOpen,
+    kind,
+    openDelay,
+    closeDelay,
+    disabled,
+  }));
+  effect(() => {
+    const next = config.value;
+    return afterUpdate(() => {
+      // update は、要素の開閉のあとに呼ぶ決まり。この effect は、子の Content の effect より先に動くので、
+      // 開閉もここで済ませる。Content の effect がもう一度呼んでも、同じ値なら何もしない
+      behavior.sync(next.open, id);
+      hover.update(next);
+    });
+  });
+  effect(() => hover.dispose);
+  return { ...popup, hover };
+}
+
+/** Trigger に付けるイベント。利用側のものを先に呼ぶ */
+export function hoverTriggerEvents(
+  hover: HoverBehavior,
+  props: ComponentProps<"button">,
+) {
+  return {
+    onPointerEnter(event) {
+      props.onPointerEnter?.(event);
+      hover.onPointerEnter(event);
+    },
+    onPointerLeave(event) {
+      props.onPointerLeave?.(event);
+      hover.onPointerLeave(event);
+    },
+    onPointerDown(event) {
+      props.onPointerDown?.(event);
+      hover.onPointerDown(event);
+    },
+    onClick(event) {
+      props.onClick?.(event);
+      hover.onClick();
+    },
+    // React の onFocus / onBlur と違い、Hono のものは中の要素の分が届かない
+    onFocusIn(event) {
+      props.onFocusIn?.(event);
+      hover.onFocus(event);
+    },
+    onFocusOut(event) {
+      props.onFocusOut?.(event);
+      hover.onBlur(event);
+    },
+  } satisfies ComponentProps<"button">;
 }

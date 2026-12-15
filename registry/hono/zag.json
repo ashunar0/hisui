@@ -3,6 +3,11 @@
   "type": "registry:ui",
   "files": [
     {
+      "path": "src/hono/ui/zag/collection.ts",
+      "target": "src/components/ui/zag/collection.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/hono/ui/zag/index.ts",
       "target": "src/components/ui/zag/index.ts",
       "type": "registry:ui"
@@ -24,6 +29,7 @@
     }
   ],
   "dependencies": [
+    "@zag-js/collection",
     "@zag-js/core",
     "@zag-js/types",
     "@zag-js/utils",

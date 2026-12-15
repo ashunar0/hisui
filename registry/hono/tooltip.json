@@ -1,0 +1,26 @@
+{
+  "name": "tooltip",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/tooltip/index.ts",
+      "target": "src/components/ui/tooltip/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/tooltip/tooltip.tsx",
+      "target": "src/components/ui/tooltip/tooltip.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/tooltip/tooltip.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "popup",
+    "styles"
+  ]
+}

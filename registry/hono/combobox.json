@@ -1,0 +1,32 @@
+{
+  "name": "combobox",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/combobox/combobox.tsx",
+      "target": "src/components/ui/combobox/combobox.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/combobox/index.ts",
+      "target": "src/components/ui/combobox/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/combobox/combobox.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/combobox"
+  ],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "input",
+    "menu",
+    "portal",
+    "styles",
+    "zag"
+  ]
+}

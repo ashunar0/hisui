@@ -1,0 +1,27 @@
+{
+  "name": "command",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/command/command.tsx",
+      "target": "src/components/ui/command/command.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/command/index.ts",
+      "target": "src/components/ui/command/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/command/command.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dialog",
+    "hono-jsx",
+    "listbox",
+    "styles"
+  ]
+}

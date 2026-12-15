@@ -1,0 +1,29 @@
+{
+  "name": "carousel",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/carousel/carousel.tsx",
+      "target": "src/components/ui/carousel/carousel.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/carousel/index.ts",
+      "target": "src/components/ui/carousel/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/carousel/carousel-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/carousel/carousel.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}
