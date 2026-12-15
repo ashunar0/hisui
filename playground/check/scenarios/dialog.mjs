@@ -17,7 +17,11 @@ export const snapshot = () => {
   const pops = [
     ...document.querySelectorAll("[data-part=content]:not([data-scope=dialog])"),
   ]
-    .filter((e) => e.dataset.state === "open" || e.matches(":popover-open"))
+    .filter(
+      (e) =>
+        e.dataset.state === "open" ||
+        e.matches(":popover-open, dialog[data-scope=drawer][open]"),
+    )
     .map((e) => {
       const r = e.getBoundingClientRect();
       const x = document.elementFromPoint(

@@ -8,7 +8,7 @@ import { Icon } from "@/components/ui/icon";
 
 export default function DrawerFromLeftDemo() {
   return (
-    <Drawer.Root swipeDirection="start">
+    <Drawer.Root placement="left">
       <Drawer.Trigger asChild>
         <IconButton emphasis="outline" aria-label="Open menu">
           <Icon><Menu /></Icon>

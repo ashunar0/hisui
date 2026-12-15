@@ -1,94 +1,125 @@
 "use client";
 
-import { HoverCard as ArkHoverCard } from "@ark-ui/react/hover-card";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
-import { Portal } from "../portal";
+import {
+  createContext,
+  useContext,
+  useRef,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
+import { Slot } from "@/lib/slot";
+import {
+  hoverTriggerEvents,
+  useHoverPopup,
+  usePopupContent,
+  type HoverPopup,
+  type HoverPopupRootProps,
+} from "../popup";
+import { PortalContainerContext } from "../portal";
+import "./hover-card.css";
+
+// 素の <div popover="manual"> で作る。書いた場所に描くが、最前面に出るので切り取られない
+const HoverCardContext = createContext<HoverPopup | null>(null);
+
+function useHoverCard() {
+  const context = useContext(HoverCardContext);
+  if (!context) throw new Error("HoverCard の部品は HoverCard.Root の中に置く");
+  return context;
+}
 
 function Root({
   openDelay = 150,
   closeDelay = 150,
+  children,
   ...props
-}: ComponentProps<typeof ArkHoverCard.Root>) {
+}: HoverPopupRootProps) {
+  const card = useHoverPopup({ ...props, kind: "card", openDelay, closeDelay });
   return (
-    <ArkHoverCard.Root
-      openDelay={openDelay}
-      closeDelay={closeDelay}
-      {...props}
-    />
+    <HoverCardContext.Provider value={card}>
+      {children}
+    </HoverCardContext.Provider>
   );
 }
 
-function Trigger(props: ComponentProps<typeof ArkHoverCard.Trigger>) {
-  return <ArkHoverCard.Trigger {...props} />;
-}
+type TriggerProps = ComponentProps<"button"> & { asChild?: boolean };
 
-function Positioner({
-  className,
-  ...props
-}: ComponentProps<typeof ArkHoverCard.Positioner>) {
-  return <ArkHoverCard.Positioner className={cn("z-50!", className)} {...props} />;
+function Trigger({ asChild = false, ...props }: TriggerProps) {
+  const { id, hover } = useHoverCard();
+  const Comp = asChild ? Slot : "button";
+  return (
+    <Comp
+      {...(asChild ? {} : { type: "button" })}
+      data-scope="hover-card"
+      data-part="trigger"
+      {...props}
+      {...hoverTriggerEvents(hover, props)}
+      data-popup-anchor={id}
+    />
+  );
 }
 
 function Content({
-  className,
+  ref,
+  children,
+  onPointerEnter,
+  onPointerLeave,
+  onBlur,
   ...props
-}: ComponentProps<typeof ArkHoverCard.Content>) {
+}: Omit<ComponentProps<"div">, "id" | "popover">) {
+  const card = useHoverCard();
+  const { id, placement, hover } = card;
+  const contentRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+  usePopupContent(card, contentRef);
   return (
-    <Portal>
-      <Positioner>
-        <ArkHoverCard.Content
-          className={cn(
-            "rounded-md border border-border bg-surface p-4 focus:outline-none",
-            "drop-shadow-[0_1px_0_rgba(0,0,0,0.04)] drop-shadow-[0_8px_24px_rgba(0,0,0,0.08)] drop-shadow-[0_0_4px_rgba(0,0,0,0.03)]",
-            "dark:drop-shadow-[0_1px_0_rgba(0,0,0,0.4)] dark:drop-shadow-[0_8px_24px_rgba(0,0,0,0.4)] dark:drop-shadow-[0_0_4px_rgba(0,0,0,0.2)]",
-            "data-[state=open]:animate-menu-open",
-            className,
-          )}
-          {...props}
-        />
-      </Positioner>
-    </Portal>
+    <PortalContainerContext.Provider value={layerRef}>
+      <div
+        data-placement={placement}
+        {...props}
+        id={id}
+        popover="manual"
+        ref={(node) => {
+          contentRef.current = node;
+          if (typeof ref === "function") ref(node);
+          else if (ref) ref.current = node;
+        }}
+        // マウスやフォーカスがカードへ移っても閉じないように、Trigger と同じ動きを付ける
+        onPointerEnter={(event) => {
+          onPointerEnter?.(event);
+          hover.onPointerEnter(event.nativeEvent);
+        }}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event);
+          hover.onPointerLeave(event.nativeEvent);
+        }}
+        onBlur={(event) => {
+          onBlur?.(event);
+          hover.onBlur(event.nativeEvent);
+        }}
+        data-scope="hover-card"
+        data-part="content"
+      >
+        {/* 中で開く候補一覧を描く先。最前面に出た要素の外に描くと、後ろに隠れる（Dialog と同じ） */}
+        <div ref={layerRef} data-scope="hover-card" data-part="layer" />
+        {children}
+      </div>
+    </PortalContainerContext.Provider>
   );
 }
 
-function Arrow({
-  className,
-  ...props
-}: ComponentProps<typeof ArkHoverCard.Arrow>) {
-  return (
-    <ArkHoverCard.Arrow
-      className={cn(
-        "[--arrow-size:8px] [--arrow-background:var(--hs-color-surface)]",
-        className,
-      )}
-      {...props}
-    />
-  );
+/** 基準の要素を指す矢印。Content の直下に置く */
+function Arrow(props: ComponentProps<"div">) {
+  return <div {...props} data-scope="hover-card" data-part="arrow" />;
 }
 
-function ArrowTip({
-  className,
-  ...props
-}: ComponentProps<typeof ArkHoverCard.ArrowTip>) {
-  return (
-    <ArkHoverCard.ArrowTip
-      className={cn("border-t border-l border-border", className)}
-      {...props}
-    />
-  );
+/** 開閉の状態を読む */
+function Context({
+  children,
+}: {
+  children: (context: Pick<HoverPopup, "open" | "setOpen">) => ReactNode;
+}) {
+  const { open, setOpen } = useHoverCard();
+  return children({ open, setOpen });
 }
 
-const Context = ArkHoverCard.Context;
-const RootProvider = ArkHoverCard.RootProvider;
-
-export const HoverCard = {
-  Root,
-  RootProvider,
-  Trigger,
-  Positioner,
-  Content,
-  Arrow,
-  ArrowTip,
-  Context,
-};
+export const HoverCard = { Root, Trigger, Content, Arrow, Context };

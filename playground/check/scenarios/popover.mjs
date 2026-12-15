@@ -26,7 +26,8 @@ export const snapshot = () => {
           ? (element.getAttribute("aria-label") ?? "input")
           : element.textContent.trim().slice(0, 12);
   const isOpen = (e) =>
-    e.dataset.state === "open" || e.matches(":popover-open");
+    e.dataset.state === "open" ||
+    e.matches(":popover-open, dialog[data-scope=drawer][open]");
   const popups = [...document.querySelectorAll("[data-part=content]")]
     .filter((e) => e.dataset.scope !== "dialog" && isOpen(e))
     .map((e) => {

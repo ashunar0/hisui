@@ -66,13 +66,11 @@ function WithArrow() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        with Arrow + ArrowTip (help icon、positioning prop で右配置 + offset)
+        with Arrow (help icon、positioning prop で右配置)
       </p>
       <div className="flex items-center gap-2">
         <span className="text-sm text-fg-soft">API rate limit</span>
-        <Tooltip.Root
-          positioning={{ placement: "right", offset: { mainAxis: 8 } }}
-        >
+        <Tooltip.Root positioning={{ placement: "right" }}>
           <Tooltip.Trigger asChild>
             <button
               type="button"
@@ -83,9 +81,7 @@ function WithArrow() {
             </button>
           </Tooltip.Trigger>
           <Tooltip.Content className="max-w-xs px-3 py-2 text-[11px] leading-relaxed">
-            <Tooltip.Arrow>
-              <Tooltip.ArrowTip />
-            </Tooltip.Arrow>
+            <Tooltip.Arrow />
             60 requests / minute per IP. 超過すると 429 を返し、 Retry-After header
             で待機秒数を通知。
           </Tooltip.Content>

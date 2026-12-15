@@ -8,15 +8,12 @@ const SORT_OPTIONS = ["Newest", "Oldest", "Name (A→Z)", "Name (Z→A)"];
 
 export default function DrawerBottomSheetDemo() {
   return (
-    <Drawer.Root swipeDirection="up">
+    <Drawer.Root placement="bottom">
       <Drawer.Trigger asChild>
         <Button emphasis="outline">Open sheet</Button>
       </Drawer.Trigger>
       <Drawer.Content>
-        <Drawer.Grabber>
-          <Drawer.GrabberIndicator />
-        </Drawer.Grabber>
-        <Stack gap="sm" className="px-6 pb-6">
+        <Stack gap="sm" className="p-6">
           <Drawer.Title>Sort by</Drawer.Title>
           <Drawer.Description>Choose how to order the list.</Drawer.Description>
           <div className="flex flex-col gap-1 pt-2">

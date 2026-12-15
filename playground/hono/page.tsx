@@ -14,10 +14,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Clipboard } from "@/components/ui/clipboard";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Dialog } from "@/components/ui/dialog";
+import { Drawer } from "@/components/ui/drawer";
 import { Empty } from "@/components/ui/empty";
 import { Field } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
 import { Heading } from "@/components/ui/heading";
+import { HoverCard } from "@/components/ui/hover-card";
 import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
@@ -43,6 +45,7 @@ import { Switch } from "@/components/ui/switch";
 import { Table } from "@/components/ui/table";
 import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Toolbar } from "@/components/ui/toolbar";
@@ -614,6 +617,20 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Collapsible.Trigger>
           </Collapsible.Root>
         </Case>
+        <Case id="drawer" title="Drawer（JS なしでも開閉する）">
+          <Drawer.Root placement="left">
+            <Drawer.Trigger asChild>
+              <Button emphasis="outline">メニュー</Button>
+            </Drawer.Trigger>
+            <Drawer.Content>
+              <Drawer.Title>メニュー</Drawer.Title>
+              <Drawer.Description>移動先を選択してください</Drawer.Description>
+              <Drawer.CloseTrigger asChild>
+                <Button>閉じる</Button>
+              </Drawer.CloseTrigger>
+            </Drawer.Content>
+          </Drawer.Root>
+        </Case>
         <Case id="dialog" title="Dialog">
           <Dialog.Root>
             <Dialog.Trigger asChild>
@@ -854,6 +871,32 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Case>
           )),
         )}
+        <Case id="tooltip" title="文の中の Tooltip（出すには JS が要る）">
+          <p>
+            これは
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <button type="button">用語</button>
+              </Tooltip.Trigger>
+              <Tooltip.Content>
+                <Tooltip.Arrow />
+                用語の説明
+              </Tooltip.Content>
+            </Tooltip.Root>
+            の説明です。
+          </p>
+        </Case>
+        <Case id="hover-card" title="HoverCard（出すには JS が要る）">
+          <HoverCard.Root>
+            <HoverCard.Trigger asChild>
+              <a href="#x">@asahi</a>
+            </HoverCard.Trigger>
+            <HoverCard.Content>
+              <HoverCard.Arrow />
+              プロフィール
+            </HoverCard.Content>
+          </HoverCard.Root>
+        </Case>
         <Case id="mix-toolbar" title="縦向きの Toolbar と Separator">
           <Toolbar.Root orientation="vertical" aria-label="編集（縦）">
             <IconButton aria-label="追加">

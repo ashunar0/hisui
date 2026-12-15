@@ -7,15 +7,17 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/tooltip/tooltip.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/tooltip/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "portal",
+    "popup",
     "styles"
   ]
 }

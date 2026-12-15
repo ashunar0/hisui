@@ -216,7 +216,7 @@ export function Dev() {
 
       <Section
         title="Drawer"
-        description="Slide-over panel。Backdrop / Positioner / RootProvider も dot-namespace に export。right (default、 Settings + body + footer) / left (mobile nav) / bottom sheet (Grabber + GrabberIndicator で iOS 風、スワイプダウンで閉じる) の 3 パターン。swipeDirection で位置と animation を切替。"
+        description="Slide-over panel。素の dialog 要素。right (default、 Settings + body + footer) / left (mobile nav) / bottom sheet の 3 パターン。placement で位置と animation を切替。"
       >
         <DrawerDemo />
       </Section>
@@ -265,7 +265,7 @@ export function Dev() {
 
       <Section
         title="Hover Card"
-        description="Hover で出る非モーダル overlay。Positioner / Arrow / ArrowTip / Context / RootProvider も dot-namespace に export。@mention user profile / link preview (p-0 flush) / inline help (Arrow + ArrowTip で trigger を指す、placement=top) の 3 パターン。"
+        description="Hover か focus で出る非モーダル overlay。素の div popover。@mention user profile / link preview (p-0 flush) / inline help (Arrow で trigger を指す、placement=top) の 3 パターン。"
       >
         <HoverCardDemo />
       </Section>
@@ -510,7 +510,7 @@ export function Dev() {
 
       <Section
         title="Tooltip"
-        description="Hover で出るヒント。Positioner / Arrow / ArrowTip / Context / RootProvider も dot-namespace に export。simple hint / toolbar (icon-only button に label + shortcut) / with Arrow (help icon + positioning prop で右配置) の 3 パターン。"
+        description="Hover かキーボードの focus で出るヒント。素の span popover。simple hint / toolbar (icon-only button に label + shortcut) / with Arrow (help icon + positioning prop で右配置) の 3 パターン。"
       >
         <TooltipDemo />
       </Section>

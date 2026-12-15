@@ -5,8 +5,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Clipboard } from "@/components/ui/clipboard";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Dialog } from "@/components/ui/dialog";
+import { Drawer } from "@/components/ui/drawer";
 import { Field } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
+import { HoverCard } from "@/components/ui/hover-card";
 import { Input } from "@/components/ui/input";
 import { Pagination } from "@/components/ui/pagination";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -21,6 +23,7 @@ import { QrCode } from "@/components/ui/qr-code";
 import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
@@ -125,12 +128,26 @@ export function Cases() {
               <Dialog.CloseTrigger>c</Dialog.CloseTrigger>
             </Dialog.Content>
           </Dialog.Root>
+          <Drawer.Root modal={b}>
+            <Drawer.Trigger>t</Drawer.Trigger>
+            <Drawer.Content>
+              <Drawer.CloseTrigger>c</Drawer.CloseTrigger>
+            </Drawer.Content>
+          </Drawer.Root>
           <Popover.Root>
             <Popover.Trigger>t</Popover.Trigger>
             <Popover.Content>
               <Popover.CloseTrigger>c</Popover.CloseTrigger>
             </Popover.Content>
           </Popover.Root>
+          <Tooltip.Root disabled={b}>
+            <Tooltip.Trigger>t</Tooltip.Trigger>
+            <Tooltip.Content>c</Tooltip.Content>
+          </Tooltip.Root>
+          <HoverCard.Root disabled={b}>
+            <HoverCard.Trigger>t</HoverCard.Trigger>
+            <HoverCard.Content>c</HoverCard.Content>
+          </HoverCard.Root>
           <Tabs.Root defaultValue={b ? "b" : "a"}>
             <Tabs.List>
               <Tabs.Trigger value="a">a</Tabs.Trigger>

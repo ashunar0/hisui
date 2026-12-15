@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/popup/hover-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/popup/popup-behavior.ts",
       "type": "registry:ui"
     },

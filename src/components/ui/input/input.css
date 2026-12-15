@@ -2,9 +2,11 @@
    Input — <input data-scope="input" data-part="root">
 
    Field の中の入力欄（data-scope="field" の input / textarea / select）、Textarea、PasswordInput と Listbox の入力欄、
-   Select の trigger、Combobox と TagsInput と NumberInput の control（入力欄とボタンを囲む枠）、Editable の入力欄も
+   Select の trigger、Combobox と TagsInput と NumberInput の control（入力欄とボタンを囲む枠）、
+   Editable と DatePicker と ColorPicker の入力欄も
    同じ見た目なので、ここで一緒に当てる。対象を 1 か所に書くため、入れ子（CSS Nesting）で書いている。
-   下の 3 つの属性は、Field の textarea と select、Listbox、NumberInput、Editable は出さない。data-size は、Combobox と TagsInput も出さない。
+   下の 3 つの属性は、Field の textarea と select、Listbox、NumberInput、Editable、DatePicker、ColorPicker は出さない。
+   data-size は、Combobox と TagsInput も出さない。
    部品ごとの違いは、それぞれの CSS（field.css など）に書く
 
    data-size      md（既定） / xs / sm / lg
@@ -29,7 +31,9 @@
     [data-scope="combobox"][data-part="control"],
     [data-scope="tags-input"][data-part="control"],
     [data-scope="number-input"][data-part="control"],
-    [data-scope="editable"][data-part="input"]
+    [data-scope="editable"][data-part="input"],
+    [data-scope="date-picker"][data-part="input"],
+    [data-scope="color-picker"][data-part="channel-input"]
   ) {
     --hs-input-bg: var(--hs-color-surface);
     --hs-input-fg: var(--hs-color-fg);

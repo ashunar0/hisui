@@ -18,7 +18,7 @@ function UserMentionCard() {
       <p className="text-xs text-fg-muted">
         @mention user profile (Avatar + bio + follower count、本文 inline trigger)
       </p>
-      <p className="text-sm leading-relaxed text-fg-soft">
+      <div className="text-sm leading-relaxed text-fg-soft">
         Replying to{" "}
         <HoverCard.Root>
           <HoverCard.Trigger asChild>
@@ -58,7 +58,7 @@ function UserMentionCard() {
           </HoverCard.Content>
         </HoverCard.Root>{" "}
         about the new design tokens — they look great in dark mode too.
-      </p>
+      </div>
     </div>
   );
 }
@@ -69,7 +69,7 @@ function LinkPreviewCard() {
       <p className="text-xs text-fg-muted">
         link preview (header image + URL + title + 説明、p-0 で flush layout)
       </p>
-      <p className="text-sm leading-relaxed text-fg-soft">
+      <div className="text-sm leading-relaxed text-fg-soft">
         The Ark UI docs explain it best on{" "}
         <HoverCard.Root>
           <HoverCard.Trigger asChild>
@@ -95,13 +95,13 @@ function LinkPreviewCard() {
               </span>
               <span className="text-xs text-fg-soft">
                 Show a card with extra information when the user hovers over a
-                trigger element. Powered by zag-js state machines.
+                trigger element.
               </span>
             </div>
           </HoverCard.Content>
         </HoverCard.Root>
         .
-      </p>
+      </div>
     </div>
   );
 }
@@ -110,14 +110,14 @@ function InlineHelpCard() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        inline help (info icon、Arrow + ArrowTip で trigger を指す、placement=top)
+        inline help (info icon、Arrow で trigger を指す、placement=top)
       </p>
       <div className="flex items-center gap-2 text-sm text-fg">
         <span>Annual recurring revenue</span>
         <HoverCard.Root
           openDelay={100}
           closeDelay={100}
-          positioning={{ placement: "top", offset: { mainAxis: 8 } }}
+          positioning={{ placement: "top" }}
         >
           <HoverCard.Trigger asChild>
             <button
@@ -129,9 +129,7 @@ function InlineHelpCard() {
             </button>
           </HoverCard.Trigger>
           <HoverCard.Content className="w-64">
-            <HoverCard.Arrow>
-              <HoverCard.ArrowTip />
-            </HoverCard.Arrow>
+            <HoverCard.Arrow />
             <h4 className="text-sm font-semibold text-fg">
               What counts as ARR?
             </h4>

@@ -1,0 +1,265 @@
+/* ==========================================================================
+   DatePicker — root / label / control / input / trigger / clear-trigger / preset-trigger / value-text / positioner /
+                content / view / view-control / view-trigger / prev-trigger / next-trigger / range-text /
+                table / table-head / table-body / table-row / table-header / table-cell / table-cell-trigger /
+                month-select / year-select
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
+     content            : data-state = open / closed。閉じているときと、表示していない view には hidden
+     table-cell-trigger : data-view = day / month / year、data-selected、data-today、
+                          data-outside-range（前後の月の日）、data-disabled（選べない日。data-outside-range の日にも付く）、
+                          data-unavailable（min と max の外か、isDateUnavailable の日）
+     input              : aria-invalid、:disabled
+   input の見た目は input.css が当てる。位置は、Ark UI が positioner の style に書く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="date-picker"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="date-picker"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+  [data-scope="date-picker"][data-part="control"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="date-picker"][data-part="input"] {
+    flex: 1;
+    min-width: 0;
+  }
+  [data-scope="date-picker"][data-part="value-text"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg);
+  }
+
+  /* ---- ボタン ---------------------------------------------------------------------- */
+  [data-scope="date-picker"]:is(
+      [data-part="trigger"],
+      [data-part="clear-trigger"],
+      [data-part="preset-trigger"],
+      [data-part="view-trigger"],
+      [data-part="prev-trigger"],
+      [data-part="next-trigger"]
+    ) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hs-radius-md);
+    background-color: transparent;
+    color: var(--hs-color-fg-soft);
+    cursor: pointer;
+  }
+  [data-scope="date-picker"]:is([data-part="trigger"], [data-part="clear-trigger"], [data-part="prev-trigger"], [data-part="next-trigger"]) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  [data-scope="date-picker"][data-part="trigger"] {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-color-surface);
+    transition:
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="date-picker"][data-part="clear-trigger"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: var(--hs-radius-sm);
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="date-picker"]:is([data-part="prev-trigger"], [data-part="next-trigger"]) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  [data-scope="date-picker"]:is([data-part="preset-trigger"], [data-part="view-trigger"]) {
+    padding: var(--hs-spacing) calc(var(--hs-spacing) * 2);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+  }
+  [data-scope="date-picker"][data-part="preset-trigger"] {
+    text-align: left;
+  }
+  [data-scope="date-picker"][data-part="view-trigger"] {
+    font-weight: var(--hs-font-semibold);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="date-picker"]:is(
+      [data-part="trigger"],
+      [data-part="clear-trigger"],
+      [data-part="preset-trigger"],
+      [data-part="view-trigger"],
+      [data-part="prev-trigger"],
+      [data-part="next-trigger"]
+    ):hover:not(:disabled) {
+    background-color: var(--hs-color-hover);
+  }
+  [data-scope="date-picker"]:is([data-part="trigger"], [data-part="clear-trigger"], [data-part="preset-trigger"]):hover:not(:disabled) {
+    color: var(--hs-color-fg);
+  }
+  [data-scope="date-picker"]:is(
+      [data-part="trigger"],
+      [data-part="clear-trigger"],
+      [data-part="preset-trigger"],
+      [data-part="view-trigger"],
+      [data-part="prev-trigger"],
+      [data-part="next-trigger"]
+    ):focus-visible {
+    outline: 2px solid transparent; /* 影が描かれないハイコントラスト表示のため */
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+  [data-scope="date-picker"]:is([data-part="trigger"], [data-part="view-trigger"], [data-part="prev-trigger"], [data-part="next-trigger"]):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* ---- content ---------------------------------------------------------------------- */
+  [data-scope="date-picker"][data-part="content"] {
+    /* Ark UI が positioner の z-index に写す */
+    z-index: 50;
+    padding: calc(var(--hs-spacing) * 3);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    box-shadow: var(--hs-shadow-floating);
+    outline: none;
+
+    /* body の直下に描くので、ページの文字の指定に頼らない */
+    font-family: var(--hs-font-sans);
+    font-size: var(--hs-text-base);
+    line-height: var(--hs-leading-normal);
+
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
+  }
+  /* hidden が外れた瞬間の、アニメーションの始点。閉じるときは、すぐに消える */
+  @starting-style {
+    [data-scope="date-picker"][data-part="content"] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  [data-scope="date-picker"][data-part="view"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 3);
+  }
+  [data-scope="date-picker"][data-part="view-control"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* ---- 表 ---------------------------------------------------------------------------- */
+  [data-scope="date-picker"][data-part="table"] {
+    border-collapse: collapse;
+    outline: none;
+  }
+  [data-scope="date-picker"][data-part="table-header"] {
+    padding: var(--hs-spacing) 0;
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-weight: var(--hs-font-medium);
+    text-align: center;
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="date-picker"][data-part="table-cell"] {
+    padding: 0;
+  }
+  [data-scope="date-picker"][data-part="table-cell-trigger"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-inline: auto;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-soft);
+    cursor: pointer;
+    transition:
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* 押せる範囲は 36px、塗る丸は 32px。差の 2px は透明な枠にして、今日とフォーカスの輪をそこに描く */
+  [data-scope="date-picker"][data-part="table-cell-trigger"][data-view="day"] {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+    outline-offset: -2px;
+  }
+  [data-scope="date-picker"][data-part="table-cell-trigger"]:is([data-view="month"], [data-view="year"]) {
+    width: 4rem;
+    height: 2.5rem;
+    border-radius: var(--hs-radius-md);
+  }
+  [data-scope="date-picker"][data-part="table-cell-trigger"][data-outside-range] {
+    color: var(--hs-color-fg-subtle);
+  }
+  [data-scope="date-picker"][data-part="table-cell-trigger"]:hover:not([data-disabled]) {
+    background-color: var(--hs-color-hover);
+  }
+  [data-scope="date-picker"][data-part="table-cell-trigger"][data-selected][data-part] {
+    background-color: var(--hs-color-fg);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-bg);
+  }
+  [data-scope="date-picker"][data-part="table-cell-trigger"][data-disabled] {
+    cursor: not-allowed;
+  }
+  /* 前後の月の日は、min と max の外にあるときだけ薄くする（ふだんは文字の色だけで分かる） */
+  [data-scope="date-picker"][data-part="table-cell-trigger"]:is([data-unavailable], [data-disabled]:not([data-outside-range])) {
+    opacity: 0.4;
+  }
+  [data-scope="date-picker"][data-part="table-cell-trigger"][data-today] {
+    outline: 2px solid color-mix(in oklab, var(--hs-color-fg) 20%, transparent);
+  }
+  /* 隣のマスと詰めて並ぶので、影ではなく、内側に描ける outline にする */
+  [data-scope="date-picker"][data-part="table-cell-trigger"]:focus-visible {
+    outline: 2px solid var(--hs-color-fg-subtle);
+  }
+
+  /* 既定のアイコン。Lucide の ChevronLeft / ChevronRight と同じ形 */
+  [data-scope="date-picker"]:is([data-part="prev-trigger"], [data-part="next-trigger"]):empty::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="date-picker"][data-part="next-trigger"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  }
+
+  /* ハイコントラスト表示では背景色が消えるので、システムの色で塗る */
+  @media (forced-colors: active) {
+    /* 透明な枠も見える色で描かれてしまうので、地の色にする */
+    [data-scope="date-picker"][data-part="table-cell-trigger"][data-view="day"] {
+      border-color: Canvas;
+    }
+    [data-scope="date-picker"][data-part="table-cell-trigger"][data-selected][data-part] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="date-picker"]:is([data-part="prev-trigger"], [data-part="next-trigger"]):empty::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}

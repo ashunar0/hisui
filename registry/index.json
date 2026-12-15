@@ -124,7 +124,9 @@
       ],
       "registryDependencies": [
         "field-context",
-        "portal"
+        "input",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -153,11 +155,13 @@
     {
       "name": "date-picker",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
       "registryDependencies": [
-        "portal"
+        "field-context",
+        "input",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -170,11 +174,11 @@
     },
     {
       "name": "drawer",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "portal"
+        "dialog",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -233,10 +237,9 @@
     },
     {
       "name": "hover-card",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "popup",
         "portal",
         "styles"
       ]
@@ -463,7 +466,9 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "stack",
@@ -554,21 +559,20 @@
     },
     {
       "name": "tooltip",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "portal",
+        "popup",
         "styles"
       ]
     },
     {
       "name": "tree-view",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     }
   ]
 }

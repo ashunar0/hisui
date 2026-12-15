@@ -18,9 +18,7 @@ export default function TooltipPlacementsDemo() {
             </Tooltip.Trigger>
             <Tooltip.Content>
               placement: {p}
-              <Tooltip.Arrow>
-                <Tooltip.ArrowTip />
-              </Tooltip.Arrow>
+              <Tooltip.Arrow />
             </Tooltip.Content>
           </Tooltip.Root>
         </div>
