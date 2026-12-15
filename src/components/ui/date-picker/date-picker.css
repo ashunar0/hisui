@@ -1,14 +1,17 @@
 /* ==========================================================================
    DatePicker — root / label / control / input / trigger / clear-trigger / preset-trigger / value-text / positioner /
                 content / view / view-control / view-trigger / prev-trigger / next-trigger / range-text /
-                table / table-head / table-body / table-row / table-header / table-cell / table-cell-trigger /
+                months / table / table-head / table-body / table-row / table-header / table-cell / table-cell-trigger /
                 month-select / year-select
 
    動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
      content            : data-state = open / closed。閉じているときと、表示していない view には hidden
      table-cell-trigger : data-view = day / month / year、data-selected、data-today、
                           data-outside-range（前後の月の日）、data-disabled（選べない日。data-outside-range の日にも付く）、
-                          data-unavailable（min と max の外か、isDateUnavailable の日）
+                          data-unavailable（min と max の外か、isDateUnavailable の日）、
+                          data-in-range（期間の中。選んでいる途中で乗せた日までも含む）、
+                          data-range-start / data-range-end / data-hover-range-end（期間の端）
+     months             : hisui が足した要素。numOfMonths が 2 以上のときに、月の表を横に並べる
      input              : aria-invalid、:disabled
    input の見た目は input.css が当てる。位置は、Ark UI が positioner の style に書く
    ========================================================================== */
@@ -131,6 +134,9 @@
   [data-scope="date-picker"][data-part="content"] {
     /* Ark UI が positioner の z-index に写す */
     z-index: 50;
+    /* 画面に収まる高さまでにして、残りはスクロールする。--available-height は Ark UI が positioner に書く */
+    max-height: var(--available-height, 100vh);
+    overflow: auto;
     padding: calc(var(--hs-spacing) * 3);
     border: 1px solid var(--hs-color-border);
     border-radius: var(--hs-radius-md);
@@ -234,6 +240,34 @@
     outline: 2px solid var(--hs-color-fg-subtle);
   }
 
+  /* 期間の帯。マスとマスの間が切れないように、td の背景に描く。塗る丸と同じ高さにし、両端は半分だけ塗る */
+  [data-scope="date-picker"][data-part="table-cell"]:has(> [data-in-range]:not([data-outside-range])) {
+    background: linear-gradient(var(--hs-color-hover), var(--hs-color-hover)) center / 100% calc(100% - 4px) no-repeat;
+  }
+  [data-scope="date-picker"][data-part="table-cell"]:has(> :is([data-range-start], [data-hover-range-start]):not([data-outside-range])) {
+    background-position-x: right;
+    background-size: 50% calc(100% - 4px);
+  }
+  [data-scope="date-picker"][data-part="table-cell"]:has(> :is([data-range-end], [data-hover-range-end]):not([data-outside-range])) {
+    background-position-x: left;
+    background-size: 50% calc(100% - 4px);
+  }
+  /* 1 日だけの期間には、帯を描かない */
+  [data-scope="date-picker"][data-part="table-cell"]:has(> :is([data-range-start][data-range-end], [data-hover-range-start][data-hover-range-end]):not([data-outside-range])) {
+    background-image: none;
+  }
+
+  [data-scope="date-picker"][data-part="months"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: calc(var(--hs-spacing) * 4);
+  }
+  /* 同じ日が隣の表にもあり、二重に見えるので、前後の月の日は出さない */
+  [data-scope="date-picker"][data-part="months"] [data-part="table-cell-trigger"][data-outside-range] {
+    visibility: hidden;
+  }
+
   /* 既定のアイコン。Lucide の ChevronLeft / ChevronRight と同じ形 */
   [data-scope="date-picker"]:is([data-part="prev-trigger"], [data-part="next-trigger"]):empty::before {
     content: "";
@@ -256,6 +290,14 @@
       forced-color-adjust: none;
       background-color: Highlight;
       color: HighlightText;
+    }
+    /* 帯の色は置き換わらず、文字が読めなくなることがあるので、下線にする */
+    [data-scope="date-picker"][data-part="table-cell"]:has(> [data-in-range]:not([data-outside-range])) {
+      background-image: none;
+    }
+    [data-scope="date-picker"][data-part="table-cell-trigger"][data-in-range]:not([data-selected], [data-outside-range]) {
+      border-bottom: 2px solid Highlight;
+      border-radius: 0;
     }
     [data-scope="date-picker"]:is([data-part="prev-trigger"], [data-part="next-trigger"]):empty::before {
       forced-color-adjust: none;
