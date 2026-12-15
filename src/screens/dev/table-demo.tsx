@@ -23,6 +23,16 @@ const STATUS_PALETTE: Record<Plan["status"], "success" | "info" | "danger"> = {
   churned: "danger",
 };
 
+const VARIANTS = [
+  { label: "既定", props: {} },
+  { label: "emphasis=outline", props: { emphasis: "outline" } },
+  { label: "striped", props: { striped: true } },
+  {
+    label: "emphasis=outline striped",
+    props: { emphasis: "outline", striped: true },
+  },
+] as const;
+
 export function TableDemo() {
   return (
     <div className="flex flex-col gap-8">
@@ -38,13 +48,13 @@ function Variants() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        3 variants (line / outline / striped)。 default は line。 outline は
-        全体を border で囲む、 striped は even row を bg-surface-sunken/50。
+        emphasis=outline は全体を border で囲む、 striped は even row を
+        塗って行の間の線を消す。 2 つは同時に使える。
       </p>
-      {(["line", "outline", "striped"] as const).map((v) => (
-        <div key={v} className="flex flex-col gap-2">
-          <span className="text-xs text-fg-muted">variant={v}</span>
-          <Table.Root variant={v} size="sm">
+      {VARIANTS.map((v) => (
+        <div key={v.label} className="flex flex-col gap-2">
+          <span className="text-xs text-fg-muted">{v.label}</span>
+          <Table.Root {...v.props} size="sm">
             <Table.Header>
               <Table.Row>
                 <Table.Head>Name</Table.Head>
@@ -81,7 +91,7 @@ function Sizes() {
       {(["sm", "md", "lg"] as const).map((s) => (
         <div key={s} className="flex flex-col gap-2">
           <span className="text-xs text-fg-muted">size={s}</span>
-          <Table.Root variant="outline" size={s}>
+          <Table.Root emphasis="outline" size={s}>
             <Table.Header>
               <Table.Row>
                 <Table.Head>Name</Table.Head>
@@ -126,7 +136,7 @@ function SortableWithFooter() {
         (Chakra v3 互換) の合わせ技。 Header click でソート方向切替、 Footer に
         合計行。
       </p>
-      <Table.Root variant="outline" size="sm">
+      <Table.Root emphasis="outline" size="sm">
         <Table.Header>
           <Table.Row>
             <Table.SortableHead
@@ -195,10 +205,10 @@ function Sticky() {
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
         stickyHeader=true で thead が scroll 時に top:0 で固定。 親に max-h
-        + overflow-y-auto が必要。
+        + overflow-auto が必要。
       </p>
-      <div className="max-h-48 overflow-y-auto rounded-lg border border-border">
-        <Table.Root variant="line" size="sm" stickyHeader>
+      <div className="max-h-48 overflow-auto rounded-lg border border-border">
+        <Table.Root size="sm" stickyHeader>
           <Table.Header>
             <Table.Row>
               <Table.Head>#</Table.Head>

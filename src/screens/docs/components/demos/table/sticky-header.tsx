@@ -10,8 +10,8 @@ const ROWS = Array.from({ length: 30 }, (_, i) => ({
 
 export default function TableStickyHeaderDemo() {
   return (
-    <div className="max-h-48 overflow-y-auto rounded-lg border border-border">
-      <Table.Root variant="line" size="sm" stickyHeader>
+    <div className="max-h-48 overflow-auto rounded-lg border border-border">
+      <Table.Root size="sm" stickyHeader>
         <Table.Header>
           <Table.Row>
             <Table.Head>#</Table.Head>

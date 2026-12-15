@@ -51,7 +51,13 @@
       [data-scope="empty"],
       [data-scope="alert"],
       [data-scope="progress"],
-      [data-scope="avatar"]
+      [data-scope="avatar"],
+      [data-scope="collapsible"],
+      [data-scope="accordion"],
+      [data-scope="breadcrumb"],
+      [data-scope="pagination"],
+      [data-scope="table"],
+      [data-scope="list"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -70,7 +76,13 @@
         [data-scope="empty"] *,
         [data-scope="alert"] *,
         [data-scope="progress"] *,
-        [data-scope="avatar"] *
+        [data-scope="avatar"] *,
+        [data-scope="collapsible"] *,
+        [data-scope="accordion"] *,
+        [data-scope="breadcrumb"] *,
+        [data-scope="pagination"] *,
+        [data-scope="table"] *,
+        [data-scope="list"] *
       )
     ) {
     font-family: var(--hs-font-sans);

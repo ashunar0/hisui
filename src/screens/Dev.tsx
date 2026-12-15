@@ -83,7 +83,7 @@ export function Dev() {
 
       <Section
         title="Accordion"
-        description="border-bottom 区切りの折りたたみ。Context / ItemContext / RootProvider も dot-namespace に export。single (chevron) / multiple (左 icon + 設定 group) / plus-minus (ItemContext render-prop で open に応じて Plus を 45° 回転) の 3 パターン。"
+        description="border-bottom 区切りの折りたたみ。素の details / summary (Ark UI 非依存)。 Context / ItemContext も dot-namespace に export。single (chevron) / multiple (左 icon + 設定 group) / plus-minus (ItemContext render-prop で open に応じて Plus を 45° 回転) の 3 パターン。"
       >
         <AccordionDemo />
       </Section>
@@ -174,7 +174,7 @@ export function Dev() {
 
       <Section
         title="Collapsible"
-        description="Context / RootProvider も dot-namespace に export。show more (Context render-prop で Trigger ラベルを Show more ↔ Show less に swap) / advanced options (filter panel 風 chevron + bordered content) / disabled (data-disabled で opacity-50) の 3 パターン。height アニメは --animate-accordion-down/up 流用。"
+        description="素の details / summary (Ark UI 非依存)。 Context も dot-namespace に export。show more (Context render-prop で Trigger ラベルを Show more ↔ Show less に swap) / advanced options (filter panel 風 chevron + bordered content) / disabled (aria-disabled で opacity-50) の 3 パターン。"
       >
         <CollapsibleDemo />
       </Section>
@@ -314,7 +314,7 @@ export function Dev() {
 
       <Section
         title="Pagination"
-        description="RootProvider / FirstTrigger / LastTrigger も dot-namespace に export。default (count=100、 Prev + numbers + ellipsis + Next) / with First / Last trigger (ChevronsLeft / ChevronsRight 内蔵、count=500 large dataset) / compact (Context render-prop で api.page / totalPages / count を text 表示、 table footer 風に Prev/Next icon button のみ) の 3 パターン。current は bg-fg + text-bg。"
+        description="Ark UI 非依存。 getPageUrl を渡すとリンクになる。 FirstTrigger / LastTrigger も dot-namespace に export。default (count=100、 Prev + numbers + ellipsis + Next) / with First / Last trigger (ChevronsLeft / ChevronsRight 内蔵、count=500 large dataset) / compact (Context render-prop で api.page / totalPages / count を text 表示、 table footer 風に Prev/Next icon button のみ) の 3 パターン。current は bg-fg + text-bg。"
       >
         <PaginationDemo />
       </Section>
@@ -370,7 +370,7 @@ export function Dev() {
 
       <Section
         title="Scroll Area"
-        description="OS の scrollbar を hide してテーマ追従の細バー。vertical (long text) / horizontal (chip rail) / both axes (table + Corner)。"
+        description="ブラウザの scrollbar を細くし、テーマに合う色にする (Ark UI 非依存)。vertical (long text) / horizontal (chip rail) / both axes (table)。"
       >
         <ScrollAreaDemo />
       </Section>
@@ -454,7 +454,7 @@ export function Dev() {
 
       <Section
         title="Table"
-        description="data table (Ark UI 非依存)。 Chakra UI v3 と prop 互換: variant (line / outline / striped) × size (sm / md / lg) + stickyHeader + interactive (default true)。 default は variant=line / size=md。 sub-component: Root / Header / Body / Footer / Row / Head / Cell + ui-lab 独自の SortableHead + useTableSort hook (Chakra に無い独自機能、 keep)。 TableContext で variant / size を Provider → Header / Body / Row / Head / Cell の見た目を連動。 Head → ColumnHeader リネームは破壊的なので keep。 variants (3 種) / sizes (3 種) / sortable + footer (SortableHead で sort 切替 + Footer で合計行) / sticky (stickyHeader=true で thead 固定、 max-h + overflow-y-auto と組合せ) の 4 パターン。"
+        description="data table (Ark UI 非依存)。 Chakra UI v3 と prop 互換: emphasis (outline) と striped × size (sm / md / lg) + stickyHeader + interactive (default true)。 default は枠なし / size=md。 sub-component: Root / Header / Body / Footer / Row / Head / Cell + ui-lab 独自の SortableHead + useTableSort hook (Chakra に無い独自機能、 keep)。 emphasis / striped / size は Root の属性と CSS の変数で Header / Body / Row / Head / Cell に連動。 Head → ColumnHeader リネームは破壊的なので keep。 枠と塗り (4 種) / sizes (3 種) / sortable + footer (SortableHead で sort 切替 + Footer で合計行) / sticky (stickyHeader=true で thead 固定、 max-h + overflow-auto と組合せ) の 4 パターン。"
       >
         <TableDemo />
       </Section>
@@ -503,7 +503,7 @@ export function Dev() {
 
       <Section
         title="Toolbar"
-        description="button group container (Ark UI 非依存、 role=toolbar + aria-orientation を出す div ラッパー + Separator 流用の Toolbar.Separator)。中身は IconButton / ToggleGroup / Button 等を自由に並べる。rich text editor (Undo/Redo + Bold/Italic/Underline + Align + List の各 group を Separator で区切る) / workspace toolbar (ToggleGroup で view 切替 + Filter / Sort button) の 2 パターン。"
+        description="button group container (Ark UI 非依存、 role=group の div ラッパー + Separator 流用の Toolbar.Separator)。中身は IconButton / ToggleGroup / Button 等を自由に並べる。rich text editor (Undo/Redo + Bold/Italic/Underline + Align + List の各 group を Separator で区切る) / workspace toolbar (ToggleGroup で view 切替 + Filter / Sort button) の 2 パターン。"
       >
         <ToolbarDemo />
       </Section>

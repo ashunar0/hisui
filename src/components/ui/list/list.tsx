@@ -1,61 +1,31 @@
-import type { ElementType, HTMLAttributes, OlHTMLAttributes } from "react";
-import { cn } from "@/lib/utils";
+import type { HTMLAttributes, LiHTMLAttributes, OlHTMLAttributes } from "react";
+import "./list.css";
 
-type ListVariant = "marker" | "plain";
-
+// 見た目は list.css が当てる。ここは属性を出すだけ
 type ListRootProps = OlHTMLAttributes<HTMLOListElement> & {
-  variant?: ListVariant;
+  /** 行頭の印を消す。List.Indicator でアイコンを置くときに使う */
+  unmarked?: boolean;
   as?: "ul" | "ol";
 };
 
-function Root({
-  variant = "marker",
-  as = "ul",
-  className,
-  ...props
-}: ListRootProps) {
-  const Tag = as as ElementType;
-  const marker =
-    variant === "plain"
-      ? "list-none space-y-1"
-      : as === "ol"
-        ? "list-decimal pl-5 space-y-1 marker:text-fg-muted"
-        : "list-disc pl-5 space-y-1 marker:text-fg-muted";
+function Root({ unmarked, as: Tag = "ul", ...props }: ListRootProps) {
   return (
     <Tag
-      className={cn("text-sm text-fg", marker, className)}
-      {...props}
+      data-unmarked={unmarked ? "" : undefined}
+      data-ordered={Tag === "ol" ? "" : undefined}
+      {...(props as HTMLAttributes<HTMLElement>)}
+      data-scope="list"
+      data-part="root"
     />
   );
 }
 
-function Item({ className, ...props }: HTMLAttributes<HTMLLIElement>) {
-  return (
-    <li
-      className={cn(
-        "leading-relaxed",
-        "has-[>[data-list-indicator]]:flex has-[>[data-list-indicator]]:items-start has-[>[data-list-indicator]]:gap-2",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Item(props: LiHTMLAttributes<HTMLLIElement>) {
+  return <li {...props} data-scope="list" data-part="item" />;
 }
 
-function Indicator({
-  className,
-  ...props
-}: HTMLAttributes<HTMLSpanElement>) {
-  return (
-    <span
-      data-list-indicator=""
-      className={cn(
-        "mt-0.5 inline-flex shrink-0 items-center justify-center text-fg-muted [&>svg]:size-4",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Indicator(props: HTMLAttributes<HTMLSpanElement>) {
+  return <span {...props} data-scope="list" data-part="indicator" />;
 }
 
 export const List = { Root, Item, Indicator };

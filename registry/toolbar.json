@@ -7,12 +7,17 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/toolbar/toolbar.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/toolbar/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [],
   "registryDependencies": [
-    "separator"
+    "separator",
+    "styles"
   ]
 }

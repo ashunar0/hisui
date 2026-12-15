@@ -20,7 +20,7 @@ export default function PaginationFirstLastDemo() {
                 {page.value}
               </Pagination.Item>
             ) : (
-              <Pagination.Ellipsis key={index} index={index} />
+              <Pagination.Ellipsis key={index} />
             ),
           )
         }

@@ -21,9 +21,6 @@ export default function ScrollAreaVerticalDemo() {
           ))}
         </ScrollArea.Content>
       </ScrollArea.Viewport>
-      <ScrollArea.Scrollbar orientation="vertical">
-        <ScrollArea.Thumb />
-      </ScrollArea.Scrollbar>
     </ScrollArea.Root>
   );
 }

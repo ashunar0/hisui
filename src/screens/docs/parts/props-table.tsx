@@ -12,7 +12,7 @@ export type PropRow = {
 
 export function PropsTable({ rows }: { rows: PropRow[] }) {
   return (
-    <Table.Root variant="line" size="sm">
+    <Table.Root size="sm">
       <Table.Header>
         <Table.Row>
           <Table.Head>Prop</Table.Head>

@@ -11,7 +11,7 @@ export default function TableSizesDemo() {
       {SIZES.map((s) => (
         <div key={s} className="flex flex-col gap-2">
           <span className="text-fg-muted text-xs">size={s}</span>
-          <Table.Root variant="outline" size={s}>
+          <Table.Root emphasis="outline" size={s}>
             <Table.Header>
               <Table.Row>
                 <Table.Head>Name</Table.Head>

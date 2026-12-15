@@ -35,12 +35,12 @@ export const PARTS = [
   {
     name: "Breadcrumb.Separator",
     description:
-      "role=presentation の span。 default は ChevronRight。 children で記号差し替え。",
+      "li。 読み上げの対象から外す。 中身が無ければ右向きの矢印。 children で記号差し替え。",
   },
   {
     name: "Breadcrumb.Ellipsis",
     description:
-      "省略 button。 中段を畳む時に使う。 default は MoreHorizontal icon。",
+      "省略 button。 中段を畳む時に使う。 中身が無ければ横に並んだ 3 つの点。",
   },
 ];
 
@@ -50,7 +50,7 @@ export const PARTS = [
 
 ## Usage
 
-Link を辿って末尾だけ CurrentLink にする。 Separator は default の ChevronRight。
+Link を辿って末尾だけ CurrentLink にする。 Separator は default の矢印。
 
 <Example code={BreadcrumbBasicSource}>
   <BreadcrumbBasicDemo />
@@ -140,9 +140,9 @@ Link / CurrentLink の中に icon を直接入れる。 inline-flex + gap-1.5 �
     },
     {
       name: "Separator",
-      type: "HTMLAttributes<HTMLSpanElement>",
+      type: "LiHTMLAttributes<HTMLLIElement>",
       description:
-        "children を渡すと icon / 記号を差し替えできる。 渡さなければ ChevronRight。",
+        "children を渡すと icon / 記号を差し替えできる。 渡さなければ右向きの矢印。",
     },
     {
       name: "Ellipsis",

@@ -116,7 +116,7 @@ function PlusMinusFaq() {
           <Accordion.Item key={item.value} value={item.value}>
             <Accordion.ItemTrigger>
               {item.question}
-              <Accordion.ItemIndicator className="data-[state=open]:rotate-0">
+              <Accordion.ItemIndicator className="rotate-0">
                 <Accordion.ItemContext>
                   {(api) => (
                     <Plus

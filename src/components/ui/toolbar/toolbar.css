@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Toolbar — root
+
+   data-orientation  horizontal（既定） / vertical
+
+   並べるための箱なので、文字組みは持たない（part.css の起点の対象にしない）
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="toolbar"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hs-spacing);
+    padding: var(--hs-spacing);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+  }
+  [data-scope="toolbar"][data-part="root"][data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* ---- 区切り線（Separator） ------------------------------------------------ */
+  [data-scope="toolbar"][data-part="root"] > [data-scope="separator"][data-part="root"] {
+    height: calc(var(--hs-spacing) * 5);
+    margin: 0 var(--hs-spacing);
+  }
+  [data-scope="toolbar"][data-part="root"][data-orientation="vertical"] > [data-scope="separator"][data-part="root"] {
+    height: 1px;
+    margin: var(--hs-spacing) 0;
+  }
+}

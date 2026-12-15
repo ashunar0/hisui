@@ -22,6 +22,10 @@ type Props = {
   current: Date;
 };
 
+// 下の ScrollArea でスクロールバーが場所を取っても列がずれないよう、見出しの行にも同じ幅を空ける
+const HEADER_ROW =
+  "grid grid-cols-[64px_repeat(7,1fr)_8px] overflow-hidden border-b border-border [scrollbar-gutter:stable] [scrollbar-width:thin]";
+
 export function WeekGrid({ current }: Props) {
   const today = new Date();
   const weekStart = getWeekStart(current);
@@ -49,7 +53,7 @@ export function WeekGrid({ current }: Props) {
 
   return (
     <div className="overflow-hidden rounded-md border border-border bg-surface">
-      <div className="grid grid-cols-[64px_repeat(7,1fr)_8px] border-b border-border">
+      <div className={HEADER_ROW}>
         <div />
         {weekDays.map((date) => {
           const isToday = isSameDay(date, today);
@@ -76,7 +80,7 @@ export function WeekGrid({ current }: Props) {
         <div />
       </div>
 
-      <div className="grid grid-cols-[64px_repeat(7,1fr)_8px] border-b border-border">
+      <div className={HEADER_ROW}>
         <div className="px-2 py-2 text-right text-xs text-fg-muted">終日</div>
         {weekDays.map((date) => {
           const allDay = (eventsByDate[formatDateKey(date)] ?? []).filter(
@@ -143,9 +147,6 @@ export function WeekGrid({ current }: Props) {
             <div />
           </div>
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
       </ScrollArea.Root>
     </div>
   );

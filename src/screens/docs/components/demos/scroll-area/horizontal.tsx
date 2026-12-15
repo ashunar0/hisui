@@ -34,9 +34,6 @@ export default function ScrollAreaHorizontalDemo() {
           ))}
         </ScrollArea.Content>
       </ScrollArea.Viewport>
-      <ScrollArea.Scrollbar orientation="horizontal">
-        <ScrollArea.Thumb />
-      </ScrollArea.Scrollbar>
     </ScrollArea.Root>
   );
 }

@@ -12,11 +12,11 @@ export const metadata = { title: "List | Hisui UI" };
 
 # List
 
-native の ul / ol を装飾する primitive。 marker variant で bullet / decimal、 plain variant で marker を消して Indicator slot に icon を入れる用途に切り替わる。 prose の中の箇条書きから check list / feature list まで一枚で。
+native の ul / ol を装飾する primitive。 既定は bullet / decimal。 unmarked で marker を消すと、 Indicator slot に icon を入れる用途に切り替わる。 prose の中の箇条書きから check list / feature list まで一枚で。
 
 ## Usage
 
-default は ul + marker。 children に Item を並べるだけ。
+default は ul + bullet。 children に Item を並べるだけ。
 
 <Example code={listUsage.code} html={listUsage.html}>
   <ListUsageDemo />
@@ -44,7 +44,7 @@ as=ol で番号付きリストに。 marker は decimal。
 
 ## With indicator
 
-variant=plain で native marker を消し、 Item の先頭に Indicator で icon を置く。 feature / check list に。
+unmarked で native marker を消し、 Item の先頭に Indicator で icon を置く。 feature / check list に。
 
 <Example code={listWithIndicator.code} html={listWithIndicator.html}>
   <ListWithIndicatorDemo />
@@ -57,11 +57,11 @@ variant=plain で native marker を消し、 Item の先頭に Indicator で ico
 <PropsTable
   rows={[
     {
-      name: "variant",
-      type: "'marker' | 'plain'",
-      default: "marker",
+      name: "unmarked",
+      type: "boolean",
+      default: "false",
       description:
-        "marker は native の bullet / decimal を表示。 plain は marker を消して Indicator slot を使う用途に。",
+        "native の bullet / decimal を消す。 Indicator slot を使う用途に。",
     },
     {
       name: "as",

@@ -51,17 +51,15 @@ export function ChatSidebar() {
           <h2 className="px-3 pb-1 text-xs font-medium text-fg-muted">
             Recent
           </h2>
-          <ScrollArea.Root className="flex-1">
+          <ScrollArea.Root className="@container flex-1">
             <ScrollArea.Viewport>
-              <div className="flex flex-col gap-1 pr-4">
+              {/* スクロールバーが場所を取っても、上のメニューと右端がそろう幅にする */}
+              <div className="flex w-[calc(100cqw-1rem)] flex-col gap-1">
                 {RECENT_CHATS.map((title) => (
                   <RecentChatItem key={title} title={title} />
                 ))}
               </div>
             </ScrollArea.Viewport>
-            <ScrollArea.Scrollbar className="w-1.5 p-0">
-              <ScrollArea.Thumb />
-            </ScrollArea.Scrollbar>
           </ScrollArea.Root>
         </div>
       </Sidebar.Content>

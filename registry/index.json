@@ -3,11 +3,11 @@
   "items": [
     {
       "name": "accordion",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "collapsible",
+        "styles"
+      ]
     },
     {
       "name": "actions",
@@ -59,10 +59,10 @@
     },
     {
       "name": "breadcrumb",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "button",
@@ -114,11 +114,10 @@
     },
     {
       "name": "collapsible",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "color-picker",
@@ -274,7 +273,9 @@
     {
       "name": "list",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "listbox",
@@ -307,11 +308,10 @@
     },
     {
       "name": "pagination",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "password-input",
@@ -387,10 +387,10 @@
     },
     {
       "name": "scroll-area",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "segment-group",
@@ -480,10 +480,10 @@
     },
     {
       "name": "table",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "tabs",
@@ -538,7 +538,8 @@
       "name": "toolbar",
       "dependencies": [],
       "registryDependencies": [
-        "separator"
+        "separator",
+        "styles"
       ]
     },
     {

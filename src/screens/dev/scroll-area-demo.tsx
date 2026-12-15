@@ -33,9 +33,6 @@ function VerticalScroll() {
             ))}
           </ScrollArea.Content>
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar orientation="vertical">
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
       </ScrollArea.Root>
     </div>
   );
@@ -75,9 +72,6 @@ function HorizontalScroll() {
             ))}
           </ScrollArea.Content>
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar orientation="horizontal">
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
       </ScrollArea.Root>
     </div>
   );
@@ -102,7 +96,7 @@ function BothAxesScroll() {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm text-fg-muted">
-        both axes (Corner で v/h scrollbar 交差点)
+        both axes (縦横どちらにも scroll)
       </p>
       <ScrollArea.Root className="h-64 w-full rounded-md border border-border">
         <ScrollArea.Viewport>
@@ -143,13 +137,6 @@ function BothAxesScroll() {
             </table>
           </ScrollArea.Content>
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar orientation="vertical">
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
-        <ScrollArea.Scrollbar orientation="horizontal">
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
-        <ScrollArea.Corner />
       </ScrollArea.Root>
     </div>
   );
