@@ -113,6 +113,14 @@ export const scenarios = {
     path: path("tooltip"),
     steps: [hover("a"), toCard, hover("first"), ["待つ", (page) => page.waitForTimeout(200)], key("Escape")],
   },
+  "中の Popover を Esc で閉じる": {
+    path: path("popover"),
+    steps: [hover("a"), toCard, click("first"), key("Escape"), key("Escape")],
+  },
+  "中の Dialog を Esc で閉じる": {
+    path: path("dialogInCard"),
+    steps: [hover("a"), toCard, click("first"), key("Escape")],
+  },
   "Dialog の中": {
     path: path("inDialog"),
     steps: [click("open"), hover("a"), toCard, away, hover("a"), key("Escape")],
