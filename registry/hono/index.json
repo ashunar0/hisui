@@ -180,6 +180,32 @@
       ]
     },
     {
+      "name": "listbox",
+      "dependencies": [
+        "@zag-js/collection",
+        "@zag-js/listbox"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "input",
+        "menu",
+        "styles",
+        "zag"
+      ]
+    },
+    {
+      "name": "menu",
+      "dependencies": [
+        "@zag-js/menu"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "number-input",
       "dependencies": [],
       "registryDependencies": [
@@ -355,6 +381,18 @@
         "separator",
         "styles"
       ]
+    },
+    {
+      "name": "zag",
+      "dependencies": [
+        "@zag-js/core",
+        "@zag-js/types",
+        "@zag-js/utils",
+        "@zag-js/vanilla"
+      ],
+      "registryDependencies": [
+        "hono-jsx"
+      ]
     }
   ],
   "unavailable": {
@@ -372,8 +410,6 @@
     "date-picker": "Hono 版はまだありません",
     "drawer": "Hono 版はまだありません",
     "hover-card": "Hono 版はまだありません",
-    "listbox": "Hono 版はまだありません",
-    "menu": "Hono 版はまだありません",
     "pagination": "Hono 版はまだありません",
     "pin-input": "Hono 版はまだありません",
     "select": "Hono 版はまだありません",
