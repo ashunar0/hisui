@@ -16,12 +16,12 @@ export const PARTS = [
   },
   {
     name: "FileUpload.Label",
-    description: "見出し。 a11y のため aria-labelledby に自動接続。",
+    description: "見出し。 click で native file picker を開く。",
   },
   {
     name: "FileUpload.Dropzone",
     description:
-      "drag & drop 受け付け area。 dashed border + 中央寄せの flex。 data-dragging=true で active 色に。",
+      "drag & drop 受け付け area。 dashed border + 中央寄せの flex。 余白の click でも開く。 keyboard では開けないので、 Trigger を必ず置く。",
   },
   {
     name: "FileUpload.Trigger",
@@ -54,11 +54,11 @@ export const PARTS = [
   {
     name: "FileUpload.ClearTrigger",
     description:
-      "全 file 一括 clear。 1 つ以上選択中なら表示する条件付き UI に使う。",
+      "全 file 一括 clear。 選択中の file が無い間は隠れる。",
   },
   {
     name: "FileUpload.HiddenInput",
-    description: "form submit 用の hidden input。 Root 内に 1 つ必須。",
+    description: "選択中の file を持つ input[type=file]。 form でそのまま送信される。 Root 内に 1 つ必須。",
   },
 ];
 
@@ -137,15 +137,15 @@ Root の中に Label / Dropzone (+ Trigger) / ItemGroup (Context で Item 描画
   rows={[
     {
       name: "accept",
-      type: "string | Record<string, string[]>",
+      type: "string",
       description:
-        'MIME type / 拡張子で受け入れ制限。 例: "image/*" / { "image/*": [".png", ".jpg"] }。',
+        'MIME type / 拡張子で受け入れ制限。 input の accept と同じ書き方。 例: "image/*,.pdf"。 drop した file にも効く。',
     },
     {
       name: "maxFiles",
       type: "number",
       default: "1",
-      description: "同時受け入れ枚数。 multi upload で増やす。",
+      description: "受け入れ枚数。 1 なら選び直しで入れ替え、 2 以上なら追加。 超えると、 その回の file をすべて拒否する。",
     },
     {
       name: "maxFileSize",
@@ -166,12 +166,12 @@ Root の中に Label / Dropzone (+ Trigger) / ItemGroup (Context で Item 描画
     {
       name: "onFileAccept",
       type: "(details: { files: File[] }) => void",
-      description: "OK だった file が来た時。 upload 開始の trigger に。",
+      description: "選択中の file が変わった時 (追加 / 削除)。 files は選択中の全部。",
     },
     {
       name: "onFileReject",
       type: "(details: { files: { file: File; errors: string[] }[] }) => void",
-      description: "制約に外れて拒否された時。 toast 等で notify。",
+      description: "制約に外れて拒否された時。 errors は FILE_INVALID_TYPE / FILE_TOO_LARGE / FILE_TOO_SMALL / FILE_EXISTS / TOO_MANY_FILES。",
     },
     {
       name: "disabled",

@@ -93,6 +93,18 @@ export const scenarios = {
     path: path("form"),
     steps: [cell(0), type("1234"), key("Enter"), button("送信")],
   },
+  リセット: {
+    path: path("form"),
+    steps: [cell(0), type("12"), button("リセット"), button("送信"), cell(0), type("34"), ["フォーカスしたままリセット", (page) => page.evaluate(() => document.querySelector("form").reset())], type("5"), button("送信")],
+  },
+  "最初の値にリセット": {
+    path: path("form-filled"),
+    steps: [cell(0), type("98"), button("リセット"), button("送信"), button("リセット")],
+  },
+  "制御のリセット": {
+    path: path("form-controlled"),
+    steps: [cell(2), type("3"), button("リセット")],
+  },
   必須: { path: path("required"), steps: [button("送信"), cell(0), type("1234"), button("送信")] },
   読み取り専用: { path: path("readOnly"), steps: [cell(1), type("9"), key("Backspace")] },
   制御: {

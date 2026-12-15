@@ -77,7 +77,15 @@
       [data-scope="select"],
       [data-scope="combobox"],
       [data-scope="tags-input"],
-      [data-scope="chart"]
+      [data-scope="chart"],
+      [data-scope="number-input"],
+      [data-scope="slider"],
+      [data-scope="editable"],
+      [data-scope="file-upload"],
+      [data-scope="carousel"],
+      [data-scope="tree-view"],
+      [data-scope="date-picker"],
+      [data-scope="color-picker"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -115,7 +123,15 @@
         [data-scope="select"] *,
         [data-scope="combobox"] *,
         [data-scope="tags-input"] *,
-        [data-scope="chart"] *
+        [data-scope="chart"] *,
+        [data-scope="number-input"] *,
+        [data-scope="slider"] *,
+        [data-scope="editable"] *,
+        [data-scope="file-upload"] *,
+        [data-scope="carousel"] *,
+        [data-scope="tree-view"] *,
+        [data-scope="date-picker"] *,
+        [data-scope="color-picker"] *
       )
     ) {
     font-family: var(--hs-font-sans);

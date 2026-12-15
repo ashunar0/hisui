@@ -1,384 +1,318 @@
 "use client";
 
-import { ColorPicker as ArkColorPicker } from "@ark-ui/react/color-picker";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import {
+  ColorPicker as ArkColorPicker,
+  useColorPickerContext,
+} from "@ark-ui/react/color-picker";
+import { useLocaleContext } from "@ark-ui/react/locale";
+import { createContext, useContext, type ComponentProps } from "react";
 import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
 import { Portal } from "../portal";
+// 入力欄の見た目は Input と同じなので、CSS を共有する
+import "../input/input.css";
+import "./color-picker.css";
 
-function Root({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.Root>) {
+// 動きは Ark UI（Zag.js）、見た目は color-picker.css と input.css。
+// data-scope と data-part は Ark UI も付けるが、見た目のある部品では {...props} の後ろにも書く（理由は menu.tsx と同じ）
+
+// ChannelSlider の channel を ChannelSliderValueText に渡す。Ark UI の context は公開されていない
+const ChannelContext = createContext<
+  ComponentProps<typeof ArkColorPicker.ChannelSlider>["channel"] | undefined
+>(undefined);
+
+function Root(props: ComponentProps<typeof ArkColorPicker.Root>) {
   return (
     <ArkColorPicker.Root
-      className={cn("flex flex-col gap-1.5", className)}
       {...useArkFieldProps(props, "input")}
+      data-scope="color-picker"
+      data-part="root"
     />
   );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.Label>) {
+function Label(props: ComponentProps<typeof ArkColorPicker.Label>) {
   return (
     <ArkColorPicker.Label
-      className={cn("text-sm font-medium text-fg-soft", className)}
       {...props}
+      data-scope="color-picker"
+      data-part="label"
     />
   );
 }
 
-function Control({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.Control>) {
+function Control(props: ComponentProps<typeof ArkColorPicker.Control>) {
   return (
     <ArkColorPicker.Control
-      className={cn("flex items-center gap-2", className)}
       {...props}
+      data-scope="color-picker"
+      data-part="control"
     />
   );
 }
 
-function ChannelInput({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.ChannelInput>) {
+function ChannelInput(props: ComponentProps<typeof ArkColorPicker.ChannelInput>) {
   return (
     <ArkColorPicker.ChannelInput
-      className={cn(
-        "flex h-9 min-w-0 flex-1 rounded-md border border-border bg-surface px-3 font-mono text-sm text-fg outline-none transition-colors",
-        "focus:border-fg focus:ring-2 focus:ring-fg/20",
-        className,
-      )}
       {...props}
+      data-scope="color-picker"
+      data-part="channel-input"
     />
   );
 }
 
-function Trigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.Trigger>) {
+function Trigger(props: ComponentProps<typeof ArkColorPicker.Trigger>) {
   return (
     <ArkColorPicker.Trigger
-      className={cn(
-        "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface p-0.5 outline-none transition-colors",
-        "hover:bg-hover",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        className,
-      )}
       {...props}
+      data-scope="color-picker"
+      data-part="trigger"
     />
   );
 }
 
-function ValueSwatch({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.ValueSwatch>) {
+// Ark UI は Swatch と同じ data-part="swatch" を付ける。見た目の違いは、SwatchTrigger の中にあるかどうかで CSS が決める
+function ValueSwatch(props: ComponentProps<typeof ArkColorPicker.ValueSwatch>) {
   return (
     <ArkColorPicker.ValueSwatch
-      className={cn("size-full rounded-sm", className)}
       {...props}
+      data-scope="color-picker"
+      data-part="swatch"
     />
   );
 }
 
-function Positioner({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.Positioner>) {
+function Positioner(props: ComponentProps<typeof ArkColorPicker.Positioner>) {
   return (
     <Portal>
       <ArkColorPicker.Positioner
-        className={cn("z-50!", className)}
         {...props}
+        data-scope="color-picker"
+        data-part="positioner"
       />
     </Portal>
   );
 }
 
-function Content({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.Content>) {
-  return (
-    <ArkColorPicker.Content
-      className={cn(
-        "z-50 flex w-64 flex-col gap-3 rounded-md border border-border bg-surface p-3 outline-none",
-        "shadow-[0_1px_0_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.08),0_0_4px_rgba(0,0,0,0.03)]",
-        "data-[state=open]:animate-menu-open",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function Area({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.Area>) {
-  return (
-    <ArkColorPicker.Area
-      className={cn(
-        "relative h-40 w-full overflow-hidden rounded-md border border-border",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function AreaBackground(
-  props: ComponentProps<typeof ArkColorPicker.AreaBackground>,
-) {
-  return <ArkColorPicker.AreaBackground className="size-full" {...props} />;
-}
-
-function AreaThumb({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.AreaThumb>) {
-  return (
-    <ArkColorPicker.AreaThumb
-      className={cn(
-        "size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.4)] outline-none",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function EyeDropperTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.EyeDropperTrigger>) {
-  return (
-    <ArkColorPicker.EyeDropperTrigger
-      className={cn(
-        "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-fg-soft outline-none transition-colors",
-        "hover:bg-hover hover:text-fg",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function ChannelSlider({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.ChannelSlider>) {
-  return (
-    <ArkColorPicker.ChannelSlider
-      className={cn("flex flex-col gap-1.5", className)}
-      {...props}
-    />
-  );
-}
-
-function ChannelSliderTrack({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.ChannelSliderTrack>) {
-  return (
-    <ArkColorPicker.ChannelSliderTrack
-      className={cn(
-        "relative h-3 w-full rounded-full border border-border",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function ChannelSliderThumb({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.ChannelSliderThumb>) {
-  return (
-    <ArkColorPicker.ChannelSliderThumb
-      className={cn(
-        "size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.4)] outline-none",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function ChannelSliderLabel({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.ChannelSliderLabel>) {
-  return (
-    <ArkColorPicker.ChannelSliderLabel
-      className={cn("text-xs text-fg-soft", className)}
-      {...props}
-    />
-  );
-}
-
-function ChannelSliderValueText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.ChannelSliderValueText>) {
-  return (
-    <ArkColorPicker.ChannelSliderValueText
-      className={cn("font-mono text-xs tabular-nums text-fg-muted", className)}
-      {...props}
-    />
-  );
-}
-
-function TransparencyGrid({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.TransparencyGrid>) {
-  return (
-    <ArkColorPicker.TransparencyGrid
-      className={cn("rounded-full", className)}
-      {...props}
-    />
-  );
-}
-
-function ValueText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.ValueText>) {
+function ValueText(props: ComponentProps<typeof ArkColorPicker.ValueText>) {
   return (
     <ArkColorPicker.ValueText
-      className={cn("font-mono text-sm text-fg", className)}
       {...props}
+      data-scope="color-picker"
+      data-part="value-text"
     />
   );
 }
 
-function View(props: ComponentProps<typeof ArkColorPicker.View>) {
-  return <ArkColorPicker.View {...props} />;
+function Content(props: ComponentProps<typeof ArkColorPicker.Content>) {
+  return (
+    <ArkColorPicker.Content
+      {...props}
+      data-scope="color-picker"
+      data-part="content"
+    />
+  );
 }
 
-function FormatTrigger({
-  className,
+function Area(props: ComponentProps<typeof ArkColorPicker.Area>) {
+  return (
+    <ArkColorPicker.Area
+      {...props}
+      data-scope="color-picker"
+      data-part="area"
+    />
+  );
+}
+
+function AreaBackground(props: ComponentProps<typeof ArkColorPicker.AreaBackground>) {
+  return (
+    <ArkColorPicker.AreaBackground
+      {...props}
+      data-scope="color-picker"
+      data-part="area-background"
+    />
+  );
+}
+
+function AreaThumb(props: ComponentProps<typeof ArkColorPicker.AreaThumb>) {
+  return (
+    <ArkColorPicker.AreaThumb
+      {...props}
+      data-scope="color-picker"
+      data-part="area-thumb"
+    />
+  );
+}
+
+function EyeDropperTrigger(props: ComponentProps<typeof ArkColorPicker.EyeDropperTrigger>) {
+  return (
+    <ArkColorPicker.EyeDropperTrigger
+      {...props}
+      data-scope="color-picker"
+      data-part="eye-dropper-trigger"
+    />
+  );
+}
+
+function ChannelSlider(
+  props: ComponentProps<typeof ArkColorPicker.ChannelSlider>,
+) {
+  return (
+    <ChannelContext.Provider value={props.channel}>
+      <ArkColorPicker.ChannelSlider
+        {...props}
+        data-scope="color-picker"
+        data-part="channel-slider"
+      />
+    </ChannelContext.Provider>
+  );
+}
+
+function ChannelSliderTrack(props: ComponentProps<typeof ArkColorPicker.ChannelSliderTrack>) {
+  return (
+    <ArkColorPicker.ChannelSliderTrack
+      {...props}
+      data-scope="color-picker"
+      data-part="channel-slider-track"
+    />
+  );
+}
+
+function ChannelSliderThumb(props: ComponentProps<typeof ArkColorPicker.ChannelSliderThumb>) {
+  return (
+    <ArkColorPicker.ChannelSliderThumb
+      {...props}
+      data-scope="color-picker"
+      data-part="channel-slider-thumb"
+    />
+  );
+}
+
+function ChannelSliderLabel(props: ComponentProps<typeof ArkColorPicker.ChannelSliderLabel>) {
+  return (
+    <ArkColorPicker.ChannelSliderLabel
+      {...props}
+      data-scope="color-picker"
+      data-part="channel-slider-label"
+    />
+  );
+}
+
+/**
+ * チャンネルの値。hex を入力すると、Ark UI は format を変えずに値だけを RGB にする。
+ * そのまま hue などを読むと例外になり、画面全体が消えるので、format にそろえてから読む
+ */
+function ChannelSliderValueText({
+  children,
   ...props
-}: ComponentProps<typeof ArkColorPicker.FormatTrigger>) {
+}: ComponentProps<typeof ArkColorPicker.ChannelSliderValueText>) {
+  const { value, format } = useColorPickerContext();
+  const { locale } = useLocaleContext();
+  const channel = useContext(ChannelContext);
+  return (
+    <ArkColorPicker.ChannelSliderValueText
+      {...props}
+      data-scope="color-picker"
+      data-part="channel-slider-value-text"
+    >
+      {children ??
+        (channel && value.toFormat(format).formatChannelValue(channel, locale))}
+    </ArkColorPicker.ChannelSliderValueText>
+  );
+}
+
+function TransparencyGrid(props: ComponentProps<typeof ArkColorPicker.TransparencyGrid>) {
+  return (
+    <ArkColorPicker.TransparencyGrid
+      {...props}
+      data-scope="color-picker"
+      data-part="transparency-grid"
+    />
+  );
+}
+
+function FormatTrigger(props: ComponentProps<typeof ArkColorPicker.FormatTrigger>) {
   return (
     <ArkColorPicker.FormatTrigger
-      className={cn(
-        "inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-medium text-fg-soft outline-none transition-colors",
-        "hover:bg-hover hover:text-fg",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        className,
-      )}
       {...props}
+      data-scope="color-picker"
+      data-part="format-trigger"
     />
   );
 }
 
-function FormatSelect({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.FormatSelect>) {
+function FormatSelect(props: ComponentProps<typeof ArkColorPicker.FormatSelect>) {
   return (
     <ArkColorPicker.FormatSelect
-      className={cn(
-        "h-7 cursor-pointer rounded-md border border-border bg-surface px-2 text-xs text-fg outline-none transition-colors",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        className,
-      )}
       {...props}
+      data-scope="color-picker"
+      data-part="format-select"
     />
   );
 }
 
-function SwatchGroup({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.SwatchGroup>) {
+function SwatchGroup(props: ComponentProps<typeof ArkColorPicker.SwatchGroup>) {
   return (
     <ArkColorPicker.SwatchGroup
-      className={cn("flex flex-wrap gap-1.5", className)}
       {...props}
+      data-scope="color-picker"
+      data-part="swatch-group"
     />
   );
 }
 
-function SwatchTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.SwatchTrigger>) {
+function SwatchTrigger(props: ComponentProps<typeof ArkColorPicker.SwatchTrigger>) {
   return (
     <ArkColorPicker.SwatchTrigger
-      className={cn(
-        "relative inline-flex size-6 cursor-pointer items-center justify-center rounded-md outline-none transition-transform",
-        "hover:scale-110",
-        "focus-visible:ring-2 focus-visible:ring-fg/30 focus-visible:ring-offset-2",
-        "data-[state=checked]:ring-2 data-[state=checked]:ring-fg data-[state=checked]:ring-offset-2",
-        className,
-      )}
       {...props}
+      data-scope="color-picker"
+      data-part="swatch-trigger"
     />
   );
 }
 
-function SwatchIndicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.SwatchIndicator>) {
+function SwatchIndicator(props: ComponentProps<typeof ArkColorPicker.SwatchIndicator>) {
   return (
     <ArkColorPicker.SwatchIndicator
-      className={cn(
-        "absolute inset-0 flex items-center justify-center text-white drop-shadow-[0_0_2px_rgba(0,0,0,0.6)]",
-        className,
-      )}
       {...props}
+      data-scope="color-picker"
+      data-part="swatch-indicator"
     />
   );
 }
 
-function Swatch({
-  className,
-  ...props
-}: ComponentProps<typeof ArkColorPicker.Swatch>) {
+function Swatch(props: ComponentProps<typeof ArkColorPicker.Swatch>) {
   return (
     <ArkColorPicker.Swatch
-      className={cn(
-        "relative size-full rounded-md border border-border/40",
-        className,
-      )}
       {...props}
+      data-scope="color-picker"
+      data-part="swatch"
     />
   );
 }
 
-const Context = ArkColorPicker.Context;
-const RootProvider = ArkColorPicker.RootProvider;
-
 function HiddenInput(props: ComponentProps<typeof ArkColorPicker.HiddenInput>) {
-  return <ArkColorPicker.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
+  return (
+    <ArkColorPicker.HiddenInput
+      aria-describedby={useFieldDescribedBy()}
+      {...props}
+    />
+  );
 }
 
 export const ColorPicker = {
+  // 見た目を持たない部品は、Ark UI のものをそのまま出す
+  RootProvider: ArkColorPicker.RootProvider,
+  Context: ArkColorPicker.Context,
+  View: ArkColorPicker.View,
   Root,
-  RootProvider,
   Label,
   Control,
   ChannelInput,
   Trigger,
   ValueSwatch,
-  ValueText,
   Positioner,
+  ValueText,
   Content,
-  View,
   Area,
   AreaBackground,
   AreaThumb,
@@ -396,5 +330,4 @@ export const ColorPicker = {
   SwatchIndicator,
   Swatch,
   HiddenInput,
-  Context,
 };

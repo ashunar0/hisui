@@ -7,14 +7,17 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/hover-card/hover-card.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/hover-card/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react"
-  ],
+  "dependencies": [],
   "registryDependencies": [
+    "popup",
     "portal",
     "styles"
   ]

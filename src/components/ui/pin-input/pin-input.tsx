@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useId,
   useState,
   type ChangeEvent,
@@ -17,6 +18,7 @@ import {
   type SyntheticEvent,
 } from "react";
 import { FieldContext, useFieldControlProps } from "../field-context";
+import { onFormReset } from "../field-context/form-reset";
 import {
   afterPinInput,
   normalizeSelection,
@@ -51,6 +53,8 @@ type InternalContextValue = PinInputContextValue & {
   setDraft: (draft: string | null) => void;
   selection: readonly [start: number, end: number];
   setSelection: (selection: readonly [start: number, end: number]) => void;
+  /** フォームのリセットで、最初の値に戻す */
+  reset: () => void;
 };
 
 const PinInputContext = createContext<InternalContextValue | null>(null);
@@ -105,6 +109,14 @@ function Root({
     onValueChange?.({ value: next });
     if (next.length === count) onValueComplete?.({ value: next });
   };
+  // 全桁の値に戻っても、利用者が入力し終えたわけではないので onValueComplete は呼ばない
+  const reset = () => {
+    setDraft(null);
+    setSelection([defaultValue.length, defaultValue.length]);
+    if (defaultValue === value) return;
+    setValueState(defaultValue);
+    onValueChange?.({ value: defaultValue });
+  };
   return (
     <PinInputContext.Provider
       value={{
@@ -122,6 +134,7 @@ function Root({
         setDraft,
         selection,
         setSelection,
+        reset,
       }}
     >
       <div {...props} data-scope="pin-input" data-part="root" />
@@ -202,6 +215,8 @@ function Input({
   });
   const syncSelection = (input: HTMLInputElement) =>
     root.setSelection([input.selectionStart ?? 0, input.selectionEnd ?? 0]);
+  const id = props.id ?? root.inputId;
+  useEffect(() => onFormReset(id, root.reset));
   return (
     <input
       inputMode={type === "numeric" ? "numeric" : "text"}
@@ -210,7 +225,7 @@ function Input({
       spellCheck="false"
       aria-invalid={invalid ? "true" : ariaInvalid}
       {...props}
-      id={props.id ?? root.inputId}
+      id={id}
       readOnly={(props.readOnly ?? fieldReadOnly) || undefined}
       type={root.mask ? "password" : "text"}
       value={draft ?? root.value}

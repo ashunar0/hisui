@@ -95,6 +95,8 @@ const cases: Record<string, ReactNode> = {
   alphabetic: <Pin type="alphabetic" />,
   readOnly: <Pin defaultValue="12" readOnly />,
   form: form(<Pin name="code" />),
+  "form-filled": form(<Pin name="code" defaultValue="1234" />),
+  "form-controlled": form(<Controlled />),
   required: form(<Pin name="code" required />),
   controlled: <Controlled />,
   field: (

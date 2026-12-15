@@ -7,15 +7,21 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/date-picker/date-picker.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/date-picker/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
+    "@ark-ui/react"
   ],
   "registryDependencies": [
-    "portal"
+    "field-context",
+    "input",
+    "portal",
+    "styles"
   ]
 }

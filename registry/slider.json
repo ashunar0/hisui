@@ -7,12 +7,21 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/slider/slider-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/slider/slider.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/slider/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "styles"
+  ]
 }

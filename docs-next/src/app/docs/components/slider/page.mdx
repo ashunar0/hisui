@@ -25,11 +25,11 @@ export const PARTS = [
   {
     name: "Slider.Label",
     description:
-      "見出し。 aria-labelledby に自動接続。 ValueText と横並びにする典型。",
+      "見出し。 Thumb に自動接続。 ValueText と横並びにする典型。",
   },
   {
     name: "Slider.ValueText",
-    description: "現在値の text 表示。 children に function を渡して format 可。",
+    description: "現在値の text 表示。 単位などを付ける場合は、 Slider.Context で値を読んで children に渡す。",
   },
   {
     name: "Slider.Control",
@@ -47,12 +47,12 @@ export const PARTS = [
   {
     name: "Slider.Thumb",
     description:
-      "つまみ。 thumb 数 = value 配列の長さ。 内部に HiddenInput を自動 mount。",
+      "つまみ。 thumb 数 = value 配列の長さ。 操作と読み上げは、 重ねた input[type=range] が受け持つ。 name / aria-label / aria-valuetext はその input に付く。",
   },
   {
     name: "Slider.MarkerGroup / Marker",
     description:
-      "目盛り。 Marker の value prop で位置指定。 data-state=under-value で色を変えられる。",
+      "目盛り。 Marker の value prop で位置指定。 選択範囲より下の目盛りは data-state=under-value。",
   },
   {
     name: "Slider.DraggingIndicator",
@@ -101,7 +101,7 @@ value + onValueChange で外部 state と同期。 表示は ValueText で。
 
 ## Range
 
-Thumb を 2 つ並べて範囲指定。 minStepsBetweenThumbs で交差を防ぐ。
+Thumb を 2 つ並べて範囲指定。 隣の Thumb は追い越さない。 minStepsBetweenThumbs で最小間隔を指定。 読み上げで区別できるように、 Thumb ごとに aria-label を付ける。
 
 <Example code={sliderRange.code} html={sliderRange.html}>
   <SliderRangeDemo />
@@ -170,7 +170,7 @@ Root の中に Label / ValueText / Control (Track + Range + Thumb) を並べる�
       name: "onValueChangeEnd",
       type: "(details: { value: number[] }) => void",
       description:
-        "drag 終了時のみ呼ばれる。 API 送信など重い処理向け。",
+        "drag の終了時と、 キー操作 1 回ごとに呼ばれる。 API 送信など重い処理向け。",
     },
     {
       name: "min",
@@ -200,7 +200,7 @@ Root の中に Label / ValueText / Control (Track + Range + Thumb) を並べる�
       name: "orientation",
       type: '"horizontal" | "vertical"',
       default: '"horizontal"',
-      description: "縦置きにする場合 vertical。",
+      description: "縦置きにする場合 vertical。 高さは Control に指定 (既定は 10rem)。",
     },
     {
       name: "origin",

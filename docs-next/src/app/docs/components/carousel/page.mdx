@@ -14,17 +14,17 @@ export const PARTS = [
   {
     name: "Carousel.Root",
     description:
-      "外枠。 slideCount / loop / autoplay / orientation を受ける。 relative + overflow-hidden + border。",
+      "外枠。 slideCount / loop / autoplay / orientation を受ける。 何の一覧かが読み上げで分かるように aria-label を付ける。",
   },
   {
     name: "Carousel.ItemGroup",
     description:
-      "Item を flex row (horizontal) または flex col (vertical) で並べる track。",
+      "Item を flex row (horizontal) または flex col (vertical) で並べる track。 scroll snap で送る。 直下には Item だけを置く。",
   },
   {
     name: "Carousel.Item",
     description:
-      "1 slide。 default で basis-full + shrink-0 + grow-0 (1 画面 1 slide)。 index prop 必須。",
+      "1 slide。 default で 1 画面 1 slide。 index prop 必須。 見えていない slide は inert になる。",
   },
   {
     name: "Carousel.Control",
@@ -34,7 +34,7 @@ export const PARTS = [
   {
     name: "Carousel.PrevTrigger / NextTrigger",
     description:
-      "矢印 button。 default は ChevronLeft / ChevronRight。 children で差し替え。",
+      "矢印 button。 children でアイコンを差し替え。",
   },
   {
     name: "Carousel.IndicatorGroup",
@@ -44,12 +44,12 @@ export const PARTS = [
   {
     name: "Carousel.Indicator",
     description:
-      "dot 1 個。 data-current で width が伸びて active が分かる。 index 必須。",
+      "dot 1 個。 今の位置は aria-current で、 width が伸びる。 index はページの番号 (0 から)。",
   },
   {
-    name: "Carousel.AutoplayTrigger / AutoplayIndicator",
+    name: "Carousel.AutoplayTrigger",
     description:
-      "再生 / 一時停止 toggle。 Trigger の中で Indicator が Play / Pause icon を切替。",
+      "再生 / 停止の toggle。 autoplay を使う場合は必ず置く。 アイコンを差し替える場合は、 Carousel.Context の playing で出し分ける。",
   },
   {
     name: "Carousel.ProgressText",
@@ -60,7 +60,7 @@ export const PARTS = [
 
 # Carousel
 
-Ark UI ベースの slider。 slide / dot / Prev/Next / Autoplay / Progress を全部 dot-namespace で持つ。 Root に slideCount を渡し、 Item の index と合わせるのが基本契約。
+CSS の scroll snap で送る slider。 slide / dot / Prev/Next / Autoplay / Progress を全部 dot-namespace で持つ。 Root に slideCount を渡し、 Item の index と合わせるのが基本契約。
 
 ## Usage
 
@@ -101,7 +101,7 @@ ProgressText を header に出すと「3 / 4」が見える。 IndicatorGroup �
 
 ## Autoplay
 
-autoplay に delay を渡すと自動再生。 loop と組み合わせて無限ループに。 AutoplayTrigger で一時停止 toggle を出せる。
+autoplay に delay を渡すと自動再生。 loop と組み合わせて無限ループに。 slide に mouse を重ねている間と、 中に focus がある間は進まない。 prev / next / dot / swipe で移ると止まる。 OS で動きを減らす設定の場合は、 再生を押すまで始まらない。
 
 <Example code={carouselAutoplay.code} html={carouselAutoplay.html}>
   <CarouselAutoplayDemo />
@@ -132,10 +132,21 @@ Root の中に ItemGroup + Item を並べ、 Control / IndicatorGroup を overla
       description: "総 slide 数。 必須。 Indicator や ProgressText の母数になる。",
     },
     {
+      name: "page / defaultPage",
+      type: "number",
+      default: "0",
+      description: "今のページ (0 から)。",
+    },
+    {
+      name: "onPageChange",
+      type: "(details: { page: number }) => void",
+      description: "ページが変わった時に呼ばれる。",
+    },
+    {
       name: "loop",
       type: "boolean",
       default: "false",
-      description: "末尾の次が先頭に戻る。 autoplay と組み合わせると無限再生。",
+      description: "末尾の次が先頭に戻る。 省略すると、 autoplay のときだけ true。",
     },
     {
       name: "autoplay",
@@ -147,14 +158,14 @@ Root の中に ItemGroup + Item を並べ、 Control / IndicatorGroup を overla
       name: "orientation",
       type: '"horizontal" | "vertical"',
       default: '"horizontal"',
-      description: "縦 carousel にしたい時は vertical。",
+      description: "縦 carousel にしたい時は vertical。 ItemGroup に高さを指定する。",
     },
     {
       name: "slidesPerPage / slidesPerMove",
       type: "number",
       default: "1",
       description:
-        "1 画面に複数 slide を見せたい時に。 同時に move 量も変えられる。",
+        "1 画面に複数 slide を見せたい時に。 slidesPerMove を省略すると slidesPerPage と同じ。 間隔は Root の --hs-carousel-gap で指定。",
     },
   ]}
 />

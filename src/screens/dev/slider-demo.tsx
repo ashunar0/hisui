@@ -61,10 +61,10 @@ function PriceRangeWithMarkers() {
             <Slider.Track>
               <Slider.Range />
             </Slider.Track>
-            <Slider.Thumb index={0} />
-            <Slider.Thumb index={1} />
+            <Slider.Thumb index={0} aria-label="Minimum price" />
+            <Slider.Thumb index={1} aria-label="Maximum price" />
           </Slider.Control>
-          <Slider.MarkerGroup className="relative mt-2 flex items-center">
+          <Slider.MarkerGroup>
             {[0, 25, 50, 75, 100].map((v) => (
               <Slider.Marker key={v} value={v}>
                 ${v}

@@ -146,7 +146,7 @@ export function Dev() {
 
       <Section
         title="Carousel"
-        description="RootProvider / AutoplayTrigger / AutoplayIndicator / ProgressText も dot-namespace に export。hero slider (4 枚、Prev/Next + Indicator) / image gallery + ProgressText counter (2 / 4 表示) / autoplay + AutoplayTrigger (AutoplayIndicator で Play/Pause icon 切替、loop=true で auto cycle) の 3 パターン。Indicator は data-current で長方形に伸びる。"
+        description="AutoplayTrigger / ProgressText も dot-namespace に export。hero slider (4 枚、Prev/Next + Indicator) / image gallery + ProgressText counter (2 / 4 表示) / autoplay + AutoplayTrigger (Play/Pause icon 切替、loop=true で auto cycle) の 3 パターン。今の位置の Indicator は長方形に伸びる。"
       >
         <CarouselDemo />
       </Section>
@@ -216,14 +216,14 @@ export function Dev() {
 
       <Section
         title="Drawer"
-        description="Slide-over panel。Backdrop / Positioner / RootProvider も dot-namespace に export。right (default、 Settings + body + footer) / left (mobile nav) / bottom sheet (Grabber + GrabberIndicator で iOS 風、スワイプダウンで閉じる) の 3 パターン。swipeDirection で位置と animation を切替。"
+        description="Slide-over panel。素の dialog 要素。right (default、 Settings + body + footer) / left (mobile nav) / bottom sheet の 3 パターン。placement で位置と animation を切替。"
       >
         <DrawerDemo />
       </Section>
 
       <Section
         title="Editable"
-        description="RootProvider も dot-namespace に export。focus mode (click → edit、 blur で auto save) / with Edit / Submit / Cancel trigger (Ark が editing 状態で自動 swap) / dblclick + Context (Context render-prop で editing を判別、 heading style + 右に edit pencil button + helper text を editing 状態で出し分け) の 3 パターン。"
+        description="focus mode (click → edit、 blur で auto save) / with Edit / Submit / Cancel trigger (編集中かどうかで自動 swap) / dblclick + Context (Context render-prop で editing を判別、 heading style + 右に edit pencil button + helper text を editing 状態で出し分け) の 3 パターン。"
       >
         <EditableDemo />
       </Section>
@@ -265,7 +265,7 @@ export function Dev() {
 
       <Section
         title="Hover Card"
-        description="Hover で出る非モーダル overlay。Positioner / Arrow / ArrowTip / Context / RootProvider も dot-namespace に export。@mention user profile / link preview (p-0 flush) / inline help (Arrow + ArrowTip で trigger を指す、placement=top) の 3 パターン。"
+        description="Hover か focus で出る非モーダル overlay。素の div popover。@mention user profile / link preview (p-0 flush) / inline help (Arrow で trigger を指す、placement=top) の 3 パターン。"
       >
         <HoverCardDemo />
       </Section>
@@ -307,7 +307,7 @@ export function Dev() {
 
       <Section
         title="Number Input"
-        description="IncrementTrigger / DecrementTrigger / Scrubber / ValueText / Context / RootProvider も dot-namespace に export。quantity (default vertical stepper、 min/max/step/disabled) / cart style (− Input + 横並び) / scrubbable (Label に Scrubber 被せて drag で値変更、 ValueText で current 表示) の 3 パターン。"
+        description="IncrementTrigger / DecrementTrigger / ValueText / Context も dot-namespace に export。quantity (default vertical stepper、 min/max/step/disabled) / cart style (− Input + 横並び) / ValueText で current 表示 の 3 パターン。"
       >
         <NumberInputDemo />
       </Section>
@@ -412,7 +412,7 @@ export function Dev() {
 
       <Section
         title="Slider"
-        description="MarkerGroup / Marker / DraggingIndicator / HiddenInput / Context / RootProvider も dot-namespace に export、Thumb で HiddenInput auto mount。volume (single + disabled) / price range + markers (2 thumb + $0/$25/.../$100 tick) / with DraggingIndicator (drag 中に値 bubble) の 3 パターン。"
+        description="MarkerGroup / Marker / DraggingIndicator / Context も dot-namespace に export。volume (single + disabled) / price range + markers (2 thumb + $0/$25/.../$100 tick) / with DraggingIndicator (drag 中に値 bubble) の 3 パターン。"
       >
         <SliderDemo />
       </Section>
@@ -510,7 +510,7 @@ export function Dev() {
 
       <Section
         title="Tooltip"
-        description="Hover で出るヒント。Positioner / Arrow / ArrowTip / Context / RootProvider も dot-namespace に export。simple hint / toolbar (icon-only button に label + shortcut) / with Arrow (help icon + positioning prop で右配置) の 3 パターン。"
+        description="Hover かキーボードの focus で出るヒント。素の span popover。simple hint / toolbar (icon-only button に label + shortcut) / with Arrow (help icon + positioning prop で右配置) の 3 パターン。"
       >
         <TooltipDemo />
       </Section>

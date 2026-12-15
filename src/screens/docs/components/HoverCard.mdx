@@ -20,18 +20,18 @@ export const PARTS = [
   {
     name: "HoverCard.Content",
     description:
-      "中身。 内部で Portal + Positioner + animation を自動 mount。 shadow + border の floating surface。",
+      "中身。 div 要素を書いた場所に描く (p の中には置けない)。 最前面に出るので overflow で切り取られない。",
   },
   {
-    name: "HoverCard.Arrow / ArrowTip",
+    name: "HoverCard.Arrow",
     description:
-      "矢印。 placement に追従して向きが変わる。 surface 同色の塗りつぶし三角。",
+      "矢印。 Content の直下に置くと、出た側に合わせて向きが変わる。",
   },
 ];
 
 # HoverCard
 
-hover で開く preview panel。 user mention / link / item の補足情報を click せずに見せる。 Tooltip より中身を自由に組めて、 Popover と違い click 不要なので軽い browsing 向き。
+hover で開く preview panel。 user mention / link / item の補足情報を click せずに見せる。 Tooltip より中身を自由に組めて、 Popover と違い click 不要なので軽い browsing 向き。 タッチ操作では出ないことがあるので、 操作に必要な情報は画面に直接書く。
 
 ## Usage
 
@@ -56,7 +56,7 @@ import { HoverCard } from "@/components/ui/hover-card";
 
 ## With arrow
 
-Content に Arrow + ArrowTip を入れると向き付き。 placement 追従。
+Arrow を Content の直下に置くと矢印が付く。 placement に追従して向き自動。
 
 <Example code={HoverCardWithArrowSource}>
   <HoverCardWithArrowDemo />
@@ -72,7 +72,7 @@ openDelay / closeDelay でタイミング調整。 link rich preview は少し�
 
 ## Anatomy
 
-Root の中に Trigger と Content。 Content は内部で Portal + Positioner を内蔵。
+Root の中に Trigger と Content。 マウスを Content へ移しても閉じない。 Esc か外側のクリックで閉じる。 キーボードでは、 Trigger から Tab で Content の中の link などに移れる。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -119,8 +119,16 @@ Root の中に Trigger と Content。 Content は内部で Portal + Positioner �
     },
     {
       name: "positioning",
-      type: '{ placement?: "top" | "bottom" | "left" | "right" | ... }',
-      description: "Floating UI 設定。 placement / gutter / offset 等を渡す。",
+      type: "{ placement?: Placement }",
+      default: '{ placement: "bottom" }',
+      description:
+        "出す場所。 top / bottom / left / right と、 -start / -end 付き。 余白が無ければ収まる場所に出る。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      default: "false",
+      description: "true にすると出ない。",
     },
   ]}
 />

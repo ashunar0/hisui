@@ -20,6 +20,7 @@ const ANNOUNCEMENTS = [
 export default function CarouselAutoplayDemo() {
   return (
     <Carousel.Root
+      aria-label="Announcements"
       slideCount={ANNOUNCEMENTS.length}
       loop
       autoplay={{ delay: 3000 }}

@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Splitter — root / panel / resize-trigger / resize-trigger-indicator
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
+     全部           : data-orientation = horizontal / vertical
+     resize-trigger : data-dragging、data-disabled
+   並べ方とパネルの大きさは、Ark UI が style に書く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="splitter"][data-part="root"] {
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+  }
+  [data-scope="splitter"][data-part="panel"] {
+    overflow: auto;
+  }
+
+  [data-scope="splitter"][data-part="resize-trigger"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--hs-color-border);
+    outline: none;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="splitter"][data-part="resize-trigger"][data-orientation="horizontal"] {
+    width: 1px;
+    cursor: col-resize;
+  }
+  [data-scope="splitter"][data-part="resize-trigger"][data-orientation="vertical"] {
+    height: 1px;
+    cursor: row-resize;
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:hover {
+    background-color: var(--hs-color-fg-muted);
+  }
+  /* 幅が 1px なので、輪ではなく線の色で示す */
+  [data-scope="splitter"][data-part="resize-trigger"]:is([data-dragging], :focus-visible) {
+    background-color: var(--hs-color-fg);
+  }
+  [data-scope="splitter"][data-part="resize-trigger"][data-disabled] {
+    opacity: 0.5;
+  }
+
+  [data-scope="splitter"][data-part="resize-trigger-indicator"] {
+    position: absolute;
+    border-radius: 9999px;
+    background-color: var(--hs-color-fg-muted);
+    opacity: 0;
+    transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="splitter"][data-part="resize-trigger-indicator"][data-orientation="horizontal"] {
+    width: 0.25rem;
+    height: 1.5rem;
+  }
+  [data-scope="splitter"][data-part="resize-trigger-indicator"][data-orientation="vertical"] {
+    width: 1.5rem;
+    height: 0.25rem;
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:is(:hover, [data-dragging]) > [data-scope="splitter"][data-part="resize-trigger-indicator"] {
+    opacity: 1;
+  }
+
+  /* ハイコントラスト表示では背景色が消えるので、システムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="splitter"]:is([data-part="resize-trigger"], [data-part="resize-trigger-indicator"]) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    [data-scope="splitter"][data-part="resize-trigger"]:is(:hover, [data-dragging], :focus-visible) {
+      background-color: Highlight;
+    }
+  }
+}

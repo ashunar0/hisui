@@ -15,9 +15,7 @@ export default function TooltipWithArrowDemo() {
       </Tooltip.Trigger>
       <Tooltip.Content>
         Move to trash
-        <Tooltip.Arrow>
-          <Tooltip.ArrowTip />
-        </Tooltip.Arrow>
+        <Tooltip.Arrow />
       </Tooltip.Content>
     </Tooltip.Root>
   );

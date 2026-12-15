@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/splitter/splitter.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/splitter/index.ts",
       "type": "registry:ui"
     }
@@ -14,5 +18,7 @@
   "dependencies": [
     "@ark-ui/react"
   ],
-  "registryDependencies": []
+  "registryDependencies": [
+    "styles"
+  ]
 }
