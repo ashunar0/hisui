@@ -144,6 +144,16 @@
       ]
     },
     {
+      "name": "password-input",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "styles"
+      ]
+    },
+    {
       "name": "portal",
       "dependencies": [],
       "registryDependencies": [
@@ -296,7 +306,6 @@
     "menu": "Hono 版はまだありません",
     "number-input": "Hono 版はまだありません",
     "pagination": "Hono 版はまだありません",
-    "password-input": "Hono 版はまだありません",
     "pin-input": "Hono 版はまだありません",
     "popover": "Hono 版はまだありません",
     "popup": "Hono 版はまだありません",
