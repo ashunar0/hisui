@@ -171,6 +171,25 @@
       ]
     },
     {
+      "name": "popover",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "popup",
+        "portal",
+        "styles"
+      ]
+    },
+    {
+      "name": "popup",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "portal",
+        "styles"
+      ]
+    },
+    {
       "name": "portal",
       "dependencies": [],
       "registryDependencies": [
@@ -322,8 +341,6 @@
     "number-input": "Hono 版はまだありません",
     "pagination": "Hono 版はまだありません",
     "pin-input": "Hono 版はまだありません",
-    "popover": "Hono 版はまだありません",
-    "popup": "Hono 版はまだありません",
     "select": "Hono 版はまだありません",
     "sidebar": "Hono 版はまだありません",
     "slider": "Hono 版はまだありません",

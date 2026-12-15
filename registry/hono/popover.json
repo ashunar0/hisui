@@ -1,0 +1,27 @@
+{
+  "name": "popover",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/popover/index.ts",
+      "target": "src/components/ui/popover/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/popover/popover.tsx",
+      "target": "src/components/ui/popover/popover.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/popover/popover.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "popup",
+    "portal",
+    "styles"
+  ]
+}
