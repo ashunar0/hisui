@@ -12,7 +12,7 @@ React component registry。 Ark UI + Tailwind v4 で組んだ 63 個の primitiv
 任意の Next.js または Vite project で:
 
 ```bash
-# 1. 初期化 (hisui.json + tokens + lib/utils + lib/slot)
+# 1. 初期化 (hisui.json + styles + lib/utils + lib/slot)
 npx hisui-ui init
 
 # 2. primitive を追加 (registry dep + npm dep 自動解決)
@@ -30,7 +30,7 @@ npx hisui-ui add --all
 2. `tsconfig.json` の `paths` から alias を検出 (default `@/*`)
 3. `hisui.json` を生成
 4. `src/lib/utils.ts`, `src/lib/slot.ts` を書き出し
-5. token block 255 行を consumer の global css に append (`/* hisui-ui:tokens:start */` ... `:end */` で囲む、 idempotent)
+5. 共通の CSS を `paths.ui` の下の `styles/` に書き出し、 それを読み込む `@import` を consumer の global css に追加 (`/* hisui-ui:tokens:start */` ... `:end */` で囲む、 idempotent)
 6. base deps を install (`tailwindcss`, `@tailwindcss/vite`, `clsx`, `tailwind-merge`, `@fontsource-variable/wix-madefor-text`)
 
 ### `hisui add <name...>`
@@ -49,7 +49,7 @@ src/components/ui/
 │   ├── card.tsx    card.css を import している
 │   ├── card.css    CSS で見た目を持つ primitive だけ
 │   └── index.ts    card.tsx を再 export
-└── styles/         共通の CSS（トークンなど）。CSS で見た目を持つ primitive を add すると書き出される
+└── styles/         共通の CSS（トークンなど）。init が書き出す
 ```
 
 #### 旧形式 (`ui/<name>.tsx`) からの移行
@@ -62,7 +62,7 @@ src/components/ui/
 
 Badge / Card / Button（IconButton）/ Actions / Stack / Icon は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
-`hisui add badge card button` などを実行すると、TSX と一緒に次の CSS が `paths.ui`（既定は `src/components/ui/`）の下に書き出される。
+`hisui add badge card button` などを実行すると、TSX と一緒に部品の CSS が書き出される。`paths.ui`（既定は `src/components/ui/`）の下にある CSS は次のとおり。
 
 | ファイル | 中身 |
 |---|---|
@@ -70,7 +70,7 @@ Badge / Card / Button（IconButton）/ Actions / Stack / Icon は、見た目を
 | `styles/tokens.css` | `--hs-*` の custom property。Tailwind がなくても使える |
 | `styles/part.css` | 部品の土台（box-sizing と書体） |
 | `badge/badge.css` などの部品の CSS | `add` した部品の分だけ書き出される。部品の TSX が import する |
-| `styles/tailwind.css` | `--hs-*` を Tailwind のテーマ（`bg-surface` など）に流す `@theme inline` |
+| `styles/tailwind.css` | Tailwind v4 用。`--hs-*` を Tailwind のテーマ（`bg-surface` など）に割り当てる。`dark:`、アニメーション、`scrollbar-soft`、ページの地の色と文字色も定義する |
 
 ### 用意している値
 
@@ -96,14 +96,32 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 
 ### 読み込み方
 
-global css で `styles/index.css` を 1 回だけ読み込む。パスは global css から `paths.ui` への相対パスにする。部品の CSS は TSX が import するので、部品を追加しても global css の変更は要らない。
+`init` が global css に次の `@import` を追加する。パスは `hisui.json` の `css` と `paths.ui` から決まる。
 
 ```css
+/* hisui-ui:tokens:start */
 @import "tailwindcss";
+@import "@fontsource-variable/wix-madefor-text";
 @import "./components/ui/styles/index.css";
+@import "./components/ui/styles/tailwind.css";
+/* hisui-ui:tokens:end */
 ```
 
-Tailwind を使わない場合は、`@import "tailwindcss";` を省く。
+部品の CSS は TSX が import するので、部品を追加しても global css の変更は要らない。Tailwind を使わない場合は、`tailwindcss` と `tailwind.css` の行を削除する（CSS で見た目を持つ primitive だけが使える）。
+
+`styles/` と部品のファイルは `add` のたびに上書きされる。トークンの値を変更する場合は、`tokens.css` を編集せず、global css で `--hs-*` を上書きする。
+
+```css
+:root,
+[data-theme="light"] {
+  --hs-color-surface: #fafafa;
+}
+[data-theme="dark"] {
+  --hs-color-surface: #18181b;
+}
+```
+
+dark の値も必ず一緒に書く。レイヤーの外の `:root` は hisui の dark の値より優先されるので、light だけを書くと dark でも同じ色になる。
 
 ### レイヤーの順番
 
@@ -117,21 +135,24 @@ hisui の CSS は、すべて `components.hisui` レイヤーに入っている�
 
 各 CSS の先頭で Tailwind v4 と同じ `@layer theme, base, components, utilities;` を宣言しているので、部品の CSS と global css のどちらが先に読み込まれても、この順番は変わらない。`@import` に `layer(components)` を付ける必要はない。
 
-`tailwind.css` は、`init` が入れる token block と同じ名前のテーマを定義する。token block を使っている間は読み込まない。
-
 ### 書体
 
-部品は書体・文字サイズ・行間を自分で持ち、ページの `body` の指定に頼らない。書体は Wix Madefor Text を使う。書体のファイルはページ側で読み込む。
-
-```css
-@import "@fontsource-variable/wix-madefor-text";
-```
+部品は書体・文字サイズ・行間を自分で持ち、ページの `body` の指定に頼らない。書体は Wix Madefor Text を使う。書体のファイルは global css の `@import "@fontsource-variable/wix-madefor-text";` で読み込む。
 
 ### ダークテーマ
 
 `data-theme="dark"` を付けた要素の中が dark になる。`<html>` に付ければページ全体、任意の要素に付ければその範囲だけが dark になる。dark の中で `data-theme="light"` を付けると、その中は light に戻る。
 
-`init` が入れる token block は、まだ `.dark` クラスで切り替わる。token block を使っている間は、`<html>` に `data-theme="dark"` と `class="dark"` の両方を付ける。
+Tailwind の `dark:` も `data-theme="dark"` で切り替わる。next-themes を使う場合は、`<ThemeProvider attribute="data-theme">` を指定する。
+
+### 旧 token block からの移行
+
+以前の `init` は、トークンの定義をすべて global css に書き込んでいた。移行するには、`/* hisui-ui:tokens:start */` から `:end */` までを上の `@import` に置き換え、次の 2 点を変更する。
+
+- dark の切り替えを `class="dark"` から `data-theme="dark"` に変える
+- `--color-*` を上書きしている CSS は、`--hs-color-*` の上書きに変える
+
+global css に `styles/` の `@import` が無い場合、`hisui add` は追加する行を表示する。`hisui init` を再実行しても置き換えられるが、`hisui.json` も既定値で作り直される。
 
 ## `hisui.json`
 
@@ -157,7 +178,7 @@ hisui の CSS は、すべて `components.hisui` レイヤーに入っている�
 | key | 用途 |
 |---|---|
 | `framework` | `next` \| `vite` (auto-detected) |
-| `css` | token を append する global css の path |
+| `css` | `@import` を追加する global css の path |
 | `aliases.ui` / `aliases.lib` | 生成 file 内の import に使う alias |
 | `paths.ui` / `paths.lib` | file 配置先の filesystem path。共通の CSS は `paths.ui` の下の `styles/` に入る |
 | `packageManager` | install 時に使う pm |
@@ -193,7 +214,7 @@ hisui/
 │   └── inject-use-client.mjs  必要 primitive に "use client" 注入
 └── src/
     ├── lib/{utils,slot}.ts    base utilities
-    ├── index.css              token 全 255 行
+    ├── index.css              consumer の global css に入る @import
     └── components/ui/
         ├── <name>/            全 63 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css
         └── styles/            共通の CSS (tokens / part / tailwind)
