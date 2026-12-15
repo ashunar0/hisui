@@ -100,7 +100,7 @@ function Input({ onFocusIn, onCopy, ...props }: ComponentProps<"input">) {
       {...props}
       readonly
       value={value}
-      // Safari は focus のあとで選択範囲を戻すので、focusin で選ぶ
+      // WebKit は focus のあとで選択範囲を戻すので、focusin で選ぶ
       onFocusIn={(event: FocusEvent) => {
         onFocusIn?.(event);
         (event.currentTarget as HTMLInputElement).select();

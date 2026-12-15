@@ -270,7 +270,7 @@ function Input({
         draft.value = null;
         setValue((event.currentTarget as HTMLInputElement).value);
       }}
-      // Safari は focus のあとで選択範囲を戻すので、focusin で選ぶ
+      // WebKit は focus のあとで選択範囲を戻すので、focusin で選ぶ
       onFocusIn={(event: FocusEvent) => {
         onFocusIn?.(event);
         const input = event.currentTarget as HTMLInputElement;
