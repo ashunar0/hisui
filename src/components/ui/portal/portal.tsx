@@ -41,30 +41,25 @@ export function Portal({ children, container, disabled }: PortalProps) {
   return createPortal(children, node);
 }
 
-// 開いているモーダルの Dialog。開いた順に並び、最後が一番手前。
+// 開いているモーダルの Dialog の、描く先の要素。開いた順に並び、最後が一番手前。
 // Dialog の外に 1 つだけ置く Toaster が、一番手前の Dialog へ移るために見る
 const openModals: HTMLElement[] = [];
-type StackChange = { unmounting: boolean };
-const listeners = new Set<(change: StackChange) => void>();
-const notify = (change: StackChange) =>
-  listeners.forEach((listener) => listener(change));
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((listener) => listener());
 
 export const modalStack = {
   top: () => openModals.at(-1),
-  has: (element: Element | null) => openModals.some((modal) => modal === element),
   add(element: HTMLElement) {
-    if (openModals.includes(element)) return;
     openModals.push(element);
-    notify({ unmounting: false });
+    notify();
   },
-  /** unmounting は、要素が DOM から外される直前かどうか */
-  remove(element: HTMLElement, { unmounting = false } = {}) {
+  remove(element: HTMLElement) {
     const index = openModals.indexOf(element);
-    if (index >= 0) openModals.splice(index, 1);
-    // 閉じたあと、少し遅れて外されることもあるので、外される直前は必ず知らせる
-    if (index >= 0 || unmounting) notify({ unmounting });
+    if (index < 0) return;
+    openModals.splice(index, 1);
+    notify();
   },
-  subscribe(listener: (change: StackChange) => void) {
+  subscribe(listener: () => void) {
     listeners.add(listener);
     return () => {
       listeners.delete(listener);

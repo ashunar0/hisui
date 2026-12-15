@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dialog — content（<dialog>） / title / description / trigger / close-trigger
+   Dialog — content（<dialog>） / layer / title / description / trigger / close-trigger
 
    背面の幕は content の ::backdrop。状態は open 属性と :modal で見る
    ========================================================================== */
@@ -37,9 +37,8 @@
     white-space: normal;
     color: var(--hs-color-fg);
 
-    /* 閉じた状態。display と overlay は、消えるアニメーションが終わるまで表示を残すため。
-       overlay に対応していないブラウザ（Firefox と Safari）では残らないので、
-       JS が data-closing を付けて、終わってから閉じる。JS が無ければすぐに消える */
+    /* 閉じた状態。display と overlay の指定で、消えるアニメーションの間も表示を残す。
+       Firefox と Safari では残らず、すぐに消える（見劣りするだけなので補わない） */
     opacity: 0;
     transform: scale(0.96);
     transition:
@@ -48,7 +47,7 @@
       display 200ms allow-discrete,
       overlay 200ms allow-discrete;
   }
-  [data-scope="dialog"][data-part="content"][open]:not([data-closing]) {
+  [data-scope="dialog"][data-part="content"][open] {
     opacity: 1;
     transform: none;
     transition-timing-function: ease-out;
@@ -67,17 +66,17 @@
       display 200ms allow-discrete,
       overlay 200ms allow-discrete;
   }
-  [data-scope="dialog"][data-part="content"][open]:not([data-closing])::backdrop {
+  [data-scope="dialog"][data-part="content"][open]::backdrop {
     opacity: 1;
   }
 
   /* 開いた瞬間の、アニメーションの始点 */
   @starting-style {
-    [data-scope="dialog"][data-part="content"][open]:not([data-closing]) {
+    [data-scope="dialog"][data-part="content"][open] {
       opacity: 0;
       transform: scale(0.96);
     }
-    [data-scope="dialog"][data-part="content"][open]:not([data-closing])::backdrop {
+    [data-scope="dialog"][data-part="content"][open]::backdrop {
       opacity: 0;
     }
   }
@@ -86,6 +85,11 @@
   :root:has([data-scope="dialog"][data-part="content"]:modal) {
     overflow: hidden;
     padding-right: var(--hs-dialog-scrollbar-width, 0);
+  }
+
+  /* 中の候補一覧と Toast を描く先 */
+  [data-scope="dialog"][data-part="layer"] {
+    display: contents;
   }
 
   [data-scope="dialog"][data-part="title"] {

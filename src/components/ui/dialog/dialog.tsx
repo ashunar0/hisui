@@ -10,7 +10,6 @@ import {
   useState,
   type ComponentProps,
   type MouseEvent,
-  type PointerEvent,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -110,7 +109,7 @@ const invoker = (command: "show-modal" | "close", id: string): object => ({
 });
 
 // ブラウザが command を実行するボタンか。実行しないもの（未対応のブラウザ、フォームの送信ボタン、
-// button 以外の要素）は、onClick で同じことをする
+// button 以外の要素）は、onClick で同じことをしないと、押しても開閉しない
 function runsCommand(element: HTMLElement) {
   return (
     element instanceof HTMLButtonElement &&
@@ -165,80 +164,45 @@ function CloseTrigger({ asChild = false, onClick, ...props }: TriggerProps) {
   );
 }
 
-// 背面の幕を押したか。幕は <dialog> 自身として届くので、座標が枠の外かどうかで見分ける
-function isOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
-  if (event.target !== event.currentTarget) return false;
-  const rect = event.currentTarget.getBoundingClientRect();
-  return (
-    event.clientX < rect.left ||
-    event.clientX > rect.right ||
-    event.clientY < rect.top ||
-    event.clientY > rect.bottom
-  );
-}
-
-// Zag の Combobox と TagsInput は、閉じるものが無くても Esc を止めるので、ブラウザが <dialog> を閉じられない
+// Zag の Combobox と TagsInput は、閉じるものが無くても Esc を止める。
+// 補わないと、これらにフォーカスがある間、Esc で Dialog を閉じられない
 const STOPS_ESCAPE =
   '[data-scope="combobox"][data-part="input"], [data-scope="tags-input"][data-part="input"]';
-
-// dialog.css の、閉じるアニメーションの長さ
-const CLOSE_DURATION = 200;
-
-const supportsClosedBy = () => "closedBy" in HTMLDialogElement.prototype;
 
 function Content({
   ref,
   children,
   onCancel,
   onClose,
-  onClick,
-  onPointerDown,
   onKeyDown,
   ...props
 }: ComponentProps<"dialog">) {
   const dialog = useDialog();
   const { id, open, setOpen, modal, role, closedby, contentRef, openerRef } =
     dialog;
-  const pressedBackdrop = useRef(false);
+  const layerRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const element = contentRef.current;
-    if (!element) return;
+    const layer = layerRef.current;
+    if (!element || !layer || open === element.open) return;
     if (!open) {
-      if (!element.open) return;
-      modalStack.remove(element);
-      const close = () => {
-        element.removeAttribute("data-closing");
-        element.close();
-        // ブラウザは開く前にフォーカスのあった要素へ戻すが、Safari はクリックしたボタンに
-        // フォーカスを置かないので、戻り先が無くなる。そのときは開いたボタンへ戻す
-        const focused = document.activeElement;
-        if (focused === document.body || element.contains(focused))
-          openerRef.current?.focus();
-        openerRef.current = null;
-      };
-      if (CSS.supports("overlay", "auto")) {
-        close();
-        return;
-      }
-      // Firefox と Safari は、close() した時点で表示が消える。閉じるアニメーションが終わるのを待つ
-      element.setAttribute("data-closing", "");
-      const timer = window.setTimeout(close, CLOSE_DURATION);
-      return () => {
-        window.clearTimeout(timer);
-        element.removeAttribute("data-closing");
-      };
+      modalStack.remove(layer);
+      element.close();
+      // ブラウザは開く前にフォーカスのあった要素へ戻すが、Safari はクリックしたボタンに
+      // フォーカスを置かない。補わないと、閉じたあとキーボードの操作がページの先頭に戻ってしまう
+      const focused = document.activeElement;
+      if (focused === document.body || element.contains(focused))
+        openerRef.current?.focus();
+      openerRef.current = null;
+      return;
     }
     if (!modal) {
-      if (!element.open) element.show();
+      element.show();
       return;
     }
-    // 閉じるアニメーションの途中で、また開いた
-    if (element.open) {
-      modalStack.add(element);
-      return;
-    }
-    // スクロールバーが消えた分だけページがずれないよう、幅を CSS に渡す
+    // 背面のスクロールを止めるとスクロールバーが消える。その幅を CSS に渡さないと、
+    // スクロールバーが場所を取る環境（Windows など）で、開くたびにページが横にずれる
     if (!modalStack.top()) {
       const root = document.documentElement;
       root.style.setProperty(
@@ -247,8 +211,9 @@ function Content({
       );
     }
     element.showModal();
-    modalStack.add(element);
-    // 確認の Dialog は、実行ボタンではなく閉じるボタンに最初のフォーカスを置く
+    modalStack.add(layer);
+    // 確認の Dialog は、閉じるボタンに最初のフォーカスを置く。ブラウザに任せると先頭のボタンに置かれ、
+    // それが「削除」だと、Enter を押しただけで実行される
     if (role === "alertdialog") {
       element
         .querySelector<HTMLElement>(`[commandfor="${id}"][command="close"]`)
@@ -256,14 +221,14 @@ function Content({
     }
   }, [open, modal, role, id, contentRef, openerRef]);
 
-  // 開いたまま外されたとき。DOM から消える前に閉じて、フォーカスを元の場所に戻す
+  // 開いたまま外されたとき。DOM から消える前に閉じないと、フォーカスが元の場所に戻らず、
+  // この中に移してある Toast も一緒に消える
   useLayoutEffect(() => {
     const element = contentRef.current;
+    const layer = layerRef.current;
     return () => {
-      if (!element) return;
-      modalStack.remove(element, { unmounting: true });
-      if (!element.open) return;
-      element.close();
+      if (layer) modalStack.remove(layer);
+      if (element?.open) element.close();
     };
   }, [contentRef]);
 
@@ -281,7 +246,8 @@ function Content({
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [open]);
 
-  // React は command イベントを扱わないので、直接受ける
+  // React は command イベントを扱わないので、直接受ける。受けないと、ブラウザが直接開閉して
+  // open の値とずれ、open を渡して制御している側が閉じるのを止められない
   useEffect(() => {
     const element = contentRef.current;
     const onCommand = (event: Event) => {
@@ -297,7 +263,7 @@ function Content({
   });
 
   return (
-    <PortalContainerContext.Provider value={contentRef}>
+    <PortalContainerContext.Provider value={layerRef}>
       <dialog
         id={id}
         role={role}
@@ -310,7 +276,8 @@ function Content({
           if (typeof ref === "function") ref(node);
           else if (ref) ref.current = node;
         }}
-        // Esc と外側のクリック。中の input type="file" などの cancel も届くので、自分のものだけ見る
+        // Esc と外側のクリック。ブラウザに閉じさせず、open の変化として閉じる。
+        // 中の input type="file" などの cancel も届くので、自分のものだけ見る
         onCancel={(event) => {
           onCancel?.(event);
           if (event.target !== event.currentTarget) return;
@@ -323,7 +290,7 @@ function Content({
           onClose?.(event);
           if (event.target !== event.currentTarget || event.currentTarget.open)
             return;
-          modalStack.remove(event.currentTarget);
+          if (layerRef.current) modalStack.remove(layerRef.current);
           setOpen(false);
         }}
         onKeyDown={(event) => {
@@ -337,24 +304,19 @@ function Content({
             event.defaultPrevented &&
             event.target.matches(STOPS_ESCAPE) &&
             !listWasOpen.current;
-          // closedby に対応していないブラウザは、非モーダルを Esc で閉じない
+          // Safari 27.2 以前は closedby が無く、非モーダルを Esc で閉じられない
           const unsupported =
-            !event.defaultPrevented && !modal && !supportsClosedBy();
+            !event.defaultPrevented &&
+            !modal &&
+            !("closedBy" in HTMLDialogElement.prototype);
           if (stopped || unsupported) setOpen(false);
-        }}
-        // 外側のクリック。closedby に対応していないブラウザ（Safari 27.2 以前など）のため
-        onPointerDown={(event: PointerEvent<HTMLDialogElement>) => {
-          onPointerDown?.(event);
-          pressedBackdrop.current = isOnBackdrop(event);
-        }}
-        onClick={(event) => {
-          onClick?.(event);
-          if (supportsClosedBy() || !modal || closedby !== "any") return;
-          if (pressedBackdrop.current && isOnBackdrop(event)) setOpen(false);
         }}
         data-scope="dialog"
         data-part="content"
       >
+        {/* 中で開く候補一覧と Toast を描く先。末尾に足すと、className の gap や space-y で
+            余白が増えるので、先頭にレイアウトに影響しない入れ物を置く */}
+        <div ref={layerRef} data-scope="dialog" data-part="layer" />
         {children}
       </dialog>
     </PortalContainerContext.Provider>

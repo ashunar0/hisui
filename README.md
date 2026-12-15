@@ -108,14 +108,19 @@ Select / Combobox / Menu / Tooltip などの候補一覧は、Dialog の中で�
 
 ### 対応ブラウザ
 
+対象は、Chrome・Edge・Firefox・Safari（iOS を含む）の最近のバージョンだけ。機能に対応していないブラウザがある場合は、次の基準で決める。
+
+- **使えなくなるものは直す。** 押しても開かない、入力できない、閉じられない、など
+- **見劣りするだけなら補わない。** アニメーションが出ない、背面の幕がすぐに消える、など
+
 | 機能 | 使っている部品 | Chrome / Edge | Firefox | Safari | 対応していない場合 |
 |---|---|---|---|---|---|
 | `<dialog>` | Dialog | 37 / 79 | 98 | 15.4 | 使えない |
+| `command` / `commandfor` | Dialog | 135 | 144 | 26.2 | JS で補うので、開閉できる |
+| `closedby` | Dialog | 134 | 141 | 27.3 | 外側のクリックで閉じない。閉じるボタンと Esc では閉じる |
 | `:has()` | Checkbox、Dialog | 105 | 121 | 15.4 | 背面のスクロールが止まらない |
 | `@starting-style` | Dialog | 117 | 129 | 17.5 | 開くアニメーションが出ない |
-| `command` / `commandfor` | Dialog | 135 | 144 | 26.2 | JS で補う |
-| `closedby` | Dialog | 134 | 141 | 27.3 | JS で補う |
-| `overlay` | Dialog | 117 | 非対応 | 非対応 | JS で補う |
+| `overlay` | Dialog | 117 | 非対応 | 非対応 | 閉じるアニメーションが出ない |
 
 ### 読み込み方
 

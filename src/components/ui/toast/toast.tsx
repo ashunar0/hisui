@@ -129,26 +129,27 @@ type ToastType = keyof typeof iconByType;
 // 中身は作り直さないので、表示中の Toast も aria-live の要素もそのまま残る
 function createToastHost() {
   if (typeof document === "undefined") return null;
-  const element = document.createElement("div");
-  // 入れ物は大きさを持たない。popover の既定（画面全体に広がる枠）を消し、下の操作をふさがないようにする。
-  // 中の Toast は fixed で置かれるので、入れ物の大きさは関係ない
-  element.style.cssText =
-    "position:static;inset:auto;margin:0;padding:0;border:0;width:0;height:0;overflow:visible;background:none;color:inherit;";
-  return element;
+  const host = document.createElement("div");
+  // 置かれた先のレイアウトに影響しないようにする。中の Toast は fixed で置かれる
+  host.style.display = "contents";
+  return host;
 }
 
-function moveToastHost(element: HTMLElement) {
-  const modal = modalStack.top();
-  const parent = modal ?? document.body;
-  if (element.parentElement === parent) return;
-  parent.append(element);
-  if (modal && "showPopover" in element) {
-    // 最前面の層に出し、Dialog の開くアニメーション（transform）で位置がずれないようにする
-    element.popover = "manual";
-    element.showPopover();
-  } else {
-    element.removeAttribute("popover");
-  }
+// 出したばかりで、まだ読み上げられていない Toast（Zag は表示したあとに data-mounted を付ける）
+const FRESH_TOAST =
+  '[data-scope="toast"][data-part="root"]:not([data-mounted])';
+
+function moveToastHost(host: HTMLElement) {
+  const parent = modalStack.top() ?? document.body;
+  if (host.parentElement === parent) return;
+  parent.append(host);
+  // aria-live の要素は、中身が入ったまま移すと読み上げられないおそれがある。
+  // Dialog の開閉と同時に出した Toast は、移し終わってから見せて、あとから入った中身として扱わせる
+  const fresh = host.querySelectorAll<HTMLElement>(FRESH_TOAST);
+  for (const toast of fresh) toast.style.visibility = "hidden";
+  window.setTimeout(() => {
+    for (const toast of fresh) toast.style.visibility = "";
+  }, 100);
 }
 
 const subscribeNothing = () => () => {};
@@ -164,20 +165,8 @@ function useToastHost() {
     if (!element) return;
     const place = () => moveToastHost(element);
     place();
-    let timer = 0;
-    const unsubscribe = modalStack.subscribe(({ unmounting }) => {
-      window.clearTimeout(timer);
-      // 閉じるのと同時に出した Toast は、aria-live の要素が動かないうちに中身が入らないと、
-      // 読み上げられないおそれがある。閉じた Dialog はアニメーションの間は残るので、そのあとで移す
-      const closing =
-        !unmounting &&
-        element.parentElement !== document.body &&
-        !modalStack.has(element.parentElement);
-      if (closing) timer = window.setTimeout(place, 100);
-      else place();
-    });
+    const unsubscribe = modalStack.subscribe(place);
     return () => {
-      window.clearTimeout(timer);
       unsubscribe();
       element.remove();
     };
