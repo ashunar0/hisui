@@ -136,7 +136,10 @@
       ],
       "registryDependencies": [
         "field-context",
-        "portal"
+        "input",
+        "menu",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -280,10 +283,13 @@
     {
       "name": "listbox",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "input",
+        "menu",
+        "styles"
+      ]
     },
     {
       "name": "menu",
@@ -413,7 +419,10 @@
       ],
       "registryDependencies": [
         "field-context",
-        "portal"
+        "input",
+        "menu",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -501,11 +510,12 @@
     {
       "name": "tags-input",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "input",
+        "styles"
       ]
     },
     {

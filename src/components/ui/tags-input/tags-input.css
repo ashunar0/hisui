@@ -1,0 +1,163 @@
+/* ==========================================================================
+   TagsInput — root / label / control / input / item / item-preview / item-text / item-delete-trigger / item-input /
+               clear-trigger
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
+     control      : data-disabled、data-invalid。emphasis / flushed の属性は input.css と同じ
+     item-preview : data-highlighted（矢印キーなどで選ばれている）。編集中は hidden で、代わりに item-input が出る
+   control の枠は input.css が当てる
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="tags-input"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+  [data-scope="tags-input"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+
+  /* ---- control ----------------------------------------------------------------- */
+  /* input.css の値を変えるので、詳細度を 1 つ上げる（[data-part] の重ね書き）。
+     利用側がページごとに CSS を分けると、input.css が後に読まれることがあり、同じ詳細度だと負ける */
+  [data-scope="tags-input"][data-part="control"][data-part] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 1.5);
+    /* タグが折り返すと伸びる */
+    height: auto;
+    min-height: var(--hs-input-height, 2.5rem);
+    padding: calc(var(--hs-spacing) * 1.5);
+  }
+  [data-scope="tags-input"][data-part="input"] {
+    flex: 1;
+    min-width: calc(var(--hs-spacing) * 24);
+    margin: 0;
+    padding: 0 var(--hs-spacing);
+    border: 0;
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    outline: none;
+  }
+  [data-scope="tags-input"][data-part="input"]::placeholder {
+    color: var(--hs-color-fg-subtle);
+    opacity: 1;
+  }
+
+  /* ---- item -------------------------------------------------------------------- */
+  [data-scope="tags-input"][data-part="item"] {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-color-surface-sunken);
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="tags-input"][data-part="item-preview"] {
+    display: flex;
+    align-items: center;
+    gap: var(--hs-spacing);
+    padding: calc(var(--hs-spacing) * 0.5) calc(var(--hs-spacing) * 2);
+    border-radius: inherit;
+  }
+  [data-scope="tags-input"][data-part="item-preview"][data-highlighted] {
+    background-color: var(--hs-color-active);
+  }
+  [data-scope="tags-input"][data-part="item-input"] {
+    margin: 0;
+    padding: calc(var(--hs-spacing) * 0.5) calc(var(--hs-spacing) * 2);
+    border: 0;
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    outline: none;
+  }
+  [data-scope="tags-input"][data-part="item-delete-trigger"] {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: transparent;
+    color: var(--hs-color-fg-muted);
+    cursor: pointer;
+  }
+  [data-scope="tags-input"][data-part="item-delete-trigger"]:hover:not(:disabled) {
+    background-color: var(--hs-color-active);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="tags-input"][data-part="item-delete-trigger"]:disabled {
+    cursor: not-allowed;
+  }
+  /* 既定のアイコン。Lucide の X と同じ形 */
+  [data-scope="tags-input"][data-part="item-delete-trigger"]:empty::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* ---- clear-trigger ------------------------------------------------------------- */
+  [data-scope="tags-input"][data-part="clear-trigger"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hs-spacing);
+    height: calc(var(--hs-spacing) * 7);
+    margin: 0;
+    padding: 0 calc(var(--hs-spacing) * 2);
+    border: 0;
+    border-radius: var(--hs-radius-md);
+    background-color: transparent;
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-muted);
+    cursor: pointer;
+  }
+  [data-scope="tags-input"][data-part="clear-trigger"]:hover:not(:disabled) {
+    background-color: var(--hs-color-hover);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="tags-input"][data-part="clear-trigger"]:focus-visible {
+    outline: 2px solid transparent; /* 影が描かれないハイコントラスト表示のため */
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+  [data-scope="tags-input"][data-part="clear-trigger"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* ハイコントラスト表示では背景色が消えるので、枠と文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="tags-input"][data-part="item"] {
+      outline: 1px solid CanvasText;
+    }
+    [data-scope="tags-input"][data-part="item-preview"][data-highlighted] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="tags-input"][data-part="item-delete-trigger"]:empty::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}

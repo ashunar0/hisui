@@ -7,15 +7,20 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/tags-input/tags-input.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/tags-input/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
+    "@ark-ui/react"
   ],
   "registryDependencies": [
-    "field-context"
+    "field-context",
+    "input",
+    "styles"
   ]
 }
