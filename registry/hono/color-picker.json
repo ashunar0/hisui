@@ -1,0 +1,31 @@
+{
+  "name": "color-picker",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/color-picker/color-picker.tsx",
+      "target": "src/components/ui/color-picker/color-picker.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/color-picker/index.ts",
+      "target": "src/components/ui/color-picker/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/color-picker/color-picker.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/color-picker"
+  ],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "input",
+    "portal",
+    "styles",
+    "zag"
+  ]
+}

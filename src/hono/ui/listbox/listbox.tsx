@@ -4,6 +4,7 @@ import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import type { MaybeSignal } from "../hono-jsx";
 import {
   createListCollection,
+  useFields,
   useMachine,
   usePart,
   type CollectionItem,
@@ -162,9 +163,9 @@ function ValueText({
   });
 }
 
-/** 状態を読む、外から変える。状態が変わるたびに、この中だけが描き直される */
+/** 状態を読む、外から変える。読んだ値が変わると、この中だけが描き直される */
 function Context({ children }: { children: (api: listbox.Api) => Child }) {
-  return <>{children(useListboxContext().value)}</>;
+  return <>{children(useFields(useListboxContext()))}</>;
 }
 
 /** 項目の状態を読む */
@@ -173,7 +174,9 @@ function ItemContext({
 }: {
   children: (state: listbox.ItemState) => Child;
 }) {
-  return <>{children(useListboxContext().value.getItemState(useItem().value))}</>;
+  const api = useListboxContext();
+  const item = useItem();
+  return <>{children(useFields(computed(() => api.value.getItemState(item.value))))}</>;
 }
 
 export const Listbox = {

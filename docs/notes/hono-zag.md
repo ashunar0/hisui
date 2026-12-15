@@ -95,7 +95,7 @@ README の「React 版との違い」の表に足す行。
 | 項目 | Hono 版 |
 |---|---|
 | Menu、Listbox、Select、Combobox、Command の `open`、`value`、`collection` など | 値と signal のどちらも渡せる。signal を渡すと、変わっても利用側は再描画されない |
-| `Context` と `ItemContext` | React 版と同じく、ただの値が渡る（Dialog などは signal）。状態が変わると、その中だけが再描画される |
+| `Context` と `ItemContext` | React 版と同じく、ただの値が渡る（Dialog などは signal）。中で読んだ値が変わると、その中だけが再描画される |
 | Combobox で項目を選んだとき | `onValueChange` が先、`onOpenChange` があと（React 版は逆） |
 | `HiddenSelect` の `option` | 選択中のものに `selected` が付く。JS が動く前のフォームでも値が送られる |
 
@@ -112,11 +112,6 @@ README の「React 版との違い」の表に足す行。
 | Combobox の「マウス」「クリア」「制御」「Dialog の中」「Popover の中」 | 上の表の、呼ばれる順番の違い。React 用の Zag は値の変更を少し遅らせ、`@zag-js/vanilla` はその場で変える。順番を除くと違いは 0 件 |
 | Listbox の「Dialog の中」、Command の「制御」 | 項目を押したあとに入力欄を押すと、React 版だけ候補の表示が消える。候補の表示を除くと違いは 0 件。Enter を押すと選ばれるので、表示されるほうが正しい。Zag が描画のあとに内部の値を変えるため |
 | Dialog の中で、最初から開いた Menu | React 版は、Zag が動き出したときに Content がまだ無く、`--layer-index` が付かない |
-
-## 残っている問題
-
-- `Context` に渡す値は、ハイライトの移動などでも変わり、`Context` の中が再描画される。Hono 5.0.3 は、複数の要素を返す部品の後ろに別の要素があると、再描画のたびに要素を入れ直す（`hono-basic.md`）。そのため、`Context` の中にボタンや入力欄を並べると、クリックが届かないことがある。`worktree-hono-zag-rest` の `useFields`（読んだ項目が変わったときだけ再描画する）が main に入ったら、Menu、Listbox、Select、Combobox の `Context` と `ItemContext` も置き換える
-- Menu のデモで、lucide のアイコンの `class` が Hono 版で消える。見た目は変わらない。原因は調べていない
 
 ## 踏みやすい間違い
 

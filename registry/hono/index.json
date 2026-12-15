@@ -125,6 +125,20 @@
       ]
     },
     {
+      "name": "color-picker",
+      "dependencies": [
+        "@zag-js/color-picker"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "combobox",
       "dependencies": [
         "@zag-js/combobox"
@@ -147,6 +161,19 @@
         "hono-jsx",
         "listbox",
         "styles"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "dependencies": [
+        "@zag-js/date-picker"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "input",
+        "portal",
+        "styles",
+        "zag"
       ]
     },
     {
@@ -491,6 +518,17 @@
       ]
     },
     {
+      "name": "splitter",
+      "dependencies": [
+        "@zag-js/splitter"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "stack",
       "dependencies": [],
       "registryDependencies": [
@@ -532,12 +570,36 @@
       ]
     },
     {
+      "name": "tags-input",
+      "dependencies": [
+        "@zag-js/tags-input"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "input",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "textarea",
       "dependencies": [],
       "registryDependencies": [
         "hono-jsx",
         "input",
         "styles"
+      ]
+    },
+    {
+      "name": "toast",
+      "dependencies": [
+        "@zag-js/toast"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "portal",
+        "styles",
+        "zag"
       ]
     },
     {
@@ -575,6 +637,18 @@
       ]
     },
     {
+      "name": "tree-view",
+      "dependencies": [
+        "@zag-js/collection",
+        "@zag-js/tree-view"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "zag",
       "dependencies": [
         "@zag-js/collection",
@@ -589,12 +663,6 @@
     }
   ],
   "unavailable": {
-    "chart": "recharts が React 専用のため、Hono 版はありません",
-    "color-picker": "Hono 版はまだありません",
-    "date-picker": "Hono 版はまだありません",
-    "splitter": "Hono 版はまだありません",
-    "tags-input": "Hono 版はまだありません",
-    "toast": "Hono 版はまだありません",
-    "tree-view": "Hono 版はまだありません"
+    "chart": "recharts が React 専用のため、Hono 版はありません"
   }
 }

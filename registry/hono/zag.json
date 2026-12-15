@@ -18,6 +18,11 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/hono/ui/zag/use-fields.ts",
+      "target": "src/components/ui/zag/use-fields.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/hono/ui/zag/use-machine.ts",
       "target": "src/components/ui/zag/use-machine.ts",
       "type": "registry:ui"

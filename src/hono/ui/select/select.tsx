@@ -7,6 +7,7 @@ import type { InputProps } from "../input";
 import { Portal, type PortalProps } from "../portal";
 import {
   createListCollection,
+  useFields,
   useMachine,
   usePart,
   type CollectionItem,
@@ -185,9 +186,9 @@ function ItemIndicator(props: PartProps<"div">) {
   return usePart("div", () => api.value.getItemIndicatorProps(item.value), props);
 }
 
-/** 状態を読む、外から変える。状態が変わるたびに、この中だけが描き直される */
+/** 状態を読む、外から変える。読んだ値が変わると、この中だけが描き直される */
 function Context({ children }: { children: (api: select.Api) => Child }) {
-  return <>{children(useSelect().value)}</>;
+  return <>{children(useFields(useSelect()))}</>;
 }
 
 /** 項目の状態を読む */
@@ -196,7 +197,9 @@ function ItemContext({
 }: {
   children: (state: select.ItemState) => Child;
 }) {
-  return <>{children(useSelect().value.getItemState(useItem().value))}</>;
+  const api = useSelect();
+  const item = useItem();
+  return <>{children(useFields(computed(() => api.value.getItemState(item.value))))}</>;
 }
 
 // 選択は Zag が select に書き込む。selected は、JS が動く前の HTML と、項目が入れ替わったときのためのもの

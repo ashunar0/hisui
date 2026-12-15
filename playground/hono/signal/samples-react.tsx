@@ -1,8 +1,11 @@
 // samples-signal.tsx と同じ画面の React 版。動作を見比べるために置いている
+import { createTreeCollection } from "@ark-ui/react/collection";
+import { parseDate, type DateValue } from "@ark-ui/react/date-picker";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
 import { Combobox } from "@/components/ui/combobox";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Editable } from "@/components/ui/editable";
 import { FileUpload } from "@/components/ui/file-upload";
 import { Listbox, createListCollection } from "@/components/ui/listbox";
@@ -11,7 +14,9 @@ import { NumberInput } from "@/components/ui/number-input";
 import { Popover } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import { Tabs } from "@/components/ui/tabs";
+import { TagsInput } from "@/components/ui/tags-input";
 import { Tooltip } from "@/components/ui/tooltip";
+import { TreeView } from "@/components/ui/tree-view";
 
 const box = { margin: "24px 0", maxWidth: "320px" };
 
@@ -338,6 +343,102 @@ function ControlledInputs() {
   );
 }
 
+type Place = { id: string; children?: Place[] };
+const places = createTreeCollection<Place>({
+  nodeToValue: (node) => node.id,
+  nodeToString: (node) => node.id,
+  rootNode: {
+    id: "root",
+    children: [
+      { id: "東京", children: [{ id: "渋谷" }, { id: "新宿" }] },
+      { id: "大阪", children: [{ id: "梅田" }] },
+    ],
+  },
+});
+
+const placeRows = places.rootNode.children!.map((node, i) => (
+  <TreeView.NodeProvider key={node.id} node={node} indexPath={[i]}>
+    <TreeView.Branch>
+      <TreeView.BranchControl>
+        <TreeView.BranchText>{node.id}</TreeView.BranchText>
+      </TreeView.BranchControl>
+      <TreeView.BranchContent>
+        {node.children!.map((child, j) => (
+          <TreeView.NodeProvider key={child.id} node={child} indexPath={[i, j]}>
+            <TreeView.Item>
+              <TreeView.ItemText>{child.id}</TreeView.ItemText>
+            </TreeView.Item>
+          </TreeView.NodeProvider>
+        ))}
+      </TreeView.BranchContent>
+    </TreeView.Branch>
+  </TreeView.NodeProvider>
+));
+
+function ControlledZag() {
+  const [tags, setTags] = useState(["apple"]);
+  const [date, setDate] = useState<DateValue[]>([parseDate("2025-03-10")]);
+  const [expanded, setExpanded] = useState(["東京"]);
+  const [locked, setLocked] = useState(false);
+  return (
+    <section data-case="zag" style={box}>
+      <TagsInput.Root
+        value={tags}
+        onValueChange={(details) => locked || setTags(details.value)}
+      >
+        <TagsInput.Label>タグ</TagsInput.Label>
+        <TagsInput.Control>
+          <TagsInput.Context>
+            {(api) =>
+              api.value.map((tag, index) => (
+                <TagsInput.Item key={`${tag}-${index}`} index={index} value={tag}>
+                  <TagsInput.ItemPreview>
+                    <TagsInput.ItemText>{tag}</TagsInput.ItemText>
+                    <TagsInput.ItemDeleteTrigger />
+                  </TagsInput.ItemPreview>
+                </TagsInput.Item>
+              ))
+            }
+          </TagsInput.Context>
+          <TagsInput.Input />
+        </TagsInput.Control>
+      </TagsInput.Root>
+      <DatePicker.Root
+        value={date}
+        onValueChange={(details) => locked || setDate(details.value)}
+      >
+        <DatePicker.Label>日付</DatePicker.Label>
+        <DatePicker.Control>
+          <DatePicker.Input />
+          <DatePicker.Trigger>日付を選択</DatePicker.Trigger>
+        </DatePicker.Control>
+        <DatePicker.Content>
+          <DatePicker.Calendar />
+        </DatePicker.Content>
+      </DatePicker.Root>
+      <TreeView.Root
+        collection={places}
+        expandedValue={expanded}
+        onExpandedChange={(details) => locked || setExpanded(details.expandedValue)}
+      >
+        <TreeView.Label>場所</TreeView.Label>
+        <TreeView.Tree>{placeRows}</TreeView.Tree>
+      </TreeView.Root>
+      <button onClick={() => setLocked(!locked)}>Zag の変更を断る</button>
+      <button
+        onClick={() => {
+          setTags(["cherry"]);
+          setDate([parseDate("2025-04-20")]);
+          setExpanded(["大阪"]);
+        }}
+      >
+        Zag を外から変更
+      </button>
+      <span data-testid="zag">{`${tags} / ${date} / ${expanded}`}</span>
+    </section>
+  );
+}
+
 export function Demo() {
   return (
     <div>
@@ -368,6 +469,7 @@ export function Demo() {
       <FilterableListbox />
       <ControlledCombobox />
       <ControlledInputs />
+      <ControlledZag />
     </div>
   );
 }

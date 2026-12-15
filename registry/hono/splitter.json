@@ -1,0 +1,28 @@
+{
+  "name": "splitter",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/splitter/index.ts",
+      "target": "src/components/ui/splitter/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/splitter/splitter.tsx",
+      "target": "src/components/ui/splitter/splitter.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/splitter/splitter.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/splitter"
+  ],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles",
+    "zag"
+  ]
+}

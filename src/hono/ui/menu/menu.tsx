@@ -3,7 +3,7 @@ import { createContext, useContext, useId, type Child } from "hono/jsx";
 import { computed, effect, type ReadonlySignal } from "hono/jsx/signal";
 import { afterUpdate, read, type MaybeSignal } from "../hono-jsx";
 import { Portal } from "../portal";
-import { useMachine, usePart, type MachineProps, type PartProps } from "../zag";
+import { useFields, useMachine, usePart, type MachineProps, type PartProps } from "../zag";
 import "./menu.css";
 
 // 動きは Zag.js、見た目は menu.css。部品の名前と props は、React 版（Ark UI の形）にそろえている
@@ -267,9 +267,9 @@ function ItemGroupLabel(props: PartProps<"div">) {
   return usePart("div", () => api.value.getItemGroupLabelProps({ htmlFor }), props);
 }
 
-/** 状態を読む、外から開閉する。状態が変わるたびに、この中だけが描き直される */
+/** 状態を読む、外から開閉する。読んだ値が変わると、この中だけが描き直される */
 function Context({ children }: { children: (api: menu.Api) => Child }) {
-  return <>{children(useMenu().api.value)}</>;
+  return <>{children(useFields(useMenu().api))}</>;
 }
 
 /** 項目の状態を読む */
@@ -280,8 +280,10 @@ function ItemContext({
 }) {
   const { api } = useMenu();
   // checked は、CheckboxItem と RadioItem のほかでは偽になる
-  const item = useItem().value as menu.OptionItemProps;
-  return <>{children(api.value.getOptionItemState(item))}</>;
+  const item = useItem() as ReadonlySignal<menu.OptionItemProps>;
+  return (
+    <>{children(useFields(computed(() => api.value.getOptionItemState(item.value))))}</>
+  );
 }
 
 export const Menu = {

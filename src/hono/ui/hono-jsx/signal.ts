@@ -102,3 +102,16 @@ export function syncInput(
     if (input.value !== next) input.value = next;
   });
 }
+
+/**
+ * 部品の本体で呼ぶと、描き直しで外れたフォーカスを戻す。hono 5.0.3 は、複数の要素を返す部品の後ろに別の要素があると、
+ * 描き直すたびに要素を入れ直すので、押したボタンなどのフォーカスが外れる。children に何が並ぶか分からない部品で使う
+ */
+export function useKeepFocus() {
+  if (typeof document === "undefined") return;
+  const focused = document.activeElement as HTMLElement | null;
+  queueMicrotask(() => {
+    if (focused?.isConnected && document.activeElement === document.body)
+      focused.focus({ preventScroll: true });
+  });
+}

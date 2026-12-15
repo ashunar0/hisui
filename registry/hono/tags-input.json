@@ -1,0 +1,29 @@
+{
+  "name": "tags-input",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/tags-input/index.ts",
+      "target": "src/components/ui/tags-input/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/tags-input/tags-input.tsx",
+      "target": "src/components/ui/tags-input/tags-input.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/tags-input/tags-input.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/tags-input"
+  ],
+  "registryDependencies": [
+    "field-context",
+    "input",
+    "styles",
+    "zag"
+  ]
+}

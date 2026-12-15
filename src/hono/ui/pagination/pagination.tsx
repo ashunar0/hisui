@@ -3,6 +3,7 @@ import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import { Slot } from "@/lib/slot";
 import {
   useControllable,
+  useKeepFocus,
   type ComponentProps,
   type MaybeSignal,
 } from "../hono-jsx";
@@ -300,19 +301,6 @@ function Ellipsis({ children = "…", ...props }: ComponentProps<"span">) {
       {children}
     </span>
   );
-}
-
-/**
- * 描き直しで外れたフォーカスを戻す。hono 5.0.3 は、複数の要素を返す部品の後ろに別の要素があると、
- * 描き直すたびに要素を入れ直すので、番号を押すとフォーカスが外れる
- */
-function useKeepFocus() {
-  if (typeof document === "undefined") return;
-  const focused = document.activeElement as HTMLElement | null;
-  queueMicrotask(() => {
-    if (focused?.isConnected && document.activeElement === document.body)
-      focused.focus({ preventScroll: true });
-  });
 }
 
 /** 番号の並びと、現在の状態を読む。ページを移ると変わるものは signal */
