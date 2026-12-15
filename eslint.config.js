@@ -38,6 +38,13 @@ export default defineConfig([
     },
   },
   {
+    // 確認用の画面。編集しながら見るものではないので、Fast Refresh の規則は要らない
+    files: ['playground/check/**/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
     // Next.js App Router の page/layout は metadata 等 component 以外も export する
     files: ['docs-next/**/*.{ts,tsx}'],
     rules: {

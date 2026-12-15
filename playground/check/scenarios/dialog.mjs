@@ -1,0 +1,310 @@
+// 中に置く部品、重ねた Dialog、制御、開いたまま外すときなど。画面は dialog/main.tsx（起動は dialog/serve.sh）
+const b = (p, n) => p.getByRole("button", { name: n, exact: true });
+export const scenarios = {};
+export const snapshot = () => {
+  const n = (e) =>
+    !e
+      ? "-"
+      : e === document.body
+        ? "body"
+        : e.getAttribute("aria-label") ||
+          (e.dataset.scope ? e.dataset.scope + "/" + e.dataset.part : "") +
+            ":" +
+            (e.textContent || "").trim().slice(0, 12);
+  const ds = [...document.querySelectorAll("dialog")]
+    .map((d) => (d.open ? "O" : "c") + (d.matches(":modal") ? "M" : ""))
+    .join("");
+  const pops = [...document.querySelectorAll("[data-part=content]:not(dialog)")]
+    .filter((e) => e.dataset.state === "open")
+    .map((e) => {
+      const r = e.getBoundingClientRect();
+      const x = document.elementFromPoint(
+        r.x + r.width / 2,
+        r.y + Math.min(r.height / 2, 20),
+      );
+      return (
+        e.dataset.scope +
+        (r.width > 0 && x && e.contains(x) ? "+top" : "+HIDDEN") +
+        (e.closest("dialog") ? "+inDialog" : "+body")
+      );
+    })
+    .join();
+  const t = [...document.querySelectorAll("[data-scope=toast][data-part=root]")]
+    .map((e) => {
+      const r = e.getBoundingClientRect();
+      const x = document.elementFromPoint(r.x + 20, r.y + r.height / 2);
+      const d = e.closest("dialog");
+      return (
+        (x && e.contains(x) ? "top" : "HIDDEN") +
+        "@" +
+        (d ? [...document.querySelectorAll("dialog")].indexOf(d) : "body")
+      );
+    })
+    .join();
+  return [
+    ds || "none",
+    n(document.activeElement),
+    pops,
+    t && "toast:" + t,
+    "log:" + (window.log ?? []).join(),
+    getComputedStyle(document.documentElement).overflowY,
+  ].join(" | ");
+};
+const openSub = {
+  select: (p) => p.locator("[data-scope=select][data-part=trigger]").click(),
+  combobox: (p) => p.locator("[data-scope=combobox][data-part=input]").click(),
+  menu: (p) => b(p, "Actions").click(),
+  popover: (p) => b(p, "Display").click(),
+  date: (p) => p.locator("[data-scope=date-picker][data-part=trigger]").click(),
+  color: (p) =>
+    p.locator("[data-scope=color-picker][data-part=trigger]").click(),
+  drawer: (p) => b(p, "Edit profile").click(),
+  tooltip: (p) => p.getByRole("button", { name: "Notifications" }).hover(),
+  tags: (p) => p.locator("[data-scope=tags-input][data-part=input]").click(),
+};
+const pick = {
+  select: (p) => p.getByRole("option", { name: "Vue" }).click(),
+  combobox: (p) => p.getByRole("option", { name: "Vue" }).click(),
+  menu: (p) => p.getByRole("menuitem", { name: "Settings" }).click(),
+  date: (p) =>
+    p
+      .locator("[data-scope=date-picker][data-part=table-cell-trigger]")
+      .nth(15)
+      .click(),
+  drawer: (p) => b(p, "Save").click(),
+  tags: async (p) => {
+    await p.keyboard.type("abc");
+    await p.keyboard.press("Enter");
+  },
+};
+const esc = (p) => p.keyboard.press("Escape");
+const out = (p) => p.mouse.click(5, 700);
+const tab = (p) => p.keyboard.press("Tab");
+for (const k in openSub)
+  for (const nm of ["", "&nonmodal"]) {
+    scenarios[k + nm + " esc"] = {
+      path: `/?case=${k}${nm}`,
+      steps: [
+        ["open", (p) => b(p, "open").click()],
+        ["sub", openSub[k]],
+        ["esc", esc],
+        ["esc2", esc],
+        ["esc3", esc],
+      ],
+    };
+    if (pick[k])
+      scenarios[k + nm + " pick"] = {
+        path: `/?case=${k}${nm}`,
+        steps: [
+          ["open", (p) => b(p, "open").click()],
+          ["sub", openSub[k]],
+          ["pick", pick[k]],
+          ["esc", esc],
+          ["esc2", esc],
+        ],
+      };
+    scenarios[k + nm + " outside"] = {
+      path: `/?case=${k}${nm}`,
+      steps: [
+        ["open", (p) => b(p, "open").click()],
+        ["sub", openSub[k]],
+        ["out", out],
+        ["out2", out],
+        [
+          "reopen",
+          async (p) => {
+            if ((await p.locator("dialog[open]").count()) === 0)
+              await b(p, "open").click();
+          },
+        ],
+      ],
+    };
+  }
+const key = (n) => async (p) => {
+    await b(p, n).focus();
+    await p.keyboard.press("Enter");
+  },
+  clk = (n) => (p) => b(p, n).click();
+for (const [m, a] of [
+  ["mouse", clk],
+  ["key", key],
+]) {
+  scenarios["toast inside " + m] = {
+    path: "/?case=toast",
+    steps: [
+      ["o", a("open")],
+      ["t", a("toast inside")],
+      ["o2", a("open2")],
+      ["t2", a("toast inner")],
+      ["c2", a("close2")],
+      ["esc", esc],
+      ["o", a("open")],
+      ["esc", esc],
+    ],
+  };
+  scenarios["toast outside " + m] = {
+    path: "/?case=toast",
+    steps: [
+      ["t", a("toast outside")],
+      ["o", a("open")],
+      ["o2", a("open2")],
+      ["esc", esc],
+      ["esc", esc],
+    ],
+  };
+  scenarios["toast with close " + m] = {
+    path: "/?case=toast",
+    steps: [
+      ["o", a("open")],
+      ["c", a("close")],
+    ],
+  };
+  scenarios["nested " + m] = {
+    path: "/?case=toast",
+    steps: [
+      ["o", a("open")],
+      ["o2", a("open2")],
+      ["out", out],
+      ["out", out],
+    ],
+  };
+  scenarios["controlled " + m] = {
+    path: "/?case=controlled",
+    steps: [
+      ["o", a("open")],
+      ["lock", a("lock")],
+      ["esc", esc],
+      ["close", a("close")],
+      ["unlock", a("lock")],
+      ["close", a("close")],
+      ["o", a("open")],
+      ["set", a("set false")],
+    ],
+  };
+  scenarios["controlled remove " + m] = {
+    path: "/?case=controlled",
+    steps: [
+      ["o", a("open")],
+      ["rm", a("remove")],
+    ],
+  };
+  scenarios["mounted " + m] = {
+    path: "/?case=mounted",
+    steps: [
+      ["o", a("open")],
+      ["rm", a("remove")],
+      ["o", a("open")],
+      ["esc", esc],
+    ],
+  };
+  scenarios["alert " + m] = {
+    path: "/?case=alert",
+    steps: [
+      ["o", a("open")],
+      ["out", out],
+      ["tab", tab],
+      ["esc", esc],
+      ["o", a("open")],
+      ["close", a("close")],
+    ],
+  };
+  scenarios["form " + m] = {
+    path: "/?case=form",
+    steps: [
+      ["o", a("open")],
+      ["save", a("save")],
+      ["o", a("open")],
+      ["close", a("close")],
+      ["o", a("open")],
+      ["esc", esc],
+    ],
+  };
+  scenarios["formre " + m] = {
+    path: "/?case=formre",
+    steps: [
+      ["o", a("open")],
+      ["save", a("save")],
+      ["re", a("rerender")],
+      ["o", a("open")],
+      ["refuse", a("refuse")],
+      ["save", a("save")],
+      ["re", a("rerender")],
+    ],
+  };
+  scenarios["dyn " + m] = {
+    path: "/?case=dyn",
+    steps: [
+      ["o", a("open")],
+      ["none", a("toggle closedby")],
+      ["esc", esc],
+      ["out", out],
+      ["any", a("toggle closedby")],
+      ["veto", a("toggle veto")],
+      ["esc", esc],
+      ["veto", a("toggle veto")],
+      ["esc", esc],
+      ["o", a("open")],
+      ["out", out],
+    ],
+  };
+}
+scenarios["form enter"] = {
+  path: "/?case=form",
+  steps: [
+    ["o", clk("open")],
+    [
+      "enter",
+      async (p) => {
+        await p.getByLabel("name").focus();
+        await p.keyboard.press("Enter");
+      },
+    ],
+  ],
+};
+scenarios["form file cancel"] = {
+  path: "/?case=form",
+  steps: [
+    ["o", clk("open")],
+    [
+      "cancel",
+      (p) =>
+        p
+          .getByLabel("file")
+          .dispatchEvent("cancel", { bubbles: true, cancelable: true }),
+    ],
+  ],
+};
+scenarios["command"] = {
+  path: "/?case=command",
+  steps: [
+    ["k", (p) => p.locator("main button").first().click()],
+    ["type", (p) => p.keyboard.type("doc")],
+    ["down", (p) => p.keyboard.press("ArrowDown")],
+    ["esc", esc],
+    ["k", (p) => p.locator("main button").first().click()],
+    ["out", out],
+  ],
+};
+scenarios["initial"] = { path: "/?case=initial", steps: [["esc", esc]] };
+// command と closedby が無いブラウザの代わり。属性を別の名前で付け、API を消す
+const removeInvoker = () => {
+  const sa = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (n, v) {
+    if (["command", "commandfor", "closedby"].includes(n.toLowerCase()))
+      return sa.call(
+        this,
+        n === "command" || n === "commandfor" ? "data-x-" + n : "data-x-" + n,
+        v,
+      );
+    return sa.call(this, n, v);
+  };
+  delete HTMLButtonElement.prototype.commandForElement;
+  delete HTMLButtonElement.prototype.command;
+  delete HTMLDialogElement.prototype.closedBy;
+};
+
+export const modes = {
+  normal: {},
+  strict: { query: "&strict" },
+  "command と closedby なし": { init: removeInvoker },
+};
