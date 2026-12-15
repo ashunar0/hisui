@@ -179,7 +179,7 @@ Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu �
 - 開くアニメーションは `@starting-style` で書く。`hidden` が外れたときに動く。閉じるアニメーションを付けるなら、Ark UI が終わりを待つのは `@keyframes` だけなので、`[data-state="closed"]` に `animation` を書く（推測: Ark UI のコードを読んだ範囲。Menu には付けていない）
 - 浮かせて出す面の影は `--hs-shadow-floating`。書体は content に書く。`body` の直下に描かれ、`part.css` の一覧には入れないため
 - ColorPicker の `ChannelContext` は、Ark UI の不具合を避けるためのもの。hex の入力欄からフォーカスが外れると、`format` は変わらずに値だけが RGB になり、例外で画面が消える。5.40.3 でも原因のコードが残っている。直ったら消せる
-- `@ark-ui/react` を更新したら、10 部品の `scenarios/` を更新前と比べる。`playground/hono` の `@zag-js/*` も同じバージョンにそろえる
+- `@ark-ui/react` を更新したら、10 部品の `scenarios/` を更新前と比べる。`package.json` の `@zag-js/*` も同じバージョンにそろえ、`scenarios/zag.mjs` で確かめる
 
 ## 動きを素の JS に分ける
 
@@ -222,12 +222,7 @@ Hono 5.0.3 の `hono/jsx/signal` で書く。手本は `src/hono/ui/`。
 
 ### Zag.js をつなぐ
 
-`playground/hono/signal/zag/use-machine.ts` を使う。注意点はコメントにある。`@zag-js/*` のバージョンは、`@ark-ui/react` の中のものにそろえる。
-
-- `use-machine.ts` は、`@zag-js/vanilla` の公開されていないメソッド `callTrackers` を呼んでいる。`@zag-js/*` を更新するときは、`playground/check/scenarios/zag.mjs` で、`open` を渡して制御する使い方が動くことを確かめる
-- 属性は Ark UI と同じものが出るので、React 版の CSS（`menu.css`）がそのまま当たる
-- Menu で、3 ブラウザの操作が React 版と同じになった
-- Dialog の中、フォームの送信、Menu 以外の部品は試していない
+作り方は [notes/hono-zag.md](notes/hono-zag.md) にある。`src/hono/ui/zag/` を使い、手本は `listbox/` と `menu/`。
 
 ## 確かめ方
 
@@ -264,7 +259,7 @@ sh react/serve.sh 5451 ../../../hisui-before/src
 sh react/serve.sh 5452 ../../src
 node operate.mjs scenarios/dialog.mjs http://localhost:5451 http://localhost:5452
 
-# JS なしの Hono と React、signal で書いた Popover と Tabs（samples）と Menu（zag）。playground/hono で pnpm dev を起動しておく
+# JS なしの Hono と React、signal で書いた Popover と Tabs（samples）と Menu、Listbox（zag）。playground/hono で pnpm dev を起動しておく
 node pages.mjs http://localhost:5340/react http://localhost:5340/hono
 node operate.mjs scenarios/zag.mjs http://localhost:5340/signal/samples-react http://localhost:5340/signal/samples
 node operate.mjs scenarios/samples.mjs http://localhost:5340/signal/samples-react http://localhost:5340/signal/samples
@@ -295,4 +290,4 @@ README の `HISUI_REGISTRY` の手順で、手元の registry を読ませる。
 | Ark UI の部品に CSS を当てる | `menu/` |
 | 中身が空のときに描くアイコン | `pagination/pagination.css` |
 | Hono の signal 版 | `src/hono/ui/`（リポジトリのルートから） |
-| Zag.js と signal | `playground/hono/signal/zag/menu.tsx`（同上） |
+| Zag.js と signal | `src/hono/ui/listbox/listbox.tsx`、`src/hono/ui/menu/menu.tsx` |
