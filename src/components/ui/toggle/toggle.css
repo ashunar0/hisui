@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Toggle — root（<button aria-pressed>） / indicator
+
+   状態は標準の属性で見る: [aria-pressed="true"] / :disabled / :focus-visible
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="toggle"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--hs-spacing) * 1.5);
+    height: calc(var(--hs-spacing) * 9);
+    margin: 0;
+    padding: 0 calc(var(--hs-spacing) * 3);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="toggle"][data-part="root"]:hover {
+    background-color: var(--hs-color-hover);
+    color: var(--hs-color-fg);
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  [data-scope="toggle"][data-part="root"]:disabled {
+    background-color: var(--hs-color-surface);
+    color: var(--hs-color-fg-soft);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  [data-scope="toggle"][data-part="root"][aria-pressed="true"] {
+    border-color: var(--hs-color-fg);
+    background-color: var(--hs-color-fg);
+    color: var(--hs-color-bg);
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="toggle"][data-part="root"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  [data-scope="toggle"][data-part="indicator"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ハイコントラスト表示では背景色が消えて、押した状態が分からないので、システムの選択色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="toggle"][data-part="root"][aria-pressed="true"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

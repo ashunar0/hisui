@@ -65,7 +65,8 @@
       [data-scope="pagination"],
       [data-scope="table"],
       [data-scope="list"],
-      [data-scope="tabs"]
+      [data-scope="tabs"],
+      [data-scope="toggle"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -91,7 +92,8 @@
         [data-scope="pagination"] *,
         [data-scope="table"] *,
         [data-scope="list"] *,
-        [data-scope="tabs"] *
+        [data-scope="tabs"] *,
+        [data-scope="toggle"] *
       )
     ) {
     font-family: var(--hs-font-sans);

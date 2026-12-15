@@ -489,7 +489,7 @@ export function Dev() {
 
       <Section
         title="Toggle"
-        description="single press toggle button (ToggleGroup の単独版)。Root / Indicator / Context を dot-namespace に export。pressed は data-[state=on]:bg-fg + text-bg。text label (default / pressed / disabled の 3 並び) / Indicator で icon swap (defaultPressed=true で Bell、 off で BellOff、 Notifications) / icon-only formatting buttons (Bold / Italic / Underline を toolbar 風に並べる、 size-8 border-0、 aria-label) の 3 パターン。"
+        description="single press toggle button (ToggleGroup の単独版)。Root / Indicator / Context を dot-namespace に export。pressed は aria-pressed で bg-fg + text-bg。text label (default / pressed / disabled の 3 並び) / Indicator で icon swap (defaultPressed=true で Bell、 off で BellOff、 Notifications) / icon-only formatting buttons (Bold / Italic / Underline を toolbar 風に並べる、 size-8 border-0、 aria-label) の 3 パターン。"
       >
         <ToggleDemo />
       </Section>

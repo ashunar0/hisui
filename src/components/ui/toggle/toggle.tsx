@@ -1,44 +1,87 @@
 "use client";
 
-import { Toggle as ArkToggle } from "@ark-ui/react/toggle";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import {
+  createContext,
+  useContext,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import "./toggle.css";
+
+// 見た目は toggle.css が aria-pressed に当てる。ここは、押した状態を持つことだけをする
+type ToggleContextValue = {
+  pressed: boolean;
+  setPressed: (pressed: boolean) => void;
+};
+
+const ToggleContext = createContext<ToggleContextValue | null>(null);
+
+function useToggle() {
+  const context = useContext(ToggleContext);
+  if (!context) throw new Error("Toggle の部品は Toggle.Root の中に置く");
+  return context;
+}
+
+type RootProps = ComponentProps<"button"> & {
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  onPressedChange?: (details: { pressed: boolean }) => void;
+};
 
 function Root({
-  className,
+  pressed: pressedProp,
+  defaultPressed = false,
+  onPressedChange,
+  onClick,
   ...props
-}: ComponentProps<typeof ArkToggle.Root>) {
+}: RootProps) {
+  const [pressedState, setPressedState] = useState(defaultPressed);
+  const pressed = pressedProp ?? pressedState;
+  const setPressed = (next: boolean) => {
+    if (next === pressed) return;
+    setPressedState(next);
+    onPressedChange?.({ pressed: next });
+  };
   return (
-    <ArkToggle.Root
-      className={cn(
-        "inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-border bg-surface px-3 text-sm font-medium text-fg-soft outline-none transition-colors",
-        "hover:bg-hover hover:text-fg",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        "data-[state=on]:border-fg data-[state=on]:bg-fg data-[state=on]:text-bg",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-surface data-disabled:hover:text-fg-soft",
-        className,
-      )}
-      {...props}
-    />
+    <ToggleContext.Provider value={{ pressed, setPressed }}>
+      <button
+        type="button"
+        {...props}
+        aria-pressed={pressed ? "true" : "false"}
+        onClick={(event: MouseEvent<HTMLButtonElement>) => {
+          onClick?.(event);
+          if (!event.defaultPrevented) setPressed(!pressed);
+        }}
+        data-scope="toggle"
+        data-part="root"
+      />
+    </ToggleContext.Provider>
   );
 }
 
+/** 押した状態では children、押していない状態では fallback を出す */
 function Indicator({
-  className,
+  children,
+  fallback,
   ...props
-}: ComponentProps<typeof ArkToggle.Indicator>) {
+}: ComponentProps<"span"> & { fallback?: ReactNode }) {
+  const { pressed } = useToggle();
   return (
-    <ArkToggle.Indicator
-      className={cn("inline-flex items-center justify-center", className)}
-      {...props}
-    />
+    <span {...props} data-scope="toggle" data-part="indicator">
+      {pressed ? children : fallback}
+    </span>
   );
 }
 
-const Context = ArkToggle.Context;
+/** 押した状態を読む */
+function Context({
+  children,
+}: {
+  children: (context: ToggleContextValue) => ReactNode;
+}) {
+  return children(useToggle());
+}
 
-export const Toggle = {
-  Root,
-  Indicator,
-  Context,
-};
+export const Toggle = { Root, Indicator, Context };

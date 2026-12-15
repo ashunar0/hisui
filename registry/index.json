@@ -528,10 +528,10 @@
     },
     {
       "name": "toggle",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "toggle-group",
