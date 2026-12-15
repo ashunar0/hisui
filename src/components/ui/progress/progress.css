@@ -16,6 +16,8 @@
     --hs-progress-range-color: var(--hs-color-fg);
     --hs-progress-range-width: calc(var(--hs-progress-percent) * 1%);
     --hs-progress-range-animation: none;
+    --hs-progress-circle-percent: var(--hs-progress-percent);
+    --hs-progress-circle-animation: none;
 
     display: flex;
     flex-direction: column;
@@ -25,6 +27,9 @@
     --hs-progress-range-color: var(--hs-color-fg-muted);
     --hs-progress-range-width: calc(100% / 3);
     --hs-progress-range-animation: hs-progress-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    /* 円は棒と同じく 3 分の 1 の長さにして、Spinner と同じ速さで回す */
+    --hs-progress-circle-percent: calc(100 / 3);
+    --hs-progress-circle-animation: hs-progress-spin 1s linear infinite;
   }
 
   /* ---- 文字 -------------------------------------------------------------- */
@@ -74,6 +79,7 @@
     display: block;
     /* 12 時の位置から始める */
     rotate: -90deg;
+    animation: var(--hs-progress-circle-animation);
   }
 
   [data-scope="progress"]:is([data-part="circle-track"], [data-part="circle-range"]) {
@@ -89,9 +95,15 @@
   [data-scope="progress"][data-part="circle-range"] {
     stroke: var(--hs-progress-range-color);
     stroke-dasharray: var(--hs-progress-circumference);
-    stroke-dashoffset: calc(var(--hs-progress-circumference) * (1 - var(--hs-progress-percent) / 100));
+    stroke-dashoffset: calc(var(--hs-progress-circumference) * (1 - var(--hs-progress-circle-percent) / 100));
     stroke-linecap: round;
     transition: stroke-dashoffset 300ms ease-out;
+  }
+
+  @keyframes hs-progress-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   @keyframes hs-progress-pulse {
