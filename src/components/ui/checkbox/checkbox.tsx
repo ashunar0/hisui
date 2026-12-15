@@ -35,7 +35,7 @@ function Control({ indeterminate = false, ref, ...rest }: ControlProps) {
   });
   return (
     <input
-      aria-invalid={invalid || ariaInvalid}
+      aria-invalid={invalid ? "true" : ariaInvalid}
       {...props}
       ref={(node) => {
         inputRef.current = node;

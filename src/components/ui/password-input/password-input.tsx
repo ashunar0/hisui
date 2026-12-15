@@ -112,14 +112,14 @@ function Input(inputProps: PasswordInputInputProps) {
     <input
       autoComplete="current-password"
       autoCapitalize="off"
-      spellCheck={false}
-      aria-invalid={invalid || ariaInvalid}
+      spellCheck="false"
+      aria-invalid={invalid ? "true" : ariaInvalid}
       data-emphasis={root.emphasis}
       data-flushed={root.flushed ? "" : undefined}
       data-size={root.size}
       {...props}
       id={props.id ?? root.inputId}
-      readOnly={props.readOnly ?? fieldReadOnly}
+      readOnly={(props.readOnly ?? fieldReadOnly) || undefined}
       type={root.visible ? "text" : "password"}
       data-scope="password-input"
       data-part="input"

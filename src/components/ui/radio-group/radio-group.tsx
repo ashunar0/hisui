@@ -75,9 +75,9 @@ export function useRadioGroupRoot({
   const rootProps: ComponentProps<"div"> = {
     role: "radiogroup",
     "aria-orientation": orientation,
-    "aria-disabled": isDisabled || undefined,
-    "aria-invalid": isInvalid || undefined,
-    "aria-required": isRequired || undefined,
+    "aria-disabled": isDisabled ? "true" : undefined,
+    "aria-invalid": isInvalid ? "true" : undefined,
+    "aria-required": isRequired ? "true" : undefined,
     // 中に Label があるかは描画の時点では分からないので、いつも指す。
     // 指した先が無い id は、ブラウザが無視する
     "aria-labelledby": props["aria-label"]

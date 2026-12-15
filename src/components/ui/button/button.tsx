@@ -57,8 +57,8 @@ function Button({
       data-emphasis={emphasis}
       data-size={size}
       data-loading={flag(loading)}
-      aria-busy={loading || undefined}
-      aria-disabled={loading || undefined}
+      aria-busy={loading ? "true" : undefined}
+      aria-disabled={loading ? "true" : undefined}
       data-icon={flag(icon)}
       data-indicator={flag(indicator)}
       disabled={disabled}

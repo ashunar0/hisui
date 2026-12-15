@@ -16,15 +16,18 @@ function Input({
   size,
   invalid,
   "aria-invalid": ariaInvalid,
+  readOnly,
   ...props
 }: InputProps) {
   return (
     <input
-      aria-invalid={invalid || ariaInvalid}
+      aria-invalid={invalid ? "true" : ariaInvalid}
       data-emphasis={emphasis}
       data-flushed={flushed ? "" : undefined}
       data-size={size}
       {...props}
+      // Hono JSX のサーバー側では、false を渡しても属性が出て、読み取り専用になる
+      readOnly={readOnly || undefined}
       data-scope="input"
       data-part="root"
     />

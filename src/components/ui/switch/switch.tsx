@@ -23,7 +23,7 @@ function Control(controlProps: ControlProps) {
   } = useFieldControlProps(controlProps);
   return (
     <input
-      aria-invalid={invalid || ariaInvalid}
+      aria-invalid={invalid ? "true" : ariaInvalid}
       {...props}
       type="checkbox"
       role="switch"

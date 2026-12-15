@@ -18,15 +18,18 @@ function Textarea({
   size,
   invalid,
   "aria-invalid": ariaInvalid,
+  readOnly,
   ...props
 }: TextareaProps) {
   return (
     <textarea
-      aria-invalid={invalid || ariaInvalid}
+      aria-invalid={invalid ? "true" : ariaInvalid}
       data-emphasis={emphasis}
       data-flushed={flushed ? "" : undefined}
       data-size={size}
       {...props}
+      // Hono JSX のサーバー側では、false を渡しても属性が出て、読み取り専用になる
+      readOnly={readOnly || undefined}
       data-scope="textarea"
       data-part="root"
     />

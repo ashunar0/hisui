@@ -171,7 +171,7 @@ function Target({
     return (
       <a
         {...(disabled
-          ? { role: "link", "aria-disabled": true }
+          ? { role: "link", "aria-disabled": "true" }
           : { href: getPageUrl({ page: target, pageSize }) })}
         {...(props as ComponentProps<"a">)}
         onClick={onClick as unknown as ComponentProps<"a">["onClick"]}
@@ -191,7 +191,7 @@ function Target({
   if (asChild) {
     return (
       <Slot
-        aria-disabled={disabled || undefined}
+        aria-disabled={disabled ? "true" : undefined}
         tabIndex={disabled ? -1 : undefined}
         {...props}
         onClick={handleClick}

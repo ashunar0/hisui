@@ -99,7 +99,7 @@ function Trigger({ onClick, ...props }: ComponentProps<"summary">) {
   const { open, setOpen, disabled } = useCollapsible();
   return (
     <summary
-      aria-disabled={disabled || undefined}
+      aria-disabled={disabled ? "true" : undefined}
       tabIndex={disabled ? -1 : undefined}
       {...props}
       onClick={(event: MouseEvent<HTMLElement>) => {

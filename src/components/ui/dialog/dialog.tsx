@@ -111,7 +111,7 @@ function Trigger({ asChild = false, onClick, ...props }: TriggerProps) {
     <Comp
       {...(asChild ? {} : { type: "button" })}
       aria-haspopup="dialog"
-      aria-expanded={open}
+      aria-expanded={open ? "true" : "false"}
       aria-controls={id}
       data-scope="dialog"
       data-part="trigger"

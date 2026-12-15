@@ -145,12 +145,12 @@ function Input({
   } = useFieldControlProps({ invalid: invalidProp, ...rest });
   return (
     <input
-      aria-invalid={invalid || ariaInvalid}
+      aria-invalid={invalid ? "true" : ariaInvalid}
       data-emphasis={emphasis}
       data-flushed={flag(flushed)}
       data-size={size}
       {...props}
-      readOnly={props.readOnly ?? fieldReadOnly}
+      readOnly={(props.readOnly ?? fieldReadOnly) || undefined}
       data-scope="field"
       data-part="input"
     />
@@ -169,9 +169,9 @@ function Textarea({
   } = useFieldControlProps({ invalid: invalidProp, ...rest });
   return (
     <textarea
-      aria-invalid={invalid || ariaInvalid}
+      aria-invalid={invalid ? "true" : ariaInvalid}
       {...props}
-      readOnly={props.readOnly ?? fieldReadOnly}
+      readOnly={(props.readOnly ?? fieldReadOnly) || undefined}
       data-scope="field"
       data-part="textarea"
     />
@@ -191,7 +191,7 @@ function Select({
   return (
     <div data-scope="field" data-part="select-control">
       <select
-        aria-invalid={invalid || ariaInvalid}
+        aria-invalid={invalid ? "true" : ariaInvalid}
         {...props}
         data-scope="field"
         data-part="select"

@@ -141,7 +141,7 @@ function ItemTrigger({ onClick, ...props }: ComponentProps<"summary">) {
   const { expanded, disabled, setExpanded } = useItem();
   return (
     <summary
-      aria-disabled={disabled || undefined}
+      aria-disabled={disabled ? "true" : undefined}
       tabIndex={disabled ? -1 : undefined}
       {...props}
       onClick={(event: MouseEvent<HTMLElement>) => {
