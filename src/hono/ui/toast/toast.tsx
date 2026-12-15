@@ -138,7 +138,9 @@ function ToastItem({
   value,
   index,
   parent,
+  closeLabel,
 }: {
+  closeLabel?: string;
   value: ToastOptions;
   index: number;
   parent: ReadonlySignal<toast.GroupService>;
@@ -162,13 +164,22 @@ function ToastItem({
         {value.action ? (
           <Toast.ActionTrigger>{value.action.label}</Toast.ActionTrigger>
         ) : null}
-        <Toast.CloseTrigger />
+        <Toast.CloseTrigger
+          {...(closeLabel === undefined ? {} : { "aria-label": closeLabel })}
+        />
       </Toast.Root>
     </ToastContext.Provider>
   );
 }
 
-function ToastGroup() {
+type ToasterProps = {
+  /** 通知の一覧の名前。読み上げに使う。既定は Notifications */
+  label?: string;
+  /** 閉じるボタンの名前。既定は Dismiss notification */
+  closeLabel?: string;
+};
+
+function ToastGroup({ label, closeLabel }: ToasterProps) {
   const { api, service } = useMachine(
     toast.group.machine,
     toast.group.connect,
@@ -180,14 +191,20 @@ function ToastGroup() {
     void api.value;
     return { ...service };
   });
-  return usePart("div", () => api.value.getGroupProps(), {
+  return usePart("div", () => api.value.getGroupProps({ label }), {
     children: toasts.value.map((value, index) => (
-      <ToastItem key={value.id} value={value} index={index} parent={parent} />
+      <ToastItem
+        key={value.id}
+        value={value}
+        index={index}
+        parent={parent}
+        closeLabel={closeLabel}
+      />
     )),
   });
 }
 
-function ToastLayer() {
+function ToastLayer(props: ToasterProps) {
   const host = useOnce(createToastHost);
   effect(() => {
     const place = () => moveToastHost(host);
@@ -204,13 +221,13 @@ function ToastLayer() {
   });
   return (
     <Portal container={host}>
-      <ToastGroup />
+      <ToastGroup {...props} />
     </Portal>
   );
 }
 
 /** 通知を表示する場所。画面に 1 つだけ置く */
-export function Toaster() {
+export function Toaster(props: ToasterProps) {
   // 入れ物を作るのも通知を出すのもブラウザだけ
-  return typeof document === "undefined" ? null : <ToastLayer />;
+  return typeof document === "undefined" ? null : <ToastLayer {...props} />;
 }
