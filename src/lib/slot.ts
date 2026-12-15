@@ -4,7 +4,6 @@ import {
   isValidElement,
   type ReactNode,
 } from "react";
-import { cn } from "@/lib/utils";
 
 type SlotProps = {
   children?: ReactNode;
@@ -27,7 +26,7 @@ function mergeProps(
   const merged: Record<string, unknown> = { ...slot };
   for (const [key, value] of Object.entries(child)) {
     if (key === "className") {
-      merged.className = cn(slot.className as string, value as string);
+      merged.className = [slot.className, value].filter(Boolean).join(" ");
     } else if (
       key.startsWith("on") &&
       typeof value === "function" &&
@@ -35,9 +34,10 @@ function mergeProps(
     ) {
       const slotHandler = slot[key] as (...args: unknown[]) => unknown;
       const childHandler = value as (...args: unknown[]) => unknown;
+      // 子のものを先に呼ぶ。利用側が preventDefault したら、部品は動作しない
       merged[key] = (...args: unknown[]) => {
-        slotHandler(...args);
         childHandler(...args);
+        slotHandler(...args);
       };
     } else if (value !== undefined) {
       merged[key] = value;

@@ -21,7 +21,6 @@ const STYLES_FILES = [
 ];
 
 const BASE_FILES = [
-  { path: "src/lib/utils.ts" },
   { path: "src/lib/slot.ts" },
   ...STYLES_FILES,
   // 利用側の global css に入れる @import。パスは CLI が hisui.json に合わせて書き換える
@@ -29,8 +28,6 @@ const BASE_FILES = [
 ];
 
 const BASE_DEPS = [
-  "clsx",
-  "tailwind-merge",
   "tailwindcss",
   "@tailwindcss/vite",
   "@fontsource-variable/wix-madefor-text",
