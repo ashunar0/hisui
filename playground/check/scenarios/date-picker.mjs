@@ -15,6 +15,8 @@ export const snapshot = () => {
       view.querySelector("[data-part=view-trigger]").textContent,
       `選択中 ${cells("data-selected")}`,
       `候補 ${cells("data-focus")}`,
+      `表 ${[...view.querySelectorAll("[data-part=table]")].length}`,
+      `色 ${[...view.querySelectorAll("[data-part=table-cell]")].filter((e) => e.checkVisibility({ visibilityProperty: true }) && getComputedStyle(e).backgroundImage !== "none").map((e) => e.textContent + (getComputedStyle(e).backgroundSize.startsWith("50%") ? "（端）" : ""))}`,
     ].join(" ");
   }
   return [
@@ -42,6 +44,8 @@ export const scenarios = {
   入力: { path: path("empty"), steps: [fill("04/05/2025"), key("Enter"), trigger, key("Escape"), part("clear-trigger")] },
   候補の日付: { path: path("basic"), steps: [trigger, part("preset-trigger")] },
   範囲: { path: path("range"), steps: [trigger, cell("2025-03-18"), cell("2025-03-21")] },
+  範囲を選び直す: { path: path("range"), steps: [trigger, cell("2025-03-18"), ["2025-03-21 に乗せる", (page) => page.locator('[data-part=table-cell-trigger][data-value="2025-03-21"]').hover()], cell("2025-03-18")] },
+  "2 か月": { path: path("months"), steps: [trigger, part("next-trigger"), part("prev-trigger"), cell("2025-03-28"), cell("2025-04-10"), trigger, key("ArrowRight"), key("PageDown"), key("Escape")] },
   選べる範囲: { path: path("limited"), steps: [trigger, cell("2025-03-25", { force: true }), cell("2025-03-19")] },
   無効: { path: path("disabled"), steps: [["trigger", (page) => page.locator("[data-scope=date-picker][data-part=trigger]").click({ force: true })], key("Tab")] },
   制御: { path: path("controlled"), steps: [trigger, cell("2025-03-12"), button("lock"), trigger, cell("2025-03-13")] },

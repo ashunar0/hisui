@@ -30,7 +30,7 @@ function Root<T extends CollectionItem>({
   return (
     <LookContext.Provider value={{ emphasis, flushed, size }}>
       <ArkSelect.Root
-        {...useArkFieldProps(props, "hiddenSelect")}
+        {...useArkFieldProps(props, "trigger")}
         data-scope="select"
         data-part="root"
       />
@@ -62,6 +62,7 @@ function Trigger(props: ComponentProps<typeof ArkSelect.Trigger>) {
   const { emphasis, flushed, size } = useContext(LookContext);
   return (
     <ArkSelect.Trigger
+      aria-describedby={useFieldDescribedBy()}
       data-emphasis={emphasis}
       data-flushed={flushed ? "" : undefined}
       data-size={size}
@@ -122,20 +123,8 @@ type ContentProps = ComponentProps<typeof ArkSelect.Content> & {
 };
 
 /**
- * 選択肢の面。既定では `body` 直下へ、Dialog の中ではその Dialog の中へ portal する。
- *
- * **Drawer の中で使うときは行き先を渡すこと。** Drawer は自分の外にあるものを
- * 操作できなくするので、`body` 直下に出した選択肢は**見えているのに押せなくなる**。
- *
- * ```tsx
- * const content = useRef<HTMLDivElement>(null);
- *
- * <Drawer.Content ref={content}>
- *   <Select.Root ...>
- *     <Select.Content container={content}>
- * ```
- *
- * `portalled={false}` でもよい。その場合は Select.Root の位置に出るので、
+ * 選択肢の面。既定では `body` 直下へ、Dialog、Drawer、Popover、HoverCard の中ではその中へ portal する。
+ * `portalled={false}` にすると Select.Root の位置に出るので、
  * 親に `overflow: hidden` があると切れる。
  */
 function Content({ container, portalled = true, ...props }: ContentProps) {
@@ -209,17 +198,12 @@ function ItemIndicator(props: ComponentProps<typeof ArkSelect.ItemIndicator>) {
   );
 }
 
-function HiddenSelect(props: ComponentProps<typeof ArkSelect.HiddenSelect>) {
-  return (
-    <ArkSelect.HiddenSelect aria-describedby={useFieldDescribedBy()} {...props} />
-  );
-}
-
 export const Select = {
   // 見た目を持たない部品は、Ark UI のものをそのまま出す
   RootProvider: ArkSelect.RootProvider,
   Context: ArkSelect.Context,
   ItemContext: ArkSelect.ItemContext,
+  HiddenSelect: ArkSelect.HiddenSelect,
   Root,
   Label,
   Control,
@@ -235,7 +219,6 @@ export const Select = {
   Item,
   ItemText,
   ItemIndicator,
-  HiddenSelect,
 };
 
 export { createListCollection };

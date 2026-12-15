@@ -105,6 +105,9 @@ readOnly={readOnly || undefined}
 
 入力欄を持つ部品は `field-context` の `useFieldControlProps` を通し、`Field.Root` の id、`disabled`、`invalid`、`required` を受け取る。`readOnly` は含まれないので、`FieldContext` から別に読む（例: `password-input.tsx`）。部品に直接渡した値を優先する。Ark UI の部品には `useArkFieldProps` を使う。DatePicker は入力欄が 2 つになることがあるので、`date-picker.tsx` の `useFieldProps` で渡す。
 
+- ラベルとエラー文は、フォームの送信用の表示しない入力欄ではなく、実際に操作する要素に結び付ける。`useArkFieldProps` の 2 つ目の引数に、`ids` の中のその要素のキー（`"input"` か `"trigger"`）を渡し、その要素に `useFieldDescribedBy()` を付ける。`ids` で決められない ColorPicker は、`ChannelInput` で id を付けている
+- `Field.Label` は、指す先がボタンのときに、フォーカスだけを移す。何もしないと、ラベルを押したときにボタンも押され、Select が開く
+
 値を tsx が持つ入力の部品は、フォームのリセットを `field-context/form-reset.ts` の `onFormReset` で受け、最初の値に戻す。ブラウザが入力欄を戻しても、状態は残るため。
 
 ### Portal
@@ -163,6 +166,7 @@ Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu �
 - **キーボードで操作しているかを `:focus-visible` で判断しない。** WebKit では、押して閉じてフォーカスが戻ったときも真になる。`hover-behavior.ts` は、最後の操作を自分で見ている
 - **`hover-behavior.ts` だけは、設定を `update` で渡す。** 待っている間に描き直されるので、イベントのときに渡した設定は古くなる
 - Esc を押すと、Tooltip は外側の Dialog も一緒に閉じ、HoverCard はカードだけを閉じる
+- **HoverCard の中の Popover と Dialog は、Esc でブラウザが閉じる。** カードが先に `keydown` を `preventDefault` すると閉じられなくなるので、中で開いている間は、カードは何もしない
 
 ## Ark UI の部品に CSS を当てる
 
@@ -178,12 +182,16 @@ Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu �
 - 重なりの順番は content の `z-index` に書く。Ark UI が positioner に写す。`z-50!` は要らない
 - 開くアニメーションは `@starting-style` で書く。`hidden` が外れたときに動く。閉じるアニメーションを付けるなら、Ark UI が終わりを待つのは `@keyframes` だけなので、`[data-state="closed"]` に `animation` を書く（推測: Ark UI のコードを読んだ範囲。Menu には付けていない）
 - 浮かせて出す面の影は `--hs-shadow-floating`。書体は content に書く。`body` の直下に描かれ、`part.css` の一覧には入れないため
+- 浮かせて出す面の高さは `max-height: var(--available-height, 100vh)` と `overflow: auto` で画面に収める。`--available-height` は Zag.js が positioner に書く。位置を計算する前は値が無いので、代わりの値が要る
+- Toast の `type` は `toast.tsx` の `create` で補う。Zag.js は、`type: undefined` を渡すと例外を投げ、画面全体が消える
+- DatePicker の期間の色は、マスではなく `td` の背景に描く。マスとマスの間が切れないようにするため
 - ColorPicker の `ChannelContext` は、Ark UI の不具合を避けるためのもの。hex の入力欄からフォーカスが外れると、`format` は変わらずに値だけが RGB になり、例外で画面が消える。5.40.3 でも原因のコードが残っている。直ったら消せる
 - `@ark-ui/react` を更新したら、10 部品の `scenarios/` を更新前と比べる。`package.json` の `@zag-js/*` も同じバージョンにそろえ、`scenarios/zag.mjs` で確かめる
 
 ## 動きを素の JS に分ける
 
 `dialog-behavior.ts` は Drawer でも使うので、描く先を `data-part="layer"` だけで探す。
+外側を閉じるときは、中で開いている Dialog を、先にブラウザの `close()` で閉じる。`close` イベントが中の `onClose` に届き、値と `onOpenChange` に伝わる。
 
 手本は `dialog/dialog-behavior.ts` と `popup/popup-behavior.ts`。覚えておくことが無ければ、`tabs/tabs-behavior.ts` のように関数 1 つにする。React にも Hono にも依存させない。
 
@@ -267,6 +275,8 @@ node operate.mjs scenarios/samples.mjs http://localhost:5340/signal/samples-reac
 
 - React の部品を足すときは、`react/pages/<name>.tsx` と `scenarios/<name>.mjs` を作る。変更前と変更後の両方で動くように、名前の変わった props は両方渡す（例: `tabs.tsx`）
 - `operate.mjs` が表示するのは、件ごとに最初の違いだけ。受け入れた違いがあると、その後ろの違いは出ない
+- 部品をまたぐシナリオもある。`field-controls` は Field のラベルとエラー文の結び付き、`popup-height` は浮かせて出す面の高さを見る
+- Playwright の `click()` は、開くアニメーションの途中の項目を押すと、ページをスクロールさせることがある。スクロールの位置を見るときは、`page.mouse` で座標を押す
 - `operate.mjs` が「1 つ目の画面で操作できなかった手順」を出したら、手順の間違いか、部品の不具合。違いが 0 件でも信用しない
 - `operate.mjs` は、2 つの画面が同じ例外で落ちても「一致」にする。新しい scenarios を書いたら、`error:` が出ていないことを 1 度見る
 - `order.mjs` の画面の一覧は、説明ページのデモと、`react/pages/` の一部。部品の CSS に新しい状態を足したら、一覧にも足す

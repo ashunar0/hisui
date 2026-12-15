@@ -1,7 +1,8 @@
 /* ==========================================================================
    QrCode — root / center / frame（<svg>） / pattern（<path>） / overlay / download-trigger
 
-   コードの色は frame の文字色（currentColor）。大きさは frame の width と height で変える
+   大きさは frame の width と height で変える。
+   dark でも白い地に黒で描く。明暗を反転したコードを読めない読み取り機があるため
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
@@ -29,7 +30,9 @@
     display: block;
     width: calc(var(--hs-spacing) * 48);
     height: calc(var(--hs-spacing) * 48);
-    color: var(--hs-color-fg);
+    forced-color-adjust: none;
+    background-color: white;
+    color: black;
   }
   [data-scope="qr-code"][data-part="pattern"] {
     fill: currentColor;
@@ -47,14 +50,5 @@
     border: 1px solid var(--hs-color-border);
     border-radius: var(--hs-radius-md);
     background-color: var(--hs-color-surface);
-  }
-
-  /* ハイコントラスト表示では地の色だけが置き換わり、暗い地に暗いコードになることがあるので、白黒に固定する */
-  @media (forced-colors: active) {
-    [data-scope="qr-code"][data-part="frame"] {
-      forced-color-adjust: none;
-      background-color: white;
-      color: black;
-    }
   }
 }

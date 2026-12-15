@@ -14,22 +14,21 @@ const FRAMEWORKS = createListCollection({
 
 export default function SelectClearableDemo() {
   const [value, setValue] = useState<string[]>([]);
-  const hasValue = value.length > 0;
   return (
     <Select.Root
       collection={FRAMEWORKS}
       value={value}
       onValueChange={(d) => setValue(d.value)}
     >
-      <Select.Control>
-        <Select.Trigger className="w-48">
+      <Select.Control className="w-48">
+        <Select.Trigger className="w-full pe-9">
           <Select.ValueText placeholder="Pick one" />
-          {hasValue ? (
-            <Select.ClearTrigger />
-          ) : (
-            <Select.Indicator />
-          )}
         </Select.Trigger>
+        {value.length > 0 ? (
+          <Select.ClearTrigger className="absolute end-2.5" />
+        ) : (
+          <Select.Indicator className="pointer-events-none absolute end-3" />
+        )}
       </Select.Control>
       <Select.Content>
         <Select.List>

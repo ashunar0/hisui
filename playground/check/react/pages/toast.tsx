@@ -6,7 +6,6 @@ import { Toaster, toaster } from "@/components/ui/toast";
 import { log } from "../log";
 
 const duration = 60000;
-// type: undefined や、決まった 5 つ以外の type を渡すと Zag.js が例外を投げる。無いときはキーごと省く（info になる）
 const show = (type?: string) => () =>
   toaster.create({
     title: `${type ?? "neutral"} title`,
@@ -22,6 +21,18 @@ const types = (
       </Button>
     ))}
     <Button onClick={show()}>neutral</Button>
+    <Button onClick={() => toaster.create({ title: "undef", duration, type: undefined })}>
+      undefined
+    </Button>
+    <Button onClick={show("custom")}>custom</Button>
+    <Button
+      onClick={() => {
+        const id = toaster.create({ title: "before", duration, type: "success" });
+        setTimeout(() => toaster.update(id, { title: "updated", type: undefined }), 100);
+      }}
+    >
+      update
+    </Button>
     <Button onClick={() => toaster.create({ title: "short", duration: 600 })}>
       short
     </Button>

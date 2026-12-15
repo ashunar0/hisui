@@ -45,9 +45,18 @@ export const snapshot = () => {
     // 背面のスクロールを止める場所は、変更前が body、変更後が html
     `スクロール ${[document.body, document.documentElement].some((e) => getComputedStyle(e).overflowY === "hidden") ? "止める" : "できる"}`,
     ...[...document.querySelectorAll("[data-testid]")].map((e) => e.textContent),
+    ...[...document.querySelectorAll("[data-scope=toast][data-part=root][data-state=open]")].map((e) => {
+      const { x, y, width, height } = e.getBoundingClientRect();
+      const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+      return `Toast ${e.closest("dialog")?.dataset.scope ?? "body"} ${e.contains(hit) ? "手前" : "隠れている"}`;
+    }),
   ].join(" | ");
 };
 
+const toastClose = [
+  "Toast を閉じる",
+  (page) => page.locator("[data-scope=toast][data-state=open] [data-part=close-trigger]").first().click(),
+];
 const path = (name) => `/?page=drawer&case=${name}`;
 const select = ["Select", (page) => page.locator("[data-scope=select][data-part=trigger]").click()];
 export const scenarios = {
@@ -89,6 +98,14 @@ export const scenarios = {
   "中の Dialog": {
     path: path("withDialog"),
     steps: [click("open d"), click("open dialog"), key("Escape"), click("open dialog"), click("close both")],
+  },
+  "中の Dialog を開いたまま外側だけ閉じる": {
+    path: path("outerOnly"),
+    steps: [click("set true"), click("open dialog"), click("close outer"), click("after"), click("set true"), click("open dialog")],
+  },
+  "中の Toast": {
+    path: path("toast"),
+    steps: [click("open d"), click("toast"), toastClose, click("toast"), click("close d"), click("after"), toastClose],
   },
   "Dialog の中": {
     path: path("inDialog"),

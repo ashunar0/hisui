@@ -152,6 +152,12 @@ Root の中に Label / Control (Input + Trigger) / Content (Calendar)。 Calenda
       description: "選択方式。 multiple = 複数日、 range = 期間 (開始 / 終了)。",
     },
     {
+      name: "numOfMonths",
+      type: "number",
+      default: "1",
+      description: "Calendar に並べる月の数。 2 以上では前後の月の日を表示しない。",
+    },
+    {
       name: "min / max",
       type: "DateValue",
       description: "選択可能な範囲。 過去 / 未来を制限。",

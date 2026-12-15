@@ -79,6 +79,13 @@ const cases: Record<string, ReactNode> = {
   basic: <Basic />,
   empty: <Basic defaultValue={[]} />,
   range: <Basic selectionMode="range" defaultValue={[day, parseDate("2025-03-14")]} />,
+  months: (
+    <Basic
+      numOfMonths={2}
+      selectionMode="range"
+      defaultValue={[parseDate("2025-03-20"), parseDate("2025-04-05")]}
+    />
+  ),
   limited: <Basic min={parseDate("2025-03-05")} max={parseDate("2025-03-20")} />,
   month: <Basic defaultView="month" />,
   year: <Basic defaultView="year" />,

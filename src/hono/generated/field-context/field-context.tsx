@@ -71,12 +71,13 @@ type ArkRootProps = {
 
 /**
  * Ark UI の部品の Root に渡す props を作る。Ark の Field がしていた受け渡しの代わり。
- * controlKey は、その部品の ids の中で入力欄を指すキー。
+ * controlKey は、その部品の ids の中で、Field.Label が指す要素（実際に操作する要素）のキー。
+ * フォームの送信用の、表示しない入力欄は指さない。ids で決められない部品では省略し、部品の側で id を付ける
  * omit には、その部品の Root が受け取らないもの（渡すと DOM に出てしまうもの）を書く
  */
 export function useArkFieldProps<P extends ArkRootProps>(
   props: P,
-  controlKey: "input" | "hiddenInput" | "hiddenSelect",
+  controlKey?: "input" | "trigger",
   omit?: "invalid" | "readOnly",
 ): P {
   const field = useContext(FieldContext);
@@ -93,13 +94,13 @@ export function useArkFieldProps<P extends ArkRootProps>(
     ...state,
     ids: {
       label: field.labelId,
-      [controlKey]: field.controlId,
+      ...(controlKey && { [controlKey]: field.controlId }),
       ...props.ids,
     },
   };
 }
 
-/** Ark UI の部品の入力欄に渡す aria-describedby */
+/** Ark UI の部品の、実際に操作する要素に渡す aria-describedby */
 export function useFieldDescribedBy(): string | undefined {
   return useContext(FieldContext)?.describedBy;
 }
