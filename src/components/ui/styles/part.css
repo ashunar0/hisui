@@ -70,7 +70,8 @@
       [data-scope="toggle-group"],
       [data-scope="steps"],
       [data-scope="pin-input"],
-      [data-scope="qr-code"]
+      [data-scope="qr-code"],
+      [data-scope="clipboard"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -101,7 +102,8 @@
         [data-scope="toggle-group"] *,
         [data-scope="steps"] *,
         [data-scope="pin-input"] *,
-        [data-scope="qr-code"] *
+        [data-scope="qr-code"] *,
+        [data-scope="clipboard"] *
       )
     ) {
     font-family: var(--hs-font-sans);

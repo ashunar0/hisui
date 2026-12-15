@@ -106,11 +106,10 @@
     },
     {
       "name": "clipboard",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "collapsible",
