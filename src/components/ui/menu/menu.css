@@ -38,6 +38,12 @@
   [data-scope="menu"][data-part="content"] {
     min-width: calc(var(--hs-spacing) * 56);
   }
+  /* 画面に収まる高さまでにして、残りはスクロールする。--available-height は Ark UI が positioner に書く。
+     矢印は面の外に描くので、あるときは切り取らない */
+  [data-scope="menu"][data-part="content"]:not(:has(> [data-part="arrow"])) {
+    max-height: var(--available-height, 100vh);
+    overflow: auto;
+  }
   /* hidden が外れた瞬間の、アニメーションの始点。閉じるときは、すぐに消える */
   @starting-style {
     :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"])[data-part="content"] {
