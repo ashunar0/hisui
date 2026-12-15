@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import { Slot } from "@/lib/slot";
 // 処理中のくるくるの形は Spinner と同じなので、CSS を共有する
 import "../spinner/spinner.css";
@@ -21,7 +21,7 @@ export type ButtonEmphasis =
   | "plain";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonProps = ComponentProps<"button"> & {
   tone?: ButtonTone;
   emphasis?: ButtonEmphasis;
   size?: ButtonSize;

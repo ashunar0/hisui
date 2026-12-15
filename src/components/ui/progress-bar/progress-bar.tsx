@@ -4,10 +4,10 @@ import {
   createContext,
   useContext,
   useId,
+  type AriaAttributes,
+  type ComponentProps,
   type CSSProperties,
-  type HTMLAttributes,
   type ReactNode,
-  type SVGAttributes,
 } from "react";
 
 // Progress のうち、Root の値を context で読む部品。Progress から使う（見た目は progress.css）。
@@ -25,7 +25,7 @@ const BarContext = createContext<BarValue | null>(null);
 // role="progressbar" の中の文字は読まれないので、Root に付けると Label や View が読まれなくなる
 function useBarProps(props: {
   "aria-label"?: string;
-}): HTMLAttributes<Element> {
+}): AriaAttributes & { role?: string } {
   const bar = useContext(BarContext);
   if (!bar) return {};
   return {
@@ -52,7 +52,7 @@ export function ProgressProvider({
 
 // id は棒と円の aria-labelledby が指すので、受け取らない
 export function ProgressLabel(
-  props: Omit<HTMLAttributes<HTMLSpanElement>, "id">,
+  props: Omit<ComponentProps<"span">, "id">,
 ) {
   const bar = useContext(BarContext);
   return (
@@ -65,7 +65,7 @@ export function ProgressLabel(
   );
 }
 
-export function ProgressTrack(props: HTMLAttributes<HTMLDivElement>) {
+export function ProgressTrack(props: ComponentProps<"div">) {
   return (
     <div
       {...useBarProps(props)}
@@ -76,7 +76,7 @@ export function ProgressTrack(props: HTMLAttributes<HTMLDivElement>) {
   );
 }
 
-type CircleProps = SVGAttributes<SVGSVGElement> & {
+type CircleProps = ComponentProps<"svg"> & {
   size?: number;
   thickness?: number;
 };

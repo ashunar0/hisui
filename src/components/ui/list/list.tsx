@@ -1,8 +1,9 @@
-import type { HTMLAttributes, LiHTMLAttributes, OlHTMLAttributes } from "react";
+import type { ComponentProps, Ref } from "react";
 import "./list.css";
 
 // 見た目は list.css が当てる。ここは属性を出すだけ
-type ListRootProps = OlHTMLAttributes<HTMLOListElement> & {
+type ListRootProps = Omit<ComponentProps<"ol">, "ref"> & {
+  ref?: Ref<HTMLUListElement | HTMLOListElement>;
   /** 行頭の印を消す。List.Indicator でアイコンを置くときに使う */
   unmarked?: boolean;
   as?: "ul" | "ol";
@@ -13,18 +14,18 @@ function Root({ unmarked, as: Tag = "ul", ...props }: ListRootProps) {
     <Tag
       data-unmarked={unmarked ? "" : undefined}
       data-ordered={Tag === "ol" ? "" : undefined}
-      {...(props as HTMLAttributes<HTMLElement>)}
+      {...(props as object)}
       data-scope="list"
       data-part="root"
     />
   );
 }
 
-function Item(props: LiHTMLAttributes<HTMLLIElement>) {
+function Item(props: ComponentProps<"li">) {
   return <li {...props} data-scope="list" data-part="item" />;
 }
 
-function Indicator(props: HTMLAttributes<HTMLSpanElement>) {
+function Indicator(props: ComponentProps<"span">) {
   return <span {...props} data-scope="list" data-part="indicator" />;
 }
 

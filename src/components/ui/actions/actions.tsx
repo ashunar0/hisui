@@ -1,8 +1,8 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./actions.css";
 
 // ボタンを並べる行。見た目は actions.css
-type ActionsProps = HTMLAttributes<HTMLDivElement> & {
+type ActionsProps = ComponentProps<"div"> & {
   /** 指定しなければ右寄せ */
   align?: "start" | "between";
 };

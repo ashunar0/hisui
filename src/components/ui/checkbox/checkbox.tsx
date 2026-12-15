@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useContext,
-  useEffect,
-  useRef,
-  type ComponentProps,
-  type HTMLAttributes,
-} from "react";
+import { useContext, useEffect, useRef, type ComponentProps } from "react";
 import { FieldContext, useFieldControlProps } from "../field-context";
 import "./checkbox.css";
 
@@ -49,12 +43,12 @@ function Control({ indeterminate = false, ref, ...rest }: ControlProps) {
   );
 }
 
-function Label(props: HTMLAttributes<HTMLSpanElement>) {
+function Label(props: ComponentProps<"span">) {
   return <span {...props} data-scope="checkbox" data-part="label" />;
 }
 
 // 並べるだけ。名前は、Field の中なら Field.Label、外なら aria-label か aria-labelledby で付ける
-function Group(props: HTMLAttributes<HTMLDivElement>) {
+function Group(props: ComponentProps<"div">) {
   const field = useContext(FieldContext);
   const group = (
     <div
