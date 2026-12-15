@@ -24,7 +24,7 @@ export const PARTS = [
   {
     name: "Progress.ValueText",
     description:
-      "現在値の表示。 default は percent。 format={(v, max) => string} で書式上書き。",
+      "現在値の表示。 children を直接渡す (`<Progress.ValueText>{value}%</Progress.ValueText>`)。 styling だけ提供。",
   },
   {
     name: "Progress.Track",
@@ -38,7 +38,7 @@ export const PARTS = [
   {
     name: "Progress.Circle",
     description:
-      "circular SVG container。 --size と --thickness を style 経由で調整。",
+      "circular SVG container。 size / thickness を numeric props で指定 (default 48 / 4)。",
   },
   {
     name: "Progress.CircleTrack",
@@ -75,8 +75,8 @@ import { Progress } from "@/components/ui/progress";
 
 ```tsx
 <Progress.Root value={65}>
-  <Progress.Label />
-  <Progress.ValueText />
+  <Progress.Label>uploading…</Progress.Label>
+  <Progress.ValueText>65%</Progress.ValueText>
   <Progress.Track>
     <Progress.Range />
   </Progress.Track>
@@ -93,7 +93,7 @@ value={null} で進捗不明モード。 Range が data-state=indeterminate に�
 
 ## Circular
 
-Circle + CircleTrack + CircleRange の SVG。 --size と --thickness を style/class で調整して大きさを変える。
+Circle + CircleTrack + CircleRange の SVG。 size / thickness props で大きさを指定。
 
 <Example code={ProgressCircularSource}>
   <ProgressCircularDemo />
@@ -151,18 +151,6 @@ Root に value を渡し、 linear なら Track + Range、 circular なら Circl
       type: "number",
       default: "100",
       description: "最大値。",
-    },
-    {
-      name: "orientation",
-      type: '"horizontal" | "vertical"',
-      default: '"horizontal"',
-      description: "linear の向き。 circular には影響しない。",
-    },
-    {
-      name: "translations",
-      type: "{ value?: (details) => string }",
-      description:
-        "ValueText の format 上書き。 details に value / max / percent が入る。",
     },
   ]}
 />
