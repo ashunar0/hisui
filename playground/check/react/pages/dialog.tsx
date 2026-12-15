@@ -265,10 +265,87 @@ function OuterOnly() {
     </>
   );
 }
+// 中の Dialog を open で制御し、閉じる頼みを断る。外側と一緒に閉じたあとも open は true のまま
+function InnerKept({ first = false }: { first?: boolean }) {
+  const [open, set] = useState(first);
+  const [keep, setKeep] = useState(true);
+  return (
+    <>
+      <Dialog.Root onOpenChange={(d) => log("outer:" + d.open)}>
+        <Dialog.Trigger asChild>
+          <Button>open</Button>
+        </Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Title>T</Dialog.Title>
+          <form method="dialog" id="outer-form" />
+          <Dialog.Root
+            open={open}
+            onOpenChange={(d) => {
+              log("inner:" + d.open);
+              if (d.open || !keep) set(d.open);
+            }}
+          >
+            <Dialog.Trigger asChild>
+              <Button>open2</Button>
+            </Dialog.Trigger>
+            <Dialog.Content>
+              <Dialog.Title>T2</Dialog.Title>
+              <button type="submit" form="outer-form">
+                submit outer
+              </button>
+              <Button onClick={() => setKeep(false)}>allow</Button>
+              <Dialog.CloseTrigger asChild>
+                <Button>close2</Button>
+              </Dialog.CloseTrigger>
+            </Dialog.Content>
+          </Dialog.Root>
+        </Dialog.Content>
+      </Dialog.Root>
+      <Button onClick={() => log("after")}>after</Button>
+    </>
+  );
+}
+// 重ねて開いたまま、両方を一度に外す
+function NestedRemoved() {
+  const [shown, set] = useState(true);
+  return (
+    <>
+      <Button id="opener" onClick={() => document.getElementById("real")!.click()}>
+        open
+      </Button>
+      {shown && <NestedPair onRemove={() => set(false)} />}
+    </>
+  );
+}
+function NestedPair({ onRemove }: { onRemove: () => void }) {
+  const [open, set] = useState(false);
+  return (
+    <>
+      <button id="real" hidden onClick={() => set(true)} />
+      <Dialog.Root open={open} onOpenChange={(d) => set(d.open)}>
+        <Dialog.Content>
+          <Dialog.Title>T</Dialog.Title>
+          <Dialog.Root>
+            <Dialog.Trigger asChild>
+              <Button>open2</Button>
+            </Dialog.Trigger>
+            <Dialog.Content>
+              <Dialog.Title>T2</Dialog.Title>
+              <Button onClick={onRemove}>remove</Button>
+            </Dialog.Content>
+          </Dialog.Root>
+        </Dialog.Content>
+      </Dialog.Root>
+    </>
+  );
+}
 const q = new URLSearchParams(location.search);
 const cases: Record<string, ReactNode> = {
   toast: <ToastCase />,
   outerOnly: <OuterOnly />,
+  innerKept: <InnerKept />,
+  innerFirst: <InnerKept first />,
+  nestedRemoved: <NestedRemoved />,
   controlled: <Controlled />,
   mounted: <Mounted />,
   alert: <Alert />,

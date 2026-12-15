@@ -264,6 +264,26 @@ for (const [name, ...steps] of [
     path: "/?page=dialog&case=outerOnly",
     steps: steps.map((n) => [n, clk(n)]),
   };
+// 中の Dialog の open を true のままにする。after が押せれば、ページは操作できる
+for (const [name, page, ...steps] of [
+  ["kept", "innerKept", "open", "open2", "submit outer", "after", "open", "allow", "close2", "open2"],
+  ["first", "innerFirst", "after", "open", "allow", "close2", "open2"],
+  ["removed", "nestedRemoved", "open", "open2", "remove"],
+])
+  scenarios["inner " + name] = {
+    path: "/?page=dialog&case=" + page,
+    steps: steps.map((n) => [n, clk(n)]),
+  };
+// 閉じるのを断っているとき。Chromium は、間に操作の無い 2 回目の Esc を止めさせず、<dialog> を閉じる。
+// 手順を分けると、間の page.evaluate が操作と見なされて起きないので、1 つの手順で続けて押す
+const escTwice = async (p) => {
+  await esc(p);
+  await esc(p);
+};
+scenarios["controlled esc twice"] = {
+  path: "/?page=dialog&case=controlled",
+  steps: [["o", clk("open")], ["lock", clk("lock")], ["esc2", escTwice], ["esc2", escTwice], ["unlock", clk("lock")], ["esc", esc], ["o", clk("open")]],
+};
 scenarios["form enter"] = {
   path: "/?page=dialog&case=form",
   steps: [

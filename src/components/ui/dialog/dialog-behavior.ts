@@ -1,6 +1,7 @@
 // Dialog と Drawer の動き。React にも Hono にも依存しない。
 // 「開いているか」の値は持たない。開閉の操作が来たら setOpen で頼み、値が決まったら sync で <dialog> に反映する
 import { createEscapeWatch } from "../portal/escape-watch";
+import { closeInnerDialogs, waitForOuter } from "../portal/inner-dialogs";
 import { modalStack } from "../portal/modal-stack";
 
 export type ClosedBy = "any" | "closerequest" | "none";
@@ -30,13 +31,6 @@ function runsCommand(element: HTMLElement) {
 const layerOf = (element: HTMLElement) =>
   element.querySelector<HTMLElement>(':scope > [data-part="layer"]');
 
-// 外側が閉じると、中の Dialog は見えなくなる。モーダルのまま残ると、ページ全体を操作できなくなるので、先に閉じる。
-// close イベントが中の onClose に届き、開閉の値と onOpenChange にも伝わる
-function closeInnerDialogs(element: HTMLElement) {
-  const inner = element.querySelectorAll<HTMLDialogElement>("dialog[open]");
-  for (const dialog of [...inner].reverse()) dialog.close();
-}
-
 /** Dialog 1 つにつき 1 回だけ呼び、描き直しても同じものを使う */
 export function createDialogBehavior() {
   let content: HTMLDialogElement | null = null;
@@ -45,6 +39,8 @@ export function createDialogBehavior() {
   // 開いたボタン。無ければ、開く前にフォーカスのあった要素
   let opener: HTMLElement | null = null;
   const escapeWatch = createEscapeWatch();
+  // 外側の Dialog などが閉じている間は開かず、開くのを待つ。待つのをやめる関数
+  let stopWaiting: (() => void) | null = null;
 
   const afterClose = (element: HTMLDialogElement) => {
     if (!shownLayer) return;
@@ -93,6 +89,20 @@ export function createDialogBehavior() {
     }
   };
 
+  const sync = (open: boolean, config: ShowConfig) => {
+    stopWaiting?.();
+    stopWaiting = null;
+    if (!content || open === content.open) return;
+    if (open) {
+      stopWaiting = waitForOuter(content, () => sync(true, config));
+      if (!stopWaiting) show(content, config);
+    } else {
+      closeInnerDialogs(content);
+      content.close();
+      afterClose(content);
+    }
+  };
+
   return {
     /**
      * <dialog> を受け取る。返す関数は、外されるときに呼ぶ。DOM から消える前でも後でもよい。
@@ -101,25 +111,20 @@ export function createDialogBehavior() {
     attach(element: HTMLDialogElement) {
       content = element;
       return () => {
+        stopWaiting?.();
+        stopWaiting = null;
+        // 中の Dialog が開いたままだと、外側を開いたボタンにフォーカスを戻せない
+        closeInnerDialogs(element);
         if (element.open) element.close();
         afterClose(element);
         if (content === element) content = null;
       };
     },
     /**
-     * 開閉の値を <dialog> に反映する。値が変わったときだけ、要素がページに入り、
-     * 中身の更新が終わってから呼ぶ
+     * 開閉の値を <dialog> に反映する。値が変わったときと、setOpen を呼んだあとだけ、要素がページに入り、
+     * 中身の更新が終わってから呼ぶ。閉じた Dialog や Popover の中にあるときは、外側が開いたときに開く
      */
-    sync(open: boolean, config: ShowConfig) {
-      if (!content || open === content.open) return;
-      if (open) {
-        show(content, config);
-      } else {
-        closeInnerDialogs(content);
-        content.close();
-        afterClose(content);
-      }
-    },
+    sync,
 
     // 利用側の onClick などを先に呼び、そのあとに呼ぶ。利用側が preventDefault していたら何もしない
     onTriggerClick(

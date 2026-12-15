@@ -2,6 +2,7 @@
 // 置く場所は popup.css の anchor positioning、Esc と外側のクリックは popover 属性を持つ要素をブラウザが閉じる。
 // 「開いているか」の値は持たない。開閉の操作が来たら setOpen で頼み、値が決まったら sync で要素に反映する
 import { createEscapeWatch } from "../portal/escape-watch";
+import { closeInnerDialogs } from "../portal/inner-dialogs";
 
 /** 描き直しで変わるので、呼ぶたびに最新のものを渡す */
 export type PopupConfig = {
@@ -106,6 +107,7 @@ export function createPopupBehavior() {
       return () => {
         // 先に空にして、ここで閉じた分を利用側に知らせない
         content = null;
+        closeInnerDialogs(element);
         if (isShown(element)) element.hidePopover();
         afterClose(element, id);
       };
@@ -116,6 +118,7 @@ export function createPopupBehavior() {
       if (open) {
         show(content, id);
       } else {
+        closeInnerDialogs(content);
         content.hidePopover();
         afterClose(content, id);
       }

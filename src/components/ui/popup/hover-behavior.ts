@@ -157,6 +157,9 @@ export function createHoverBehavior() {
     },
     onPointerLeave(event: PointerEvent) {
       if (!config || event.pointerType === "touch") return;
+      // 中でモーダルの Dialog を開いている間は、マウスがウィンドウの外に出ても閉じない。Dialog も一緒に閉じてしまう
+      if (document.getElementById(config.id)?.querySelector("dialog:modal"))
+        return;
       if (!config.open) byPointer = false;
       request(false, config.closeDelay);
     },
