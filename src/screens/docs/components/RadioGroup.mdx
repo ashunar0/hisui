@@ -17,7 +17,7 @@ export const PARTS = [
   {
     name: "RadioGroup.Root",
     description:
-      "外枠。 flex flex-col gap-2 で縦並びの container。 value / onValueChange で選択状態を管理。",
+      "外枠。 flex flex-col gap-2 で縦並びの container。 value / onChange で選択状態を管理。",
   },
   {
     name: "RadioGroup.Label",
@@ -26,12 +26,12 @@ export const PARTS = [
   {
     name: "RadioGroup.Item",
     description:
-      "1 つの選択肢。 Root に value 必須。 ItemControl + ItemText を中に並べる。",
+      "1 つの選択肢を囲む <label>。 value は必須。 ItemControl + ItemText を中に並べる。",
   },
   {
     name: "RadioGroup.ItemControl",
     description:
-      "丸い radio button。 size-4 + border、 checked で bg-fg + 内側に bg-bg の dot。",
+      "<input type=\"radio\"> そのもの。 checked と name は Root と Item の値から付く。 size-4 + border、 checked で bg-fg + 内側に bg-bg の dot。",
   },
   {
     name: "RadioGroup.ItemText",
@@ -41,7 +41,7 @@ export const PARTS = [
 
 # RadioGroup
 
-排他選択 (択一) の form control。 Checkbox との違いは「複数選べる / 選べない」。 Root に value を持たせ、 各 Item に value を渡す。
+排他選択 (択一) の form control。 Checkbox との違いは「複数選べる / 選べない」。 Root に value を持たせ、 各 Item に value を渡す。 同じ <code>name</code> の素の radio なので、 矢印キーでの移動、フォームの送信、reset はブラウザの標準の動作になる。
 
 ## Usage
 
@@ -68,7 +68,7 @@ import { RadioGroup } from "@/components/ui/radio-group";
 
 ## Controlled
 
-value + onValueChange を渡して制御。 onValueChange は details.value で string を受け取る。
+value + onChange を渡して制御。 onChange は radio の change イベントなので、 値は event.target.value で読む。
 
 <Example code={RadioGroupControlledSource}>
   <RadioGroupControlledDemo />
@@ -84,7 +84,7 @@ RadioGroup.Label を Root の中に置くと group ラベル + items の構成�
 
 ## Horizontal
 
-orientation=horizontal で横並び。 inline で短い選択肢に。
+横並びは className="flex-row"。 orientation=horizontal は、 向きを支援技術に伝える。
 
 <Example code={RadioGroupHorizontalSource}>
   <RadioGroupHorizontalDemo />
@@ -100,7 +100,7 @@ group 全体 / 個別 Item で disabled 指定。
 
 ## Card list pattern
 
-Item に border + padding を当てて、 選択中 Item の見た目を data-[state=checked] で強調するパターン。 plan picker / settings の典型。
+Item に border + padding を当てて、 選択中 Item の見た目を has-checked で強調するパターン。 plan picker / settings の典型。
 
 <Example code={RadioGroupCardListSource}>
   <RadioGroupCardListDemo />
@@ -128,7 +128,7 @@ Root の中に複数 Item、 各 Item に ItemControl と ItemText を並べる�
     {
       name: "value",
       type: "string",
-      description: "controlled mode の選択中 value。",
+      description: "controlled mode の選択中 value。 未選択は null。",
     },
     {
       name: "defaultValue",
@@ -136,9 +136,14 @@ Root の中に複数 Item、 各 Item に ItemControl と ItemText を並べる�
       description: "uncontrolled mode の初期 value。",
     },
     {
-      name: "onValueChange",
-      type: "(details: { value: string }) => void",
+      name: "onChange",
+      type: "(event: ChangeEvent<HTMLInputElement>) => void",
       description: "選択が変わった時に呼ばれる。 controlled mode で必須。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "フォームで送る名前。 省略すると自動で付く。",
     },
     {
       name: "disabled",
@@ -148,11 +153,22 @@ Root の中に複数 Item、 各 Item に ItemControl と ItemText を並べる�
         "group 全体を disable。 個別 Item の disabled prop でも可。",
     },
     {
+      name: "invalid",
+      type: "boolean",
+      default: "false",
+      description: "エラー表示。 aria-invalid に流れる。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      default: "false",
+      description: "未選択のとき、 フォームの送信を止める。",
+    },
+    {
       name: "orientation",
       type: '"horizontal" | "vertical"',
-      default: '"vertical"',
       description:
-        "並べる向き。 horizontal は flex-row、 vertical は flex-col。",
+        "aria-orientation に流れる。 見た目は変わらないので、 横並びには className=\"flex-row\" も渡す。",
     },
   ]}
 />

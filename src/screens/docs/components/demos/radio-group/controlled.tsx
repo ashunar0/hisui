@@ -15,7 +15,7 @@ export default function RadioGroupControlledDemo() {
     <div className="flex flex-col gap-2">
       <RadioGroup.Root
         value={value}
-        onValueChange={(d) => d.value !== null && setValue(d.value)}
+        onChange={(e) => setValue(e.target.value)}
       >
         {PLANS.map((p) => (
           <RadioGroup.Item key={p.value} value={p.value}>

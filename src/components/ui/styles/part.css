@@ -42,7 +42,8 @@
       [data-scope="textarea"],
       [data-scope="password-input"],
       [data-scope="fieldset"],
-      [data-scope="switch"]
+      [data-scope="switch"],
+      [data-scope="radio-group"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -52,7 +53,8 @@
         [data-scope="field"] *,
         [data-scope="password-input"] *,
         [data-scope="fieldset"] *,
-        [data-scope="switch"] *
+        [data-scope="switch"] *,
+        [data-scope="radio-group"] *
       )
     ) {
     font-family: var(--hs-font-sans);

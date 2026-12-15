@@ -14,14 +14,14 @@ export default function RadioGroupCardListDemo() {
   return (
     <RadioGroup.Root
       value={value}
-      onValueChange={(d) => d.value !== null && setValue(d.value)}
+      onChange={(e) => setValue(e.target.value)}
       className="gap-3"
     >
       {PLANS.map((p) => (
         <RadioGroup.Item
           key={p.value}
           value={p.value}
-          className="w-full rounded-md border border-border p-4 data-[state=checked]:border-fg-soft data-[state=checked]:bg-surface-muted"
+          className="w-full rounded-md border border-border p-4 has-checked:border-fg-soft has-checked:bg-surface-muted"
         >
           <RadioGroup.ItemControl />
           <div className="flex flex-col">

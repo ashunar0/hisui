@@ -1,115 +1,177 @@
 "use client";
 
-import { RadioGroup as ArkRadioGroup } from "@ark-ui/react/radio-group";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import {
+  createContext,
+  useContext,
+  useId,
+  type ChangeEvent,
+  type ComponentProps,
+} from "react";
+import { FieldContext } from "../field-context";
+import "./radio-group.css";
 
-function Root({
-  className,
+// 見た目は radio-group.css が素の <input type="radio"> に当てる。状態は :checked などの疑似クラスで見る。
+// 1 つだけ選べることと矢印キーの移動は、同じ name の radio としてブラウザに任せる
+type GroupContextValue = {
+  name?: string;
+  value?: string | null;
+  defaultValue?: string;
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
+  required?: boolean;
+  labelId?: string;
+};
+
+export const RadioGroupContext = createContext<GroupContextValue>({});
+export const RadioItemContext = createContext<{
+  value?: string;
+  disabled?: boolean;
+}>({});
+
+export type RadioGroupRootProps = Omit<
+  ComponentProps<"div">,
+  "onChange" | "defaultValue"
+> & {
+  /** フォームで送る名前。省略すると自動で付ける */
+  name?: string;
+  /** 選択中の値。どれも選択していないときは null */
+  value?: string | null;
+  defaultValue?: string;
+  /** 選択した radio の change イベント。値は event.target.value で読む */
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
+  invalid?: boolean;
+  required?: boolean;
+  orientation?: "horizontal" | "vertical";
+};
+
+/** Root の props を、中の radio に渡す値と、枠の要素に付ける属性に分ける。SegmentGroup も使う */
+export function useRadioGroupRoot({
+  name,
+  value,
+  defaultValue,
+  onChange,
+  disabled,
+  invalid,
+  required,
+  orientation,
   ...props
-}: ComponentProps<typeof ArkRadioGroup.Root>) {
+}: RadioGroupRootProps) {
+  const field = useContext(FieldContext);
+  const id = useId();
+  const labelId = `${id}-label`;
+  const isInvalid = invalid ?? field?.invalid;
+  const isRequired = required ?? field?.required;
+  const context: GroupContextValue = {
+    name: name ?? id,
+    value,
+    defaultValue,
+    onChange,
+    disabled: disabled ?? field?.disabled,
+    required: isRequired,
+    labelId,
+  };
+  const rootProps: ComponentProps<"div"> = {
+    role: "radiogroup",
+    "aria-orientation": orientation,
+    "aria-invalid": isInvalid || undefined,
+    "aria-required": isRequired || undefined,
+    // 中に Label があるかは描画の時点では分からないので、いつも指す。
+    // 指した先が無い id は、ブラウザが無視する
+    "aria-labelledby": props["aria-label"]
+      ? undefined
+      : [field?.labelId, labelId].filter(Boolean).join(" "),
+    "aria-describedby": field?.describedBy,
+    ...props,
+  };
+  return { context, rootProps };
+}
+
+export type RadioInputProps = Omit<
+  ComponentProps<"input">,
+  "type" | "size" | "name" | "value" | "checked" | "defaultChecked"
+>;
+
+/** Root と Item の値から、1 つの radio の props を作る。SegmentGroup も使う */
+export function useRadioInputProps({
+  disabled,
+  onChange,
+  ...props
+}: RadioInputProps): ComponentProps<"input"> {
+  const group = useContext(RadioGroupContext);
+  const item = useContext(RadioItemContext);
+  return {
+    required: group.required,
+    ...props,
+    type: "radio",
+    name: group.name,
+    value: item.value,
+    disabled: disabled || item.disabled || group.disabled,
+    // 指定があるものだけを渡す（checked と defaultChecked の両方は渡せない）
+    ...(group.value !== undefined
+      ? { checked: group.value === item.value }
+      : group.defaultValue !== undefined
+        ? { defaultChecked: group.defaultValue === item.value }
+        : {}),
+    onChange: (event) => {
+      onChange?.(event);
+      group.onChange?.(event);
+    },
+  };
+}
+
+function Root(props: RadioGroupRootProps) {
+  const { context, rootProps } = useRadioGroupRoot(props);
   return (
-    <ArkRadioGroup.Root
-      className={cn("flex flex-col gap-2", className)}
+    <RadioGroupContext.Provider value={context}>
+      <div {...rootProps} data-scope="radio-group" data-part="root" />
+    </RadioGroupContext.Provider>
+  );
+}
+
+function Label(props: ComponentProps<"span">) {
+  return (
+    <span
+      id={useContext(RadioGroupContext).labelId}
       {...props}
+      data-scope="radio-group"
+      data-part="label"
     />
   );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkRadioGroup.Label>) {
+export type RadioItemProps = ComponentProps<"label"> & {
+  value: string;
+  disabled?: boolean;
+};
+
+// <label> なので、中の ItemControl と ItemText は id なしで結び付く
+function Item({ value, disabled, ...props }: RadioItemProps) {
   return (
-    <ArkRadioGroup.Label
-      className={cn("text-sm font-medium text-fg-soft", className)}
-      {...props}
+    <RadioItemContext.Provider value={{ value, disabled }}>
+      <label {...props} data-scope="radio-group" data-part="item" />
+    </RadioItemContext.Provider>
+  );
+}
+
+function ItemControl(props: RadioInputProps) {
+  return (
+    <input
+      {...useRadioInputProps(props)}
+      data-scope="radio-group"
+      data-part="item-control"
     />
   );
 }
 
-function Indicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkRadioGroup.Indicator>) {
-  return (
-    <ArkRadioGroup.Indicator
-      className={cn(
-        "absolute top-[var(--top)] left-[var(--left)] h-[var(--height)] w-[var(--width)] rounded-md bg-surface",
-        "shadow-[0_1px_0_rgba(0,0,0,0.04),0_4px_8px_rgba(0,0,0,0.06),0_0_4px_rgba(0,0,0,0.03)]",
-        "dark:shadow-[0_1px_0_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.4),0_0_4px_rgba(0,0,0,0.2)]",
-        "transition-[left,top,width,height] duration-200 ease-out",
-        className,
-      )}
-      {...props}
-    />
-  );
+function ItemText(props: ComponentProps<"span">) {
+  return <span {...props} data-scope="radio-group" data-part="item-text" />;
 }
-
-function Item({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkRadioGroup.Item>) {
-  return (
-    <ArkRadioGroup.Item
-      className={cn(
-        "relative inline-flex cursor-pointer items-center gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <ArkRadioGroup.ItemHiddenInput />
-    </ArkRadioGroup.Item>
-  );
-}
-
-function ItemControl({
-  className,
-  ...props
-}: ComponentProps<typeof ArkRadioGroup.ItemControl>) {
-  return (
-    <ArkRadioGroup.ItemControl
-      className={cn(
-        "flex size-4 items-center justify-center rounded-full border border-border bg-surface transition-colors",
-        "data-[state=checked]:border-fg data-[state=checked]:bg-fg",
-        "*:transition-opacity *:opacity-0 data-[state=checked]:*:opacity-100",
-        className,
-      )}
-      {...props}
-    >
-      <span className="size-1.5 rounded-full bg-bg" />
-    </ArkRadioGroup.ItemControl>
-  );
-}
-
-function ItemText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkRadioGroup.ItemText>) {
-  return (
-    <ArkRadioGroup.ItemText
-      className={cn("text-sm text-fg", className)}
-      {...props}
-    />
-  );
-}
-
-const ItemHiddenInput = ArkRadioGroup.ItemHiddenInput;
-const Context = ArkRadioGroup.Context;
-const ItemContext = ArkRadioGroup.ItemContext;
-const RootProvider = ArkRadioGroup.RootProvider;
 
 export const RadioGroup = {
   Root,
-  RootProvider,
   Label,
-  Indicator,
   Item,
   ItemControl,
   ItemText,
-  ItemHiddenInput,
-  Context,
-  ItemContext,
 };

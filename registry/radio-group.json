@@ -7,12 +7,17 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/radio-group/radio-group.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/radio-group/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "styles"
+  ]
 }

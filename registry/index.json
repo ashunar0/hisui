@@ -343,10 +343,11 @@
     },
     {
       "name": "radio-group",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "styles"
+      ]
     },
     {
       "name": "rating-group",

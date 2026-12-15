@@ -1,4 +1,5 @@
 import { RadioGroup } from "@/components/ui/radio-group";
+import { SegmentGroup } from "@/components/ui/segment-group";
 
 export function RadioGroupDemo() {
   return (
@@ -64,7 +65,7 @@ function PlanCards() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        plan cards (Item を card 化、 data-[state=checked]:border-fg + bg-active
+        plan cards (Item を card 化、 has-checked:border-fg + bg-active
         で選択 highlight、 ItemControl を右上に)
       </p>
       <RadioGroup.Root defaultValue="pro" className="gap-2">
@@ -73,7 +74,7 @@ function PlanCards() {
           <RadioGroup.Item
             key={plan.value}
             value={plan.value}
-            className="items-start gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:bg-hover data-[state=checked]:border-fg data-[state=checked]:bg-active/30"
+            className="items-start gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:bg-hover has-checked:border-fg has-checked:bg-active/30"
           >
             <RadioGroup.ItemControl className="mt-0.5" />
             <div className="flex flex-1 flex-col">
@@ -105,25 +106,20 @@ function SegmentedHorizontal() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        segmented horizontal (RadioGroup.Indicator で sliding、Tabs と同じ
-        --left / --top / --width / --height で移動)
+        segmented horizontal (動く背景が要るときは SegmentGroup を使う)
       </p>
-      <RadioGroup.Root
-        defaultValue="month"
-        orientation="horizontal"
-        className="relative inline-flex w-fit items-center gap-1 rounded-lg bg-surface-sunken p-1"
-      >
-        <RadioGroup.Indicator />
+      <SegmentGroup.Root defaultValue="month">
+        <SegmentGroup.Indicator />
         {PERIODS.map((period) => (
-          <RadioGroup.Item
+          <SegmentGroup.Item
             key={period.value}
             value={period.value}
-            className="relative z-10 cursor-pointer rounded-md px-3 py-1 text-sm font-medium text-fg-muted transition-colors hover:text-fg-soft data-[state=checked]:text-fg"
+            className="py-1"
           >
-            <RadioGroup.ItemText>{period.text}</RadioGroup.ItemText>
-          </RadioGroup.Item>
+            <SegmentGroup.ItemText>{period.text}</SegmentGroup.ItemText>
+          </SegmentGroup.Item>
         ))}
-      </RadioGroup.Root>
+      </SegmentGroup.Root>
     </div>
   );
 }
