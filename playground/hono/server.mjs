@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { serve } from "@hono/node-server";
 import { build } from "esbuild";
 import { Hono } from "hono";
+import { writeHonoSrc } from "../check/react/hono-src.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../..");
@@ -43,18 +44,21 @@ await bundle("react", {
 });
 
 // 試作の版。サーバー用とブラウザ用を 1 つずつ作る。
-// react: hisui の React 版のまま / hooks: それを hono/jsx に差し替えたもの / a: signal、Hono 5.0.3 / b: signal、実験ブランチ
-// samples: Popover、Tabs（a/）と Menu（zag/。Zag.js を signal につないだもの） / samples-react: 同じ画面の React 版
+// react: hisui の React 版のまま / hooks: それを hono/jsx に差し替えたもの / a: 配っている Hono 版 / b: signal、実験ブランチ
+// samples: 配っている Popover と、試作の Tabs（a/）と Menu（zag/。Zag.js を signal につないだもの） / samples-react: 同じ画面の React 版
 const hono = (name) => join(here, "node_modules", name, "dist/jsx");
 const honoAlias = (name) => ({
   react: join(hono(name), "index.js"),
   "react-dom": join(hono(name), "dom/index.js"),
   "hono/jsx": join(hono(name), "index.js"),
   "hono/jsx/jsx-runtime": join(hono(name), "jsx-runtime.js"),
+  "hono/jsx/dom": join(hono(name), "dom/index.js"),
   "hono/jsx/signal": join(hono(name), "signal/index.js"),
   "#client": join(hono(name), "dom/client.js"),
   "#server": join(hono(name), "dom/server.js"),
 });
+// 配っている Hono 版の部品を、利用側と同じ形で並べたもの
+const honoSrc = writeHonoSrc(join(root, "src"), join(out, "hono-src"));
 const signalPart = (path) => join(here, "signal", path);
 const variants = {
   react: {
@@ -72,10 +76,11 @@ const variants = {
     alias: { ...honoAlias("hono"), "#demo": signalPart("demo-react.tsx") },
   },
   a: {
-    title: "A: signal（Hono 5.0.3）",
+    title: "A: 配っている Hono 版（Hono 5.0.3）",
     jsxImportSource: "hono/jsx",
     alias: {
       ...honoAlias("hono"),
+      "@": honoSrc,
       "#demo": signalPart("demo-signal.tsx"),
       "#ui": signalPart("a/index.ts"),
     },
@@ -92,7 +97,11 @@ const variants = {
   samples: {
     title: "Popover・Tabs・Menu（Hono 5.0.3）",
     jsxImportSource: "hono/jsx",
-    alias: { ...honoAlias("hono"), "#demo": signalPart("samples-signal.tsx") },
+    alias: {
+      ...honoAlias("hono"),
+      "@": honoSrc,
+      "#demo": signalPart("samples-signal.tsx"),
+    },
   },
   "samples-react": {
     title: "Popover・Tabs・Menu（React）",

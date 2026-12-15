@@ -1,0 +1,21 @@
+{
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/alert-dialog/alert-dialog.tsx",
+      "target": "src/components/ui/alert-dialog/alert-dialog.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/alert-dialog/index.ts",
+      "target": "src/components/ui/alert-dialog/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "dialog",
+    "hono-jsx"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "textarea",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/textarea/index.ts",
+      "target": "src/components/ui/textarea/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/textarea/textarea.tsx",
+      "target": "src/components/ui/textarea/textarea.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/textarea/textarea.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "input",
+    "styles"
+  ]
+}

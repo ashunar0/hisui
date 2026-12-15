@@ -1,0 +1,25 @@
+{
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/aspect-ratio/aspect-ratio.tsx",
+      "target": "src/components/ui/aspect-ratio/aspect-ratio.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/aspect-ratio/index.ts",
+      "target": "src/components/ui/aspect-ratio/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/aspect-ratio/aspect-ratio.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

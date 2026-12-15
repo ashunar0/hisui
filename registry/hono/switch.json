@@ -1,0 +1,26 @@
+{
+  "name": "switch",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/switch/index.ts",
+      "target": "src/components/ui/switch/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/switch/switch.tsx",
+      "target": "src/components/ui/switch/switch.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/switch/switch.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "styles"
+  ]
+}

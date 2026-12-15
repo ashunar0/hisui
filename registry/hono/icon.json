@@ -1,0 +1,25 @@
+{
+  "name": "icon",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/icon/icon.tsx",
+      "target": "src/components/ui/icon/icon.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/icon/index.ts",
+      "target": "src/components/ui/icon/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/icon/icon.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "hono-jsx",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/hono-jsx/index.ts",
+      "target": "src/components/ui/hono-jsx/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/hono-jsx/signal.ts",
+      "target": "src/components/ui/hono-jsx/signal.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/hono-jsx/types.ts",
+      "target": "src/components/ui/hono-jsx/types.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": []
+}

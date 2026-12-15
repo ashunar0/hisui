@@ -1,0 +1,25 @@
+{
+  "name": "list",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/list/index.ts",
+      "target": "src/components/ui/list/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/list/list.tsx",
+      "target": "src/components/ui/list/list.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/list/list.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

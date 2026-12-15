@@ -1,0 +1,32 @@
+import type { ComponentProps } from "../hono-jsx";
+import "./list.css";
+
+// 見た目は list.css が当てる。ここは属性を出すだけ
+type ListRootProps = Omit<ComponentProps<"ol">, "ref"> & {
+  ref?: ComponentProps<"ul">["ref"];
+  /** 行頭の印を消す。List.Indicator でアイコンを置くときに使う */
+  unmarked?: boolean;
+  as?: "ul" | "ol";
+};
+
+function Root({ unmarked, as: Tag = "ul", ...props }: ListRootProps) {
+  return (
+    <Tag
+      data-unmarked={unmarked ? "" : undefined}
+      data-ordered={Tag === "ol" ? "" : undefined}
+      {...(props as object)}
+      data-scope="list"
+      data-part="root"
+    />
+  );
+}
+
+function Item(props: ComponentProps<"li">) {
+  return <li {...props} data-scope="list" data-part="item" />;
+}
+
+function Indicator(props: ComponentProps<"span">) {
+  return <span {...props} data-scope="list" data-part="indicator" />;
+}
+
+export const List = { Root, Item, Indicator };

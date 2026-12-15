@@ -1,0 +1,30 @@
+{
+  "name": "dialog",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/dialog/dialog.tsx",
+      "target": "src/components/ui/dialog/dialog.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/dialog/index.ts",
+      "target": "src/components/ui/dialog/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/dialog/dialog-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/dialog/dialog.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "portal",
+    "styles"
+  ]
+}

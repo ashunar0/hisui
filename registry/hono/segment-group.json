@@ -1,0 +1,26 @@
+{
+  "name": "segment-group",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/segment-group/index.ts",
+      "target": "src/components/ui/segment-group/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/segment-group/segment-group.tsx",
+      "target": "src/components/ui/segment-group/segment-group.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/segment-group/segment-group.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "radio-group",
+    "styles"
+  ]
+}

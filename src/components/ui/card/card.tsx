@@ -1,9 +1,9 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import { Slot } from "@/lib/slot";
 import "./card.css";
 
 // 見た目は card.css が data-* 属性に当てる。ここは属性を出すだけ
-type DivProps = HTMLAttributes<HTMLDivElement>;
+type DivProps = ComponentProps<"div">;
 
 type Emphasis = "solid" | "subtle" | "outline" | "surface" | "plain";
 type Size = "xs" | "sm" | "md" | "lg";
@@ -49,12 +49,12 @@ function Header(props: DivProps) {
 function Title({
   asChild = false,
   ...props
-}: HTMLAttributes<HTMLHeadingElement> & { asChild?: boolean }) {
+}: ComponentProps<"h3"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : "h3";
   return <Comp {...props} data-scope="card" data-part="title" />;
 }
 
-function Description(props: HTMLAttributes<HTMLParagraphElement>) {
+function Description(props: ComponentProps<"p">) {
   return <p {...props} data-scope="card" data-part="description" />;
 }
 

@@ -1,0 +1,34 @@
+{
+  "name": "popup",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/popup/index.ts",
+      "target": "src/components/ui/popup/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/popup/popup.tsx",
+      "target": "src/components/ui/popup/popup.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/popup/hover-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/popup/popup-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/popup/popup.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "portal",
+    "styles"
+  ]
+}

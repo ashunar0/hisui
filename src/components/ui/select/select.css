@@ -9,7 +9,7 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 
 @layer components.hisui {
   [data-scope="select"][data-part="root"] {
@@ -30,9 +30,7 @@
   }
 
   /* ---- trigger --------------------------------------------------------------- */
-  /* input.css の値を変えるので、詳細度を 1 つ上げる（[data-part] の重ね書き）。
-     利用側がページごとに CSS を分けると、input.css が後に読まれることがあり、同じ詳細度だと負ける */
-  [data-scope="select"][data-part="trigger"][data-part] {
+  [data-scope="select"][data-part="trigger"] {
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
@@ -41,13 +39,13 @@
     width: auto;
     padding-block: 0;
   }
-  [data-scope="select"][data-part="trigger"][data-part]:not([data-disabled]) {
+  [data-scope="select"][data-part="trigger"]:not([data-disabled]) {
     cursor: pointer;
   }
   [data-scope="select"][data-part="trigger"]:hover:not([data-disabled], [data-emphasis="subtle"], [data-flushed]) {
     --hs-input-bg: var(--hs-color-hover);
   }
-  [data-scope="select"][data-part="trigger"][data-part][data-placeholder-shown] {
+  [data-scope="select"][data-part="trigger"][data-placeholder-shown] {
     --hs-input-fg: var(--hs-color-fg-subtle);
   }
   [data-scope="select"][data-part="value-text"] {

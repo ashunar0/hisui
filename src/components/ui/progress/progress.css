@@ -8,7 +8,7 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 
 @layer components.hisui {
   [data-scope="progress"][data-part="root"] {
@@ -67,7 +67,7 @@
     width: var(--hs-progress-range-width);
     height: 100%;
     background-color: var(--hs-progress-range-color);
-    transition: width 300ms cubic-bezier(0, 0, 0.2, 1);
+    transition: width 300ms var(--hs-ease-out);
     animation: var(--hs-progress-range-animation);
   }
 

@@ -1,0 +1,28 @@
+{
+  "name": "field",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/field/field.tsx",
+      "target": "src/components/ui/field/field.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/field/index.ts",
+      "target": "src/components/ui/field/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/field/field.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "input",
+    "styles",
+    "textarea"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "heading",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/heading/heading.tsx",
+      "target": "src/components/ui/heading/heading.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/heading/index.ts",
+      "target": "src/components/ui/heading/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/heading/heading.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

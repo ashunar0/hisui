@@ -1,0 +1,25 @@
+{
+  "name": "alert",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/alert/alert.tsx",
+      "target": "src/components/ui/alert/alert.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/alert/index.ts",
+      "target": "src/components/ui/alert/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/alert/alert.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}
