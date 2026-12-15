@@ -1,170 +1,266 @@
 "use client";
 
-import { Steps as ArkSteps } from "@ark-ui/react/steps";
-import { Check } from "lucide-react";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import {
+  createContext,
+  useContext,
+  useId,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { Slot } from "@/lib/slot";
+import "./steps.css";
+
+// 番号付きの一覧（<ol>）と button で作る。見た目は steps.css が aria-current と data-complete に当てる
+type StepsContextValue = {
+  /** 今のステップ（0 から）。すべて終わると count と同じになる */
+  value: number;
+  count: number;
+  setStep: (step: number) => void;
+};
+
+type InternalContextValue = StepsContextValue & {
+  id: string;
+  orientation?: "horizontal" | "vertical";
+  linear: boolean;
+};
+
+const StepsContext = createContext<InternalContextValue | null>(null);
+const StepsItemContext = createContext(0);
+
+function useSteps() {
+  const context = useContext(StepsContext);
+  if (!context) throw new Error("Steps の部品は Steps.Root の中に置く");
+  return context;
+}
+
+const triggerId = (id: string, index: number) => `${id}-trigger-${index}`;
+
+type RootProps = ComponentProps<"div"> & {
+  count: number;
+  step?: number;
+  defaultStep?: number;
+  onStepChange?: (details: { step: number }) => void;
+  /** 最後のステップが終わったとき */
+  onStepComplete?: () => void;
+  orientation?: "horizontal" | "vertical";
+  /** 番号を押して移れないようにし、PrevTrigger と NextTrigger だけで進める */
+  linear?: boolean;
+};
 
 function Root({
-  className,
+  count,
+  step: stepProp,
+  defaultStep = 0,
+  onStepChange,
+  onStepComplete,
+  orientation,
+  linear = false,
   ...props
-}: ComponentProps<typeof ArkSteps.Root>) {
+}: RootProps) {
+  const generatedId = useId();
+  const [stepState, setStepState] = useState(defaultStep);
+  const value = stepProp ?? stepState;
+  const setStep = (step: number) => {
+    const next = Math.max(0, Math.min(step, count));
+    if (next === value) return;
+    setStepState(next);
+    onStepChange?.({ step: next });
+    if (next === count) onStepComplete?.();
+  };
   return (
-    <ArkSteps.Root
-      className={cn(
-        "flex flex-col gap-6 data-[orientation=vertical]:flex-row",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function List({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSteps.List>) {
-  return (
-    <ArkSteps.List
-      className={cn(
-        "flex items-center gap-2",
-        "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function Item({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSteps.Item>) {
-  return (
-    <ArkSteps.Item
-      className={cn(
-        "flex flex-1 items-center gap-2",
-        "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-start",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function Trigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSteps.Trigger>) {
-  return (
-    <ArkSteps.Trigger
-      className={cn(
-        "inline-flex items-center gap-2 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-fg/30",
-        "data-[current]:cursor-default",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function Indicator({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkSteps.Indicator>) {
-  return (
-    <ArkSteps.Indicator
-      className={cn(
-        "group flex size-7 items-center justify-center rounded-full border border-border bg-surface text-sm font-medium text-fg-muted transition-colors",
-        "data-[current]:border-fg data-[current]:bg-fg data-[current]:text-bg",
-        "data-[complete]:border-fg data-[complete]:bg-fg data-[complete]:text-bg",
-        className,
-      )}
-      {...props}
+    <StepsContext.Provider
+      value={{
+        id: props.id ?? generatedId,
+        value,
+        count,
+        setStep,
+        orientation,
+        linear,
+      }}
     >
-      {children}
-    </ArkSteps.Indicator>
+      <div
+        data-orientation={orientation}
+        {...props}
+        data-scope="steps"
+        data-part="root"
+      />
+    </StepsContext.Provider>
   );
 }
 
-function CompleteIndicator() {
+function List(props: ComponentProps<"ol">) {
   return (
-    <Check
-      className="hidden size-3.5 group-data-[complete]:block"
-      strokeWidth={3}
-    />
-  );
-}
-
-function Separator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSteps.Separator>) {
-  return (
-    <ArkSteps.Separator
-      className={cn(
-        "h-px flex-1 bg-border transition-colors",
-        "data-[complete]:bg-fg",
-        "data-[orientation=vertical]:h-auto data-[orientation=vertical]:w-px data-[orientation=vertical]:flex-none data-[orientation=vertical]:self-stretch",
-        className,
-      )}
+    <ol
+      // Safari は、印を消した一覧を一覧として読み上げない
+      role="list"
+      data-orientation={useSteps().orientation}
       {...props}
+      data-scope="steps"
+      data-part="list"
     />
   );
 }
 
-function Content({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSteps.Content>) {
+function Item({ index, ...props }: ComponentProps<"li"> & { index: number }) {
   return (
-    <ArkSteps.Content
-      className={cn(
-        "rounded-md border border-border bg-surface p-6",
-        className,
-      )}
-      {...props}
-    />
+    <StepsItemContext.Provider value={index}>
+      <li
+        data-orientation={useSteps().orientation}
+        {...props}
+        data-scope="steps"
+        data-part="item"
+      />
+    </StepsItemContext.Provider>
   );
 }
 
-function CompletedContent({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSteps.CompletedContent>) {
+function Trigger({ onClick, ...props }: ComponentProps<"button">) {
+  const { id, value, setStep, linear } = useSteps();
+  const index = useContext(StepsItemContext);
+  const current = index === value;
   return (
-    <ArkSteps.CompletedContent
-      className={cn(
-        "rounded-md border border-border bg-surface p-6 text-center",
-        className,
-      )}
+    <button
+      type="button"
+      id={triggerId(id, index)}
+      aria-current={current ? "step" : undefined}
+      disabled={linear && !current}
       {...props}
+      onClick={(event: MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) setStep(index);
+      }}
+      data-scope="steps"
+      data-part="trigger"
     />
   );
 }
 
-function Progress({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSteps.Progress>) {
+/** 丸い番号。終わったステップでは CompleteIndicator だけが見え、ほかの中身は読み上げだけに残る */
+function Indicator(props: ComponentProps<"span">) {
+  const { value } = useSteps();
   return (
-    <ArkSteps.Progress
-      className={cn("text-xs tabular-nums text-fg-muted", className)}
+    <span
+      data-complete={useContext(StepsItemContext) < value ? "" : undefined}
       {...props}
+      data-scope="steps"
+      data-part="indicator"
     />
   );
 }
 
-const NextTrigger = ArkSteps.NextTrigger;
-const PrevTrigger = ArkSteps.PrevTrigger;
-const Context = ArkSteps.Context;
-const ItemContext = ArkSteps.ItemContext;
-const RootProvider = ArkSteps.RootProvider;
+/** 終わったステップに出すアイコン。中身が無ければ CSS がチェックを描く */
+function CompleteIndicator(props: ComponentProps<"span">) {
+  return (
+    <span
+      aria-hidden="true"
+      {...props}
+      data-scope="steps"
+      data-part="complete-indicator"
+    />
+  );
+}
+
+function Separator(props: ComponentProps<"div">) {
+  const { value, orientation } = useSteps();
+  return (
+    <div
+      data-complete={useContext(StepsItemContext) < value ? "" : undefined}
+      data-orientation={orientation}
+      {...props}
+      data-scope="steps"
+      data-part="separator"
+    />
+  );
+}
+
+/** index のステップの中身。名前は、同じ index の Trigger から取る */
+function Content({ index, ...props }: ComponentProps<"div"> & { index: number }) {
+  const { id, value } = useSteps();
+  return (
+    <div
+      role="group"
+      aria-labelledby={triggerId(id, index)}
+      {...props}
+      hidden={index !== value}
+      data-scope="steps"
+      data-part="content"
+    />
+  );
+}
+
+/** すべて終わったあとに出す中身 */
+function CompletedContent(props: ComponentProps<"div">) {
+  const { value, count } = useSteps();
+  return (
+    <div
+      {...props}
+      hidden={value !== count}
+      data-scope="steps"
+      data-part="completed-content"
+    />
+  );
+}
+
+type MoveTriggerProps = ComponentProps<"button"> & { asChild?: boolean };
+
+// PrevTrigger と NextTrigger の共通部分
+function MoveTrigger({
+  part,
+  target,
+  asChild = false,
+  disabled,
+  onClick,
+  ...props
+}: MoveTriggerProps & { part: string; target: number }) {
+  const { count, setStep } = useSteps();
+  const Comp = asChild ? Slot : "button";
+  return (
+    <Comp
+      type="button"
+      {...props}
+      disabled={disabled || target < 0 || target > count}
+      onClick={(event: MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) setStep(target);
+      }}
+      data-scope="steps"
+      data-part={part}
+    />
+  );
+}
+
+function PrevTrigger(props: MoveTriggerProps) {
+  return (
+    <MoveTrigger {...props} part="prev-trigger" target={useSteps().value - 1} />
+  );
+}
+
+/** 最後のステップで押すと、CompletedContent に移る */
+function NextTrigger(props: MoveTriggerProps) {
+  return (
+    <MoveTrigger {...props} part="next-trigger" target={useSteps().value + 1} />
+  );
+}
+
+/** 「2 / 4」のような文字を置く */
+function Progress(props: ComponentProps<"div">) {
+  return <div {...props} data-scope="steps" data-part="progress" />;
+}
+
+/** 今のステップを読む */
+function Context({
+  children,
+}: {
+  children: (context: StepsContextValue) => ReactNode;
+}) {
+  const { value, count, setStep } = useSteps();
+  return children({ value, count, setStep });
+}
 
 export const Steps = {
   Root,
-  RootProvider,
   List,
   Item,
   Trigger,
@@ -173,9 +269,8 @@ export const Steps = {
   Separator,
   Content,
   CompletedContent,
-  NextTrigger,
   PrevTrigger,
+  NextTrigger,
   Progress,
   Context,
-  ItemContext,
 };

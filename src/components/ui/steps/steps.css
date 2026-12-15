@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Steps — root / list（<ol>） / item（<li>） / trigger（<button>） / indicator / complete-indicator /
+           separator / content / completed-content / prev-trigger / next-trigger / progress
+
+   data-orientation  horizontal（既定） / vertical。root、list、item、separator に付ける
+   data-complete     終わったステップ。indicator と separator に付ける
+   状態は標準の属性で見る: trigger の [aria-current="step"] :disabled / content の [hidden]
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="steps"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 6);
+  }
+  [data-scope="steps"][data-part="root"][data-orientation="vertical"] {
+    flex-direction: row;
+  }
+
+  [data-scope="steps"][data-part="list"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-scope="steps"][data-part="list"][data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  [data-scope="steps"][data-part="item"] {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="steps"][data-part="item"][data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  [data-scope="steps"][data-part="trigger"] {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hs-radius-sm);
+    background: none;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  [data-scope="steps"][data-part="trigger"]:is([aria-current="step"], :disabled) {
+    cursor: default;
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="steps"][data-part="trigger"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  [data-scope="steps"][data-part="indicator"] {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--hs-spacing) * 7);
+    height: calc(var(--hs-spacing) * 7);
+    border: 1px solid var(--hs-color-border);
+    border-radius: 9999px;
+    background-color: var(--hs-color-surface);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-muted);
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="steps"][data-part="indicator"][data-complete],
+  [data-scope="steps"][data-part="trigger"][aria-current="step"] [data-scope="steps"][data-part="indicator"] {
+    border-color: var(--hs-color-fg);
+    background-color: var(--hs-color-fg);
+    color: var(--hs-color-bg);
+  }
+
+  /* ---- 終わったステップのチェック ------------------------------------------ */
+  [data-scope="steps"][data-part="complete-indicator"] {
+    display: none;
+  }
+  [data-scope="steps"][data-part="indicator"][data-complete] > [data-scope="steps"][data-part="complete-indicator"] {
+    display: flex;
+  }
+  /* 番号は見えなくするだけで、読み上げには残す */
+  [data-scope="steps"][data-part="indicator"][data-complete]:has(> [data-scope="steps"][data-part="complete-indicator"]) > :not([data-part="complete-indicator"]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Lucide の Check と同じ形 */
+  [data-scope="steps"][data-part="complete-indicator"]:empty::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  [data-scope="steps"][data-part="separator"] {
+    flex: 1;
+    height: 1px;
+    background-color: var(--hs-color-border);
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="steps"][data-part="separator"][data-complete] {
+    background-color: var(--hs-color-fg);
+  }
+  [data-scope="steps"][data-part="separator"][data-orientation="vertical"] {
+    flex: none;
+    align-self: stretch;
+    width: 1px;
+    height: auto;
+  }
+
+  [data-scope="steps"]:is([data-part="content"], [data-part="completed-content"]) {
+    padding: calc(var(--hs-spacing) * 6);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+  }
+  [data-scope="steps"][data-part="completed-content"] {
+    text-align: center;
+  }
+
+  [data-scope="steps"][data-part="progress"] {
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-variant-numeric: tabular-nums;
+    color: var(--hs-color-fg-muted);
+  }
+
+  /* ハイコントラスト表示では背景色が消えるので、今のステップと線とチェックを、システムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="steps"][data-part="trigger"][aria-current="step"] [data-scope="steps"][data-part="indicator"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="steps"][data-part="separator"] {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    [data-scope="steps"][data-part="complete-indicator"]:empty::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

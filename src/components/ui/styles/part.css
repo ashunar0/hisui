@@ -67,7 +67,8 @@
       [data-scope="list"],
       [data-scope="tabs"],
       [data-scope="toggle"],
-      [data-scope="toggle-group"]
+      [data-scope="toggle-group"],
+      [data-scope="steps"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -95,7 +96,8 @@
         [data-scope="list"] *,
         [data-scope="tabs"] *,
         [data-scope="toggle"] *,
-        [data-scope="toggle-group"] *
+        [data-scope="toggle-group"] *,
+        [data-scope="steps"] *
       )
     ) {
     font-family: var(--hs-font-sans);

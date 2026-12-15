@@ -14,7 +14,7 @@ export default function StepsCompactDemo() {
                 <Steps.Trigger>
                   <Steps.Indicator>
                     <Steps.CompleteIndicator />
-                    <span className="group-data-complete:hidden">{i + 1}</span>
+                    <span>{i + 1}</span>
                   </Steps.Indicator>
                 </Steps.Trigger>
                 {i < 3 && <Steps.Separator />}

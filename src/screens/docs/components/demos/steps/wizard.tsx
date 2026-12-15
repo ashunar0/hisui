@@ -19,7 +19,7 @@ export default function StepsWizardDemo() {
               <Steps.Trigger>
                 <Steps.Indicator>
                   <Steps.CompleteIndicator />
-                  <span className="group-data-complete:hidden">{i + 1}</span>
+                  <span>{i + 1}</span>
                 </Steps.Indicator>
                 <div className="flex flex-col items-start">
                   <span className="font-medium text-fg text-sm">

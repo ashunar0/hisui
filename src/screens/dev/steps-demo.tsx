@@ -32,7 +32,7 @@ function HorizontalWizard() {
                 <Steps.Trigger>
                   <Steps.Indicator>
                     <Steps.CompleteIndicator />
-                    <span className="group-data-complete:hidden">{i + 1}</span>
+                    <span>{i + 1}</span>
                   </Steps.Indicator>
                   <div className="flex flex-col items-start">
                     <span className="text-sm font-medium text-fg">
@@ -95,9 +95,7 @@ function CompactWithCounter() {
                   <Steps.Trigger>
                     <Steps.Indicator>
                       <Steps.CompleteIndicator />
-                      <span className="group-data-complete:hidden">
-                        {i + 1}
-                      </span>
+                      <span>{i + 1}</span>
                     </Steps.Indicator>
                   </Steps.Trigger>
                   {i < 3 && <Steps.Separator />}
@@ -154,7 +152,7 @@ function VerticalSidebar() {
                 <Steps.Trigger className="items-start">
                   <Steps.Indicator>
                     <Steps.CompleteIndicator />
-                    <span className="group-data-complete:hidden">{i + 1}</span>
+                    <span>{i + 1}</span>
                   </Steps.Indicator>
                   <span className="text-sm font-medium text-fg">
                     {step.title}

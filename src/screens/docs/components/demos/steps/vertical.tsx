@@ -20,7 +20,7 @@ export default function StepsVerticalDemo() {
                 <Steps.Trigger>
                   <Steps.Indicator>
                     <Steps.CompleteIndicator />
-                    <span className="group-data-complete:hidden">{i + 1}</span>
+                    <span>{i + 1}</span>
                   </Steps.Indicator>
                   <span className="font-medium text-fg text-sm">
                     {step.title}
