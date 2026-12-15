@@ -63,6 +63,111 @@ src/components/ui/
 
 旧ファイルを編集している場合は、変更を `ui/card/card.tsx` に移してから削除する。
 
+## Hono JSX で使う
+
+Hono 5.0.3 以降の `hono/jsx` で、Chart 以外の部品を使える。ブラウザ側の状態は `hono/jsx/signal` で動く。CLI は 0.3.0 以降が必要（0.2.0 は、Hono のプロジェクトにも React 版を書き出す）。
+
+```bash
+npx hisui-ui init --runtime hono
+npx hisui-ui add button dialog
+```
+
+`package.json` に `hono` があり `react` が無ければ、`--runtime` を付けなくても Hono 版になる。両方ある場合は React 版になる。結果は `hisui.json` の `runtime` に書かれ、`add` と `list` はこれを見る。
+
+### プロジェクトの設定
+
+`create-hono` の `cloudflare-workers` テンプレートには、ブラウザ用の型と Tailwind の設定が無い。次を足す。
+
+```jsonc
+// tsconfig.json
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"], // 無いと、document などが型エラーになる
+    "types": ["vite/client"],                 // 無いと、CSS の import が型エラーになる
+    "paths": { "@/*": ["./src/*"] }
+  }
+}
+```
+
+```ts
+// vite.config.ts。元からあるプラグインは残す
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [tailwindcss()],
+  resolve: { tsconfigPaths: true }, // "@/" を解決する
+});
+```
+
+### 描画
+
+動く部品は、ブラウザで `createRoot` か `hydrateRoot` を使って描画する。サーバーで描いただけの部品は、見た目は出るが動かない。
+
+```tsx
+// src/client.tsx（ブラウザ用の入口）
+import { createRoot } from "hono/jsx/dom/client";
+import "./index.css";
+import { App } from "./app";
+
+createRoot(document.getElementById("root")!).render(<App />);
+```
+
+- **部品の CSS は、部品を import したファイルと一緒に読み込まれる。** サーバーで描くだけの部品も、ブラウザ用の入口から import する。しないと、ビルドしたページに CSS が付かない
+- Hono 5.0.3 の `hydrateRoot` は、サーバーで描いた中身を作り直す。読み込みの途中で入力した文字とフォーカスは消える
+
+### 状態
+
+`open`、`value`、`page` など、部品が変える props には、値と signal のどちらも渡せる。**signal を勧める。** 変わっても、利用側の部品が再描画されない。
+
+```tsx
+import { signal } from "hono/jsx/signal";
+import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+
+function AddMember() {
+  const open = signal(false);
+  return (
+    <Dialog.Root open={open} onOpenChange={(details) => (open.value = details.open)}>
+      <Dialog.Trigger asChild>
+        <Button>メンバーを追加</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>{/* ... */}</Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+- signal を渡せるのは、型に `MaybeSignal` とあるもの。`disabled`、`invalid`、`loading` などは値だけなので、`.value` を読んで渡す
+- signal を条件に使うときは `open.value ? … : …` と書く。`open ? … : …` は**型エラーにならず、常に真**になる
+- `Context` の children と `useSidebar()` に渡されるのは、signal ではなく値。React 版と同じく `open ? … : …` と書ける
+
+### React 版との違い
+
+| 項目 | Hono 版 |
+|---|---|
+| 要素の属性名 | HTML の名前で書く（`for`、`tabindex`、`maxlength`、`inputmode`、`autofocus`）。`className`、`readOnly` と、部品が決めている props は React 版と同じ |
+| 入力欄の初期値 | `Input` などの要素には、`defaultValue` / `defaultChecked` ではなく `value` / `checked` を渡す。PinInput や RadioGroup などの `Root` の `defaultValue` は同じ |
+| `Field.Select` の初期値 | `value` ではなく、`<option selected>` を書く。`value` を渡すと、再描画のたびに選択が戻る |
+| `onChange` | 引数は素の `Event`。テキストの入力欄では、入力するたびに届く。値は `(event.currentTarget as HTMLInputElement).value` で読む |
+| `onBlur` / `onFocus` | 中の要素の分は届かない。`onFocusOut` / `onFocusIn` を使う |
+| `aria-*` | 真偽値は渡せない。`"true"` / `"false"` を渡す |
+| `style` | オブジェクトだけを渡せる |
+| Portal の `container` | ref ではなく、要素か、要素の入った signal |
+| Checkbox の `checked` | 値を渡すと最初の状態、signal を渡すと制御になる |
+| 変更を断ったとき（`onChange` で値を変えない） | Radio、Switch と、`checked` に値を渡した Checkbox は、選択された見た目のままになる |
+| PinInput の `onSelect` | 文字を選択したときだけ届く。カーソルの移動では届かない |
+| Combobox で項目を選んだとき | `onValueChange` が先、`onOpenChange` があと（React 版は逆） |
+| Select のフォームでの値 | JS が動く前でも送信される。何も選ばずにリセットすると、空文字が送信される（React 版は項目ごと送信されない） |
+| Tooltip の `closeDelay={0}` | すき間なく並んだ隣の Tooltip に移ると、`openDelay` の分だけ待つ |
+| DatePicker を外側のクリックで閉じたとき | フォーカスが `Trigger` に戻る |
+| `createTreeCollection`、`parseColor`、`parseDate` | `@/components/ui/tree-view`、`color-picker`、`date-picker` から import する |
+| Ark UI の `RootProvider`、`lazyMount`、`unmountOnExit` | 無い（`RootProvider` は Listbox と Command だけにある） |
+
+Toast の `toaster.create` は、ブラウザだけで呼ぶ。サーバーで呼ぶと、表示されないままメモリに残る。
+
 ## CSS で見た目を持つ primitive
 
 すべての primitive は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
@@ -297,6 +402,7 @@ global css に `styles/` の `@import` が無い場合、`hisui add` は追加�
 | key | 用途 |
 |---|---|
 | `framework` | `next` \| `vite` (auto-detected) |
+| `runtime` | `hono` なら Hono 版を使う。省略すると React 版 |
 | `css` | `@import` を追加する global css の path |
 | `aliases.ui` / `aliases.lib` | 生成 file 内の import に使う alias |
 | `paths.ui` / `paths.lib` | file 配置先の filesystem path。共通の CSS は `paths.ui` の下の `styles/` に入る |
@@ -331,11 +437,14 @@ hisui/
 ├── playground/hono/           Hono JSX で同じ部品を表示する確認用のページ (配布の対象外)
 ├── playground/check/          変更前後や React と Hono の違いを比べるスクリプト (配布の対象外)
 ├── docs/components.md         部品の書き方、確かめ方
+├── docs/components-hono.md    Hono 版の書き方、確かめ方
+├── docs/hono-feedback.md      Hono の JSX と signal で困ったこと
 ├── docs/migration-0.3.md      0.2.0 から 0.3.0 への移行
 ├── scripts/
 │   ├── build-registry.mjs     registry JSON 生成
 │   └── inject-use-client.mjs  必要 primitive に "use client" 注入
 └── src/
+    ├── hono/                  Hono 版。ui/ は手書き、generated/ は React 版から生成
     ├── lib/{utils,slot}.ts    base utilities
     ├── index.css              consumer の global css に入る @import
     └── components/ui/
