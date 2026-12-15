@@ -7,6 +7,7 @@ import {
   useFieldControlProps,
 } from "../field-context";
 import type { InputProps } from "../input";
+import type { TextareaProps } from "../textarea";
 // 入力欄の見た目は単体の Input / Textarea と同じなので、CSS を共有する
 import "../input/input.css";
 import "../textarea/textarea.css";
@@ -170,10 +171,14 @@ function Input({
   );
 }
 
+// props も見た目も単体の Textarea と同じ
 function Textarea({
+  emphasis,
+  flushed,
+  size,
   invalid: invalidProp,
   ...rest
-}: ComponentProps<"textarea"> & { invalid?: boolean }) {
+}: TextareaProps) {
   const fieldReadOnly = useField()?.readOnly;
   const {
     invalid,
@@ -183,6 +188,9 @@ function Textarea({
   return (
     <textarea
       aria-invalid={invalid ? "true" : ariaInvalid}
+      data-emphasis={emphasis}
+      data-flushed={flag(flushed)}
+      data-size={size}
       {...props}
       readOnly={(props.readOnly ?? fieldReadOnly) || undefined}
       data-scope="field"
@@ -191,11 +199,18 @@ function Textarea({
   );
 }
 
+// emphasis などは単体の Input と同じ
+type SelectProps = Omit<ComponentProps<"select">, "size"> &
+  Pick<InputProps, "emphasis" | "flushed" | "size" | "invalid">;
+
 // 矢印は、select の ::after が使えないので外側の枠に描く
 function Select({
+  emphasis,
+  flushed,
+  size,
   invalid: invalidProp,
   ...rest
-}: ComponentProps<"select"> & { invalid?: boolean }) {
+}: SelectProps) {
   const {
     invalid,
     "aria-invalid": ariaInvalid,
@@ -205,6 +220,9 @@ function Select({
     <div data-scope="field" data-part="select-control">
       <select
         aria-invalid={invalid ? "true" : ariaInvalid}
+        data-emphasis={emphasis}
+        data-flushed={flag(flushed)}
+        data-size={size}
         {...props}
         data-scope="field"
         data-part="select"

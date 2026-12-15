@@ -15,10 +15,10 @@
     resize: vertical;
   }
 
-  [data-scope="textarea"][data-part="root"][data-size="xs"] {
+  :is([data-scope="textarea"][data-part="root"], [data-scope="field"][data-part="textarea"])[data-size="xs"] {
     --hs-textarea-min-height: 4rem;
   }
-  [data-scope="textarea"][data-part="root"][data-size="lg"] {
+  :is([data-scope="textarea"][data-part="root"], [data-scope="field"][data-part="textarea"])[data-size="lg"] {
     --hs-textarea-min-height: 8rem;
   }
 }
