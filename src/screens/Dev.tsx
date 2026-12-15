@@ -244,7 +244,7 @@ export function Dev() {
 
       <Section
         title="Fieldset"
-        description="複数 Field を group 化する section wrapper。Root / RootProvider / Legend / HelperText / ErrorText / Context を dot-namespace に export。HTML の <fieldset> をラップ、 disabled / invalid が中の Field に伝播。Profile section (Legend + HelperText + Field 2 個) / With ErrorText (invalid=true で ErrorText 表示) / disabled fieldset (中の Field 全部に disabled 伝播) の 3 パターン。"
+        description="複数 Field を group 化する section wrapper。Root / Legend / HelperText / ErrorText を dot-namespace に export。素の <fieldset> で、 disabled が中の Field に伝播。Profile section (Legend + HelperText + Field 2 個) / With ErrorText (invalid=true で ErrorText 表示) / disabled fieldset (中の Field 全部に disabled 伝播) の 3 パターン。"
       >
         <FieldsetDemo />
       </Section>
@@ -321,7 +321,7 @@ export function Dev() {
 
       <Section
         title="Password Input"
-        description="VisibilityTrigger で表示 / 非表示切替、Indicator (Eye / EyeOff) を data-state で fallback と差替。Basic / With Label + HelperText / Variants (outline / subtle / flushed) の 3 パターン。"
+        description="VisibilityTrigger で表示 / 非表示切替、アイコン (Eye / EyeOff) は CSS が描く。Basic / With Label + HelperText / Variants (outline / subtle / flushed) の 3 パターン。"
       >
         <PasswordInputDemo />
       </Section>
@@ -356,14 +356,14 @@ export function Dev() {
 
       <Section
         title="Radio Group"
-        description="Indicator / ItemHiddenInput / Context / ItemContext / RootProvider も dot-namespace に export。basic vertical (default dot + disabled) / plan cards (Item を card 化、 data-[state=checked]:border-fg + bg-active で選択 highlight) / segmented horizontal (Indicator で sliding 選択、Tabs と同じ CSS var) の 3 パターン。"
+        description="素の radio。basic vertical (default dot + disabled) / plan cards (Item を card 化、 has-checked:border-fg + bg-active で選択 highlight) / segmented horizontal (SegmentGroup) の 3 パターン。"
       >
         <RadioGroupDemo />
       </Section>
 
       <Section
         title="Rating Group"
-        description="RootProvider / ItemContext も dot-namespace に export。Item は内部で group-data-highlighted / group-data-half を見て Star の fill / clip-path を切替。interactive + Context (api.value / count を tabular text 表示) / allowHalf + larger (Item の Star を size-8 に上書き、 大きい value text) / readOnly + disabled (state demo を 2 つ並べる) の 3 パターン。"
+        description="素の radio を星に重ね、 星と塗りは CSS が描く。interactive + value / onChange (値を tabular text 表示) / allowHalf + larger (Item を size-8 に上書き、 大きい value text) / readOnly + disabled (state demo を 2 つ並べる) の 3 パターン。"
       >
         <RatingGroupDemo />
       </Section>
@@ -377,7 +377,7 @@ export function Dev() {
 
       <Section
         title="Segment Group"
-        description="iOS 風 sliding indicator 付き segmented control。Label / Context / ItemContext / RootProvider も dot-namespace に export、Item で ItemHiddenInput auto mount。period selector (horizontal) / view type with icons (Grid/List/Calendar) / vertical + Label (orientation=vertical で縦並び、Enterprise disabled) の 3 パターン。"
+        description="iOS 風 sliding indicator 付き segmented control。素の radio で、 Indicator の位置は CSS の anchor positioning で決まる。period selector (horizontal) / view type with icons (Grid/List/Calendar) / vertical + Label (orientation=vertical で縦並び、Enterprise disabled) の 3 パターン。"
       >
         <SegmentGroupDemo />
       </Section>
@@ -475,7 +475,7 @@ export function Dev() {
 
       <Section
         title="Textarea"
-        description="multi-line input (Ark UI 非依存)。 emphasis (outline / subtle) と flushed (Input と統一) × size (xs / sm / md / lg、 min-h を 16 / 20 / 24 / 32 にスケール) + invalid + disabled + readOnly。 default は variant=outline / size=md / resize-y。 autoresize prop は YAGNI で見送り (chat input 等で必要なら ref + scrollHeight 手書きで対応、 demo の AutoResize section で例示)。 variants (3 種) / sizes (4 種) / states (invalid / disabled / readOnly) / auto-resize (ref で scrollHeight 追従) の 4 パターン。"
+        description="multi-line input (Ark UI 非依存)。 emphasis (outline / subtle) と flushed (Input と統一) × size (xs / sm / md / lg、 min-h を 16 / 20 / 20 / 32 にスケール) + invalid + disabled + readOnly。 default は variant=outline / size=md / resize-y。 autoresize prop は YAGNI で見送り (chat input 等で必要なら ref + scrollHeight 手書きで対応、 demo の AutoResize section で例示)。 variants (3 種) / sizes (4 種) / states (invalid / disabled / readOnly) / auto-resize (ref で scrollHeight 追従) の 4 パターン。"
       >
         <TextareaDemo />
       </Section>

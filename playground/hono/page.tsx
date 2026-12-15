@@ -11,6 +11,8 @@ import { Fieldset } from "@/components/ui/fieldset";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { RadioGroup } from "@/components/ui/radio-group";
+import { RatingGroup } from "@/components/ui/rating-group";
+import { SegmentGroup } from "@/components/ui/segment-group";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import type { ReactNode } from "react";
@@ -207,6 +209,34 @@ export function Page({ runtime }: { runtime: Runtime }) {
               </RadioGroup.Item>
             ))}
           </RadioGroup.Root>
+        </form>
+      </Case>
+      <Case id="segment-group">
+        <form>
+          <SegmentGroup.Root name="period" aria-label="期間" {...value("week")}>
+            <SegmentGroup.Indicator />
+            {["day", "week", "month"].map((period) => (
+              <SegmentGroup.Item key={period} value={period}>
+                <SegmentGroup.ItemText>{period}</SegmentGroup.ItemText>
+              </SegmentGroup.Item>
+            ))}
+          </SegmentGroup.Root>
+        </form>
+      </Case>
+      <Case id="rating-group">
+        <form>
+          <RatingGroup.Root
+            name="rating"
+            allowHalf
+            {...(react ? { defaultValue: 3.5 } : { value: 3.5 })}
+          >
+            <RatingGroup.Label>評価</RatingGroup.Label>
+            <RatingGroup.Control />
+          </RatingGroup.Root>
+          <RatingGroup.Root value={4} readOnly>
+            <RatingGroup.Label>平均</RatingGroup.Label>
+            <RatingGroup.Control />
+          </RatingGroup.Root>
         </form>
       </Case>
       <Case id="dialog">
