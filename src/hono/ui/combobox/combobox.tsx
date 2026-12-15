@@ -118,9 +118,8 @@ type ContentProps = PartProps<"div"> & {
 };
 
 /**
- * 候補の面。既定では `body` の直下に、Dialog の中ではその Dialog の中に描く。
- * Drawer の中で使うときは、描く先を container に渡すか、portalled={false} にする。
- * Drawer は自分の外にあるものを操作できなくするので、`body` の直下に描くと、見えていても押せない
+ * 候補の面。既定では `body` の直下に、Dialog、Drawer、Popover、HoverCard の中ではその中に描く。
+ * `portalled={false}` にすると Combobox.Root の位置に描くので、親に `overflow: hidden` があると切れる
  */
 function Content({ container, portalled = true, ...props }: ContentProps) {
   const api = useCombobox();

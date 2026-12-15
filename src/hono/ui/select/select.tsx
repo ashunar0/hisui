@@ -50,7 +50,7 @@ type RootProps<T extends CollectionItem> = Omit<
 
 function Root<T extends CollectionItem>({ emphasis, flushed, size, ...props }: RootProps<T>) {
   const [machineProps, rootProps] = select.splitProps(
-    useArkFieldProps(props as select.Props, "hiddenSelect"),
+    useArkFieldProps(props as select.Props, "trigger"),
   );
   const { api } = useMachine(select.machine, select.connect, machineProps);
   return (
@@ -75,7 +75,9 @@ function Control(props: PartProps<"div">) {
 function Trigger(props: PartProps<"button">) {
   const api = useSelect();
   const { emphasis, flushed, size } = useContext(LookContext);
+  const describedBy = useFieldDescribedBy();
   return usePart("button", () => api.value.getTriggerProps(), {
+    "aria-describedby": describedBy,
     "data-emphasis": emphasis,
     "data-flushed": flushed ? "" : undefined,
     "data-size": size,
@@ -121,9 +123,8 @@ type ContentProps = PartProps<"div"> & {
 };
 
 /**
- * 選択肢の面。既定では `body` の直下に、Dialog の中ではその Dialog の中に描く。
- * Drawer の中で使うときは、描く先を container に渡すか、portalled={false} にする。
- * Drawer は自分の外にあるものを操作できなくするので、`body` の直下に描くと、見えていても押せない
+ * 選択肢の面。既定では `body` の直下に、Dialog、Drawer、Popover、HoverCard の中ではその中に描く。
+ * `portalled={false}` にすると Select.Root の位置に描くので、親に `overflow: hidden` があると切れる
  */
 function Content({ container, portalled = true, ...props }: ContentProps) {
   const api = useSelect();
@@ -227,12 +228,11 @@ function Options() {
 /** フォームで値を送るための、見えない select */
 function HiddenSelect(props: PartProps<"select">) {
   const api = useSelect();
-  const describedBy = useFieldDescribedBy();
   return usePart(
     "select",
     // value を渡すと、Hono が multiple の選択をすべて外す
     () => ({ ...api.value.getHiddenSelectProps(), value: undefined }),
-    { "aria-describedby": describedBy, ...props, children: <Options /> },
+    { ...props, children: <Options /> },
   );
 }
 
