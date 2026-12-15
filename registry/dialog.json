@@ -7,12 +7,17 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/dialog/dialog.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/dialog/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "portal",
+    "styles"
+  ]
 }

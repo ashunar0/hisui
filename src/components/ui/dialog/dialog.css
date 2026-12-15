@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Dialog — content（<dialog>） / title / description / trigger / close-trigger
+
+   背面の幕は content の ::backdrop。状態は open 属性と :modal で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="dialog"][data-part="content"] {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    width: calc(100% - var(--hs-spacing) * 8);
+    max-width: 28rem;
+    height: fit-content;
+    max-height: none;
+    margin: auto;
+    padding: calc(var(--hs-spacing) * 6);
+    /* 中で開く候補一覧が枠からはみ出せるように、切り取らない */
+    overflow: visible;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-lg);
+    background-color: var(--hs-color-surface);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 4px rgba(0, 0, 0, 0.03);
+    outline: none;
+
+    /* 置いた場所に描くので、周りの文字の指定を受け継がないようにする */
+    font-family: var(--hs-font-sans);
+    font-size: var(--hs-text-base);
+    font-weight: 400;
+    line-height: var(--hs-leading-normal);
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    white-space: normal;
+    color: var(--hs-color-fg);
+
+    /* 閉じた状態。display と overlay は、消えるアニメーションが終わるまで表示を残すため。
+       overlay に対応していないブラウザ（Firefox と Safari）では残らないので、
+       JS が data-closing を付けて、終わってから閉じる。JS が無ければすぐに消える */
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 120ms ease-in,
+      transform 120ms ease-in,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+  [data-scope="dialog"][data-part="content"][open]:not([data-closing]) {
+    opacity: 1;
+    transform: none;
+    transition-timing-function: ease-out;
+  }
+  /* className の flex などで、閉じた Dialog が表示されないようにする */
+  [data-scope="dialog"][data-part="content"]:not([open]) {
+    display: none !important;
+    pointer-events: none;
+  }
+
+  [data-scope="dialog"][data-part="content"]::backdrop {
+    background-color: rgb(0 0 0 / 0.3);
+    opacity: 0;
+    transition:
+      opacity 200ms ease-out,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+  [data-scope="dialog"][data-part="content"][open]:not([data-closing])::backdrop {
+    opacity: 1;
+  }
+
+  /* 開いた瞬間の、アニメーションの始点 */
+  @starting-style {
+    [data-scope="dialog"][data-part="content"][open]:not([data-closing]) {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    [data-scope="dialog"][data-part="content"][open]:not([data-closing])::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* モーダルを開いている間、背面をスクロールさせない */
+  :root:has([data-scope="dialog"][data-part="content"]:modal) {
+    overflow: hidden;
+    padding-right: var(--hs-dialog-scrollbar-width, 0);
+  }
+
+  [data-scope="dialog"][data-part="title"] {
+    margin: 0;
+    font-size: var(--hs-text-base);
+    line-height: var(--hs-text-base-leading);
+    font-weight: var(--hs-font-semibold);
+    color: var(--hs-color-fg);
+  }
+
+  [data-scope="dialog"][data-part="description"] {
+    margin: calc(var(--hs-spacing) * 2) 0 0;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-soft);
+  }
+}

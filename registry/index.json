@@ -149,10 +149,11 @@
     },
     {
       "name": "dialog",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "portal",
+        "styles"
+      ]
     },
     {
       "name": "drawer",

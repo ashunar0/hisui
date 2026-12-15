@@ -21,7 +21,7 @@ export const PARTS = [
   {
     name: "Dialog.Content",
     description:
-      "中身。 内部で Portal + Backdrop + Positioner を自動 mount するので、 中身だけ書けば OK。",
+      "中身。 素の <dialog> そのもので、 背面の幕もブラウザが出す。 className はここに渡す。 幕の色は backdrop:bg-black/50 のように変える。",
   },
   {
     name: "Dialog.Title",
@@ -40,7 +40,7 @@ export const PARTS = [
 
 # Dialog
 
-中央 modal。 Title / Description / 任意の中身 / 確定キャンセル button を組み合わせる。 Portal + Backdrop + Positioner は Content 内部で自動 mount。 multi-layer shadow + rounded-lg の floating surface 標準。
+中央 modal。 Title / Description / 任意の中身 / 確定キャンセル button を組み合わせる。 素の <code>dialog</code> 要素で作り、 フォーカスの移動、 Esc、 背景の操作の停止はブラウザに任せる。 中で開く Select や Tooltip は、 自動でこの Dialog の中に描かれる。 multi-layer shadow + rounded-lg の floating surface 標準。
 
 ## Usage
 
@@ -89,7 +89,7 @@ modal=false で背景操作可能。 後ろの UI と並行に作業させる時
 
 ## Anatomy
 
-Root の直下に Trigger と Content を置くだけ。 Backdrop / Positioner は Content が内蔵する。
+Root の直下に Trigger と Content を置くだけ。 背面の幕と中央寄せは Content が持つ。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -127,19 +127,19 @@ Root の直下に Trigger と Content を置くだけ。 Backdrop / Positioner �
       type: "boolean",
       default: "true",
       description:
-        "true で背景操作不可 (focus trap + body lock)、 false で非モーダル。",
+        "true で背景を操作不可にする。 false で、 幕を出さず背景を操作できるまま開く。",
     },
     {
-      name: "closeOnInteractOutside",
-      type: "boolean",
-      default: "true",
-      description: "backdrop クリックで閉じるか。",
+      name: "closedby",
+      type: '"any" | "closerequest" | "none"',
+      default: '"any"',
+      description:
+        "閉じる操作。 any は Esc と外側のクリック、 closerequest は Esc だけ、 none はどちらでも閉じない。 非モーダルと AlertDialog の既定は closerequest。",
     },
     {
-      name: "closeOnEscape",
-      type: "boolean",
-      default: "true",
-      description: "Esc キーで閉じるか。",
+      name: "id",
+      type: "string",
+      description: "Content の id。 省略すると自動で付く。",
     },
   ]}
 />
