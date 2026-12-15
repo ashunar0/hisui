@@ -67,9 +67,27 @@
       ]
     },
     {
+      "name": "carousel",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [
+        "hono-jsx",
+        "portal",
+        "styles"
+      ]
+    },
+    {
+      "name": "drawer",
+      "dependencies": [],
+      "registryDependencies": [
+        "dialog",
         "hono-jsx",
         "portal",
         "styles"
@@ -120,6 +138,16 @@
       "name": "hono-jsx",
       "dependencies": [],
       "registryDependencies": []
+    },
+    {
+      "name": "hover-card",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "popup",
+        "portal",
+        "styles"
+      ]
     },
     {
       "name": "icon",
@@ -301,6 +329,14 @@
       ]
     },
     {
+      "name": "tabs",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "textarea",
       "dependencies": [],
       "registryDependencies": [
@@ -317,13 +353,21 @@
         "separator",
         "styles"
       ]
+    },
+    {
+      "name": "tooltip",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "popup",
+        "styles"
+      ]
     }
   ],
   "unavailable": {
     "accordion": "Hono 版はまだありません",
     "avatar": "avatar-image の Hono 版がまだ無いため、使えません",
     "avatar-image": "Hono 版はまだありません",
-    "carousel": "Hono 版はまだありません",
     "chart": "recharts が React 専用のため、Hono 版はありません",
     "checkbox": "Hono 版はまだありません",
     "clipboard": "Hono 版はまだありません",
@@ -332,10 +376,8 @@
     "combobox": "Hono 版はまだありません",
     "command": "Hono 版はまだありません",
     "date-picker": "Hono 版はまだありません",
-    "drawer": "Hono 版はまだありません",
     "editable": "Hono 版はまだありません",
     "file-upload": "Hono 版はまだありません",
-    "hover-card": "Hono 版はまだありません",
     "listbox": "Hono 版はまだありません",
     "menu": "Hono 版はまだありません",
     "number-input": "Hono 版はまだありません",
@@ -347,12 +389,10 @@
     "splitter": "Hono 版はまだありません",
     "steps": "Hono 版はまだありません",
     "table": "Hono 版はまだありません",
-    "tabs": "Hono 版はまだありません",
     "tags-input": "Hono 版はまだありません",
     "toast": "Hono 版はまだありません",
     "toggle": "Hono 版はまだありません",
     "toggle-group": "Hono 版はまだありません",
-    "tooltip": "Hono 版はまだありません",
     "tree-view": "Hono 版はまだありません"
   }
 }
