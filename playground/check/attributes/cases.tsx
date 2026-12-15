@@ -12,7 +12,9 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { RatingGroup } from "@/components/ui/rating-group";
 import { SegmentGroup } from "@/components/ui/segment-group";
+import { Popover } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
+import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 // 真偽の props を、未指定 / false / true で並べる。部品を CSS に移したら、ここに足す
@@ -111,6 +113,22 @@ export function Cases() {
               <Dialog.CloseTrigger>c</Dialog.CloseTrigger>
             </Dialog.Content>
           </Dialog.Root>
+          <Popover.Root>
+            <Popover.Trigger>t</Popover.Trigger>
+            <Popover.Content>
+              <Popover.CloseTrigger>c</Popover.CloseTrigger>
+            </Popover.Content>
+          </Popover.Root>
+          <Tabs.Root defaultValue={b ? "b" : "a"}>
+            <Tabs.List>
+              <Tabs.Trigger value="a">a</Tabs.Trigger>
+              <Tabs.Trigger value="b" disabled={b}>
+                b
+              </Tabs.Trigger>
+            </Tabs.List>
+            <Tabs.Content value="a">a</Tabs.Content>
+            <Tabs.Content value="b">b</Tabs.Content>
+          </Tabs.Root>
         </section>
       ))}
     </div>

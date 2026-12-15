@@ -24,6 +24,7 @@ import { Kbd } from "@/components/ui/kbd";
 import { List } from "@/components/ui/list";
 import { Pagination } from "@/components/ui/pagination";
 import { PasswordInput } from "@/components/ui/password-input";
+import { Popover } from "@/components/ui/popover";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { RatingGroup } from "@/components/ui/rating-group";
@@ -35,6 +36,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Stack } from "@/components/ui/stack";
 import { Switch } from "@/components/ui/switch";
 import { Table } from "@/components/ui/table";
+import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Toolbar } from "@/components/ui/toolbar";
 import type { ReactNode } from "react";
@@ -625,6 +627,46 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Dialog.Content>
           </Dialog.Root>
         </Case>
+        <Case id="popover" title="Popover（JS なしでも開閉する）">
+          <Popover.Root positioning={{ placement: "bottom-start" }}>
+            <Popover.Trigger asChild>
+              <Button emphasis="outline">表示設定</Button>
+            </Popover.Trigger>
+            <Popover.Content>
+              <Popover.Title>表示設定</Popover.Title>
+              <Popover.Description>一覧に表示する項目</Popover.Description>
+              <Popover.CloseTrigger asChild>
+                <Button size="sm">閉じる</Button>
+              </Popover.CloseTrigger>
+            </Popover.Content>
+          </Popover.Root>
+        </Case>
+        {([undefined, "plain"] as const).map((emphasis) =>
+          (["horizontal", "vertical"] as const).map((orientation) => (
+            <Case
+              key={`${emphasis}-${orientation}`}
+              id={`tabs-${emphasis ?? "subtle"}-${orientation}`}
+              title={`Tabs（${emphasis ?? "既定"}、${orientation}）`}
+            >
+              <Tabs.Root
+                defaultValue="a"
+                emphasis={emphasis}
+                orientation={orientation}
+              >
+                <Tabs.List>
+                  <Tabs.Indicator />
+                  <Tabs.Trigger value="a">概要</Tabs.Trigger>
+                  <Tabs.Trigger value="b">設定</Tabs.Trigger>
+                  <Tabs.Trigger value="c" disabled>
+                    履歴
+                  </Tabs.Trigger>
+                </Tabs.List>
+                <Tabs.Content value="a">概要の中身</Tabs.Content>
+                <Tabs.Content value="b">設定の中身</Tabs.Content>
+              </Tabs.Root>
+            </Case>
+          )),
+        )}
         <Case id="mix-toolbar" title="縦向きの Toolbar と Separator">
           <Toolbar.Root orientation="vertical" aria-label="編集（縦）">
             <IconButton aria-label="追加">

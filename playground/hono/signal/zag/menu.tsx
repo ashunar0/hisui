@@ -1,8 +1,9 @@
-// Zag の Menu を Hono 5.0.3 で動かす試作。見た目は付けていない。
+// Zag の Menu を Hono 5.0.3 で動かす試作。属性は Ark UI と同じものが出るので、React 版の menu.css がそのまま当たる。
 // その場に描くので、Dialog の中や overflow の中で使うには、共通の Portal にあたるものが要る
 import * as menu from "@zag-js/menu";
 import { createContext, useContext, type Child } from "hono/jsx";
 import type { ReadonlySignal } from "hono/jsx/signal";
+import "@/components/ui/menu/menu.css";
 import { normalizeProps, useMachine } from "./use-machine";
 
 const connect = (service: menu.Service) =>
@@ -37,8 +38,11 @@ function Content({ children }: { children?: Child }) {
     </div>
   );
 }
+function Separator() {
+  return <hr {...useMenu().getSeparatorProps()} />;
+}
 function Item({ children, ...props }: menu.ItemProps & { children?: Child }) {
   return <div {...useMenu().getItemProps(props)}>{children}</div>;
 }
 
-export const Menu = { Root, Trigger, Content, Item };
+export const Menu = { Root, Trigger, Content, Separator, Item };

@@ -1,16 +1,21 @@
-// /signal/zag。同じ画面を Ark UI の React 版で書いたものが demo-ark.tsx（/signal/ark）
+// Popover、Tabs、Menu の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
 import { signal } from "hono/jsx/signal";
-import { Menu } from "./menu";
-import { Tabs } from "./tabs";
+import { Button } from "@/components/ui/button";
+import { Popover } from "./a/popover";
+import { Tabs } from "./a/tabs";
+import { Menu } from "./zag/menu";
 
 const box = { margin: "24px 0", maxWidth: "320px" };
+
+const log = (text: string) =>
+  ((globalThis as { log?: string[] }).log ??= []).push(text);
 
 function ControlledTabs() {
   const value = signal("a");
   return (
     <section data-case="tabs-controlled" style={box}>
       <Tabs.Root
-        value={value.value}
+        value={value}
         onValueChange={(details) => (value.value = details.value)}
       >
         <Tabs.List>
@@ -71,12 +76,64 @@ function RemovableMenu() {
   );
 }
 
+function ControlledPopover() {
+  const open = signal(false);
+  const locked = signal(false);
+  return (
+    <section data-case="popover-controlled" style={box}>
+      <button onClick={() => (open.value = true)}>Popover を外から開く</button>
+      <Popover.Root
+        open={open}
+        onOpenChange={(details) => {
+          log(`req:${details.open}`);
+          if (!locked.value) open.value = details.open;
+        }}
+      >
+        <Popover.Trigger>制御 Popover</Popover.Trigger>
+        <Popover.Content>
+          <button onClick={() => (locked.value = !locked.value)}>
+            閉じさせない
+          </button>
+          <Popover.CloseTrigger>制御を閉じる</Popover.CloseTrigger>
+        </Popover.Content>
+      </Popover.Root>
+    </section>
+  );
+}
+
+function RemovablePopover() {
+  const shown = signal(true);
+  return (
+    <section data-case="popover" style={box}>
+      {shown.value && (
+        <Popover.Root
+          positioning={{ placement: "bottom-start" }}
+          onOpenChange={(details) => log(`p:${details.open}`)}
+        >
+          <Popover.Trigger asChild>
+            <Button>Popover</Button>
+          </Popover.Trigger>
+          <Popover.Content>
+            <Popover.Arrow />
+            <Popover.Title>題名</Popover.Title>
+            <Popover.Description>説明</Popover.Description>
+            <input aria-label="名前" />
+            <Popover.CloseTrigger>閉じる</Popover.CloseTrigger>
+            <button onClick={() => (shown.value = false)}>Popover を外す</button>
+          </Popover.Content>
+        </Popover.Root>
+      )}
+    </section>
+  );
+}
+
 export function Demo() {
   return (
     <div>
       <section data-case="tabs" style={box}>
         <Tabs.Root defaultValue="a">
           <Tabs.List>
+            <Tabs.Indicator />
             <Tabs.Trigger value="a">A</Tabs.Trigger>
             <Tabs.Trigger value="b">B</Tabs.Trigger>
             <Tabs.Trigger value="c" disabled>
@@ -91,6 +148,8 @@ export function Demo() {
         </Tabs.Root>
       </section>
       <ControlledTabs />
+      <RemovablePopover />
+      <ControlledPopover />
       <RemovableMenu />
       <ControlledMenu />
     </div>

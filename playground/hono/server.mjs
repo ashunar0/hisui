@@ -44,7 +44,7 @@ await bundle("react", {
 
 // 試作の版。サーバー用とブラウザ用を 1 つずつ作る。
 // react: hisui の React 版のまま / hooks: それを hono/jsx に差し替えたもの / a: signal、Hono 5.0.3 / b: signal、実験ブランチ
-// zag: Zag.js の Tabs と Menu を signal につないだもの / ark: 同じ画面の React 版（Ark UI）
+// samples: Popover、Tabs（a/）と Menu（zag/。Zag.js を signal につないだもの） / samples-react: 同じ画面の React 版
 const hono = (name) => join(here, "node_modules", name, "dist/jsx");
 const honoAlias = (name) => ({
   react: join(hono(name), "index.js"),
@@ -89,18 +89,18 @@ const variants = {
       "#ui": signalPart("b/index.ts"),
     },
   },
-  zag: {
-    title: "Zag.js（Hono 5.0.3）",
+  samples: {
+    title: "Popover・Tabs・Menu（Hono 5.0.3）",
     jsxImportSource: "hono/jsx",
-    alias: { ...honoAlias("hono"), "#demo": signalPart("zag/demo.tsx") },
+    alias: { ...honoAlias("hono"), "#demo": signalPart("samples-signal.tsx") },
   },
-  ark: {
-    title: "Ark UI（React）",
+  "samples-react": {
+    title: "Popover・Tabs・Menu（React）",
     jsxImportSource: "react",
     alias: {
       "#client": "react-dom/client",
       "#server": "react-dom/server",
-      "#demo": signalPart("zag/demo-ark.tsx"),
+      "#demo": signalPart("samples-react.tsx"),
     },
   },
 };
@@ -173,11 +173,12 @@ app.get("/:runtime{hono|react}", (c) => {
 <a style="color:inherit" href="?theme=${theme === "dark" ? "light" : "dark"}">${theme === "dark" ? "light" : "dark"} で表示</a></header>
 ${pages[c.req.param("runtime")].render()}</body></html>`);
 });
-app.get("/signal/:file{.+\\.mjs}", async (c) =>
-  c.body(await readFile(join(out, `signal-${c.req.param("file")}`), "utf8"), 200, {
-    "content-type": "text/javascript",
-  }),
-);
+app.get("/signal/:file{.+\\.(?:mjs|css)}", async (c) => {
+  const file = c.req.param("file");
+  return c.body(await readFile(join(out, `signal-${file}`), "utf8"), 200, {
+    "content-type": file.endsWith(".css") ? "text/css" : "text/javascript",
+  });
+});
 // ?open で、最初から開いた Dialog を描く。?js=0 で、サーバーで描いた HTML だけを表示する
 app.get("/signal/:variant", (c) => {
   const name = c.req.param("variant");
@@ -193,7 +194,7 @@ app.get("/signal/:variant", (c) => {
 <head><meta charset="utf-8"><title>${variant.title}</title>
 <link rel="stylesheet" href="/font/index.css">
 <link rel="stylesheet" href="/styles/index.css">
-<link rel="stylesheet" href="/hisui.css">
+<link rel="stylesheet" href="/signal/${name}-client.css">
 <style>body{margin:0;background:var(--hs-color-bg);color:var(--hs-color-fg)}</style></head>
 <body><header style="display:flex;flex-wrap:wrap;gap:16px;padding:16px 28px 0"><strong>${variant.title}</strong>${links}</header>
 <main id="root" style="padding:16px"${open ? " data-default-open" : ""}>${variant.render(open)}</main>

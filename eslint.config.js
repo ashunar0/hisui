@@ -29,7 +29,7 @@ export default defineConfig([
     // Hono の signal で書いた試作。React の規則は、signal への代入を state の書き換えとみなしてエラーにする
     files: [
       'playground/hono/signal/{a,b,zag}/**/*.{ts,tsx}',
-      'playground/hono/signal/demo-signal.tsx',
+      'playground/hono/signal/{demo,samples}-signal.tsx',
     ],
     rules: {
       'react-hooks/immutability': 'off',
