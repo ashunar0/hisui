@@ -1,8 +1,10 @@
-// Popover、Tabs、Menu の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
+// Popover、Tabs、Tooltip、Carousel、Menu の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
 import { signal } from "hono/jsx/signal";
 import { Button } from "@/components/ui/button";
+import { Carousel } from "@/components/ui/carousel";
 import { Popover } from "@/components/ui/popover";
-import { Tabs } from "./a/tabs";
+import { Tabs } from "@/components/ui/tabs";
+import { Tooltip } from "@/components/ui/tooltip";
 import { Menu } from "./zag/menu";
 
 const box = { margin: "24px 0", maxWidth: "320px" };
@@ -127,6 +129,64 @@ function RemovablePopover() {
   );
 }
 
+// 開閉は signal なので描き直されず、無効は値なので描き直される。hover-behavior.ts には、どちらも届く必要がある
+function ControlledTooltip() {
+  const open = signal(false);
+  const disabled = signal(false);
+  return (
+    <section data-case="tooltip-controlled" style={box}>
+      <button onClick={() => (disabled.value = !disabled.value)}>
+        Tooltip の無効を切り替え
+      </button>
+      <Tooltip.Root
+        open={open}
+        disabled={disabled.value}
+        openDelay={0}
+        closeDelay={0}
+        onOpenChange={(details) => {
+          log(`t:${details.open}`);
+          open.value = details.open;
+        }}
+      >
+        <Tooltip.Trigger>制御 Tooltip</Tooltip.Trigger>
+        <Tooltip.Content>説明の文</Tooltip.Content>
+      </Tooltip.Root>
+    </section>
+  );
+}
+
+function ControlledCarousel() {
+  const page = signal(0);
+  const locked = signal(false);
+  return (
+    <section data-case="carousel-controlled" style={box}>
+      <Carousel.Root
+        slideCount={3}
+        page={page}
+        onPageChange={(details) => {
+          log(`c:${details.page}`);
+          if (!locked.peek()) page.value = details.page;
+        }}
+      >
+        <Carousel.ItemGroup>
+          {[0, 1, 2].map((index) => (
+            <Carousel.Item key={index} index={index}>
+              <div style={{ height: "60px" }}>スライド {index}</div>
+            </Carousel.Item>
+          ))}
+        </Carousel.ItemGroup>
+        <Carousel.PrevTrigger />
+        <Carousel.NextTrigger />
+        <Carousel.ProgressText />
+      </Carousel.Root>
+      <button onClick={() => (page.value = 2)}>最後のスライド</button>
+      <button onClick={() => (locked.value = !locked.value)}>
+        スライドを固定
+      </button>
+    </section>
+  );
+}
+
 export function Demo() {
   return (
     <div>
@@ -152,6 +212,8 @@ export function Demo() {
       <ControlledPopover />
       <RemovableMenu />
       <ControlledMenu />
+      <ControlledTooltip />
+      <ControlledCarousel />
     </div>
   );
 }
