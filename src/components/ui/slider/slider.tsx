@@ -85,7 +85,7 @@ type RootProps = Omit<ComponentProps<"div">, "defaultValue"> &
 
 function Root({
   value,
-  defaultValue = [0],
+  defaultValue,
   onValueChange,
   onValueChangeEnd,
   min = 0,
@@ -102,7 +102,9 @@ function Root({
 }: RootProps) {
   const field = useContext(FieldContext);
   const generatedId = useId();
-  const [valuesState, setValuesState] = useState(defaultValue);
+  const [valuesState, setValuesState] = useState(defaultValue ?? [0]);
+  // 制御しているときは defaultValue が無いので、最初に渡された値に戻す
+  const [initialValue] = useState(value);
   const values = value ?? valuesState;
   const setValues = (next: number[]) => {
     if (isSame(next, values)) return;
@@ -116,7 +118,7 @@ function Root({
         labelId: field?.labelId ?? `${generatedId}-label`,
         values,
         setValues,
-        reset: () => setValues(defaultValue),
+        reset: () => setValues(defaultValue ?? initialValue ?? [0]),
         onValueChangeEnd,
         min,
         max,

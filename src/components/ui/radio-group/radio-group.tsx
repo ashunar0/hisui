@@ -8,6 +8,7 @@ import {
   type ComponentProps,
 } from "react";
 import { FieldContext } from "../field-context";
+import { undoToggle } from "../field-context/read-only";
 import "./radio-group.css";
 
 // 見た目は radio-group.css が素の <input type="radio"> に当てる。状態は :checked などの疑似クラスで見る。
@@ -18,6 +19,7 @@ type GroupContextValue = {
   defaultValue?: string;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
   disabled?: boolean;
+  readOnly?: boolean;
   required?: boolean;
   labelId?: string;
 };
@@ -41,6 +43,7 @@ export type RadioGroupRootProps = Omit<
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
   disabled?: boolean;
   invalid?: boolean;
+  readOnly?: boolean;
   required?: boolean;
   orientation?: "horizontal" | "vertical";
 };
@@ -53,6 +56,7 @@ export function useRadioGroupRoot({
   onChange,
   disabled,
   invalid,
+  readOnly,
   required,
   orientation,
   ...props
@@ -63,12 +67,14 @@ export function useRadioGroupRoot({
   const isInvalid = invalid ?? field?.invalid;
   const isRequired = required ?? field?.required;
   const isDisabled = disabled ?? field?.disabled;
+  const isReadOnly = readOnly ?? field?.readOnly;
   const context: GroupContextValue = {
     name: name ?? id,
     value,
     defaultValue,
     onChange,
     disabled: isDisabled,
+    readOnly: isReadOnly,
     required: isRequired,
     labelId,
   };
@@ -77,6 +83,7 @@ export function useRadioGroupRoot({
     "aria-orientation": orientation,
     "aria-disabled": isDisabled ? "true" : undefined,
     "aria-invalid": isInvalid ? "true" : undefined,
+    "aria-readonly": isReadOnly ? "true" : undefined,
     "aria-required": isRequired ? "true" : undefined,
     // 中に Label があるかは描画の時点では分からないので、いつも指す。
     // 指した先が無い id は、ブラウザが無視する
@@ -97,6 +104,7 @@ export type RadioInputProps = Omit<
 /** Root と Item の値から、1 つの radio の props を作る。SegmentGroup と RatingGroup も使う */
 export function useRadioInputProps({
   disabled,
+  onClick,
   onChange,
   ...props
 }: RadioInputProps): ComponentProps<"input"> {
@@ -115,7 +123,12 @@ export function useRadioInputProps({
       : group.defaultValue !== undefined
         ? { defaultChecked: group.defaultValue === item.value }
         : {}),
+    onClick: (event) => {
+      onClick?.(event);
+      if (group.readOnly) event.preventDefault();
+    },
     onChange: (event) => {
+      if (group.readOnly) return undoToggle(event);
       onChange?.(event);
       group.onChange?.(event);
     },

@@ -73,7 +73,7 @@ type RootProps = Omit<ComponentProps<"div">, "defaultValue"> &
 
 function Root({
   value: valueProp,
-  defaultValue = "",
+  defaultValue,
   onValueChange,
   onValueCommit,
   onValueRevert,
@@ -99,7 +99,9 @@ function Root({
   const inputId = field?.controlId ?? generatedId;
   const rootRef = useRef<HTMLDivElement>(null);
   const [behavior] = useState(createEditableBehavior);
-  const [valueState, setValueState] = useState(defaultValue);
+  const [valueState, setValueState] = useState(defaultValue ?? "");
+  // 制御しているときは defaultValue が無いので、最初に渡された値に戻す
+  const [initialValue] = useState(valueProp);
   const [editState, setEditState] = useState(defaultEdit);
   const value = valueProp ?? valueState;
   const editing = edit ?? editState;
@@ -152,15 +154,15 @@ function Root({
         readOnly: isReadOnly,
         required,
         behavior,
-        reset: () => setValue(defaultValue),
+        reset: () => setValue(defaultValue ?? initialValue ?? ""),
       }}
     >
       <div
         {...props}
         ref={(node) => {
           rootRef.current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
+          if (typeof ref === "function") return ref(node);
+          if (ref) ref.current = node;
         }}
         onBlur={(event) => {
           onBlur?.(event);

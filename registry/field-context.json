@@ -11,6 +11,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/field-context/read-only.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/field-context/index.ts",
       "type": "registry:ui"
     }

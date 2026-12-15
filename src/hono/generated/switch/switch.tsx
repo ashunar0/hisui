@@ -1,5 +1,7 @@
+import { useContext } from "hono/jsx";
 import type { ComponentProps } from "../hono-jsx";
-import { useFieldControlProps } from "../field-context";
+import { FieldContext, useFieldControlProps } from "../field-context";
+import { undoToggle } from "../field-context/read-only";
 import "./switch.css";
 
 // 見た目は switch.css が素の <input type="checkbox" role="switch"> に当てる。状態は :checked などの疑似クラスで見る
@@ -13,7 +15,14 @@ function Root(props: ComponentProps<"label">) {
 }
 
 /** 丸いつまみも CSS が描く */
-function Control(controlProps: ControlProps) {
+function Control({
+  readOnly: readOnlyProp,
+  onClick,
+  onChange,
+  ...controlProps
+}: ControlProps) {
+  const fieldReadOnly = useContext(FieldContext)?.readOnly;
+  const readOnly = readOnlyProp ?? fieldReadOnly;
   const {
     invalid,
     "aria-invalid": ariaInvalid,
@@ -22,7 +31,16 @@ function Control(controlProps: ControlProps) {
   return (
     <input
       aria-invalid={invalid ? "true" : ariaInvalid}
+      aria-readonly={readOnly ? "true" : undefined}
       {...props}
+      onClick={(event) => {
+        onClick?.(event);
+        if (readOnly) event.preventDefault();
+      }}
+      onChange={(event) => {
+        if (readOnly) undoToggle(event);
+        else onChange?.(event);
+      }}
       type="checkbox"
       role="switch"
       data-scope="switch"

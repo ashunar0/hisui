@@ -154,11 +154,18 @@ function useToastHost() {
   return isClient ? element : null;
 }
 
-export function Toaster() {
+type ToasterProps = {
+  /** 通知の一覧の名前。読み上げに使う。既定は Notifications */
+  label?: string;
+  /** 閉じるボタンの名前。既定は Dismiss notification */
+  closeLabel?: string;
+};
+
+export function Toaster({ label, closeLabel }: ToasterProps) {
   const host = useToastHost();
   if (!host) return null;
   return createPortal(
-    <ArkToaster toaster={toaster}>
+    <ArkToaster toaster={toaster} label={label}>
       {(toast) => (
         <Toast.Root>
           {/* 絵柄は、root の data-type を見て CSS が描く */}
@@ -172,7 +179,7 @@ export function Toaster() {
           {toast.action ? (
             <Toast.ActionTrigger>{toast.action.label}</Toast.ActionTrigger>
           ) : null}
-          <Toast.CloseTrigger />
+          <Toast.CloseTrigger aria-label={closeLabel} />
         </Toast.Root>
       )}
     </ArkToaster>,
