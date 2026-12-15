@@ -59,6 +59,23 @@ function ValueText({
   );
 }
 
+type ViewProps = HTMLAttributes<HTMLSpanElement> & {
+  state: ProgressState;
+};
+
+// Root の data-state が state と違うときは隠す。クラス名を Tailwind が見つけられるよう、全文を書き並べる
+const viewHiddenClasses: Record<ProgressState, string> = {
+  loading: "not-group-data-[state=loading]/progress:hidden",
+  complete: "not-group-data-[state=complete]/progress:hidden",
+  indeterminate: "not-group-data-[state=indeterminate]/progress:hidden",
+};
+
+function View({ state, className, ...props }: ViewProps) {
+  return (
+    <span className={cn(viewHiddenClasses[state], className)} {...props} />
+  );
+}
+
 function Track({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
@@ -176,6 +193,7 @@ export const Progress = {
   Root,
   Label,
   ValueText,
+  View,
   Track,
   Range,
   Circle,
