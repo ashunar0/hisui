@@ -1,0 +1,13 @@
+{
+  "name": "hisui-playground-hono",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^1.19.0",
+    "esbuild": "^0.27.0",
+    "hono": "^4.13.27"
+  }
+}
