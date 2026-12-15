@@ -1,9 +1,9 @@
-import type { ComponentProps, Ref } from "react";
+import type { ComponentProps } from "react";
 import "./list.css";
 
 // 見た目は list.css が当てる。ここは属性を出すだけ
 type ListRootProps = Omit<ComponentProps<"ol">, "ref"> & {
-  ref?: Ref<HTMLUListElement | HTMLOListElement>;
+  ref?: ComponentProps<"ul">["ref"];
   /** 行頭の印を消す。List.Indicator でアイコンを置くときに使う */
   unmarked?: boolean;
   as?: "ul" | "ol";

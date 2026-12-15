@@ -12,7 +12,7 @@ function Icon(props: DivProps) {
   return <div {...props} data-scope="empty" data-part="icon" />;
 }
 
-function Title(props: ComponentProps<"h2">) {
+function Title(props: ComponentProps<"h3">) {
   return <h3 {...props} data-scope="empty" data-part="title" />;
 }
 
