@@ -99,6 +99,7 @@ export function useRadioInputProps({
   disabled,
   onClick,
   onChange,
+  onKeyDown,
   ...props
 }: RadioInputProps): ComponentProps<"input"> {
   const group = useContext(RadioGroupContext);
@@ -116,6 +117,12 @@ export function useRadioInputProps({
       : group.defaultValue !== undefined
         ? { checked: group.defaultValue === item.value }
         : {}),
+    onKeyDown: (event) => {
+      onKeyDown?.(event);
+      // Firefox は、矢印キーで移った先の click を断ると、元の選択も外す
+      if (group.readOnly && event.key.startsWith("Arrow"))
+        event.preventDefault();
+    },
     onClick: (event) => {
       onClick?.(event);
       if (group.readOnly) event.preventDefault();
