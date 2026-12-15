@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Carousel — root / item-group / item / control / prev-trigger / next-trigger /
+              indicator-group / indicator / autoplay-trigger / progress-text
+
+   data-orientation : horizontal（既定） / vertical（item-group に高さを指定して使う）
+   data-snap（item）               ページの先頭になるスライド。ここで止まる
+   data-playing（autoplay-trigger） 自動再生している
+   状態は標準の属性で見る: indicator の [aria-current="true"] / trigger の :disabled / item の [inert]
+
+   --hs-carousel-gap       スライドの間隔（既定は 0）。使う側が root に指定する
+   --hs-carousel-per-page  1 ページに見せる数。tsx が style に書く
+   trigger の中身が空なら、アイコンを描く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="carousel"][data-part="root"] {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-lg);
+    background-color: var(--hs-color-surface);
+  }
+  /* item-group の輪は、スライドに隠れるか root に切り取られるので、root に付ける。
+     outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="carousel"][data-part="root"]:has(> [data-scope="carousel"][data-part="item-group"]:focus-visible) {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  [data-scope="carousel"][data-part="item-group"] {
+    position: relative; /* スライドの位置を、ここからの距離で測る */
+    display: flex;
+    gap: var(--hs-carousel-gap, 0px);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+  }
+  [data-scope="carousel"][data-part="item-group"][data-orientation="vertical"] {
+    flex-direction: column;
+    overflow: hidden auto;
+    overscroll-behavior: auto contain;
+    scroll-snap-type: y mandatory;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scope="carousel"][data-part="item-group"] {
+      scroll-behavior: smooth;
+    }
+  }
+
+  [data-scope="carousel"][data-part="item"] {
+    flex: 0 0 calc((100% - var(--hs-carousel-gap, 0px) * (var(--hs-carousel-per-page) - 1)) / var(--hs-carousel-per-page));
+    min-width: 0;
+    min-height: 0;
+  }
+  [data-scope="carousel"][data-part="item"][data-snap] {
+    scroll-snap-align: start;
+  }
+
+  [data-scope="carousel"][data-part="control"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 calc(var(--hs-spacing) * 3);
+    pointer-events: none;
+  }
+  [data-scope="carousel"][data-part="control"][data-orientation="vertical"] {
+    flex-direction: column;
+    padding: calc(var(--hs-spacing) * 3) 0;
+  }
+
+  [data-scope="carousel"]:is([data-part="prev-trigger"], [data-part="next-trigger"], [data-part="autoplay-trigger"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--hs-color-border);
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--hs-color-surface) 90%, transparent);
+    color: var(--hs-color-fg);
+    box-shadow: var(--hs-carousel-shadow);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  [data-scope="carousel"]:is([data-part="prev-trigger"], [data-part="next-trigger"]) {
+    --hs-carousel-shadow: var(--hs-shadow-mid);
+  }
+  [data-scope="carousel"][data-part="autoplay-trigger"] {
+    --hs-carousel-shadow: none;
+    width: 2rem;
+    height: 2rem;
+  }
+  [data-scope="carousel"]:is([data-part="prev-trigger"], [data-part="next-trigger"], [data-part="autoplay-trigger"]):hover:enabled {
+    background-color: var(--hs-color-surface);
+  }
+  [data-scope="carousel"]:is([data-part="prev-trigger"], [data-part="next-trigger"]):disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  [data-scope="carousel"][data-part="indicator-group"] {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--hs-spacing) * 3);
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+  [data-scope="carousel"][data-part="indicator-group"][data-orientation="vertical"] {
+    top: 0;
+    right: calc(var(--hs-spacing) * 3);
+    bottom: 0;
+    left: auto;
+    flex-direction: column;
+  }
+  [data-scope="carousel"][data-part="indicator"] {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--hs-color-fg-subtle) 70%, transparent);
+    cursor: pointer;
+    transition-property: width, height, background-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="carousel"][data-part="indicator"]:hover {
+    background-color: var(--hs-color-fg-muted);
+  }
+  [data-scope="carousel"][data-part="indicator"][aria-current="true"] {
+    width: 1.5rem;
+    background-color: var(--hs-color-fg);
+  }
+  [data-scope="carousel"][data-part="indicator-group"][data-orientation="vertical"] > [data-scope="carousel"][data-part="indicator"][aria-current="true"] {
+    width: 0.5rem;
+    height: 1.5rem;
+  }
+
+  /* 写真などの上でも見えるように、内側に地の色の線を挟む */
+  [data-scope="carousel"]:is([data-part$="-trigger"], [data-part="indicator"]):focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-surface), 0 0 0 4px var(--hs-color-fg-subtle);
+  }
+
+  [data-scope="carousel"][data-part="progress-text"] {
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-variant-numeric: tabular-nums;
+    color: var(--hs-color-fg-muted);
+  }
+
+  /* ---- アイコン（Lucide の ChevronLeft / ChevronRight / Play / Pause と同じ形） ---- */
+  [data-scope="carousel"][data-part$="-trigger"]:empty::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="carousel"][data-part="next-trigger"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  }
+  [data-scope="carousel"][data-part="control"][data-orientation="vertical"] > [data-scope="carousel"][data-part$="-trigger"]:empty::before {
+    rotate: 90deg;
+  }
+  [data-scope="carousel"][data-part="autoplay-trigger"]:empty::before {
+    width: 0.875rem;
+    height: 0.875rem;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z'/%3E%3C/svg%3E");
+  }
+  [data-scope="carousel"][data-part="autoplay-trigger"][data-playing]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='3' width='5' height='18' rx='1'/%3E%3Crect x='5' y='3' width='5' height='18' rx='1'/%3E%3C/svg%3E");
+  }
+  /* ハイコントラスト表示では背景色が消えるので、システムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="carousel"][data-part$="-trigger"]:empty::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+    [data-scope="carousel"][data-part="indicator"] {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+    [data-scope="carousel"][data-part="indicator"][aria-current="true"] {
+      background-color: Highlight;
+    }
+  }
+}

@@ -11,7 +11,7 @@ const GALLERY = [
 
 export default function CarouselWithProgressDemo() {
   return (
-    <Carousel.Root slideCount={GALLERY.length}>
+    <Carousel.Root slideCount={GALLERY.length} aria-label="Gallery">
       <div className="flex items-center justify-between border-border border-b px-4 py-2">
         <span className="font-medium text-fg text-sm">Featured</span>
         <Carousel.ProgressText />
