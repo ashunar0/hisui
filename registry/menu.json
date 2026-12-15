@@ -7,13 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/menu/menu.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/menu/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
+    "@ark-ui/react"
   ],
   "registryDependencies": [
     "portal",

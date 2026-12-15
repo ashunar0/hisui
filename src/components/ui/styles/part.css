@@ -1,7 +1,7 @@
 /* ==========================================================================
    部品の土台 — 利用側の reset に頼らなくても部品が崩れないための最低限
 
-   全部 :where() で詳細度 0。各部品の CSS が必ず勝つ。
+   全部 :where() で詳細度 0。hidden の指定だけ !important で、ほかは各部品の CSS が必ず勝つ。
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
@@ -12,6 +12,11 @@
   :where([data-scope])::before,
   :where([data-scope])::after {
     box-sizing: border-box;
+  }
+
+  /* Ark UI の部品は、閉じた一覧や外れたチェックを hidden で隠す。部品や className の display に負けないようにする */
+  :where([data-scope][hidden]:not([hidden="until-found"])) {
+    display: none !important;
   }
 
   /* button や input は、ブラウザの既定で書体が周りから切り離されている。利用側の reset が無くても受け継がせる */

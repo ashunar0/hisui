@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Menu — positioner / content / item / trigger-item / item-text / item-indicator /
+          item-group / item-group-label / separator / indicator / arrow / arrow-tip
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
+     content と indicator : data-state = open / closed。閉じた content と、外れた item-indicator には hidden
+     item                 : data-highlighted（候補）、data-disabled、data-type = checkbox / radio（普通の item には無い）
+   位置は、Ark UI が positioner の style に書く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="menu"][data-part="content"] {
+    /* Ark UI が positioner の z-index に写す */
+    z-index: 50;
+    min-width: calc(var(--hs-spacing) * 56);
+    padding: var(--hs-spacing);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    box-shadow: var(--hs-shadow-floating);
+    outline: none;
+
+    /* body の直下に描くので、ページの文字の指定に頼らない */
+    font-family: var(--hs-font-sans);
+    font-size: var(--hs-text-base);
+    line-height: var(--hs-leading-normal);
+
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
+  }
+  /* hidden が外れた瞬間の、アニメーションの始点。閉じるときは、すぐに消える */
+  @starting-style {
+    [data-scope="menu"][data-part="content"] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  /* ---- item ---------------------------------------------------------------- */
+  [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"]) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+    padding: calc(var(--hs-spacing) * 1.5) calc(var(--hs-spacing) * 2);
+    border-radius: var(--hs-radius-sm);
+    outline: none;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-soft);
+    cursor: pointer;
+  }
+  [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"])[data-highlighted] {
+    background-color: var(--hs-color-hover);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"])[data-disabled] {
+    background-color: transparent;
+    color: var(--hs-color-fg-soft);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  [data-scope="menu"][data-part="item-text"] {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 左に、チェックや丸を描く場所を空ける */
+  [data-scope="menu"][data-part="item"][data-type] {
+    padding-left: calc(var(--hs-spacing) * 7);
+  }
+  [data-scope="menu"][data-part="item-indicator"] {
+    position: absolute;
+    left: calc(var(--hs-spacing) * 2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+  }
+  [data-scope="menu"][data-part="item-indicator"]:empty::before {
+    content: "";
+    background-color: currentColor;
+  }
+  /* チェック。Lucide の Check と同じ形 */
+  [data-scope="menu"][data-part="item"][data-type="checkbox"] > [data-scope="menu"][data-part="item-indicator"]:empty::before {
+    width: 0.875rem;
+    height: 0.875rem;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="menu"][data-part="item"][data-type="radio"] > [data-scope="menu"][data-part="item-indicator"]:empty::before {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--hs-color-fg);
+  }
+
+  /* ---- group / separator ----------------------------------------------------- */
+  [data-scope="menu"][data-part="item-group"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 0.5);
+  }
+  [data-scope="menu"][data-part="item-group-label"] {
+    padding: calc(var(--hs-spacing) * 1.5) calc(var(--hs-spacing) * 2) var(--hs-spacing);
+    font-size: 11px;
+    font-weight: var(--hs-font-medium);
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="menu"][data-part="separator"] {
+    height: 0;
+    margin: var(--hs-spacing) 0;
+    border: 0;
+    border-top: 1px solid var(--hs-color-border-muted);
+  }
+
+  /* ---- trigger の中の矢印、content の矢印 ---------------------------------------- */
+  [data-scope="menu"][data-part="indicator"] {
+    transition: rotate 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="menu"][data-part="indicator"][data-state="open"] {
+    rotate: 180deg;
+  }
+  /* 大きさと色は、Ark UI がこの変数から読む */
+  [data-scope="menu"][data-part="arrow"] {
+    --arrow-size: 8px;
+    --arrow-background: var(--hs-color-surface);
+  }
+
+  /* ハイコントラスト表示では背景色が消えて候補が分からないので、システムの選択色で塗る */
+  @media (forced-colors: active) {
+    [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"])[data-highlighted] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="menu"][data-part="item-indicator"]:empty::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

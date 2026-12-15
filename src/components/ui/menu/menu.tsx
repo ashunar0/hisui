@@ -1,220 +1,140 @@
 "use client";
 
 import { Menu as ArkMenu } from "@ark-ui/react/menu";
-import { Check } from "lucide-react";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
 import { Portal } from "../portal";
+import "./menu.css";
 
-function Root(props: ComponentProps<typeof ArkMenu.Root>) {
-  return <ArkMenu.Root {...props} />;
-}
+// 動きは Ark UI（Zag.js）、見た目は menu.css。
+// data-scope と data-part は Ark UI も付けるが、見た目のある部品では {...props} の後ろにも書く。
+// 別の部品の asChild で包まれると、外側の data-scope が props で届き、CSS が当たらなくなるため
 
-function Trigger(props: ComponentProps<typeof ArkMenu.Trigger>) {
-  return <ArkMenu.Trigger {...props} />;
-}
-
-function Indicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.Indicator>) {
+function Positioner(props: ComponentProps<typeof ArkMenu.Positioner>) {
   return (
-    <ArkMenu.Indicator
-      className={cn(
-        "transition-transform data-[state=open]:rotate-180",
-        className,
-      )}
-      {...props}
-    />
+    <ArkMenu.Positioner {...props} data-scope="menu" data-part="positioner" />
   );
 }
 
-function Positioner({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.Positioner>) {
-  return <ArkMenu.Positioner className={cn("z-50!", className)} {...props} />;
-}
-
-function Content({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.Content>) {
+function Content(props: ComponentProps<typeof ArkMenu.Content>) {
   return (
     <Portal>
       <Positioner>
-        <ArkMenu.Content
-          className={cn(
-            "min-w-56 rounded-md border border-border bg-surface p-1 shadow-[0_1px_0_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.08),0_0_4px_rgba(0,0,0,0.03)] focus:outline-none",
-            "data-[state=open]:animate-menu-open",
-            className,
-          )}
-          {...props}
-        />
+        <ArkMenu.Content {...props} data-scope="menu" data-part="content" />
       </Positioner>
     </Portal>
   );
 }
 
-const itemClasses =
-  "flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-fg-soft outline-none data-highlighted:bg-hover data-highlighted:text-fg data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-highlighted:bg-transparent data-disabled:data-highlighted:text-fg-soft";
-
-function Item({ className, ...props }: ComponentProps<typeof ArkMenu.Item>) {
-  return <ArkMenu.Item className={cn(itemClasses, className)} {...props} />;
-}
-
-function ItemText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.ItemText>) {
+/** Trigger の中に置く。開くと 180 度回る */
+function Indicator(props: ComponentProps<typeof ArkMenu.Indicator>) {
   return (
-    <ArkMenu.ItemText className={cn("flex-1 truncate", className)} {...props} />
+    <ArkMenu.Indicator {...props} data-scope="menu" data-part="indicator" />
   );
 }
 
-function TriggerItem({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.TriggerItem>) {
-  return (
-    <ArkMenu.TriggerItem className={cn(itemClasses, className)} {...props} />
-  );
+function Item(props: ComponentProps<typeof ArkMenu.Item>) {
+  return <ArkMenu.Item {...props} data-scope="menu" data-part="item" />;
 }
 
-function ItemGroup({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.ItemGroup>) {
+/** 中の Menu.Root を開く項目 */
+function TriggerItem(props: ComponentProps<typeof ArkMenu.TriggerItem>) {
   return (
-    <ArkMenu.ItemGroup
-      className={cn("flex flex-col gap-0.5", className)}
+    <ArkMenu.TriggerItem
       {...props}
+      data-scope="menu"
+      data-part="trigger-item"
     />
   );
 }
 
-function ItemGroupLabel({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.ItemGroupLabel>) {
+function ItemText(props: ComponentProps<typeof ArkMenu.ItemText>) {
   return (
-    <ArkMenu.ItemGroupLabel
-      className={cn(
-        "px-2 pt-1.5 pb-1 text-[11px] font-medium tracking-wide text-fg-muted uppercase",
-        className,
-      )}
+    <ArkMenu.ItemText {...props} data-scope="menu" data-part="item-text" />
+  );
+}
+
+/** 選択中の印。中身が無ければ CSS がチェックか丸を描く */
+function ItemIndicator(props: ComponentProps<typeof ArkMenu.ItemIndicator>) {
+  return (
+    <ArkMenu.ItemIndicator
       {...props}
+      data-scope="menu"
+      data-part="item-indicator"
     />
   );
 }
 
 function CheckboxItem({
-  className,
   children,
   ...props
 }: ComponentProps<typeof ArkMenu.CheckboxItem>) {
   return (
-    <ArkMenu.CheckboxItem
-      className={cn(itemClasses, "pl-7 relative", className)}
-      {...props}
-    >
-      <ArkMenu.ItemIndicator className="absolute left-2 flex size-4 items-center justify-center">
-        <Check className="size-3.5" strokeWidth={3} />
-      </ArkMenu.ItemIndicator>
+    <ArkMenu.CheckboxItem {...props} data-scope="menu" data-part="item">
+      <ItemIndicator />
       {children}
     </ArkMenu.CheckboxItem>
   );
 }
 
-function RadioItemGroup(
-  props: ComponentProps<typeof ArkMenu.RadioItemGroup>,
-) {
-  return <ArkMenu.RadioItemGroup {...props} />;
-}
-
 function RadioItem({
-  className,
   children,
   ...props
 }: ComponentProps<typeof ArkMenu.RadioItem>) {
   return (
-    <ArkMenu.RadioItem
-      className={cn(itemClasses, "pl-7 relative", className)}
-      {...props}
-    >
-      <ArkMenu.ItemIndicator className="absolute left-2 flex size-4 items-center justify-center">
-        <span className="size-1.5 rounded-full bg-fg" />
-      </ArkMenu.ItemIndicator>
+    <ArkMenu.RadioItem {...props} data-scope="menu" data-part="item">
+      <ItemIndicator />
       {children}
     </ArkMenu.RadioItem>
   );
 }
 
-function ItemIndicator(
-  props: ComponentProps<typeof ArkMenu.ItemIndicator>,
-) {
-  return <ArkMenu.ItemIndicator {...props} />;
+function ItemGroup(props: ComponentProps<typeof ArkMenu.ItemGroup>) {
+  return (
+    <ArkMenu.ItemGroup {...props} data-scope="menu" data-part="item-group" />
+  );
 }
 
-function Separator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.Separator>) {
+function ItemGroupLabel(props: ComponentProps<typeof ArkMenu.ItemGroupLabel>) {
   return (
-    <ArkMenu.Separator
-      className={cn("my-1 border-t border-border-muted", className)}
+    <ArkMenu.ItemGroupLabel
       {...props}
+      data-scope="menu"
+      data-part="item-group-label"
     />
   );
 }
 
-function Arrow({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.Arrow>) {
+function Separator(props: ComponentProps<typeof ArkMenu.Separator>) {
   return (
-    <ArkMenu.Arrow
-      className={cn(
-        "[--arrow-size:8px] [--arrow-background:var(--hs-color-surface)]",
-        className,
-      )}
-      {...props}
-    />
+    <ArkMenu.Separator {...props} data-scope="menu" data-part="separator" />
   );
 }
 
-function ArrowTip({
-  className,
-  ...props
-}: ComponentProps<typeof ArkMenu.ArrowTip>) {
-  return <ArkMenu.ArrowTip className={cn(className)} {...props} />;
+function Arrow(props: ComponentProps<typeof ArkMenu.Arrow>) {
+  return <ArkMenu.Arrow {...props} data-scope="menu" data-part="arrow" />;
 }
-
-const ContextTrigger = ArkMenu.ContextTrigger;
-const Context = ArkMenu.Context;
-const ItemContext = ArkMenu.ItemContext;
-const RootProvider = ArkMenu.RootProvider;
 
 export const Menu = {
-  Root,
-  RootProvider,
-  Trigger,
-  ContextTrigger,
-  TriggerItem,
-  Indicator,
+  // 見た目を持たない部品は、Ark UI のものをそのまま出す
+  Root: ArkMenu.Root,
+  RootProvider: ArkMenu.RootProvider,
+  Trigger: ArkMenu.Trigger,
+  ContextTrigger: ArkMenu.ContextTrigger,
+  RadioItemGroup: ArkMenu.RadioItemGroup,
+  ArrowTip: ArkMenu.ArrowTip,
+  Context: ArkMenu.Context,
+  ItemContext: ArkMenu.ItemContext,
   Positioner,
   Content,
+  Indicator,
   Item,
+  TriggerItem,
   ItemText,
-  ItemGroup,
-  ItemGroupLabel,
   ItemIndicator,
   CheckboxItem,
-  RadioItemGroup,
   RadioItem,
+  ItemGroup,
+  ItemGroupLabel,
   Separator,
   Arrow,
-  ArrowTip,
-  Context,
-  ItemContext,
 };
