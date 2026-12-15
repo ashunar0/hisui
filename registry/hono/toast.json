@@ -1,0 +1,29 @@
+{
+  "name": "toast",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/toast/index.ts",
+      "target": "src/components/ui/toast/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/toast/toast.tsx",
+      "target": "src/components/ui/toast/toast.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/toast/toast.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/toast"
+  ],
+  "registryDependencies": [
+    "hono-jsx",
+    "portal",
+    "styles",
+    "zag"
+  ]
+}

@@ -516,6 +516,18 @@
       ]
     },
     {
+      "name": "toast",
+      "dependencies": [
+        "@zag-js/toast"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "toggle",
       "dependencies": [],
       "registryDependencies": [
@@ -574,7 +586,6 @@
     "hover-card": "Hono 版はまだありません",
     "select": "Hono 版はまだありません",
     "tabs": "Hono 版はまだありません",
-    "toast": "Hono 版はまだありません",
     "tooltip": "Hono 版はまだありません"
   }
 }
