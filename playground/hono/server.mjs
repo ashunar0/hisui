@@ -45,7 +45,7 @@ await bundle("react", {
 
 // 試作の版。サーバー用とブラウザ用を 1 つずつ作る。
 // react: hisui の React 版のまま / hooks: それを hono/jsx に差し替えたもの / a: 配っている Hono 版 / b: signal、実験ブランチ
-// samples: 配っている Popover と、試作の Tabs（a/）と Menu（zag/。Zag.js を signal につないだもの） / samples-react: 同じ画面の React 版
+// samples: 配っている Popover や Menu などと、試作の Tabs（a/） / samples-react: 同じ画面の React 版
 const hono = (name) => join(here, "node_modules", name, "dist/jsx");
 const honoAlias = (name) => ({
   react: join(hono(name), "index.js"),

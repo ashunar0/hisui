@@ -1,0 +1,29 @@
+{
+  "name": "menu",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/menu/index.ts",
+      "target": "src/components/ui/menu/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/menu/menu.tsx",
+      "target": "src/components/ui/menu/menu.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/menu/menu.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/menu"
+  ],
+  "registryDependencies": [
+    "hono-jsx",
+    "portal",
+    "styles",
+    "zag"
+  ]
+}

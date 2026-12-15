@@ -1,13 +1,14 @@
 // Popover、Tabs、Menu と、入力の部品の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
-import { computed, signal } from "hono/jsx/signal";
+import { computed, signal, type ReadonlySignal } from "hono/jsx/signal";
 import { Button } from "@/components/ui/button";
 import { Editable } from "@/components/ui/editable";
 import { FileUpload } from "@/components/ui/file-upload";
+import { Listbox, createListCollection } from "@/components/ui/listbox";
+import { Menu } from "@/components/ui/menu";
 import { NumberInput } from "@/components/ui/number-input";
 import { Popover } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import { Tabs } from "./a/tabs";
-import { Menu } from "./zag/menu";
 
 const box = { margin: "24px 0", maxWidth: "320px" };
 
@@ -39,7 +40,7 @@ function ControlledMenu() {
     <section data-case="menu-controlled" style={box}>
       <button onClick={() => (open.value = true)}>外から開く</button>
       <Menu.Root
-        open={open.value}
+        open={open}
         onOpenChange={(details) => (open.value = details.open)}
       >
         <Menu.Trigger>制御メニュー</Menu.Trigger>
@@ -76,6 +77,59 @@ function RemovableMenu() {
       <button onClick={() => (shown.value = !shown.value)}>
         表示の切り替え
       </button>
+    </section>
+  );
+}
+
+const fruits = ["Apple", "Banana", "Cherry"].map((label) => ({
+  label,
+  value: label.toLowerCase(),
+}));
+
+type Collection = ReturnType<typeof createListCollection<(typeof fruits)[number]>>;
+
+function Fruits({ collection }: { collection: ReadonlySignal<Collection> }) {
+  return (
+    <>
+      {collection.value.items.map((item) => (
+        <Listbox.Item key={item.value} item={item}>
+          <Listbox.ItemText>{item.label}</Listbox.ItemText>
+          <Listbox.ItemIndicator />
+        </Listbox.Item>
+      ))}
+    </>
+  );
+}
+
+// 絞り込みと選択を signal で渡す。入力しても、描き直されるのは Fruits だけ
+function FilterableListbox() {
+  const query = signal("");
+  const value = signal(["apple"]);
+  const collection = computed(() =>
+    createListCollection({
+      items: fruits.filter((item) => item.value.includes(query.value)),
+    }),
+  );
+  return (
+    <section data-case="listbox" style={box}>
+      <Listbox.Root
+        collection={collection}
+        value={value}
+        onValueChange={(details) => (value.value = details.value)}
+      >
+        <Listbox.Label>果物</Listbox.Label>
+        <Listbox.Input
+          aria-label="絞り込み"
+          onInput={(event: Event) =>
+            (query.value = (event.target as HTMLInputElement).value)
+          }
+        />
+        <Listbox.Content>
+          <Listbox.Empty>なし</Listbox.Empty>
+          <Fruits collection={collection} />
+        </Listbox.Content>
+      </Listbox.Root>
+      <button onClick={() => (value.value = ["cherry"])}>Cherry にする</button>
     </section>
   );
 }
@@ -234,6 +288,7 @@ export function Demo() {
       <ControlledPopover />
       <RemovableMenu />
       <ControlledMenu />
+      <FilterableListbox />
       <ControlledInputs />
     </div>
   );
