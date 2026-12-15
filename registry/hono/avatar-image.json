@@ -1,0 +1,20 @@
+{
+  "name": "avatar-image",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/avatar-image/avatar-image.tsx",
+      "target": "src/components/ui/avatar-image/avatar-image.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/avatar-image/index.ts",
+      "target": "src/components/ui/avatar-image/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx"
+  ]
+}

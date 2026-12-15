@@ -1,0 +1,29 @@
+{
+  "name": "clipboard",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/clipboard/clipboard.tsx",
+      "target": "src/components/ui/clipboard/clipboard.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/clipboard/index.ts",
+      "target": "src/components/ui/clipboard/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/clipboard/clipboard-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/clipboard/clipboard.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

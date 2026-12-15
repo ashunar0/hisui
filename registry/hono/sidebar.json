@@ -1,0 +1,26 @@
+{
+  "name": "sidebar",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/sidebar/index.ts",
+      "target": "src/components/ui/sidebar/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/sidebar/sidebar.tsx",
+      "target": "src/components/ui/sidebar/sidebar.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/sidebar/sidebar.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "icon-button",
+    "styles"
+  ]
+}

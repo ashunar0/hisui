@@ -1,0 +1,25 @@
+{
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/toggle-group/index.ts",
+      "target": "src/components/ui/toggle-group/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/toggle-group/toggle-group.tsx",
+      "target": "src/components/ui/toggle-group/toggle-group.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/toggle-group/toggle-group.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

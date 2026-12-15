@@ -1,0 +1,26 @@
+{
+  "name": "accordion",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/accordion/accordion.tsx",
+      "target": "src/components/ui/accordion/accordion.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/accordion/index.ts",
+      "target": "src/components/ui/accordion/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/accordion/accordion.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "collapsible",
+    "hono-jsx",
+    "styles"
+  ]
+}

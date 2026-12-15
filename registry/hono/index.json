@@ -2,6 +2,15 @@
   "name": "hisui",
   "items": [
     {
+      "name": "accordion",
+      "dependencies": [],
+      "registryDependencies": [
+        "collapsible",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "actions",
       "dependencies": [],
       "registryDependencies": [
@@ -34,6 +43,22 @@
       ]
     },
     {
+      "name": "avatar",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar-image",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "avatar-image",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx"
+      ]
+    },
+    {
       "name": "badge",
       "dependencies": [],
       "registryDependencies": [
@@ -60,6 +85,31 @@
     },
     {
       "name": "card",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "clipboard",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "collapsible",
       "dependencies": [],
       "registryDependencies": [
         "hono-jsx",
@@ -161,12 +211,29 @@
       ]
     },
     {
+      "name": "pagination",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "password-input",
       "dependencies": [],
       "registryDependencies": [
         "field-context",
         "hono-jsx",
         "input",
+        "styles"
+      ]
+    },
+    {
+      "name": "pin-input",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
         "styles"
       ]
     },
@@ -268,6 +335,15 @@
       ]
     },
     {
+      "name": "sidebar",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "icon-button",
+        "styles"
+      ]
+    },
+    {
       "name": "skeleton",
       "dependencies": [],
       "registryDependencies": [
@@ -292,10 +368,26 @@
       ]
     },
     {
+      "name": "steps",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "switch",
       "dependencies": [],
       "registryDependencies": [
         "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "table",
+      "dependencies": [],
+      "registryDependencies": [
         "hono-jsx",
         "styles"
       ]
@@ -310,6 +402,22 @@
       ]
     },
     {
+      "name": "toggle",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "toolbar",
       "dependencies": [],
       "registryDependencies": [
@@ -320,14 +428,8 @@
     }
   ],
   "unavailable": {
-    "accordion": "Hono 版はまだありません",
-    "avatar": "avatar-image の Hono 版がまだ無いため、使えません",
-    "avatar-image": "Hono 版はまだありません",
     "carousel": "Hono 版はまだありません",
     "chart": "recharts が React 専用のため、Hono 版はありません",
-    "checkbox": "Hono 版はまだありません",
-    "clipboard": "Hono 版はまだありません",
-    "collapsible": "Hono 版はまだありません",
     "color-picker": "Hono 版はまだありません",
     "combobox": "Hono 版はまだありません",
     "command": "Hono 版はまだありません",
@@ -339,19 +441,12 @@
     "listbox": "Hono 版はまだありません",
     "menu": "Hono 版はまだありません",
     "number-input": "Hono 版はまだありません",
-    "pagination": "Hono 版はまだありません",
-    "pin-input": "Hono 版はまだありません",
     "select": "Hono 版はまだありません",
-    "sidebar": "Hono 版はまだありません",
     "slider": "Hono 版はまだありません",
     "splitter": "Hono 版はまだありません",
-    "steps": "Hono 版はまだありません",
-    "table": "Hono 版はまだありません",
     "tabs": "Hono 版はまだありません",
     "tags-input": "Hono 版はまだありません",
     "toast": "Hono 版はまだありません",
-    "toggle": "Hono 版はまだありません",
-    "toggle-group": "Hono 版はまだありません",
     "tooltip": "Hono 版はまだありません",
     "tree-view": "Hono 版はまだありません"
   }

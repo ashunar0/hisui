@@ -1,0 +1,26 @@
+{
+  "name": "checkbox",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/checkbox/checkbox.tsx",
+      "target": "src/components/ui/checkbox/checkbox.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/checkbox/index.ts",
+      "target": "src/components/ui/checkbox/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/checkbox/checkbox.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "styles"
+  ]
+}
