@@ -8,12 +8,12 @@ import react from "@vitejs/plugin-react";
 const here = dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT);
 const src = resolve(process.env.SRC);
-const out = join(here, "../dist", `dialog-${port}`);
+const out = join(here, "../dist", `react-${port}`);
 mkdirSync(out, { recursive: true });
-const css = join(here, "../dist", `dialog-${port}.css`);
+const css = join(here, "../dist", `react-${port}.css`);
 writeFileSync(
   css,
-  `@import "${src}/index.css";\n@source "${src}";\n@source "${here}/main.tsx";\n`,
+  `@import "${src}/index.css";\n@source "${src}";\n@source "${here}/pages";\n`,
 );
 
 export default {

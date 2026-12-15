@@ -1,5 +1,6 @@
 // 2 つの画面を 3 ブラウザの light / dark で開き、画素、HTML、フォーカスしたときの輪の違いを表示する
 //   node pages.mjs http://localhost:5341/hono http://localhost:5340/hono
+//   node pages.mjs "http://localhost:5451/?page=menu&case=basic&open" "http://localhost:5452/?page=menu&case=basic&open"
 import pixelmatch from "pixelmatch";
 import * as playwright from "playwright";
 import { PNG } from "pngjs";
@@ -15,13 +16,18 @@ function normalizeIds(html) {
   });
 }
 
-async function read(page, url) {
-  await page.goto(url);
+async function read(page, address, theme) {
+  const url = new URL(address);
+  url.searchParams.set("theme", theme);
+  await page.goto(url.href);
+  await page.waitForSelector("main *");
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({
     content:
       "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important }",
   });
+  // 最初から開いた Menu などの位置が決まるまで待つ
+  await page.waitForTimeout(300);
   const image = PNG.sync.read(await page.screenshot({ fullPage: true }));
   const html = await page.evaluate(
     () => document.querySelector("main").outerHTML,
@@ -47,8 +53,8 @@ for (const name of ["chromium", "firefox", "webkit"]) {
     const page = await browser.newPage({
       viewport: { width: 1280, height: 900 },
     });
-    const a = await read(page, `${before}?theme=${theme}`);
-    const b = await read(page, `${after}?theme=${theme}`);
+    const a = await read(page, before, theme);
+    const b = await read(page, after, theme);
     const { width, height } = a.image;
     const pixels =
       width === b.image.width && height === b.image.height

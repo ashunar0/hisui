@@ -1,4 +1,4 @@
-// 中に置く部品、重ねた Dialog、制御、開いたまま外すときなど。画面は dialog/main.tsx（起動は dialog/serve.sh）
+// 中に置く部品、重ねた Dialog、制御、開いたまま外すときなど。画面は react/pages/dialog.tsx（起動は react/serve.sh）
 const b = (p, n) => p.getByRole("button", { name: n, exact: true });
 export const scenarios = {};
 export const snapshot = () => {
@@ -11,11 +11,13 @@ export const snapshot = () => {
           (e.dataset.scope ? e.dataset.scope + "/" + e.dataset.part : "") +
             ":" +
             (e.textContent || "").trim().slice(0, 12);
-  const ds = [...document.querySelectorAll("dialog")]
+  const ds = [...document.querySelectorAll("dialog[data-scope=dialog]")]
     .map((d) => (d.open ? "O" : "c") + (d.matches(":modal") ? "M" : ""))
     .join("");
-  const pops = [...document.querySelectorAll("[data-part=content]:not(dialog)")]
-    .filter((e) => e.dataset.state === "open")
+  const pops = [
+    ...document.querySelectorAll("[data-part=content]:not([data-scope=dialog])"),
+  ]
+    .filter((e) => e.dataset.state === "open" || e.matches(":popover-open"))
     .map((e) => {
       const r = e.getBoundingClientRect();
       const x = document.elementFromPoint(
@@ -25,7 +27,7 @@ export const snapshot = () => {
       return (
         e.dataset.scope +
         (r.width > 0 && x && e.contains(x) ? "+top" : "+HIDDEN") +
-        (e.closest("dialog") ? "+inDialog" : "+body")
+        (e.closest("dialog[data-scope=dialog]") ? "+inDialog" : "+body")
       );
     })
     .join();
@@ -83,7 +85,7 @@ const tab = (p) => p.keyboard.press("Tab");
 for (const k in openSub)
   for (const nm of ["", "&nonmodal"]) {
     scenarios[k + nm + " esc"] = {
-      path: `/?case=${k}${nm}`,
+      path: `/?page=dialog&case=${k}${nm}`,
       steps: [
         ["open", (p) => b(p, "open").click()],
         ["sub", openSub[k]],
@@ -94,7 +96,7 @@ for (const k in openSub)
     };
     if (pick[k])
       scenarios[k + nm + " pick"] = {
-        path: `/?case=${k}${nm}`,
+        path: `/?page=dialog&case=${k}${nm}`,
         steps: [
           ["open", (p) => b(p, "open").click()],
           ["sub", openSub[k]],
@@ -104,7 +106,7 @@ for (const k in openSub)
         ],
       };
     scenarios[k + nm + " outside"] = {
-      path: `/?case=${k}${nm}`,
+      path: `/?page=dialog&case=${k}${nm}`,
       steps: [
         ["open", (p) => b(p, "open").click()],
         ["sub", openSub[k]],
@@ -130,7 +132,7 @@ for (const [m, a] of [
   ["key", key],
 ]) {
   scenarios["toast inside " + m] = {
-    path: "/?case=toast",
+    path: "/?page=dialog&case=toast",
     steps: [
       ["o", a("open")],
       ["t", a("toast inside")],
@@ -143,7 +145,7 @@ for (const [m, a] of [
     ],
   };
   scenarios["toast outside " + m] = {
-    path: "/?case=toast",
+    path: "/?page=dialog&case=toast",
     steps: [
       ["t", a("toast outside")],
       ["o", a("open")],
@@ -153,14 +155,14 @@ for (const [m, a] of [
     ],
   };
   scenarios["toast with close " + m] = {
-    path: "/?case=toast",
+    path: "/?page=dialog&case=toast",
     steps: [
       ["o", a("open")],
       ["c", a("close")],
     ],
   };
   scenarios["nested " + m] = {
-    path: "/?case=toast",
+    path: "/?page=dialog&case=toast",
     steps: [
       ["o", a("open")],
       ["o2", a("open2")],
@@ -169,7 +171,7 @@ for (const [m, a] of [
     ],
   };
   scenarios["controlled " + m] = {
-    path: "/?case=controlled",
+    path: "/?page=dialog&case=controlled",
     steps: [
       ["o", a("open")],
       ["lock", a("lock")],
@@ -182,14 +184,14 @@ for (const [m, a] of [
     ],
   };
   scenarios["controlled remove " + m] = {
-    path: "/?case=controlled",
+    path: "/?page=dialog&case=controlled",
     steps: [
       ["o", a("open")],
       ["rm", a("remove")],
     ],
   };
   scenarios["mounted " + m] = {
-    path: "/?case=mounted",
+    path: "/?page=dialog&case=mounted",
     steps: [
       ["o", a("open")],
       ["rm", a("remove")],
@@ -198,7 +200,7 @@ for (const [m, a] of [
     ],
   };
   scenarios["alert " + m] = {
-    path: "/?case=alert",
+    path: "/?page=dialog&case=alert",
     steps: [
       ["o", a("open")],
       ["out", out],
@@ -209,7 +211,7 @@ for (const [m, a] of [
     ],
   };
   scenarios["form " + m] = {
-    path: "/?case=form",
+    path: "/?page=dialog&case=form",
     steps: [
       ["o", a("open")],
       ["save", a("save")],
@@ -220,7 +222,7 @@ for (const [m, a] of [
     ],
   };
   scenarios["formre " + m] = {
-    path: "/?case=formre",
+    path: "/?page=dialog&case=formre",
     steps: [
       ["o", a("open")],
       ["save", a("save")],
@@ -232,7 +234,7 @@ for (const [m, a] of [
     ],
   };
   scenarios["dyn " + m] = {
-    path: "/?case=dyn",
+    path: "/?page=dialog&case=dyn",
     steps: [
       ["o", a("open")],
       ["none", a("toggle closedby")],
@@ -249,7 +251,7 @@ for (const [m, a] of [
   };
 }
 scenarios["form enter"] = {
-  path: "/?case=form",
+  path: "/?page=dialog&case=form",
   steps: [
     ["o", clk("open")],
     [
@@ -262,7 +264,7 @@ scenarios["form enter"] = {
   ],
 };
 scenarios["form file cancel"] = {
-  path: "/?case=form",
+  path: "/?page=dialog&case=form",
   steps: [
     ["o", clk("open")],
     [
@@ -275,7 +277,7 @@ scenarios["form file cancel"] = {
   ],
 };
 scenarios["command"] = {
-  path: "/?case=command",
+  path: "/?page=dialog&case=command",
   steps: [
     ["k", (p) => p.locator("main button").first().click()],
     ["type", (p) => p.keyboard.type("doc")],
@@ -285,7 +287,7 @@ scenarios["command"] = {
     ["out", out],
   ],
 };
-scenarios["initial"] = { path: "/?case=initial", steps: [["esc", esc]] };
+scenarios["initial"] = { path: "/?page=dialog&case=initial", steps: [["esc", esc]] };
 // command と closedby が無いブラウザの代わり。属性を別の名前で付け、API を消す
 const removeInvoker = () => {
   const sa = Element.prototype.setAttribute;

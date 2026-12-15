@@ -1,7 +1,5 @@
-// Dialog の確認用の画面。?case=名前 で 1 つずつ開く。?strict で StrictMode、?nonmodal で非モーダルになる
-import { StrictMode, useState, type ReactNode } from "react";
-import { createRoot } from "react-dom/client";
-import "virtual:hisui.css";
+// Dialog。?nonmodal で非モーダルになる
+import { useState, type ReactNode } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
@@ -17,9 +15,7 @@ import DrawerD from "@/screens/docs/components/demos/drawer/basic";
 import TooltipD from "@/screens/docs/components/demos/tooltip/basic";
 import TagsD from "@/screens/docs/components/demos/tags-input/max-counter";
 import CommandD from "@/screens/docs/components/demos/command/dialog";
-const log = (text: string) => {
-  ((window as { log?: string[] }).log ??= []).push(text);
-};
+import { log } from "../log";
 const subs: Record<string, () => ReactNode> = {
   select: SelectD,
   combobox: ComboboxD,
@@ -223,8 +219,7 @@ function Dyn() {
     </Dialog.Root>
   );
 }
-const q = new URLSearchParams(location.search),
-  c = q.get("case")!;
+const q = new URLSearchParams(location.search);
 const cases: Record<string, ReactNode> = {
   toast: <ToastCase />,
   controlled: <Controlled />,
@@ -243,14 +238,13 @@ const cases: Record<string, ReactNode> = {
     </Dialog.Root>
   ),
 };
-const el = (
-  <main style={{ padding: 40, minHeight: 1600 }}>
-    {cases[c] ?? (
-      <WithSub name={c} modal={q.has("nonmodal") ? false : undefined} />
-    )}
-    <Toaster />
-  </main>
-);
-createRoot(document.getElementById("root")!).render(
-  q.has("strict") ? <StrictMode>{el}</StrictMode> : el,
-);
+export default function Page({ name }: { name: string }) {
+  return (
+    <>
+      {cases[name] ?? (
+        <WithSub name={name} modal={q.has("nonmodal") ? false : undefined} />
+      )}
+      <Toaster />
+    </>
+  );
+}
