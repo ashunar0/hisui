@@ -48,7 +48,7 @@
     box-shadow: var(--hs-shadow-indicator);
     transition-property: left, top, width, height;
     transition-duration: 200ms;
-    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    transition-timing-function: var(--hs-ease-out);
   }
   [data-scope="segment-group"][data-part="root"]:not(:has([data-scope="segment-group"][data-part="item-input"]:checked)) > [data-scope="segment-group"][data-part="indicator"] {
     display: none;

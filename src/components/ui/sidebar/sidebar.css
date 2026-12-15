@@ -21,7 +21,7 @@
     border-right: 1px solid var(--hs-color-border);
     background-color: var(--hs-color-surface-muted);
     transition:
-      margin-left 200ms cubic-bezier(0, 0, 0.2, 1),
+      margin-left 200ms var(--hs-ease-out),
       visibility 200ms;
   }
   /* 閉じている間は、Tab キーと読み上げでも中に入れないように、visibility でも隠す */
