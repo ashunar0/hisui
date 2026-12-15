@@ -125,6 +125,31 @@
       ]
     },
     {
+      "name": "combobox",
+      "dependencies": [
+        "@zag-js/combobox"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "menu",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
+      "name": "command",
+      "dependencies": [],
+      "registryDependencies": [
+        "dialog",
+        "hono-jsx",
+        "listbox",
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [
@@ -260,7 +285,6 @@
     {
       "name": "listbox",
       "dependencies": [
-        "@zag-js/collection",
         "@zag-js/listbox"
       ],
       "registryDependencies": [
@@ -410,6 +434,21 @@
       ]
     },
     {
+      "name": "select",
+      "dependencies": [
+        "@zag-js/select"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "menu",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "separator",
       "dependencies": [],
       "registryDependencies": [
@@ -538,6 +577,7 @@
     {
       "name": "zag",
       "dependencies": [
+        "@zag-js/collection",
         "@zag-js/core",
         "@zag-js/types",
         "@zag-js/utils",
@@ -551,10 +591,7 @@
   "unavailable": {
     "chart": "recharts が React 専用のため、Hono 版はありません",
     "color-picker": "Hono 版はまだありません",
-    "combobox": "Hono 版はまだありません",
-    "command": "Hono 版はまだありません",
     "date-picker": "Hono 版はまだありません",
-    "select": "Hono 版はまだありません",
     "splitter": "Hono 版はまだありません",
     "tags-input": "Hono 版はまだありません",
     "toast": "Hono 版はまだありません",

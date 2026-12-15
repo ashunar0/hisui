@@ -2,6 +2,7 @@
 import { computed, signal, type ReadonlySignal } from "hono/jsx/signal";
 import { Button } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
+import { Combobox } from "@/components/ui/combobox";
 import { Editable } from "@/components/ui/editable";
 import { FileUpload } from "@/components/ui/file-upload";
 import { Listbox, createListCollection } from "@/components/ui/listbox";
@@ -132,6 +133,50 @@ function FilterableListbox() {
         </Listbox.Content>
       </Listbox.Root>
       <button onClick={() => (value.value = ["cherry"])}>Cherry にする</button>
+    </section>
+  );
+}
+
+function ComboboxFruits({ collection }: { collection: ReadonlySignal<Collection> }) {
+  return (
+    <>
+      {collection.value.items.map((item) => (
+        <Combobox.Item key={item.value} item={item}>
+          <Combobox.ItemText>{item.label}</Combobox.ItemText>
+        </Combobox.Item>
+      ))}
+    </>
+  );
+}
+
+// useListCollection を使わずに、collection を signal のまま渡す
+function ControlledCombobox() {
+  const query = signal("");
+  const value = signal<string[]>([]);
+  const collection = computed(() =>
+    createListCollection({
+      items: fruits.filter((item) => item.value.includes(query.value)),
+    }),
+  );
+  return (
+    <section data-case="combobox" style={box}>
+      <Combobox.Root
+        collection={collection}
+        value={value}
+        onInputValueChange={(details) => (query.value = details.inputValue.toLowerCase())}
+        onValueChange={(details) => (value.value = details.value)}
+      >
+        <Combobox.Label>好きな果物</Combobox.Label>
+        <Combobox.Control>
+          <Combobox.Input />
+          <Combobox.ClearTrigger />
+        </Combobox.Control>
+        <Combobox.Content>
+          <Combobox.Empty>なし</Combobox.Empty>
+          <ComboboxFruits collection={collection} />
+        </Combobox.Content>
+      </Combobox.Root>
+      <button onClick={() => (value.value = ["banana"])}>Banana にする</button>
     </section>
   );
 }
@@ -351,6 +396,7 @@ export function Demo() {
       <ControlledTooltip />
       <ControlledCarousel />
       <FilterableListbox />
+      <ControlledCombobox />
       <ControlledInputs />
     </div>
   );

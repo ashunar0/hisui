@@ -4,7 +4,7 @@ README と `docs/components.md` に移す内容。移したら、このファイ
 
 ## 始め方
 
-React 版で Ark UI を使っている部品は、Hono 版では `@zag-js/<name>` を `src/hono/ui/zag/` で signal につなぐ。手本は `listbox/`（1 つの要素の中で完結する）と `menu/`（浮かせて出す、入れ子にできる）。
+React 版で Ark UI を使っている部品は、Hono 版では `@zag-js/<name>` を `src/hono/ui/zag/` で signal につなぐ。手本は `listbox/`（1 つの要素の中で完結する）、`select/`（浮かせて出す、Field とフォームにつなぐ）、`menu/`（入れ子にできる）。
 
 1. `pnpm add -D -E @zag-js/<name>@<バージョン>`。バージョンは `@ark-ui/react` の中の Zag と同じにする（今は 1.49.2）
 2. `src/hono/ui/<name>/` に `<name>.tsx` と `index.ts` を作る
@@ -33,6 +33,7 @@ function Label(props: PartProps<"span">) {
 |---|---|
 | `useMachine(machine, connect, props)` | machine を動かし、`{ api, service }` を返す。`api` は `connect` の結果の signal |
 | `usePart(要素, () => Zag の props, 利用側の props)` | 属性とイベントを付けた要素を返す。`asChild`、`ref`、利用側のイベントも合わせる |
+| `createListCollection({ items })` | Listbox、Select、Combobox に渡す項目の一覧。3 つの部品からも export する |
 | `MachineProps<P>` | machine の props の型。イベントのほかは、値でも signal でも受け取る |
 | `PartProps<"div">` | 部品の props の型。`asChild` を含む |
 
@@ -47,7 +48,7 @@ function Label(props: PartProps<"span">) {
 
 ### 浮かせて出す部品
 
-React 版と同じく、Content の中に `Portal` と `Positioner` を書く。`Portal` は、Dialog と Popover の中ではその中の `layer` に、外では `body` の直下に描く。Menu で、3 つの場所のどれでも手前に出て押せることを確かめた。
+React 版と同じく、Content の中に `Portal` と `Positioner` を書く。`Portal` は、Dialog と Popover の中ではその中の `layer` に、外では `body` の直下に描く。Menu、Select、Combobox で、3 つの場所のどれでも手前に出て押せることを確かめた。
 
 Ark UI の `lazyMount`、`unmountOnExit`、`present` などは無い（下の「React 版に無いもの」）。
 
@@ -71,17 +72,19 @@ Ark UI の `lazyMount`、`unmountOnExit`、`present` などは無い（下の「
 
 `VanillaMachine` は、props を 1 つ読むたびに、全部の既定値を作り直す。`useMachine` は、props が変わるまで前の結果を返す。これが無いと、下の表の「配っている形」は 1.6ms ではなく 4.9ms になる。
 
-## 項目が 200 個の Listbox で、矢印キーを 1 回押したとき
+## 項目が 200 個の一覧で、矢印キーを 1 回押したとき
 
-| 実装 | 再描画 | DOM の変更 | 時間（中央値） | 時間（90%） |
+| 実装 | Listbox の再描画 | Listbox の時間 | Select の再描画 | Select の時間 |
 |---|---|---|---|---|
-| React 版 | 1610 | 6 | 2.5ms | 2.8ms |
-| Hono: 本体で `.value` を読む | 1206 | 6 | 5.5ms | 6.1ms |
-| Hono: 属性ごとに `computed` | 0 | 6 | 2.6ms | 3.2ms |
-| **Hono: 要素ごとに 1 つの `computed`（配っている形）** | **0** | 6 | **1.6ms** | 1.9ms |
+| React 版 | 1610 | 2.5ms | 1630 | 3.8ms |
+| Hono: 本体で `.value` を読む | 1206 | 5.5ms | 1218 | 6.5ms |
+| Hono: 属性ごとに `computed` | 0 | 2.6ms | 0 | 4.1ms |
+| **Hono: 要素ごとに 1 つの `computed`（配っている形）** | **0** | **1.6ms** | **0** | **2.2ms** |
+
+DOM の変更は、どれも 1 回につき 6 か所。
 
 - 再描画は、部品の関数が呼ばれた回数。React 版の数には、hisui と Ark UI の両方の部品が入る
-- Chromium、本番用のビルド、100 回の中央値を 3 回測った真ん中の値。イベントを送ってから、DOM の変更が終わるまで。レイアウトと描画は含まない。5 人が同時に作業している Mac で測ったので、小さな差に意味は無い
+- Chromium、本番用のビルド、100 回の中央値を 3 回測った真ん中の値。イベントを送ってから、DOM の変更が終わるまで。レイアウトと描画は含まない。5 人が同時に作業している Mac で測ったので、小さな差に意味は無い。特に Select の計測はばらつきが大きく、React 版は 3.0〜4.0ms、本体で `.value` を読む形は 4.8〜8.9ms だった。配っている形は 2.2〜2.6ms
 - 再描画が 0 回でも、項目 200 個ぶんの属性の計算（要素 600 個）は毎回動く。`connect` が状態を 1 つのオブジェクトで返すので、どの項目に関係する変化かを signal が知らないため
 - 属性ごとに `computed` を作る形は、Slider と同じ書き方。要素が少なければこれでよいが、200 項目では signal が約 5000 個になり、つなぐ処理のほうに時間がかかる
 
@@ -91,19 +94,29 @@ README の「React 版との違い」の表に足す行。
 
 | 項目 | Hono 版 |
 |---|---|
-| Menu、Listbox などの `open`、`value`、`collection` など | 値と signal のどちらも渡せる。signal を渡すと、変わっても利用側は再描画されない |
+| Menu、Listbox、Select、Combobox、Command の `open`、`value`、`collection` など | 値と signal のどちらも渡せる。signal を渡すと、変わっても利用側は再描画されない |
 | `Context` と `ItemContext` | React 版と同じく、ただの値が渡る（Dialog などは signal）。状態が変わると、その中だけが再描画される |
+| Combobox で項目を選んだとき | `onValueChange` が先、`onOpenChange` があと（React 版は逆） |
+| `HiddenSelect` の `option` | 選択中のものに `selected` が付く。JS が動く前のフォームでも値が送られる |
 
-- **React 版に無いもの**: `RootProvider`、`lazyMount`、`unmountOnExit`、`present`、`onExitComplete`。説明ページとデモで使っていない。閉じるアニメーションを付けるときは、`@zag-js/presence` をつなぐ必要がある
+- **無いもの**: `RootProvider`（Listbox と Command だけある）、`lazyMount`、`unmountOnExit`、`present`、`onExitComplete`。説明ページとデモで使っていない。閉じるアニメーションを付けるときは、`@zag-js/presence` をつなぐ必要がある
+- Listbox だけは、`RootProvider` と `useListbox` を作った。Command の React 版が `Listbox.RootProvider` を使っていて、あれば Command を生成で作れるため。`parts.json` の Command は `generate` に移した
+- `useListCollection` は、`collection`、`filter`、`set`、`reset` だけを返す。`insert`、`remove` などは無い
 - 別の部品の `asChild` で包んだとき、`Menu.Trigger` の `data-scope` と `data-part` は `menu` と `trigger` のまま（React 版は外側の部品の値になる）
 
-操作の比較で残る違いは 3 つ。どれも React 版の側の問題で、Hono 版は直す必要が無い。
+操作の比較で残る違い。Combobox の順番のほかは React 版の側の問題で、Hono 版は直す必要が無い。
 
 | 違い | 理由 |
 |---|---|
 | Menu のサブメニュー（`strict`） | React 版は、StrictMode だとサブメニューが開かない |
-| Listbox の「Dialog の中」 | 項目を押したあとに入力欄を押すと、React 版だけ候補の表示が消える。Enter を押すと選ばれるので、表示されるほうが正しい。Zag が描画のあとに内部の値を変えるため |
+| Combobox の「マウス」「クリア」「制御」「Dialog の中」「Popover の中」 | 上の表の、呼ばれる順番の違い。React 用の Zag は値の変更を少し遅らせ、`@zag-js/vanilla` はその場で変える。順番を除くと違いは 0 件 |
+| Listbox の「Dialog の中」、Command の「制御」 | 項目を押したあとに入力欄を押すと、React 版だけ候補の表示が消える。候補の表示を除くと違いは 0 件。Enter を押すと選ばれるので、表示されるほうが正しい。Zag が描画のあとに内部の値を変えるため |
 | Dialog の中で、最初から開いた Menu | React 版は、Zag が動き出したときに Content がまだ無く、`--layer-index` が付かない |
+
+## 残っている問題
+
+- `Context` に渡す値は、ハイライトの移動などでも変わり、`Context` の中が再描画される。Hono 5.0.3 は、複数の要素を返す部品の後ろに別の要素があると、再描画のたびに要素を入れ直す（`hono-basic.md`）。そのため、`Context` の中にボタンや入力欄を並べると、クリックが届かないことがある。`worktree-hono-zag-rest` の `useFields`（読んだ項目が変わったときだけ再描画する）が main に入ったら、Menu、Listbox、Select、Combobox の `Context` と `ItemContext` も置き換える
+- Menu のデモで、lucide のアイコンの `class` が Hono 版で消える。見た目は変わらない。原因は調べていない
 
 ## 踏みやすい間違い
 
@@ -139,7 +152,7 @@ color.value = "blue"; // --x も消える
 
 React は、前の `style` と比べて変わったものだけを書く。Zag や Floating UI のように、位置を要素に直接書くライブラリと組み合わせると問題になる。
 
-**`hisui-hono.md` にある問題に当たった回数**（つなぐ仕組みと Menu、Listbox の合計）
+**`hisui-hono.md` にある問題に当たった回数**（つなぐ仕組みと 5 部品の合計）
 
 | 問題 | 回数 | 場所 |
 |---|---|---|
@@ -152,4 +165,5 @@ React は、前の `style` と比べて変わったものだけを書く。Zag �
 
 - 実機の Safari、iPhone、Android、読み上げソフト、長押し
 - 1.49.2 以外の `@zag-js/*`
+- 実際の変換ソフト。変換中のイベントは、Chromium で DevTools のプロトコルから発生させて、React 版と同じになることを確かめた（Combobox と Listbox の入力欄）
 - 時間は Chromium だけで測った

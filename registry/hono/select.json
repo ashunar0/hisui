@@ -1,0 +1,32 @@
+{
+  "name": "select",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/select/index.ts",
+      "target": "src/components/ui/select/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/select/select.tsx",
+      "target": "src/components/ui/select/select.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/select/select.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/select"
+  ],
+  "registryDependencies": [
+    "field-context",
+    "hono-jsx",
+    "input",
+    "menu",
+    "portal",
+    "styles",
+    "zag"
+  ]
+}
