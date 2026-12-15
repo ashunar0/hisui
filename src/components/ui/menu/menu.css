@@ -6,16 +6,18 @@
      content と indicator : data-state = open / closed。閉じた content と、外れた item-indicator には hidden
      item                 : data-highlighted（候補）、data-disabled、data-type = checkbox / radio（普通の item には無い）
    位置は、Ark UI が positioner の style に書く
+
+   Select、Combobox、Listbox の候補も見た目が同じなので、ここで一緒に当てる（Listbox は浮かせないので、content は別）。
+   部品ごとの違いは select.css / combobox.css / listbox.css に書く
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
 @layer theme, base, components, utilities;
 
 @layer components.hisui {
-  [data-scope="menu"][data-part="content"] {
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"])[data-part="content"] {
     /* Ark UI が positioner の z-index に写す */
     z-index: 50;
-    min-width: calc(var(--hs-spacing) * 56);
     padding: var(--hs-spacing);
     border: 1px solid var(--hs-color-border);
     border-radius: var(--hs-radius-md);
@@ -32,16 +34,19 @@
       opacity 120ms ease-out,
       transform 120ms ease-out;
   }
+  [data-scope="menu"][data-part="content"] {
+    min-width: calc(var(--hs-spacing) * 56);
+  }
   /* hidden が外れた瞬間の、アニメーションの始点。閉じるときは、すぐに消える */
   @starting-style {
-    [data-scope="menu"][data-part="content"] {
+    :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"])[data-part="content"] {
       opacity: 0;
       transform: scale(0.96);
     }
   }
 
   /* ---- item ---------------------------------------------------------------- */
-  [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"]) {
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"]):is([data-part="item"], [data-part="trigger-item"]) {
     position: relative;
     display: flex;
     align-items: center;
@@ -54,18 +59,18 @@
     color: var(--hs-color-fg-soft);
     cursor: pointer;
   }
-  [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"])[data-highlighted] {
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"]):is([data-part="item"], [data-part="trigger-item"])[data-highlighted] {
     background-color: var(--hs-color-hover);
     color: var(--hs-color-fg);
   }
-  [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"])[data-disabled] {
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"]):is([data-part="item"], [data-part="trigger-item"])[data-disabled] {
     background-color: transparent;
     color: var(--hs-color-fg-soft);
     cursor: not-allowed;
     opacity: 0.5;
   }
 
-  [data-scope="menu"][data-part="item-text"] {
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"])[data-part="item-text"] {
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -79,18 +84,26 @@
   [data-scope="menu"][data-part="item-indicator"] {
     position: absolute;
     left: calc(var(--hs-spacing) * 2);
+  }
+  /* Menu のほかは、印を右端に置く */
+  :is([data-scope="select"], [data-scope="combobox"], [data-scope="listbox"])[data-part="item-indicator"] {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"])[data-part="item-indicator"] {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 1rem;
     height: 1rem;
   }
-  [data-scope="menu"][data-part="item-indicator"]:empty::before {
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"])[data-part="item-indicator"]:empty::before {
     content: "";
     background-color: currentColor;
   }
   /* チェック。Lucide の Check と同じ形 */
-  [data-scope="menu"][data-part="item"][data-type="checkbox"] > [data-scope="menu"][data-part="item-indicator"]:empty::before {
+  [data-scope="menu"][data-part="item"][data-type="checkbox"] > [data-scope="menu"][data-part="item-indicator"]:empty::before,
+  :is([data-scope="select"], [data-scope="combobox"], [data-scope="listbox"])[data-part="item-indicator"]:empty::before {
     width: 0.875rem;
     height: 0.875rem;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -103,12 +116,12 @@
   }
 
   /* ---- group / separator ----------------------------------------------------- */
-  [data-scope="menu"][data-part="item-group"] {
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"])[data-part="item-group"] {
     display: flex;
     flex-direction: column;
     gap: calc(var(--hs-spacing) * 0.5);
   }
-  [data-scope="menu"][data-part="item-group-label"] {
+  :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"])[data-part="item-group-label"] {
     padding: calc(var(--hs-spacing) * 1.5) calc(var(--hs-spacing) * 2) var(--hs-spacing);
     font-size: 11px;
     font-weight: var(--hs-font-medium);
@@ -138,12 +151,12 @@
 
   /* ハイコントラスト表示では背景色が消えて候補が分からないので、システムの選択色で塗る */
   @media (forced-colors: active) {
-    [data-scope="menu"]:is([data-part="item"], [data-part="trigger-item"])[data-highlighted] {
+    :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"]):is([data-part="item"], [data-part="trigger-item"])[data-highlighted] {
       forced-color-adjust: none;
       background-color: Highlight;
       color: HighlightText;
     }
-    [data-scope="menu"][data-part="item-indicator"]:empty::before {
+    :is([data-scope="menu"], [data-scope="select"], [data-scope="combobox"], [data-scope="listbox"])[data-part="item-indicator"]:empty::before {
       forced-color-adjust: none;
       background-color: CanvasText;
     }

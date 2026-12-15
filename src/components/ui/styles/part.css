@@ -65,7 +65,11 @@
       [data-scope="pagination"],
       [data-scope="table"],
       [data-scope="list"],
-      [data-scope="tabs"]
+      [data-scope="tabs"],
+      [data-scope="listbox"],
+      [data-scope="select"],
+      [data-scope="combobox"],
+      [data-scope="tags-input"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -91,7 +95,11 @@
         [data-scope="pagination"] *,
         [data-scope="table"] *,
         [data-scope="list"] *,
-        [data-scope="tabs"] *
+        [data-scope="tabs"] *,
+        [data-scope="listbox"] *,
+        [data-scope="select"] *,
+        [data-scope="combobox"] *,
+        [data-scope="tags-input"] *
       )
     ) {
     font-family: var(--hs-font-sans);

@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Listbox — root / label / input / content / empty / item / item-text / item-indicator /
+             item-group / item-group-label / value-text
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
+     item : data-highlighted（候補）、data-state = checked / unchecked、data-disabled
+   item、item-text、item-indicator、item-group、item-group-label の見た目は menu.css、input の見た目は input.css が当てる
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="listbox"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="listbox"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+  [data-scope="listbox"][data-part="value-text"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-soft);
+  }
+
+  [data-scope="listbox"][data-part="content"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 0.5);
+    max-height: calc(var(--hs-spacing) * 72);
+    padding: var(--hs-spacing);
+    overflow: auto;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    outline: none;
+  }
+  [data-scope="listbox"][data-part="item"][data-state="checked"]:not([data-disabled]) {
+    color: var(--hs-color-fg);
+  }
+  [data-scope="listbox"][data-part="empty"] {
+    padding: calc(var(--hs-spacing) * 2) calc(var(--hs-spacing) * 3);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-muted);
+  }
+}
