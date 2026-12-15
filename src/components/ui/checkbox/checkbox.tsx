@@ -1,96 +1,67 @@
 "use client";
 
-import { Checkbox as ArkCheckbox } from "@ark-ui/react/checkbox";
-import { Check, Minus } from "lucide-react";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import {
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type HTMLAttributes,
+} from "react";
+import "./checkbox.css";
 
-function Root({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkCheckbox.Root>) {
-  return (
-    <ArkCheckbox.Root
-      className={cn(
-        "relative inline-flex cursor-pointer items-center gap-2 align-middle data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-      <ArkCheckbox.HiddenInput />
-    </ArkCheckbox.Root>
-  );
+// 見た目は checkbox.css が素の <input type="checkbox"> に当てる。状態は :checked などの疑似クラスで見る
+type ControlProps = Omit<ComponentProps<"input">, "type" | "size"> & {
+  /** 一部だけ選択されている状態。HTML の属性が無いので、JS で input に設定する */
+  indeterminate?: boolean;
+  invalid?: boolean;
+};
+
+// <label> なので、中の Control と Label は id なしで結び付く
+function Root(props: ComponentProps<"label">) {
+  return <label {...props} data-scope="checkbox" data-part="root" />;
 }
 
 function Control({
-  className,
-  children,
+  indeterminate = false,
+  invalid,
+  ref,
+  "aria-invalid": ariaInvalid,
   ...props
-}: ComponentProps<typeof ArkCheckbox.Control>) {
+}: ControlProps) {
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  // クリックするとブラウザが indeterminate を外すので、描画のたびに props の値に合わせる
+  useEffect(() => {
+    if (inputRef.current) inputRef.current.indeterminate = indeterminate;
+  });
   return (
-    <ArkCheckbox.Control
-      className={cn(
-        "flex size-4 items-center justify-center rounded-sm border border-border bg-surface transition-colors",
-        "data-[state=checked]:border-fg data-[state=checked]:bg-fg data-[state=checked]:text-bg",
-        "data-[state=indeterminate]:border-fg data-[state=indeterminate]:bg-fg data-[state=indeterminate]:text-bg",
-        className,
-      )}
+    <input
+      aria-invalid={invalid || ariaInvalid}
       {...props}
-    >
-      {children ?? (
-        <>
-          <ArkCheckbox.Indicator>
-            <Check className="size-3" strokeWidth={3} />
-          </ArkCheckbox.Indicator>
-          <ArkCheckbox.Indicator indeterminate>
-            <Minus className="size-3" strokeWidth={3} />
-          </ArkCheckbox.Indicator>
-        </>
-      )}
-    </ArkCheckbox.Control>
-  );
-}
-
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCheckbox.Label>) {
-  return (
-    <ArkCheckbox.Label
-      className={cn("text-sm text-fg", className)}
-      {...props}
+      ref={(node) => {
+        inputRef.current = node;
+        if (typeof ref === "function") return ref(node);
+        if (ref) ref.current = node;
+      }}
+      type="checkbox"
+      data-scope="checkbox"
+      data-part="control"
     />
   );
 }
 
-function Group({
-  className,
-  ...props
-}: ComponentProps<typeof ArkCheckbox.Group>) {
-  return (
-    <ArkCheckbox.Group
-      className={cn("flex flex-col gap-2", className)}
-      {...props}
-    />
-  );
+function Label(props: HTMLAttributes<HTMLSpanElement>) {
+  return <span {...props} data-scope="checkbox" data-part="label" />;
 }
 
-const Indicator = ArkCheckbox.Indicator;
-const HiddenInput = ArkCheckbox.HiddenInput;
-const Context = ArkCheckbox.Context;
-const RootProvider = ArkCheckbox.RootProvider;
-const GroupProvider = ArkCheckbox.GroupProvider;
+// 並べるだけ。名前は aria-label か aria-labelledby で渡す
+function Group(props: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div role="group" {...props} data-scope="checkbox" data-part="group" />
+  );
+}
 
 export const Checkbox = {
   Root,
-  RootProvider,
-  Group,
-  GroupProvider,
   Control,
-  Indicator,
   Label,
-  HiddenInput,
-  Context,
+  Group,
 };

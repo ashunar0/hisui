@@ -59,6 +59,7 @@
   --color-accent-solid-fg: var(--hs-color-accent-solid-fg);
 
   --font-sans: var(--hs-font-sans);
+  --radius-sm: var(--hs-radius-sm);
   --radius-md: var(--hs-radius-md);
   --radius-lg: var(--hs-radius-lg);
   --spacing: var(--hs-spacing);

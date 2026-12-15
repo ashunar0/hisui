@@ -8,10 +8,19 @@ const FRUITS = ["apple", "banana", "cherry"] as const;
 export default function CheckboxGroupDemo() {
   const [value, setValue] = useState<string[]>(["apple"]);
   return (
-    <Checkbox.Group value={value} onValueChange={(v) => setValue(v)}>
+    <Checkbox.Group aria-label="Fruits">
       {FRUITS.map((f) => (
-        <Checkbox.Root key={f} value={f}>
-          <Checkbox.Control />
+        <Checkbox.Root key={f}>
+          <Checkbox.Control
+            name="fruits"
+            value={f}
+            checked={value.includes(f)}
+            onChange={(e) =>
+              setValue((prev) =>
+                e.target.checked ? [...prev, f] : prev.filter((v) => v !== f),
+              )
+            }
+          />
           <Checkbox.Label>{f}</Checkbox.Label>
         </Checkbox.Root>
       ))}

@@ -117,12 +117,11 @@ function FilterPopover() {
           <Popover.Content className="w-56 p-0">
             <div className="flex flex-col gap-2 px-3 py-3">
               {FILTER_OPTIONS.map((opt) => (
-                <Checkbox.Root
-                  key={opt.value}
-                  checked={selected.includes(opt.value)}
-                  onCheckedChange={() => toggle(opt.value)}
-                >
-                  <Checkbox.Control />
+                <Checkbox.Root key={opt.value}>
+                  <Checkbox.Control
+                    checked={selected.includes(opt.value)}
+                    onChange={() => toggle(opt.value)}
+                  />
                   <Checkbox.Label>{opt.label}</Checkbox.Label>
                 </Checkbox.Root>
               ))}

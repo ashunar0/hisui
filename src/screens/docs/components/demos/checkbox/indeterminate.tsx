@@ -10,17 +10,12 @@ export default function CheckboxIndeterminateDemo() {
   const next =
     state === "off" ? "checked" : state === "checked" ? "indeterminate" : "off";
   return (
-    <Checkbox.Root
-      checked={
-        state === "checked"
-          ? true
-          : state === "indeterminate"
-            ? "indeterminate"
-            : false
-      }
-      onCheckedChange={() => setState(next)}
-    >
-      <Checkbox.Control />
+    <Checkbox.Root>
+      <Checkbox.Control
+        checked={state === "checked"}
+        indeterminate={state === "indeterminate"}
+        onChange={() => setState(next)}
+      />
       <Checkbox.Label>state: {state} (click to cycle)</Checkbox.Label>
     </Checkbox.Root>
   );

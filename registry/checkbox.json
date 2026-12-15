@@ -7,13 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/checkbox/checkbox.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/checkbox/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
 }

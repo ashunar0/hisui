@@ -14,6 +14,11 @@
     box-sizing: border-box;
   }
 
+  /* button や input は、ブラウザの既定で書体が周りから切り離されている。利用側の reset が無くても受け継がせる */
+  :where([data-scope]) {
+    font-family: inherit;
+  }
+
   /* 起点の部品（hisui の部品の中にいないもの）で hisui の文字組みを始める。
      ページの body の指定に頼らず、書体・文字サイズ・行間を部品が自分で持つ。
      Portal で <body> 直下に移った部品もここに当たる。
@@ -27,8 +32,19 @@
      並べるための箱（Stack、Actions）も、自分では文字を持たないので足さない（12px の補足の中の Stack が
      16px に変わらないように）。起点かどうかを見るときも、箱は無いものとして扱う
      （Stack の中の Card は、Stack の外の Card と同じく起点として文字組みを持つ） */
-  :where([data-scope="badge"], [data-scope="card"], [data-scope="button"]):where(
-      :not([data-scope="badge"] *, [data-scope="card"] *, [data-scope="button"] *)
+  :where(
+      [data-scope="badge"],
+      [data-scope="card"],
+      [data-scope="button"],
+      [data-scope="checkbox"],
+      [data-scope="input"]
+    ):where(
+      :not(
+        [data-scope="badge"] *,
+        [data-scope="card"] *,
+        [data-scope="button"] *,
+        [data-scope="checkbox"] *
+      )
     ) {
     font-family: var(--hs-font-sans);
     font-size: var(--hs-text-base);

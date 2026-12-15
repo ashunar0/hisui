@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Checkbox — root（<label>） / control（<input type="checkbox">） / label / group
+
+   状態はすべて標準の疑似クラスと aria で見る（data-state は使わない）
+     :checked / :indeterminate / :disabled / :focus-visible / [aria-invalid="true"]
+
+   印は control の ::before に mask で描く。svg をマークアップに置かない
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="checkbox"][data-part="root"] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+    vertical-align: middle;
+    cursor: pointer;
+  }
+  [data-scope="checkbox"][data-part="root"]:has(> [data-scope="checkbox"][data-part="control"]:disabled) {
+    cursor: not-allowed;
+  }
+
+  [data-scope="checkbox"][data-part="control"] {
+    --hs-checkbox-ring: var(--hs-color-fg-subtle);
+
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hs-checkbox-size, 1rem);
+    height: var(--hs-checkbox-size, 1rem);
+    margin: 0;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-color-surface);
+    color: var(--hs-color-bg);
+    cursor: inherit;
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ---- 印（Lucide の Check / Minus と同じ形） ----------------------------- */
+  [data-scope="checkbox"][data-part="control"]:is(:checked, :indeterminate) {
+    border-color: var(--hs-color-fg);
+    background-color: var(--hs-color-fg);
+  }
+  [data-scope="checkbox"][data-part="control"]:is(:checked, :indeterminate)::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  /* checked と同時に付くことがあるので、後ろに書いて横線を優先する */
+  [data-scope="checkbox"][data-part="control"]:indeterminate::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  [data-scope="checkbox"][data-part="control"][aria-invalid="true"] {
+    --hs-checkbox-ring: var(--hs-color-danger-border);
+    border-color: var(--hs-color-danger-border);
+  }
+  /* 輪は Input と同じ。outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="checkbox"][data-part="control"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-checkbox-ring);
+  }
+  [data-scope="checkbox"][data-part="control"]:disabled,
+  [data-scope="checkbox"][data-part="control"]:disabled ~ [data-scope="checkbox"][data-part="label"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* ハイコントラスト表示では背景色が消えて印が見えないので、ブラウザの既定の見た目に戻す */
+  @media (forced-colors: active) {
+    [data-scope="checkbox"][data-part="control"] {
+      appearance: auto;
+    }
+    [data-scope="checkbox"][data-part="control"]::before {
+      display: none;
+    }
+  }
+
+  /* ---- part ------------------------------------------------------------ */
+  [data-scope="checkbox"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg);
+  }
+
+  [data-scope="checkbox"][data-part="group"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+}

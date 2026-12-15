@@ -77,6 +77,7 @@
   /* 間隔は 0.25rem の倍数。calc(var(--hs-spacing) * n) で使う（Tailwind の p-n と同じ） */
   --hs-spacing: 0.25rem;
 
+  --hs-radius-sm: 0.25rem;
   --hs-radius-md: 0.375rem;
   --hs-radius-lg: 0.5rem;
 
