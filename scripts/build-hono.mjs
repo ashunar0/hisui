@@ -36,13 +36,15 @@ async function checkParts() {
 
 /** 書き出すファイルと依存。path は hisui の中の場所、target は利用側での場所（src/components/ui を基準にする） */
 async function describe(name) {
-  const dir = parts.generate.includes(name) ? GENERATED : MANUAL;
-  const own = await list(`${dir}/${name}`);
+  // 生成した部品でも、hooks を使うファイルだけは手で書いて src/hono/ui に置ける（table）
+  const own = new Map();
+  for (const dir of [GENERATED, MANUAL])
+    for (const file of await list(`${dir}/${name}`)) own.set(file, dir);
   const shared = (await list(`${REACT}/${name}`)).filter(
-    (file) => /\.(ts|css)$/.test(file) && !own.includes(file) && file !== "index.ts",
+    (file) => /\.(ts|css)$/.test(file) && !own.has(file) && file !== "index.ts",
   );
   const files = [
-    ...own.map((file) => ({ path: `${dir}/${name}/${file}`, target: `${REACT}/${name}/${file}` })),
+    ...[...own].sort().map(([file, dir]) => ({ path: `${dir}/${name}/${file}`, target: `${REACT}/${name}/${file}` })),
     ...shared.map((file) => ({ path: `${REACT}/${name}/${file}` })),
   ];
   const dependencies = new Set();
@@ -88,7 +90,7 @@ for (const name of parts.generate) {
 // src/hono/ui にあるもの。hono-jsx のように、React 版に無いものも入る
 const manual = await list(MANUAL);
 const items = new Map();
-for (const name of [...parts.generate, ...manual].sort())
+for (const name of [...new Set([...parts.generate, ...manual])].sort())
   items.set(name, await describe(name));
 
 // まだ配れない部品と、その理由。依存する部品が無いものも、そろうまで配らない

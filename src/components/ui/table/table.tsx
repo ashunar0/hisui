@@ -1,20 +1,10 @@
-"use client";
-
-import {
-  type HTMLAttributes,
-  type TableHTMLAttributes,
-  type TdHTMLAttributes,
-  type ThHTMLAttributes,
-  useCallback,
-  useMemo,
-  useState,
-} from "react";
+import type { ComponentProps } from "react";
 import "./table.css";
 
 // 見た目は table.css が当てる。emphasis などは root に属性で出し、中の part は CSS の変数で受け取る
 export type TableSize = "sm" | "md" | "lg";
 
-type RootProps = TableHTMLAttributes<HTMLTableElement> & {
+type RootProps = ComponentProps<"table"> & {
   /** outline は全体を枠で囲む */
   emphasis?: "outline";
   /** 1 行おきに塗る */
@@ -52,33 +42,33 @@ function Root({
   );
 }
 
-function Header(props: HTMLAttributes<HTMLTableSectionElement>) {
+function Header(props: ComponentProps<"thead">) {
   return <thead {...props} data-scope="table" data-part="header" />;
 }
 
-function Body(props: HTMLAttributes<HTMLTableSectionElement>) {
+function Body(props: ComponentProps<"tbody">) {
   return <tbody {...props} data-scope="table" data-part="body" />;
 }
 
-function Footer(props: HTMLAttributes<HTMLTableSectionElement>) {
+function Footer(props: ComponentProps<"tfoot">) {
   return <tfoot {...props} data-scope="table" data-part="footer" />;
 }
 
-function Row(props: HTMLAttributes<HTMLTableRowElement>) {
+function Row(props: ComponentProps<"tr">) {
   return <tr {...props} data-scope="table" data-part="row" />;
 }
 
-function Head(props: ThHTMLAttributes<HTMLTableCellElement>) {
+function Head(props: ComponentProps<"th">) {
   return <th {...props} data-scope="table" data-part="head" />;
 }
 
-function Cell(props: TdHTMLAttributes<HTMLTableCellElement>) {
+function Cell(props: ComponentProps<"td">) {
   return <td {...props} data-scope="table" data-part="cell" />;
 }
 
 export type SortDirection = "asc" | "desc";
 
-type SortableHeadProps = ThHTMLAttributes<HTMLTableCellElement> & {
+type SortableHeadProps = ComponentProps<"th"> & {
   active?: boolean;
   direction?: SortDirection;
   onToggle?: () => void;
@@ -111,51 +101,6 @@ function SortableHead({
       </button>
     </th>
   );
-}
-
-type Accessor<T> = (row: T) => string | number;
-
-type UseTableSortOptions<T, K extends string> = {
-  accessors: Record<K, Accessor<T>>;
-  defaultKey?: NoInfer<K>;
-  defaultDirection?: SortDirection;
-};
-
-export function useTableSort<T, K extends string>(
-  rows: T[],
-  options: UseTableSortOptions<T, K>,
-) {
-  const [sortKey, setSortKey] = useState<K | undefined>(options.defaultKey);
-  const [direction, setDirection] = useState<SortDirection>(
-    options.defaultDirection ?? "asc",
-  );
-
-  const toggle = useCallback(
-    (key: K) => {
-      if (sortKey === key) {
-        setDirection((d) => (d === "asc" ? "desc" : "asc"));
-      } else {
-        setSortKey(key);
-        setDirection("asc");
-      }
-    },
-    [sortKey],
-  );
-
-  const sortedRows = useMemo(() => {
-    if (!sortKey) return rows;
-    const accessor = options.accessors[sortKey];
-    const factor = direction === "asc" ? 1 : -1;
-    return [...rows].sort((a, b) => {
-      const av = accessor(a);
-      const bv = accessor(b);
-      if (av < bv) return -1 * factor;
-      if (av > bv) return 1 * factor;
-      return 0;
-    });
-  }, [rows, sortKey, direction, options.accessors]);
-
-  return { sortKey, direction, toggle, sortedRows };
 }
 
 export const Table = {
