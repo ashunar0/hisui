@@ -26,6 +26,18 @@ export default defineConfig([
     },
   },
   {
+    // Hono の signal で書いた試作。React の規則は、signal への代入を state の書き換えとみなしてエラーにする
+    files: [
+      'playground/hono/signal/{a,b}/**/*.{ts,tsx}',
+      'playground/hono/signal/demo-signal.tsx',
+    ],
+    rules: {
+      'react-hooks/immutability': 'off',
+      'react-hooks/refs': 'off',
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
     // Next.js App Router の page/layout は metadata 等 component 以外も export する
     files: ['docs-next/**/*.{ts,tsx}'],
     rules: {
