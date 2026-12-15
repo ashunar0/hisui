@@ -67,7 +67,25 @@ function Shrink() {
   );
 }
 
+// ルーターのように、ページを読み込み直さずに移る
+function ClientLink() {
+  const [page, setPage] = useState(1);
+  return (
+    <Pagination.Root count={20} page={page} getPageUrl={({ page }) => `#${page}`}>
+      <Pagination.PrevTrigger onClick={() => setPage(1)}>前</Pagination.PrevTrigger>
+      <Pagination.NextTrigger onClick={() => setPage(2)}>次</Pagination.NextTrigger>
+    </Pagination.Root>
+  );
+}
+
 const cases: Record<string, ReactNode> = {
+  short: <Pagination.Root count={30} onPageChange={(d) => log(`${d.page}`)}>{parts}</Pagination.Root>,
+  off: (
+    <Pagination.Root count={30} onPageChange={(d) => log(`${d.page}`)}>
+      <Pagination.NextTrigger disabled>次</Pagination.NextTrigger>
+    </Pagination.Root>
+  ),
+  clientLink: <ClientLink />,
   basic: (
     <Pagination.Root count={95} onPageChange={(d) => log(`${d.page}:${d.pageSize}`)}>
       {parts}
