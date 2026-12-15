@@ -209,7 +209,7 @@ hisui の CSS は、すべて `components.hisui` レイヤーに入っている�
 4. Tailwind の utilities（`className="p-0"` などで上書きできる）
 5. レイヤーの外に書いた CSS
 
-各 CSS の先頭で Tailwind v4 と同じ `@layer theme, base, components, utilities;` を宣言しているので、部品の CSS と global css のどちらが先に読み込まれても、この順番は変わらない。`@import` に `layer(components)` を付ける必要はない。
+各 CSS の先頭で Tailwind v4 と同じ `@layer properties, theme, base, components, utilities;` を宣言しているので、部品の CSS と global css のどちらが先に読み込まれても、この順番は変わらない。`@import` に `layer(components)` を付ける必要はない。
 
 ### 書体
 

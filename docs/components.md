@@ -99,7 +99,7 @@ readOnly={readOnly || undefined}
 
 ### CSS ファイル
 
-- 各ファイルの先頭に `@layer theme, base, components, utilities;` を書き、中身は `@layer components.hisui { }` に入れる。理由は `styles/index.css` のコメント
+- 各ファイルの先頭に `@layer properties, theme, base, components, utilities;` を書き、中身は `@layer components.hisui { }` に入れる。理由は `styles/index.css` のコメント
 - 先頭のコメントに、要素の一覧、`data-*` の値と既定値、状態の見方を書く
 - 部品の中だけで使う変数（L3）は `--hs-<data-scope の値>-<役割>`。L1 と L2 は `styles/tokens.css`。色は L2 を使い、L1 と生の値は使わない
 - 見た目が同じ部品は、写さずに CSS ファイルを共有する。例: `input.css` を Textarea、PasswordInput、Field でも使う
