@@ -1,0 +1,29 @@
+{
+  // Hono 版の型検査（pnpm check:hono）。エディタもこの設定を使う
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "target": "es2023",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    // CSS の import の型
+    "types": ["vite/client"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx",
+    // 利用側では 1 つのフォルダに書き出されるので、同じフォルダとして扱う。
+    // "../dialog" は Hono 版、"./dialog-behavior" は src/components/ui のものになる
+    "rootDirs": ["./ui", "./generated", "../components/ui"],
+    "paths": {
+      "@/lib/slot": ["./lib/slot.ts"],
+      "@/lib/*": ["../lib/*"],
+      "@/components/ui/*": ["./generated/*", "./ui/*"]
+    }
+  },
+  "include": ["."]
+}

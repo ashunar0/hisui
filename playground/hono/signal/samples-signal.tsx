@@ -1,7 +1,7 @@
 // Popover、Tabs、Menu の Hono 版（/signal/samples）。同じ画面の React 版が samples-react.tsx（/signal/samples-react）
 import { signal } from "hono/jsx/signal";
 import { Button } from "@/components/ui/button";
-import { Popover } from "./a/popover";
+import { Popover } from "@/components/ui/popover";
 import { Tabs } from "./a/tabs";
 import { Menu } from "./zag/menu";
 

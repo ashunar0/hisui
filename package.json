@@ -38,7 +38,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:registry": "node scripts/inject-use-client.mjs && node scripts/build-registry.mjs"
+    "build:registry": "node scripts/inject-use-client.mjs && node scripts/build-registry.mjs && node scripts/build-hono.mjs",
+    "check:hono": "tsc -p src/hono"
   },
   "devDependencies": {
     "@ark-ui/react": "^5.37.2",
@@ -57,6 +58,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "hono": "5.0.3",
     "lucide-react": "^1.17.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",

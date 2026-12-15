@@ -1,0 +1,25 @@
+{
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/breadcrumb/breadcrumb.tsx",
+      "target": "src/components/ui/breadcrumb/breadcrumb.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/breadcrumb/index.ts",
+      "target": "src/components/ui/breadcrumb/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/breadcrumb/breadcrumb.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "toolbar",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/toolbar/index.ts",
+      "target": "src/components/ui/toolbar/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/toolbar/toolbar.tsx",
+      "target": "src/components/ui/toolbar/toolbar.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/toolbar/toolbar.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "separator",
+    "styles"
+  ]
+}

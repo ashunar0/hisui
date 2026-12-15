@@ -1,0 +1,40 @@
+{
+  "name": "init",
+  "type": "registry:base",
+  "files": [
+    {
+      "path": "src/lib/utils.ts"
+    },
+    {
+      "path": "src/hono/lib/slot.ts",
+      "target": "src/lib/slot.ts"
+    },
+    {
+      "path": "src/components/ui/styles/index.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/styles/tokens.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/styles/tailwind.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/styles/part.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/index.css"
+    }
+  ],
+  "dependencies": [
+    "clsx",
+    "tailwind-merge",
+    "tailwindcss",
+    "@tailwindcss/vite",
+    "@fontsource-variable/wix-madefor-text"
+  ],
+  "registryDependencies": []
+}

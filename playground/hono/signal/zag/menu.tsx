@@ -3,7 +3,7 @@
 import * as menu from "@zag-js/menu";
 import { createContext, useContext, type Child } from "hono/jsx";
 import type { ReadonlySignal } from "hono/jsx/signal";
-import "@/components/ui/menu/menu.css";
+import "../../../../src/components/ui/menu/menu.css";
 import { normalizeProps, useMachine } from "./use-machine";
 
 const connect = (service: menu.Service) =>

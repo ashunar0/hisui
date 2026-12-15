@@ -33,7 +33,10 @@ jobs:
       - run: pnpm build
         working-directory: docs-next
 
-      # 生成し直して差分が出たら、コミットし忘れ。inject-use-client が src も書き換えるので src も見る
+      # 生成した Hono 版と、手で書いた Hono 版の型
+      - run: pnpm check:hono
+
+      # 生成し直して差分が出たら、コミットし忘れ。inject-use-client と build-hono が src も書き換えるので src も見る
       - run: pnpm build:registry
       - name: registry に差分が無いことを確認
         run: |

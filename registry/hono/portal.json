@@ -1,0 +1,28 @@
+{
+  "name": "portal",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/portal/index.ts",
+      "target": "src/components/ui/portal/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/portal/portal.tsx",
+      "target": "src/components/ui/portal/portal.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/portal/escape-watch.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/portal/modal-stack.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx"
+  ]
+}

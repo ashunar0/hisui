@@ -1,0 +1,25 @@
+{
+  "name": "card",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/card/card.tsx",
+      "target": "src/components/ui/card/card.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/card/index.ts",
+      "target": "src/components/ui/card/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/card/card.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "qr-code",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/qr-code/index.ts",
+      "target": "src/components/ui/qr-code/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/qr-code/qr-code.tsx",
+      "target": "src/components/ui/qr-code/qr-code.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/qr-code/qr-code-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/qr-code/qr-code.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "uqr"
+  ],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

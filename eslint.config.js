@@ -6,7 +6,8 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', '**/.next/**']),
+  // src/hono/generated は src/components/ui から作る。元のほうを見る
+  globalIgnores(['**/dist', '**/.next/**', 'src/hono/generated']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -26,8 +27,9 @@ export default defineConfig([
     },
   },
   {
-    // Hono の signal で書いた試作。React の規則は、signal への代入を state の書き換えとみなしてエラーにする
+    // Hono の signal で書いたもの。React の規則は、signal への代入を state の書き換えとみなしてエラーにする
     files: [
+      'src/hono/**/*.{ts,tsx}',
       'playground/hono/signal/{a,b,zag}/**/*.{ts,tsx}',
       'playground/hono/signal/{demo,samples}-signal.tsx',
     ],

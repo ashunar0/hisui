@@ -14,12 +14,24 @@
     "jsxImportSource": "hono/jsx",
     "allowArbitraryExtensions": true,
     "noUncheckedSideEffectImports": false,
+    // 配っている Hono 版の部品を読む。src/hono/tsconfig.json と同じ
+    "rootDirs": [
+      "../../../src/hono/ui",
+      "../../../src/hono/generated",
+      "../../../src/components/ui"
+    ],
     "paths": {
-      "@/*": ["../../../src/*"],
+      "@/components/ui/*": [
+        "../../../src/hono/ui/*",
+        "../../../src/hono/generated/*",
+        "../../../src/components/ui/*"
+      ],
+      "@/lib/slot": ["../../../src/hono/lib/slot.ts"],
+      "@/lib/*": ["../../../src/lib/*"],
       "#ui": ["./a/index.ts"],
-      "react": ["../node_modules/hono/dist/jsx/index.d.ts"],
       "hono/jsx": ["../node_modules/hono/dist/jsx/index.d.ts"],
       "hono/jsx/jsx-runtime": ["../node_modules/hono/dist/jsx/jsx-runtime.d.ts"],
+      "hono/jsx/dom": ["../node_modules/hono/dist/jsx/dom/index.d.ts"],
       "hono/jsx/signal": ["../node_modules/hono/dist/jsx/signal/index.d.ts"]
     }
   },
