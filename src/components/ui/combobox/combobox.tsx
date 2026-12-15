@@ -5,10 +5,10 @@ import {
   type CollectionItem,
   useListCollection,
 } from "@ark-ui/react/combobox";
-import { Portal, type PortalProps } from "@ark-ui/react/portal";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import { Portal, type PortalProps } from "../portal";
 
 function Root<T extends CollectionItem>(props: ArkCombobox.RootProps<T>) {
   return <ArkCombobox.Root {...useArkFieldProps(props, "input")} />;
@@ -105,19 +105,21 @@ type ContentProps = ComponentProps<typeof ArkCombobox.Content> & {
 };
 
 /**
- * 候補の面。既定では `body` 直下へ portal する。
+ * 候補の面。既定では `body` 直下へ、Dialog の中ではその Dialog の中へ portal する。
  *
- * **Dialog / Drawer の中で使うときは行き先を渡すこと。** modal な Dialog は
- * 自分の外にあるものを `aria-hidden` + `pointer-events: none` にするので、
- * `body` 直下に出した候補は**見えているのに押せなくなる**（Select と同じ）。
+ * **Drawer の中で使うときは行き先を渡すこと。** Drawer は自分の外にあるものを
+ * 操作できなくするので、`body` 直下に出した候補は**見えているのに押せなくなる**。
  *
  * ```tsx
  * const content = useRef<HTMLDivElement>(null);
  *
- * <Dialog.Content ref={content}>
+ * <Drawer.Content ref={content}>
  *   <Combobox.Root ...>
  *     <Combobox.Content container={content}>
  * ```
+ *
+ * `portalled={false}` でもよい。その場合は Combobox.Root の位置に出るので、
+ * 親に `overflow: hidden` があると切れる。
  */
 function Content({
   className,

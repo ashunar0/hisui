@@ -1,6 +1,5 @@
 "use client";
 
-import { Portal, type PortalProps } from "@ark-ui/react/portal";
 import {
   Select as ArkSelect,
   createListCollection,
@@ -9,6 +8,7 @@ import {
 import { type ComponentProps, createContext, useContext } from "react";
 import { cn } from "@/lib/utils";
 import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import { Portal, type PortalProps } from "../portal";
 
 type SelectSize = "xs" | "sm" | "md" | "lg";
 
@@ -142,16 +142,15 @@ type ContentProps = ComponentProps<typeof ArkSelect.Content> & {
 };
 
 /**
- * 選択肢の面。既定では `body` 直下へ portal する。
+ * 選択肢の面。既定では `body` 直下へ、Dialog の中ではその Dialog の中へ portal する。
  *
- * **Dialog / Drawer の中で使うときは行き先を渡すこと。** modal な Dialog は
- * 自分の外にあるものを `aria-hidden` + `pointer-events: none` にするので、
- * `body` 直下に出した選択肢は**見えているのに押せなくなる**。
+ * **Drawer の中で使うときは行き先を渡すこと。** Drawer は自分の外にあるものを
+ * 操作できなくするので、`body` 直下に出した選択肢は**見えているのに押せなくなる**。
  *
  * ```tsx
  * const content = useRef<HTMLDivElement>(null);
  *
- * <Dialog.Content ref={content}>
+ * <Drawer.Content ref={content}>
  *   <Select.Root ...>
  *     <Select.Content container={content}>
  * ```

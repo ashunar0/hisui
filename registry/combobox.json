@@ -15,6 +15,7 @@
     "@ark-ui/react"
   ],
   "registryDependencies": [
-    "field-context"
+    "field-context",
+    "portal"
   ]
 }

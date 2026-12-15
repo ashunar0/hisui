@@ -1,10 +1,10 @@
 "use client";
 
 import { Menu as ArkMenu } from "@ark-ui/react/menu";
-import { Portal } from "@ark-ui/react/portal";
 import { Check } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { Portal } from "../portal";
 
 function Root(props: ComponentProps<typeof ArkMenu.Root>) {
   return <ArkMenu.Root {...props} />;

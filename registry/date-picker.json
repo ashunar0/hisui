@@ -15,5 +15,7 @@
     "@ark-ui/react",
     "lucide-react"
   ],
-  "registryDependencies": []
+  "registryDependencies": [
+    "portal"
+  ]
 }

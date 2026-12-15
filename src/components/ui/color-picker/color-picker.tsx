@@ -1,10 +1,10 @@
 "use client";
 
 import { ColorPicker as ArkColorPicker } from "@ark-ui/react/color-picker";
-import { Portal } from "@ark-ui/react/portal";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import { Portal } from "../portal";
 
 function Root({
   className,

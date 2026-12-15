@@ -1,9 +1,9 @@
 "use client";
 
 import { Drawer as ArkDrawer } from "@ark-ui/react/drawer";
-import { Portal } from "@ark-ui/react/portal";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { Portal } from "../portal";
 
 function Root({
   swipeDirection = "end",

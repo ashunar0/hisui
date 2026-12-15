@@ -14,5 +14,7 @@
   "dependencies": [
     "@ark-ui/react"
   ],
-  "registryDependencies": []
+  "registryDependencies": [
+    "portal"
+  ]
 }
