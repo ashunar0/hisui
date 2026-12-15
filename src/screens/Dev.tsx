@@ -398,7 +398,7 @@ export function Dev() {
 
       <Section
         title="Sidebar"
-        description="app layout の左サイドバー (Ark UI 非依存、 shadcn 流の compound primitive、 Chakra UI に同名 primitive 無し)。 SidebarContext + useSidebar で open/setOpen/toggle を持ち、 default は viewport ≥ 1024px (--lg breakpoint) で open。 sub-component: Provider / Root (aside、 transition-margin-left で開閉) / Trigger (IconButton + PanelLeft、 toggle 起動) / Header / Content (nav) / Footer / Group (label 付き section) / MenuItem (relative wrapper、 group/menu-item で hover action 連動) / MenuButton (active state で bg-surface-sunken + 太字) / MenuAction (hover で opacity 100、 kebab button)。 basic (Header + Content + Footer + MenuButton) / with Trigger (header に Sidebar.Trigger 置いて開閉) / with MenuAction + Menu (kebab で context menu) の 3 パターン。"
+        description="app layout の左サイドバー (Ark UI 非依存、 shadcn 流の compound primitive、 Chakra UI に同名 primitive 無し)。 SidebarContext + useSidebar で open/setOpen/toggle を持ち、 default は viewport ≥ 1024px (--lg breakpoint) で open。 sub-component: Provider / Root (aside、 transition-margin-left で開閉) / Trigger (IconButton + PanelLeft、 toggle 起動) / Header / Content (nav) / Footer / Group (label 付き section) / MenuItem (relative wrapper、 hover で MenuAction を出す) / MenuButton (active state で bg-surface-sunken + 太字) / MenuAction (hover で opacity 100、 kebab button)。 basic (Header + Content + Footer + MenuButton) / with Trigger (header に Sidebar.Trigger 置いて開閉) / with MenuAction + Menu (kebab で context menu) の 3 パターン。"
       >
         <SidebarDemo />
       </Section>

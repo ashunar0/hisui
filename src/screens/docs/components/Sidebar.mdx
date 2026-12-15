@@ -16,12 +16,12 @@ export const PARTS = [
   {
     name: "Sidebar.Root",
     description:
-      '<aside>。 width / closed margin は CSS 変数 --sidebar-w (default 16rem) 連動。 幅を変えたい時は className="[--sidebar-w:12rem]" のように Tailwind の arbitrary property 記法で上書き。',
+      '<aside>。 width / closed margin は CSS 変数 --hs-sidebar-width (default 16rem) 連動。 幅を変えたい時は className="[--hs-sidebar-width:12rem]" のように Tailwind の arbitrary property 記法で上書き。',
   },
   {
     name: "Sidebar.Trigger",
     description:
-      "open/close toggle button。 PanelLeft icon。 main area の header に置く想定。",
+      "open/close toggle button。 children を省略すると PanelLeft icon。 main area の header に置く想定。",
   },
   {
     name: "Sidebar.Header / Footer",
@@ -41,7 +41,7 @@ export const PARTS = [
   {
     name: "Sidebar.MenuItem / MenuButton / MenuAction",
     description:
-      "1 つの nav 行。 MenuButton が link、 MenuAction が右端 absolute の kebab 等。 MenuItem に group/menu-item class で hover 時 MenuAction を opacity-100 に。",
+      "1 つの nav 行。 MenuButton が link、 MenuAction が右端 absolute の kebab 等。 MenuItem の hover / focus 時と、 Menu が開いている間だけ MenuAction が見える。",
   },
 ];
 
@@ -126,18 +126,18 @@ Provider が必須。 中で Root + main を flex 並列に置き、 main 側に
         "useState + matchMedia で開閉状態を持つ。 useSidebar() で外から取れる。",
     },
     {
-      name: "Root --sidebar-w",
+      name: "Root --hs-sidebar-width",
       type: "CSS length",
       default: '"16rem"',
       description:
-        'サイドバー幅 + 閉じ時の margin-left の元値。 className の w-N で直接 width を変えると closed margin と非同期になるので、 className="[--sidebar-w:12rem]" のように Tailwind arbitrary property で CSS 変数を上書きする。',
+        'サイドバー幅 + 閉じ時の margin-left の元値。 className の w-N で直接 width を変えると closed margin と非同期になるので、 className="[--hs-sidebar-width:12rem]" のように Tailwind arbitrary property で CSS 変数を上書きする。',
     },
     {
       name: "MenuButton.active",
       type: "boolean",
       default: "false",
       description:
-        "active=true で bg-surface-sunken + font-semibold + 強い icon stroke。",
+        "active=true で aria-current=page が付き、 bg-surface-sunken + font-semibold + 強い icon stroke。",
     },
     {
       name: "MenuButton.asChild",

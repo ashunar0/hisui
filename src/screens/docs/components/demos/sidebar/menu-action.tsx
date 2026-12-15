@@ -18,7 +18,7 @@ export default function SidebarMenuActionDemo() {
     <div className="relative h-72 overflow-hidden rounded-lg border border-border">
       <Sidebar.Provider>
         <div className="flex h-full">
-          <Sidebar.Root className="[--sidebar-w:14rem]">
+          <Sidebar.Root className="[--hs-sidebar-width:14rem]">
             <Sidebar.Header>
               <span className="font-semibold text-sm">Channels</span>
             </Sidebar.Header>

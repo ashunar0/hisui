@@ -32,7 +32,7 @@ function Basic() {
       <div className="relative h-72 overflow-hidden rounded-lg border border-border">
         <Sidebar.Provider>
           <div className="flex h-full">
-            <Sidebar.Root className="[--sidebar-w:12rem]">
+            <Sidebar.Root className="[--hs-sidebar-width:12rem]">
               <Sidebar.Header>
                 <span className="font-semibold text-sm">ui-lab</span>
               </Sidebar.Header>
@@ -86,7 +86,7 @@ function WithTrigger() {
       <div className="relative h-72 overflow-hidden rounded-lg border border-border">
         <Sidebar.Provider>
           <div className="flex h-full">
-            <Sidebar.Root className="[--sidebar-w:12rem]">
+            <Sidebar.Root className="[--hs-sidebar-width:12rem]">
               <Sidebar.Header>
                 <span className="font-semibold text-sm">Workspace</span>
               </Sidebar.Header>
@@ -147,7 +147,7 @@ function WithMenuAction() {
       <div className="relative h-72 overflow-hidden rounded-lg border border-border">
         <Sidebar.Provider>
           <div className="flex h-full">
-            <Sidebar.Root className="[--sidebar-w:14rem]">
+            <Sidebar.Root className="[--hs-sidebar-width:14rem]">
               <Sidebar.Header>
                 <span className="font-semibold text-sm">Channels</span>
               </Sidebar.Header>

@@ -425,12 +425,10 @@
     },
     {
       "name": "sidebar",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "icon",
-        "icon-button"
+        "icon-button",
+        "styles"
       ]
     },
     {
