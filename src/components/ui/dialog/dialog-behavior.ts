@@ -30,6 +30,13 @@ function runsCommand(element: HTMLElement) {
 const layerOf = (element: HTMLElement) =>
   element.querySelector<HTMLElement>(':scope > [data-part="layer"]');
 
+// 外側が閉じると、中の Dialog は見えなくなる。モーダルのまま残ると、ページ全体を操作できなくなるので、先に閉じる。
+// close イベントが中の onClose に届き、開閉の値と onOpenChange にも伝わる
+function closeInnerDialogs(element: HTMLElement) {
+  const inner = element.querySelectorAll<HTMLDialogElement>("dialog[open]");
+  for (const dialog of [...inner].reverse()) dialog.close();
+}
+
 /** Dialog 1 つにつき 1 回だけ呼び、描き直しても同じものを使う */
 export function createDialogBehavior() {
   let content: HTMLDialogElement | null = null;
@@ -108,6 +115,7 @@ export function createDialogBehavior() {
       if (open) {
         show(content, config);
       } else {
+        closeInnerDialogs(content);
         content.close();
         afterClose(content);
       }
@@ -152,6 +160,7 @@ export function createDialogBehavior() {
     // 外されるときに閉じた分の close は、content が null になっているので通らない
     onClose(event: Event, { setOpen }: DialogConfig) {
       if (!content || event.target !== content || content.open) return;
+      closeInnerDialogs(content);
       afterClose(content);
       setOpen(false);
     },

@@ -25,13 +25,16 @@ function useQrCode() {
 type RootProps = ComponentProps<"div"> & {
   /** コードにする文字列 */
   value: string;
-  /** ecc が誤り訂正の強さ（L / M / Q / H）。Overlay を重ねるときは H にする */
+  /**
+   * ecc が誤り訂正の強さ（L / M / Q / H）。Overlay を重ねるときは H にする。
+   * border は周りの余白のマスの数。既定は、規格で決まっている 4
+   */
   encoding?: QrCodeGenerateOptions;
 };
 
 function Root({ value, encoding, ...props }: RootProps) {
   return (
-    <QrCodeContext.Provider value={encode(value, encoding)}>
+    <QrCodeContext.Provider value={encode(value, { border: 4, ...encoding })}>
       <div {...props} data-scope="qr-code" data-part="root" />
     </QrCodeContext.Provider>
   );

@@ -115,6 +115,9 @@
   [data-scope="color-picker"][data-part="content"] {
     /* Ark UI が positioner の z-index に写す */
     z-index: 50;
+    /* 画面に収まる高さまでにして、残りはスクロールする。--available-height は Ark UI が positioner に書く */
+    max-height: var(--available-height, 100vh);
+    overflow: auto;
     display: flex;
     flex-direction: column;
     gap: calc(var(--hs-spacing) * 3);

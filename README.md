@@ -123,7 +123,7 @@ Button などは、契約の値をすべて受けて属性に出す。CSS が用
 | PinInput | `data-complete`（control） / `data-active`（cell） | 全桁が入力されている / 選択範囲に入っているマス |
 | Clipboard | `data-copied`（trigger と indicator） | コピーできた。`timeout` のあとで外れる |
 | Sidebar | `data-state`（root） | open / closed。開閉を操作したあとだけ付く。無ければ、幅 1024px 以上の画面で開く |
-| Toast（root） | `data-tone` | **neutral** / success / danger / warning / info。`toaster.create` の `type` から自動で付く（`error` は danger、`loading` は neutral） |
+| Toast（root） | `data-tone` | **neutral** / success / danger / warning / info。`toaster.create` の `type` から自動で付く（`error` は danger、`loading` と省略したときは neutral） |
 | Drawer | `data-placement` | **right** / left / top / bottom（出てくる辺） |
 | Popover / Tooltip / HoverCard | `data-placement` | **bottom** / top / left / right。`-start` と `-end` を付けると端をそろえる |
 
@@ -143,7 +143,7 @@ CSS の変数で変えられるもの:
 
 ### Dialog の中の候補一覧と Toast
 
-Select / Combobox / Menu などの候補一覧は、Dialog / Drawer / Popover / HoverCard の中では、自動でその中に描かれる。`container` の指定は要らない。Toast は、モーダルの Dialog か Drawer を開いている間、一番手前のものの中に表示される。
+Select / Combobox / Menu などの候補一覧は、Dialog / Drawer / Popover / HoverCard の中では、自動でその中に描かれる。`container` の指定は要らない。Toast は、モーダルの Dialog か Drawer を開いている間、一番手前のものの中に表示される。Dialog や Drawer を閉じると、中で開いている Dialog も閉じ、`onOpenChange` が呼ばれる（`closedby="none"` でも閉じる）。
 
 ### Popover
 
@@ -199,7 +199,7 @@ Tooltip はタッチ操作では表示されない。操作に必要な情報は
 | `closedby` | Dialog、Drawer | 134 | 141 | 27.3 | 外側のクリックで閉じない。閉じるボタンと Esc では閉じる |
 | `popover` | Popover、Tooltip、HoverCard | 114 | 125 | 17 | 使えない |
 | anchor positioning（`position-area` など） | Popover、Tooltip、HoverCard | 129 | 147 | 26 | Trigger から離れた場所に出る |
-| `:has()` | Checkbox、Dialog、Drawer、Switch、RadioGroup、SegmentGroup、RatingGroup、List、Accordion、Collapsible、Tabs、Steps、NumberInput、Slider、Carousel | 105 | 121 | 15.4 | 背面のスクロールが止まらない。無効の項目が薄くならない。SegmentGroup の選択中の項目と、RatingGroup の星の塗りが分からない。List の Indicator と文字の間隔が詰まる。Steps の終わったステップで、番号とチェックが並ぶ。NumberInput のエラーの枠と、Carousel のフォーカスの輪が出ない |
+| `:has()` | Checkbox、Dialog、Drawer、Switch、RadioGroup、SegmentGroup、RatingGroup、List、Accordion、Collapsible、Tabs、Steps、NumberInput、Slider、Carousel、DatePicker | 105 | 121 | 15.4 | 背面のスクロールが止まらない。無効の項目が薄くならない。SegmentGroup の選択中の項目と、RatingGroup の星の塗りが分からない。List の Indicator と文字の間隔が詰まる。Steps の終わったステップで、番号とチェックが並ぶ。NumberInput のエラーの枠と、Carousel のフォーカスの輪が出ない。DatePicker の期間の途中の日に色が付かない |
 | `anchor-scope`（anchor positioning） | SegmentGroup、Tabs | 131 | 147 | 26 | 選択中の背景がスライドせずに切り替わる。Firefox は対応しているバージョンでもスライドしない |
 | CSS Nesting | すべての部品の文字組み、入力欄 | 112 | 117 | 16.5 | 書体と文字の大きさが周りと同じになる。入力欄の見た目の一部が付かない（ビルドで変換される場合は影響なし） |
 | `<details name>` | Accordion | 120 | 130 | 17.2 | JS が無いとき、複数の項目を同時に開ける。JS があれば 1 つだけ開く |

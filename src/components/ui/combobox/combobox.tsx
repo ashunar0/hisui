@@ -111,20 +111,8 @@ type ContentProps = ComponentProps<typeof ArkCombobox.Content> & {
 };
 
 /**
- * 候補の面。既定では `body` 直下へ、Dialog の中ではその Dialog の中へ portal する。
- *
- * **Drawer の中で使うときは行き先を渡すこと。** Drawer は自分の外にあるものを
- * 操作できなくするので、`body` 直下に出した候補は**見えているのに押せなくなる**。
- *
- * ```tsx
- * const content = useRef<HTMLDivElement>(null);
- *
- * <Drawer.Content ref={content}>
- *   <Combobox.Root ...>
- *     <Combobox.Content container={content}>
- * ```
- *
- * `portalled={false}` でもよい。その場合は Combobox.Root の位置に出るので、
+ * 候補の面。既定では `body` 直下へ、Dialog、Drawer、Popover、HoverCard の中ではその中へ portal する。
+ * `portalled={false}` にすると Combobox.Root の位置に出るので、
  * 親に `overflow: hidden` があると切れる。
  */
 function Content({ container, portalled = true, ...props }: ContentProps) {

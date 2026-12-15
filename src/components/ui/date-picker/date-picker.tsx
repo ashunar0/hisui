@@ -246,38 +246,56 @@ function ViewHeader() {
   );
 }
 
+type Api = Parameters<
+  ComponentProps<typeof ArkDatePicker.Context>["children"]
+>[0];
+
+// 左から offset 番目の月の表
+function MonthTable({ api, offset }: { api: Api; offset: number }) {
+  const { weeks, visibleRange, visibleRangeText } = api.getOffset({
+    months: offset,
+  });
+  return (
+    <Table aria-label={visibleRangeText.start}>
+      <ArkDatePicker.TableHead>
+        <ArkDatePicker.TableRow>
+          {api.weekDays.map((day) => (
+            <TableHeader key={day.short}>{day.narrow}</TableHeader>
+          ))}
+        </ArkDatePicker.TableRow>
+      </ArkDatePicker.TableHead>
+      <ArkDatePicker.TableBody>
+        {weeks.map((week, i) => (
+          <ArkDatePicker.TableRow key={i}>
+            {week.map((day, j) => (
+              <TableCell key={j} value={day} visibleRange={visibleRange}>
+                <TableCellTrigger>{day.day}</TableCellTrigger>
+              </TableCell>
+            ))}
+          </ArkDatePicker.TableRow>
+        ))}
+      </ArkDatePicker.TableBody>
+    </Table>
+  );
+}
+
 function DayView() {
   return (
     <View view="day">
       <ViewHeader />
-      <Table>
-        <ArkDatePicker.TableHead>
-          <ArkDatePicker.TableRow>
-            <ArkDatePicker.Context>
-              {(api) =>
-                api.weekDays.map((day) => (
-                  <TableHeader key={day.short}>{day.narrow}</TableHeader>
-                ))
-              }
-            </ArkDatePicker.Context>
-          </ArkDatePicker.TableRow>
-        </ArkDatePicker.TableHead>
-        <ArkDatePicker.TableBody>
-          <ArkDatePicker.Context>
-            {(api) =>
-              api.weeks.map((week, i) => (
-                <ArkDatePicker.TableRow key={i}>
-                  {week.map((day, j) => (
-                    <TableCell key={j} value={day}>
-                      <TableCellTrigger>{day.day}</TableCellTrigger>
-                    </TableCell>
-                  ))}
-                </ArkDatePicker.TableRow>
-              ))
-            }
-          </ArkDatePicker.Context>
-        </ArkDatePicker.TableBody>
-      </Table>
+      <ArkDatePicker.Context>
+        {(api) =>
+          api.numOfMonths > 1 ? (
+            <div data-scope="date-picker" data-part="months">
+              {Array.from({ length: api.numOfMonths }, (_, i) => (
+                <MonthTable key={i} api={api} offset={i} />
+              ))}
+            </div>
+          ) : (
+            <MonthTable api={api} offset={0} />
+          )
+        }
+      </ArkDatePicker.Context>
     </View>
   );
 }

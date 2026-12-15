@@ -16,6 +16,9 @@ export type HoverConfig = PopupConfig & {
   disabled: boolean;
 };
 
+// Esc でブラウザが閉じるもの
+const CLOSED_BY_BROWSER = '[popover="auto"]:popover-open, dialog[open]';
+
 // いま出ている hint を閉じる関数。ほかの hint を出すときに呼ぶ
 let closeShownHint: (() => void) | null = null;
 
@@ -77,6 +80,9 @@ export function createHoverBehavior() {
         "keydown",
         (event) => {
           if (!isEscape(event) || event.defaultPrevented) return;
+          // 中で開いた Popover と Dialog は、このあとブラウザが閉じる。止めずに任せて、カードは残す
+          if (document.getElementById(id)?.querySelector(CLOSED_BY_BROWSER))
+            return;
           event.preventDefault();
           close();
         },

@@ -18,6 +18,12 @@ async function toDataUrl(
   // 画像として読むときは CSS が当たらないので、大きさを属性で付ける。無いと Firefox が canvas に描かない
   clone.setAttribute("width", String(width));
   clone.setAttribute("height", String(height));
+  // 暗い背景の上で開いても読めるように、白い地を付ける
+  const background = document.createElementNS(svg.namespaceURI!, "rect");
+  background.setAttribute("width", "100%");
+  background.setAttribute("height", "100%");
+  background.setAttribute("fill", "white");
+  clone.prepend(background);
   const source = new XMLSerializer().serializeToString(clone);
   const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`;
   if (mimeType === "image/svg+xml") return url;
@@ -29,11 +35,9 @@ async function toDataUrl(
   canvas.width = width * devicePixelRatio;
   canvas.height = height * devicePixelRatio;
   const context = canvas.getContext("2d")!;
-  // jpeg は透明にできず、塗らないと黒くなる
-  if (mimeType === "image/jpeg") {
-    context.fillStyle = "white";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-  }
+  // 正方形でないときに、コードの外側も白くする
+  context.fillStyle = "white";
+  context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL(mimeType, quality);
 }
