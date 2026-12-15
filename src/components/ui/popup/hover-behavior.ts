@@ -69,14 +69,19 @@ export function createHoverBehavior() {
   const watch = ({ id, kind }: HoverConfig) => {
     const controller = new AbortController();
     const options = { capture: true, signal: controller.signal };
-    document.addEventListener(
-      "keydown",
-      (event) => {
-        if (event.key === "Escape" && !event.isComposing) close();
-      },
-      options,
-    );
+    const isEscape = (event: KeyboardEvent) =>
+      event.key === "Escape" && !event.isComposing;
     if (kind === "card") {
+      // Esc はカードだけを閉じ、外側の Dialog は閉じない。中の Select などが先に使った Esc では閉じない
+      document.addEventListener(
+        "keydown",
+        (event) => {
+          if (!isEscape(event) || event.defaultPrevented) return;
+          event.preventDefault();
+          close();
+        },
+        { signal: controller.signal },
+      );
       document.addEventListener(
         "pointerdown",
         (event) => {
@@ -87,6 +92,14 @@ export function createHoverBehavior() {
     } else {
       closeShownHint?.();
       closeShownHint = close;
+      // 外側の Dialog も一緒に閉じる。キーボードで出ただけの hint のために、Esc を 2 回押させない
+      document.addEventListener(
+        "keydown",
+        (event) => {
+          if (isEscape(event)) close();
+        },
+        options,
+      );
       document.addEventListener(
         "scroll",
         (event) => {

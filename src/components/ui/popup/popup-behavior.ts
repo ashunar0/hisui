@@ -93,8 +93,10 @@ export function createPopupBehavior() {
     // 外側のクリックで閉じたときと、DOM から外れて閉じたときは、ブラウザがフォーカスを戻さない。
     // 補わないと、キーボードの操作がページの先頭に戻る
     const focused = document.activeElement;
-    if (!focused || focused === document.body || element.contains(focused))
-      triggerOf(id)?.focus();
+    const inside = element.contains(focused);
+    if (!focused || focused === document.body || inside)
+      // 開閉するボタンが無い部品（HoverCard）は、フォーカスが中にあったときだけ基準の要素へ戻す
+      (triggerOf(id) ?? (inside ? anchorOf(id) : null))?.focus();
   };
 
   return {

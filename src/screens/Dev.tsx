@@ -265,7 +265,7 @@ export function Dev() {
 
       <Section
         title="Hover Card"
-        description="Hover で出る非モーダル overlay。Positioner / Arrow / ArrowTip / Context / RootProvider も dot-namespace に export。@mention user profile / link preview (p-0 flush) / inline help (Arrow + ArrowTip で trigger を指す、placement=top) の 3 パターン。"
+        description="Hover か focus で出る非モーダル overlay。素の div popover。@mention user profile / link preview (p-0 flush) / inline help (Arrow で trigger を指す、placement=top) の 3 パターン。"
       >
         <HoverCardDemo />
       </Section>

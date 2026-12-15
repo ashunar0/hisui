@@ -7,6 +7,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Drawer } from "@/components/ui/drawer";
 import { Field } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
+import { HoverCard } from "@/components/ui/hover-card";
 import { Input } from "@/components/ui/input";
 import { Pagination } from "@/components/ui/pagination";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -131,6 +132,10 @@ export function Cases() {
             <Tooltip.Trigger>t</Tooltip.Trigger>
             <Tooltip.Content>c</Tooltip.Content>
           </Tooltip.Root>
+          <HoverCard.Root disabled={b}>
+            <HoverCard.Trigger>t</HoverCard.Trigger>
+            <HoverCard.Content>c</HoverCard.Content>
+          </HoverCard.Root>
           <Tabs.Root defaultValue={b ? "b" : "a"}>
             <Tabs.List>
               <Tabs.Trigger value="a">a</Tabs.Trigger>

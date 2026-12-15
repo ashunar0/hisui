@@ -1,0 +1,23 @@
+/* ==========================================================================
+   HoverCard — content（<div popover>） / layer / arrow / trigger
+
+   出す位置、開閉のアニメーション、arrow は popup/popup.css。開閉は content の :popover-open で見る
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="hover-card"][data-part="content"] {
+    padding: calc(var(--hs-spacing) * 4);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    box-shadow: var(--hs-shadow-floating);
+  }
+
+  /* 中の候補一覧を描く先 */
+  [data-scope="hover-card"][data-part="layer"] {
+    display: contents;
+  }
+}

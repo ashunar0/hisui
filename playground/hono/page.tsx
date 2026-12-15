@@ -18,6 +18,7 @@ import { Empty } from "@/components/ui/empty";
 import { Field } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
 import { Heading } from "@/components/ui/heading";
+import { HoverCard } from "@/components/ui/hover-card";
 import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
@@ -697,6 +698,17 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Tooltip.Root>
             の説明です。
           </p>
+        </Case>
+        <Case id="hover-card" title="HoverCard（出すには JS が要る）">
+          <HoverCard.Root>
+            <HoverCard.Trigger asChild>
+              <a href="#x">@asahi</a>
+            </HoverCard.Trigger>
+            <HoverCard.Content>
+              <HoverCard.Arrow />
+              プロフィール
+            </HoverCard.Content>
+          </HoverCard.Root>
         </Case>
         <Case id="mix-toolbar" title="縦向きの Toolbar と Separator">
           <Toolbar.Root orientation="vertical" aria-label="編集（縦）">
