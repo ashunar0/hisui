@@ -8,7 +8,7 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 
 @layer components.hisui {
   [data-scope="editable"][data-part="root"] {
@@ -54,9 +54,7 @@
     opacity: 0.5;
   }
 
-  /* input.css の値を変えるので、詳細度を 1 つ上げる（[data-part] の重ね書き）。
-     ページごとに CSS が分かれると、input.css が後に読まれることがあり、同じ詳細度だと負ける */
-  [data-scope="editable"][data-part="input"][data-part] {
+  [data-scope="editable"][data-part="input"] {
     --hs-input-height: 2.25rem;
     --hs-input-radius: var(--hs-radius-md);
 

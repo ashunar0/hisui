@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./badge.css";
 
 // 見た目は badge.css が data-* 属性に当てる。ここは属性を出すだけ
@@ -6,7 +6,7 @@ type Tone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
 type Emphasis = "solid" | "subtle" | "outline" | "surface" | "plain";
 type Size = "xs" | "sm" | "md" | "lg";
 
-type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
+type BadgeProps = ComponentProps<"span"> & {
   tone?: Tone;
   emphasis?: Emphasis;
   size?: Size;

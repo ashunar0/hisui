@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./heading.css";
 
 // 見た目は heading.css が data-* 属性に当てる。ここは属性を出すだけ
@@ -14,7 +14,7 @@ type HeadingSize =
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
+type HeadingProps = ComponentProps<"h3"> & {
   size?: HeadingSize;
   as?: HeadingTag;
 };

@@ -9,7 +9,7 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 
 @layer components.hisui {
   [data-scope="tags-input"][data-part="root"] {
@@ -25,9 +25,7 @@
   }
 
   /* ---- control ----------------------------------------------------------------- */
-  /* input.css の値を変えるので、詳細度を 1 つ上げる（[data-part] の重ね書き）。
-     利用側がページごとに CSS を分けると、input.css が後に読まれることがあり、同じ詳細度だと負ける */
-  [data-scope="tags-input"][data-part="control"][data-part] {
+  [data-scope="tags-input"][data-part="control"] {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

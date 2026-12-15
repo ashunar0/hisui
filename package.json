@@ -42,7 +42,7 @@
     "check:hono": "tsc -p src/hono"
   },
   "devDependencies": {
-    "@ark-ui/react": "^5.37.2",
+    "@ark-ui/react": "^5.40.3",
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/wix-madefor-text": "^5.2.8",
     "@mdx-js/react": "^3.1.1",

@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, SVGAttributes } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import {
   ProgressCircle,
   ProgressLabel,
@@ -12,7 +12,7 @@ import "./progress.css";
 // Next の Server Component から Progress.Root のように使えなくなるため
 type ProgressState = "loading" | "complete" | "indeterminate";
 
-type RootProps = HTMLAttributes<HTMLDivElement> & {
+type RootProps = ComponentProps<"div"> & {
   value: number | null;
   min?: number;
   max?: number;
@@ -38,11 +38,11 @@ function Root({ value, min = 0, max = 100, style, ...props }: RootProps) {
   );
 }
 
-function ValueText(props: HTMLAttributes<HTMLSpanElement>) {
+function ValueText(props: ComponentProps<"span">) {
   return <span {...props} data-scope="progress" data-part="value-text" />;
 }
 
-type ViewProps = HTMLAttributes<HTMLSpanElement> & {
+type ViewProps = ComponentProps<"span"> & {
   /** Root がこの状態のときだけ表示する */
   state: ProgressState;
 };
@@ -58,15 +58,15 @@ function View({ state, ...props }: ViewProps) {
   );
 }
 
-function Range(props: HTMLAttributes<HTMLDivElement>) {
+function Range(props: ComponentProps<"div">) {
   return <div {...props} data-scope="progress" data-part="range" />;
 }
 
-function CircleTrack(props: SVGAttributes<SVGCircleElement>) {
+function CircleTrack(props: ComponentProps<"circle">) {
   return <circle {...props} data-scope="progress" data-part="circle-track" />;
 }
 
-function CircleRange(props: SVGAttributes<SVGCircleElement>) {
+function CircleRange(props: ComponentProps<"circle">) {
   return <circle {...props} data-scope="progress" data-part="circle-range" />;
 }
 

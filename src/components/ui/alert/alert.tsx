@@ -1,8 +1,8 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./alert.css";
 
 // 見た目は alert.css が data-* 属性に当てる。ここは属性を出すだけ
-type DivProps = HTMLAttributes<HTMLDivElement>;
+type DivProps = ComponentProps<"div">;
 
 type Tone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
 
@@ -19,7 +19,7 @@ function Root({ tone, ...props }: DivProps & { tone?: Tone }) {
   );
 }
 
-function Icon(props: HTMLAttributes<HTMLSpanElement>) {
+function Icon(props: ComponentProps<"span">) {
   return <span {...props} data-scope="alert" data-part="icon" />;
 }
 

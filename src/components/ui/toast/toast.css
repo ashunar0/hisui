@@ -12,7 +12,7 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
 
 @layer components.hisui {
   [data-scope="toast"][data-part="root"] {
@@ -36,8 +36,8 @@
     opacity: var(--opacity);
     translate: var(--x) var(--y);
     transition:
-      opacity 200ms cubic-bezier(0, 0, 0.2, 1),
-      translate 200ms cubic-bezier(0, 0, 0.2, 1);
+      opacity 200ms var(--hs-ease-out),
+      translate 200ms var(--hs-ease-out);
   }
 
   /* ---- tone ------------------------------------------------------------ */

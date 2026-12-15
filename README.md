@@ -1,6 +1,6 @@
 # Hisui UI
 
-React component registry。 Ark UI + Tailwind v4 で組んだ 66 個の primitive を shadcn 方式 (copy-paste) で consumer project に配布する。
+React component registry。 Web 標準の要素と CSS で組んだ 66 個の primitive を shadcn 方式 (copy-paste) で consumer project に配布する。 候補の移動や日付の計算などが要る 11 個は Ark UI、 Chart は recharts を使う。
 
 - **66 primitive** + 5 foundations (Colors / Typography / Spacing / Shadow / Radius)
 - **Next.js (App Router) + Vite** 両対応 (framework 自動判定)
@@ -23,6 +23,8 @@ npx hisui-ui add --all
 ```
 
 ## Commands
+
+0.2.0 から更新する場合は、先に [docs/migration-0.3.md](docs/migration-0.3.md) を読む。
 
 ### `hisui init`
 
@@ -63,7 +65,7 @@ src/components/ui/
 
 ## CSS で見た目を持つ primitive
 
-Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog / Textarea / PasswordInput / Fieldset / Switch / RadioGroup / SegmentGroup / RatingGroup / Heading / Kbd / Separator / Skeleton / AspectRatio / Empty / Alert / Spinner / Progress / Avatar / Accordion / Collapsible / Breadcrumb / Pagination / Table / List / ScrollArea / Toolbar / Popover / Tabs / Menu は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
+すべての primitive は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
 `hisui add badge card button` などを実行すると、TSX と一緒に部品の CSS が書き出される。`paths.ui`（既定は `src/components/ui/`）の下にある CSS は次のとおり。
 
@@ -77,7 +79,7 @@ Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input
 
 ### 用意している値
 
-React 側は契約の値をすべて受けて属性に出す。CSS が用意していない値は、既定の見た目で表示される。
+Button などは、契約の値をすべて受けて属性に出す。CSS が用意していない値は、既定の見た目で表示される。
 
 | 部品 | 属性 | 用意している値（太字が既定） |
 |---|---|---|
@@ -98,6 +100,8 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Input | `data-size` | xs / sm / **md** / lg |
 | Input | `data-emphasis` | **outline** / subtle |
 | Input | `data-flushed` | 付けると下線だけの形になる（`data-emphasis` より優先する） |
+| Select（trigger） | `data-size` | xs / sm / **md** / lg |
+| Select（trigger）、Combobox / TagsInput（control） | `data-emphasis` / `data-flushed` | Input と同じ（`Root` の props で指定する。`RootProvider` を使うときは、trigger か control に属性を直接書く） |
 | Textarea / PasswordInput | `data-size` / `data-emphasis` / `data-flushed` | Input と同じ（PasswordInput は `Root` の props で指定し、属性は入力欄に付く） |
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
 | Heading | `data-size` | xs 14px / sm 16px / **md 18px** / lg 20px / xl 24px / 2xl 30px / 3xl 36px / 4xl 48px |
@@ -112,23 +116,59 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Toolbar | `data-orientation` | **horizontal** / vertical |
 | List | `data-ordered` / `data-unmarked` | 付けると有効（番号付きにする / 行頭の印を消す） |
 | Tabs | `data-emphasis` | **subtle** / plain（選択中のタブに下線を引く） |
-| Popover | `data-placement` | **bottom** / top / left / right。`-start` と `-end` を付けると端をそろえる |
+| Steps | `data-orientation` | **horizontal** / vertical |
+| Steps | `data-complete`（indicator と separator。Root が値から決める） | 終わったステップに付く |
+| Slider | `data-orientation` | **horizontal** / vertical（高さは Control に指定する。既定は 10rem） |
+| Carousel | `data-orientation` | **horizontal** / vertical（ItemGroup に高さを指定する） |
+| PinInput | `data-complete`（control） / `data-active`（cell） | 全桁が入力されている / 選択範囲に入っているマス |
+| Clipboard | `data-copied`（trigger と indicator） | コピーできた。`timeout` のあとで外れる |
+| Sidebar | `data-state`（root） | open / closed。開閉を操作したあとだけ付く。無ければ、幅 1024px 以上の画面で開く |
+| Toast（root） | `data-tone` | **neutral** / success / danger / warning / info。`toaster.create` の `type` から自動で付く（`error` は danger、`loading` は neutral） |
+| Drawer | `data-placement` | **right** / left / top / bottom（出てくる辺） |
+| Popover / Tooltip / HoverCard | `data-placement` | **bottom** / top / left / right。`-start` と `-end` を付けると端をそろえる |
 
-Checkbox / Input / Field / Dialog / Textarea / PasswordInput / Fieldset / Switch / RadioGroup / SegmentGroup / RatingGroup / Accordion / Collapsible / Breadcrumb / Pagination / Table / List / ScrollArea / Toolbar / Popover / Tabs は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。Menu は Ark UI で動き、状態は Ark UI の `data-state`・`data-highlighted` などで見る。
+CSS の変数で変えられるもの:
+
+| 部品 | 変数 | 内容 |
+|---|---|---|
+| Popover / Tooltip / HoverCard | `--hs-popup-gutter` | Trigger との間隔。Content に指定する |
+| Carousel | `--hs-carousel-gap` | スライドの間隔。Root に指定する |
+| Sidebar | `--hs-sidebar-width` | 幅（既定は 16rem） |
+
+状態は、標準の疑似クラスと属性（`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` など）で見る。次の部品は Ark UI で動き、状態は Ark UI の `data-state`・`data-highlighted` などで見る: Menu / Listbox / Select / Combobox / TagsInput / TreeView / Splitter / DatePicker / ColorPicker / Toast / Command（Dialog と Listbox の組み合わせ）。
 
 ### Field の中の入力部品
 
-`Field.Root` の `id` / `disabled` / `invalid` / `required` / `readOnly` は、`Field.Input` などのほか、Field の中に置いた Checkbox / Switch / RadioGroup / SegmentGroup / RatingGroup / Select / Combobox / NumberInput / PasswordInput などにも渡る。部品に直接渡した値が優先される。
+`Field.Root` の `id` / `disabled` / `invalid` / `required` / `readOnly` は、`Field.Input` などのほか、Field の中に置いた Checkbox / Switch / RadioGroup / SegmentGroup / RatingGroup / Select / Combobox / TagsInput / NumberInput / PasswordInput / PinInput / Slider / Editable / FileUpload / DatePicker / ColorPicker にも渡る。部品に直接渡した値が優先される。Slider は `required` を、FileUpload は `readOnly` を使わない。
 
 ### Dialog の中の候補一覧と Toast
 
-Select / Combobox / Menu / Tooltip などの候補一覧は、Dialog や Popover の中では、自動でその Dialog や Popover の中に描かれる。`container` の指定は要らない。Toast は、モーダルの Dialog を開いている間、一番手前の Dialog の中に表示される。
+Select / Combobox / Menu などの候補一覧は、Dialog / Drawer / Popover / HoverCard の中では、自動でその中に描かれる。`container` の指定は要らない。Toast は、モーダルの Dialog か Drawer を開いている間、一番手前のものの中に表示される。
 
 ### Popover
 
 `Popover.Content` は、書いた場所に `<dialog popover>` として描かれる。最前面に表示されるので、`overflow: hidden` の中でも切り取られない。`<dialog>` は `<p>` の中に置けないので、`<p>` の中では `<div>` などに変える。
 
-Trigger との間隔は、Content の `--hs-popup-gutter` で変える。背景の操作を止める場合は、Popover ではなく Dialog を使う。
+背景の操作を止める場合は、Popover ではなく Dialog を使う。
+
+### Drawer
+
+Dialog と同じ `<dialog>` で作っている。出てくる辺は `placement` で指定する。`<p>` の中には置けない。中身をスクロールさせる場合は、Content の中の要素に `overflow` を付ける。Content に付けると、中で開いた候補一覧も切り取られる。
+
+### Tooltip と HoverCard
+
+どちらも、書いた場所に `popover` 属性の付いた要素として描かれ、最前面に表示される。Tooltip の Content は `<span>` なので、`<p>` の中でも使える。中に置けるのは、文字と inline の要素だけ。HoverCard の Content は `<div>` なので、`<p>` の中には置けない。
+
+Content は Trigger の直後の要素になる。親に `space-x-*` や `:last-child` のスタイルがあると、Trigger の余白が変わることがある。その場合は `gap` を使うか、`<span>` などで囲む。
+
+Tooltip はタッチ操作では表示されない。操作に必要な情報は、画面に直接書く。
+
+### 入力の部品
+
+- NumberInput: iPhone の数字のキーボードには「-」が無い場合がある。負の数を入力する欄では、`Input` に `inputMode="text"` を渡す
+- Slider: つまみが 2 つのときは、それぞれの `Thumb` に `aria-label` を付ける。付けないと、どちらも同じ名前で読み上げられる
+- FileUpload: Dropzone はキーボードで操作できないので、Trigger も置く
+- ToggleGroup: 押すと外せる。必ず 1 つを選択させる場合は SegmentGroup を使う
 
 ### Accordion と Collapsible
 
@@ -154,21 +194,24 @@ Trigger との間隔は、Content の `--hs-popup-gutter` で変える。背景�
 
 | 機能 | 使っている部品 | Chrome / Edge | Firefox | Safari | 対応していない場合 |
 |---|---|---|---|---|---|
-| `<dialog>` | Dialog | 37 / 79 | 98 | 15.4 | 使えない |
-| `command` / `commandfor` | Dialog | 135 | 144 | 26.2 | JS で補うので、開閉できる |
-| `closedby` | Dialog | 134 | 141 | 27.3 | 外側のクリックで閉じない。閉じるボタンと Esc では閉じる |
-| `popover` | Popover | 114 | 125 | 17 | 使えない |
-| anchor positioning（`position-area` など） | Popover | 129 | 147 | 26 | Trigger から離れた場所に出る |
-| `:has()` | Checkbox、Dialog、Switch、RadioGroup、SegmentGroup、RatingGroup、List、Accordion、Collapsible、Tabs | 105 | 121 | 15.4 | 背面のスクロールが止まらない。無効の項目が薄くならない。SegmentGroup の選択中の項目と、RatingGroup の星の塗りが分からない。List の Indicator と文字の間隔が詰まる |
+| `<dialog>` | Dialog、Drawer | 37 / 79 | 98 | 15.4 | 使えない |
+| `command` / `commandfor` | Dialog、Drawer | 135 | 144 | 26.2 | JS で補うので、開閉できる |
+| `closedby` | Dialog、Drawer | 134 | 141 | 27.3 | 外側のクリックで閉じない。閉じるボタンと Esc では閉じる |
+| `popover` | Popover、Tooltip、HoverCard | 114 | 125 | 17 | 使えない |
+| anchor positioning（`position-area` など） | Popover、Tooltip、HoverCard | 129 | 147 | 26 | Trigger から離れた場所に出る |
+| `:has()` | Checkbox、Dialog、Drawer、Switch、RadioGroup、SegmentGroup、RatingGroup、List、Accordion、Collapsible、Tabs、Steps、NumberInput、Slider、Carousel | 105 | 121 | 15.4 | 背面のスクロールが止まらない。無効の項目が薄くならない。SegmentGroup の選択中の項目と、RatingGroup の星の塗りが分からない。List の Indicator と文字の間隔が詰まる。Steps の終わったステップで、番号とチェックが並ぶ。NumberInput のエラーの枠と、Carousel のフォーカスの輪が出ない |
 | `anchor-scope`（anchor positioning） | SegmentGroup、Tabs | 131 | 147 | 26 | 選択中の背景がスライドせずに切り替わる。Firefox は対応しているバージョンでもスライドしない |
-| CSS Nesting | Input、Field、Textarea、PasswordInput | 112 | 117 | 16.5 | 入力欄の見た目の一部が付かない（ビルドで変換される場合は影響なし） |
+| CSS Nesting | すべての部品の文字組み、入力欄 | 112 | 117 | 16.5 | 書体と文字の大きさが周りと同じになる。入力欄の見た目の一部が付かない（ビルドで変換される場合は影響なし） |
 | `<details name>` | Accordion | 120 | 130 | 17.2 | JS が無いとき、複数の項目を同時に開ける。JS があれば 1 つだけ開く |
 | `::details-content` | Accordion、Collapsible | 131 | 143 | 18.4 | 開閉のアニメーションが出ない |
 | `interpolate-size` | Accordion、Collapsible | 129 | 非対応 | Technology Preview のみ | 開閉のアニメーションが出ない |
 | 閉じた `<details>` のページ内検索 | Accordion、Collapsible | 97 | 139 | 26.2 | 閉じた中身が検索で見つからない |
 | `scrollbar-width` / `scrollbar-color` | ScrollArea | 121 | 64 | 18.2 / 26.2 | ブラウザの既定のスクロールバーになる |
-| `@starting-style` | Dialog、Popover、Menu | 117 | 129 | 17.5 | 開くアニメーションが出ない |
-| `overlay` | Dialog、Popover | 117 | 非対応 | 非対応 | 閉じるアニメーションが出ない |
+| `@starting-style` | Dialog、Drawer、Popover、Tooltip、HoverCard、Menu、Select、Combobox、DatePicker、ColorPicker | 117 | 129 | 17.5 | 開くアニメーションが出ない |
+| `overlay` | Dialog、Drawer、Popover、Tooltip、HoverCard | 117 | 非対応 | 非対応 | 閉じるアニメーションが出ない |
+| `scrollend` イベント | Carousel | 114 | 109 | 26.2 | 指やホイールで送ったときに、今の位置の印が変わらない。ボタンでは移れる |
+| `inert` | Carousel | 102 | 112 | 15.5 | 見えていないスライドのリンクに Tab で移る |
+| 縦向きの `<input type="range">`（`writing-mode`） | Slider の縦向き | 124 | 120 | 16.5 | 縦に動かせない |
 
 ### 読み込み方
 
@@ -183,7 +226,7 @@ Trigger との間隔は、Content の `--hs-popup-gutter` で変える。背景�
 /* hisui-ui:tokens:end */
 ```
 
-部品の CSS は TSX が import するので、部品を追加しても global css の変更は要らない。Tailwind を使わない場合は、`tailwindcss` と `tailwind.css` の行を削除する（CSS で見た目を持つ primitive だけが使える）。
+部品の CSS は TSX が import するので、部品を追加しても global css の変更は要らない。Tailwind を使わない場合は、`tailwindcss` と `tailwind.css` の行を削除する。
 
 `styles/` と部品のファイルは `add` のたびに上書きされる。トークンの値を変更する場合は、`tokens.css` を編集せず、global css で `--hs-*` を上書きする。
 
@@ -203,13 +246,13 @@ dark の値も必ず一緒に書く。レイヤーの外の `:root` は hisui �
 
 hisui の CSS は、すべて `components.hisui` レイヤーに入っている。優先順位は低いほうから次のとおり。
 
-1. Tailwind の preflight（`base`）
+1. Tailwind の `--tw-*` の初期値（`properties`）と preflight（`base`）
 2. hisui（`components.hisui`）
 3. 利用側が `@layer components` に書いた CSS
 4. Tailwind の utilities（`className="p-0"` などで上書きできる）
 5. レイヤーの外に書いた CSS
 
-各 CSS の先頭で Tailwind v4 と同じ `@layer theme, base, components, utilities;` を宣言しているので、部品の CSS と global css のどちらが先に読み込まれても、この順番は変わらない。`@import` に `layer(components)` を付ける必要はない。
+各 CSS の先頭で Tailwind v4 と同じ `@layer properties, theme, base, components, utilities;` を宣言しているので、部品の CSS と global css のどちらが先に読み込まれても、この順番は変わらない。`components.hisui` の中も、共有の CSS（`input.css` など）を弱いレイヤーに分けているので、ページごとに CSS が分割されても見た目は変わらない。`@import` に `layer(components)` を付ける必要はない。
 
 ### 書体
 
@@ -287,7 +330,8 @@ hisui/
 │   └── <name>.json            各 primitive の manifest
 ├── playground/hono/           Hono JSX で同じ部品を表示する確認用のページ (配布の対象外)
 ├── playground/check/          変更前後や React と Hono の違いを比べるスクリプト (配布の対象外)
-├── docs/components.md         部品の書き方、残りの部品の分け方、確かめ方
+├── docs/components.md         部品の書き方、確かめ方
+├── docs/migration-0.3.md      0.2.0 から 0.3.0 への移行
 ├── scripts/
 │   ├── build-registry.mjs     registry JSON 生成
 │   └── inject-use-client.mjs  必要 primitive に "use client" 注入
