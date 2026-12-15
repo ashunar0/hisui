@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Editable } from "@/components/ui/editable";
 import { FileUpload } from "@/components/ui/file-upload";
+import { Listbox, createListCollection } from "@/components/ui/listbox";
 import { Menu } from "@/components/ui/menu";
 import { NumberInput } from "@/components/ui/number-input";
 import { Popover } from "@/components/ui/popover";
@@ -76,6 +77,44 @@ function RemovableMenu() {
       <button onClick={() => setShown(!shown)}>
         表示の切り替え
       </button>
+    </section>
+  );
+}
+
+const fruits = ["Apple", "Banana", "Cherry"].map((label) => ({
+  label,
+  value: label.toLowerCase(),
+}));
+
+function FilterableListbox() {
+  const [query, setQuery] = useState("");
+  const [value, setValue] = useState(["apple"]);
+  const collection = createListCollection({
+    items: fruits.filter((item) => item.value.includes(query)),
+  });
+  return (
+    <section data-case="listbox" style={box}>
+      <Listbox.Root
+        collection={collection}
+        value={value}
+        onValueChange={(details) => setValue(details.value)}
+      >
+        <Listbox.Label>果物</Listbox.Label>
+        <Listbox.Input
+          aria-label="絞り込み"
+          onInput={(event) => setQuery(event.currentTarget.value)}
+        />
+        <Listbox.Content>
+          <Listbox.Empty>なし</Listbox.Empty>
+          {collection.items.map((item) => (
+            <Listbox.Item key={item.value} item={item}>
+              <Listbox.ItemText>{item.label}</Listbox.ItemText>
+              <Listbox.ItemIndicator />
+            </Listbox.Item>
+          ))}
+        </Listbox.Content>
+      </Listbox.Root>
+      <button onClick={() => setValue(["cherry"])}>Cherry にする</button>
     </section>
   );
 }
@@ -231,6 +270,7 @@ export function Demo() {
       <ControlledPopover />
       <RemovableMenu />
       <ControlledMenu />
+      <FilterableListbox />
       <ControlledInputs />
     </div>
   );

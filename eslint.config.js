@@ -30,7 +30,7 @@ export default defineConfig([
     // Hono の signal で書いたもの。React の規則は、signal への代入を state の書き換えとみなしてエラーにする
     files: [
       'src/hono/**/*.{ts,tsx}',
-      'playground/hono/signal/{a,b,zag}/**/*.{ts,tsx}',
+      'playground/hono/signal/{a,b}/**/*.{ts,tsx}',
       'playground/hono/signal/{demo,samples}-signal.tsx',
     ],
     rules: {
