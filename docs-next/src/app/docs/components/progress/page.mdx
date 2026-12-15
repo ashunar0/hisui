@@ -36,17 +36,17 @@ export const PARTS = [
   },
   {
     name: "Progress.Track",
-    description: "linear の枠。 bg-surface-sunken の rounded bar。",
+    description: "linear の枠。 bg-surface-sunken の rounded bar。 role=progressbar と aria-value* が付き、 Label が名前になる。 Label を置かない時は aria-label を渡す。",
   },
   {
     name: "Progress.Range",
     description:
-      "Track 内の塗り。 data-state=indeterminate で animation 切替。",
+      "Track 内の塗り。 Root が indeterminate の時は animation 切替。",
   },
   {
     name: "Progress.Circle",
     description:
-      "circular SVG container。 size / thickness を numeric props で指定 (default 48 / 4)。",
+      "circular SVG container。 size / thickness を numeric props で指定 (default 48 / 4)。 読み上げの属性は Track と同じ。",
   },
   {
     name: "Progress.CircleTrack",
@@ -88,7 +88,7 @@ import { Progress } from "@/components/ui/progress";
 
 ## Indeterminate
 
-value={null} で進捗不明モード。 Range が data-state=indeterminate になり muted 色 + animation に切替。
+value={null} で進捗不明モード。 Range が muted 色 + animation に切替。
 
 <Example code={progressIndeterminate.code} html={progressIndeterminate.html}>
   <ProgressIndeterminateDemo />

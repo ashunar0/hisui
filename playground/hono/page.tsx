@@ -13,6 +13,7 @@ import { Heading } from "@/components/ui/heading";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Kbd } from "@/components/ui/kbd";
+import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
@@ -208,6 +209,27 @@ export function Page({ runtime }: { runtime: Runtime }) {
       </Case>
       <Case id="spinner">
         <Spinner />
+      </Case>
+      <Case id="progress">
+        <Progress.Root value={65}>
+          <Progress.Label>アップロード</Progress.Label>
+          <Progress.View state="loading">処理中</Progress.View>
+          <Progress.View state="complete">完了</Progress.View>
+          <Progress.Track>
+            <Progress.Range />
+          </Progress.Track>
+        </Progress.Root>
+        <Progress.Root value={null}>
+          <Progress.Track aria-label="読み込み">
+            <Progress.Range />
+          </Progress.Track>
+        </Progress.Root>
+        <Progress.Root value={65}>
+          <Progress.Circle aria-label="進捗">
+            <Progress.CircleTrack />
+            <Progress.CircleRange />
+          </Progress.Circle>
+        </Progress.Root>
       </Case>
     </main>
   );

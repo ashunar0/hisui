@@ -1,0 +1,18 @@
+{
+  "name": "progress-bar",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/progress-bar/progress-bar.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/progress-bar/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

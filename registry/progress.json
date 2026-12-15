@@ -7,10 +7,17 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/progress/progress.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/progress/index.ts",
       "type": "registry:ui"
     }
   ],
   "dependencies": [],
-  "registryDependencies": []
+  "registryDependencies": [
+    "progress-bar",
+    "styles"
+  ]
 }

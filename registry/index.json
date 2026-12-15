@@ -342,7 +342,17 @@
     {
       "name": "progress",
       "dependencies": [],
-      "registryDependencies": []
+      "registryDependencies": [
+        "progress-bar",
+        "styles"
+      ]
+    },
+    {
+      "name": "progress-bar",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "qr-code",
