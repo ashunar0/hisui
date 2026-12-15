@@ -27,7 +27,7 @@ export const PARTS = [
   },
   {
     name: "QrCode.Pattern",
-    description: "実際の QR pattern。 Frame の text 色で塗る。",
+    description: "実際の QR pattern。 dark でも白地に黒で描く。",
   },
   {
     name: "QrCode.Overlay",
@@ -112,10 +112,10 @@ Frame だけなら Center は省略可だが、 Overlay や DownloadTrigger を�
     },
     {
       name: "encoding",
-      type: '{ ecc?: "L" | "M" | "Q" | "H" }',
-      default: '{ ecc: "L" }',
+      type: '{ ecc?: "L" | "M" | "Q" | "H"; border?: number }',
+      default: '{ ecc: "L", border: 4 }',
       description:
-        "誤り訂正レベル。 L (低) → H (高)。 Overlay で中央を隠す時は H を推奨。",
+        "誤り訂正レベル。 L (低) → H (高)。 Overlay で中央を隠す時は H を推奨。 border は周りの余白のマス数で、 4 より小さくすると読み取れないことがある。",
     },
   ]}
 />
