@@ -72,7 +72,8 @@
       [data-scope="tags-input"],
       [data-scope="number-input"],
       [data-scope="slider"],
-      [data-scope="editable"]
+      [data-scope="editable"],
+      [data-scope="file-upload"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -105,7 +106,8 @@
         [data-scope="tags-input"] *,
         [data-scope="number-input"] *,
         [data-scope="slider"] *,
-        [data-scope="editable"] *
+        [data-scope="editable"] *,
+        [data-scope="file-upload"] *
       )
     ) {
     font-family: var(--hs-font-sans);
