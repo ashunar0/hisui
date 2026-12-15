@@ -18,6 +18,14 @@
       ]
     },
     {
+      "name": "alert-dialog",
+      "dependencies": [],
+      "registryDependencies": [
+        "dialog",
+        "hono-jsx"
+      ]
+    },
+    {
       "name": "aspect-ratio",
       "dependencies": [],
       "registryDependencies": [
@@ -55,6 +63,15 @@
       "dependencies": [],
       "registryDependencies": [
         "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "dialog",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "portal",
         "styles"
       ]
     },
@@ -285,7 +302,6 @@
   ],
   "unavailable": {
     "accordion": "Hono 版はまだありません",
-    "alert-dialog": "dialog の Hono 版がまだ無いため、使えません",
     "avatar": "avatar-image の Hono 版がまだ無いため、使えません",
     "avatar-image": "Hono 版はまだありません",
     "carousel": "Hono 版はまだありません",
@@ -297,7 +313,6 @@
     "combobox": "Hono 版はまだありません",
     "command": "Hono 版はまだありません",
     "date-picker": "Hono 版はまだありません",
-    "dialog": "Hono 版はまだありません",
     "drawer": "Hono 版はまだありません",
     "editable": "Hono 版はまだありません",
     "file-upload": "Hono 版はまだありません",
