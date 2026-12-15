@@ -5,7 +5,7 @@ import { TABS } from "./data";
 
 export default function TabsLineDemo() {
   return (
-    <Tabs.Root defaultValue="overview" variant="line">
+    <Tabs.Root defaultValue="overview" emphasis="plain">
       <Tabs.List>
         <Tabs.Indicator />
         {TABS.map((t) => (

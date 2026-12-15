@@ -1,117 +1,168 @@
 "use client";
 
-import { Tabs as ArkTabs } from "@ark-ui/react/tabs";
-import { type ComponentProps, createContext, useContext } from "react";
-import { cn } from "@/lib/utils";
+import {
+  createContext,
+  useContext,
+  useId,
+  useState,
+  type ComponentProps,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { onTabsKeyDown, type TabsConfig } from "./tabs-behavior";
+import "./tabs.css";
 
-type TabsVariant = "enclosed" | "line";
+// 素の button と role で作る。見た目は tabs.css、キーボード操作は tabs-behavior.ts。
+// ここは、選択中の値を持つことと、HTML を出すことだけをする
+type Emphasis = "subtle" | "plain";
 
-const TabsContext = createContext<{ variant: TabsVariant }>({
-  variant: "enclosed",
-});
-const useTabsContext = () => useContext(TabsContext);
-
-type RootProps = ComponentProps<typeof ArkTabs.Root> & {
-  variant?: TabsVariant;
+type TabsContextValue = TabsConfig & {
+  id: string;
+  value: string | undefined;
+  emphasis?: Emphasis;
 };
 
-function Root({ variant = "enclosed", ...props }: RootProps) {
+const TabsContext = createContext<TabsContextValue | null>(null);
+
+function useTabs() {
+  const context = useContext(TabsContext);
+  if (!context) throw new Error("Tabs の部品は Tabs.Root の中に置く");
+  return context;
+}
+
+const triggerId = (id: string, value: string) => `${id}-trigger-${value}`;
+const contentId = (id: string, value: string) => `${id}-content-${value}`;
+
+type RootProps = Omit<ComponentProps<"div">, "defaultValue"> &
+  Partial<Pick<TabsConfig, "orientation" | "activationMode">> & {
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (details: { value: string }) => void;
+    emphasis?: Emphasis;
+  };
+
+function Root({
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  orientation = "horizontal",
+  activationMode = "automatic",
+  emphasis,
+  ...props
+}: RootProps) {
+  const generatedId = useId();
+  const [valueState, setValueState] = useState(defaultValue);
+  const value = valueProp ?? valueState;
+  const setValue = (next: string) => {
+    if (next === value) return;
+    setValueState(next);
+    onValueChange?.({ value: next });
+  };
   return (
-    <TabsContext.Provider value={{ variant }}>
-      <ArkTabs.Root {...props} />
+    <TabsContext.Provider
+      value={{
+        id: props.id ?? generatedId,
+        value,
+        setValue,
+        orientation,
+        activationMode,
+        emphasis,
+      }}
+    >
+      <div {...props} data-scope="tabs" data-part="root" />
     </TabsContext.Provider>
   );
 }
 
-const listVariantClasses: Record<TabsVariant, string> = {
-  enclosed: "rounded-lg bg-surface-sunken p-1 gap-1",
-  line: "border-b border-border gap-4",
-};
-
-function List({ className, ...props }: ComponentProps<typeof ArkTabs.List>) {
-  const { variant } = useTabsContext();
+function List({ onKeyDown, ...props }: ComponentProps<"div">) {
+  const tabs = useTabs();
   return (
-    <ArkTabs.List
-      className={cn(
-        "relative inline-flex items-center",
-        listVariantClasses[variant],
-        className,
-      )}
+    <div
+      role="tablist"
+      aria-orientation={tabs.orientation}
+      data-emphasis={tabs.emphasis}
       {...props}
+      onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+        onKeyDown?.(event);
+        onTabsKeyDown(event.nativeEvent, event.currentTarget, tabs);
+      }}
+      data-scope="tabs"
+      data-part="list"
     />
   );
 }
 
-const indicatorVariantClasses: Record<TabsVariant, string> = {
-  enclosed:
-    "top-[var(--top)] left-[var(--left)] h-[var(--height)] w-[var(--width)] rounded-md bg-surface " +
-    "shadow-[0_1px_0_rgba(0,0,0,0.04),0_4px_8px_rgba(0,0,0,0.06),0_0_4px_rgba(0,0,0,0.03)] " +
-    "dark:shadow-[0_1px_0_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.4),0_0_4px_rgba(0,0,0,0.2)]",
-  line: "bottom-[-1px] left-[var(--left)] h-0.5 w-[var(--width)] bg-fg",
-};
-
-function Indicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTabs.Indicator>) {
-  const { variant } = useTabsContext();
+/** 選択中のタブに重なる背景（plain では下線）。List の直下に置く */
+function Indicator(props: ComponentProps<"div">) {
   return (
-    <ArkTabs.Indicator
-      className={cn(
-        "absolute transition-[left,top,width,height] duration-200 ease-out",
-        indicatorVariantClasses[variant],
-        className,
-      )}
+    <div
+      data-emphasis={useTabs().emphasis}
       {...props}
+      data-scope="tabs"
+      data-part="indicator"
     />
   );
 }
 
-const triggerVariantClasses: Record<TabsVariant, string> = {
-  enclosed: "rounded-md px-3 py-1.5 hover:text-fg-soft data-selected:text-fg",
-  line: "rounded-none px-1 py-2 hover:text-fg-soft data-selected:text-fg",
-};
+type TriggerProps = ComponentProps<"button"> & { value: string };
 
-function Trigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTabs.Trigger>) {
-  const { variant } = useTabsContext();
+function Trigger({ value, onClick, ...props }: TriggerProps) {
+  const { id, value: current, setValue } = useTabs();
+  const selected = value === current;
   return (
-    <ArkTabs.Trigger
-      className={cn(
-        "relative z-10 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-fg-muted outline-none transition-colors",
-        "focus-visible:ring-2 focus-visible:ring-fg/20",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        triggerVariantClasses[variant],
-        className,
-      )}
+    <button
+      type="button"
+      id={triggerId(id, value)}
       {...props}
+      role="tab"
+      aria-selected={selected ? "true" : "false"}
+      // 選択中でない content は隠れていて、読み上げソフトが移れない
+      aria-controls={selected ? contentId(id, value) : undefined}
+      // Tab で止まるのは選択中のタブだけ。ほかへは矢印キーで移る
+      tabIndex={selected || current === undefined ? 0 : -1}
+      onClick={(event: MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event);
+        if (event.defaultPrevented) return;
+        // Safari はクリックしたボタンにフォーカスを置かないので、続けて矢印キーで移れない
+        event.currentTarget.focus();
+        setValue(value);
+      }}
+      data-value={value}
+      data-scope="tabs"
+      data-part="trigger"
     />
   );
 }
 
-function Content({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTabs.Content>) {
+type ContentProps = ComponentProps<"div"> & { value: string };
+
+function Content({ value, ...props }: ContentProps) {
+  const { id, value: current } = useTabs();
   return (
-    <ArkTabs.Content
-      className={cn("focus-visible:outline-none", className)}
+    <div
+      tabIndex={0}
+      aria-labelledby={triggerId(id, value)}
       {...props}
+      id={contentId(id, value)}
+      role="tabpanel"
+      hidden={value !== current}
+      data-scope="tabs"
+      data-part="content"
     />
   );
 }
 
-const Context = ArkTabs.Context;
-const RootProvider = ArkTabs.RootProvider;
+/** 選択中の値を読む */
+function Context({
+  children,
+}: {
+  children: (
+    context: Pick<TabsContextValue, "value" | "setValue">,
+  ) => ReactNode;
+}) {
+  const { value, setValue } = useTabs();
+  return children({ value, setValue });
+}
 
-export const Tabs = {
-  Root,
-  RootProvider,
-  List,
-  Indicator,
-  Trigger,
-  Content,
-  Context,
-};
+export const Tabs = { Root, List, Indicator, Trigger, Content, Context };

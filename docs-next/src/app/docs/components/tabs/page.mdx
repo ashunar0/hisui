@@ -28,7 +28,7 @@ export const PARTS = [
   {
     name: "Tabs.Indicator",
     description:
-      "選択中 tab の下に走る浮かび上がる白い背景。 Trigger の位置に追従して transition。",
+      "選択中の tab に重なる白い背景 (emphasis=plain では下線)。 選択が変わるとスライドする。 List の直下に置く。",
   },
   {
     name: "Tabs.Trigger",
@@ -37,7 +37,7 @@ export const PARTS = [
   {
     name: "Tabs.Content",
     description:
-      "中身。 Trigger と同じ value で対応。 unmount は default false (mount 維持)。",
+      "中身。 Trigger と同じ value で対応。 選択中でない間も mount されたまま隠れる。",
   },
 ];
 
@@ -77,9 +77,9 @@ value + onValueChange で外部から制御。
   <TabsControlledDemo />
 </Example>
 
-## Variant: line
+## Emphasis: plain
 
-下線型。 page 内 nav や記事の章切替に。 List / Indicator / Trigger 全部 variant=line に連動する。
+下線型。 page 内 nav や記事の章切替に。 Root に emphasis=plain を指定する。
 
 <Example code={tabsLine.code} html={tabsLine.html}>
   <TabsLineDemo />
@@ -121,11 +121,11 @@ Root の中に List (Indicator + Trigger 群) と Content 群を並べる。 Con
 <PropsTable
   rows={[
     {
-      name: "variant",
-      type: '"enclosed" | "line"',
-      default: '"enclosed"',
+      name: "emphasis",
+      type: '"subtle" | "plain"',
+      default: '"subtle"',
       description:
-        "enclosed = sunken container + 浮く白 indicator (segmented control 風)。 line = 下線のみ (page 内 nav 風)。",
+        "subtle = sunken container + 浮く白 indicator (segmented control 風)。 plain = 下線のみ (page 内 nav 風)。",
     },
     {
       name: "value",
@@ -153,7 +153,7 @@ Root の中に List (Indicator + Trigger 群) と Content 群を並べる。 Con
       type: '"automatic" | "manual"',
       default: '"automatic"',
       description:
-        "キーボード移動時に focus だけ動かす (manual) or 即選択 (automatic)。",
+        "矢印キーで移動した時に、 即選択する (automatic) か、 focus だけ動かして Enter / Space で選択する (manual) か。",
     },
   ]}
 />

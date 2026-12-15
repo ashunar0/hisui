@@ -494,10 +494,10 @@
     },
     {
       "name": "tabs",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "tags-input",

@@ -29,6 +29,7 @@
      周りの文字サイズを受け継ぐ前提で作られているので、ここで持たせると見た目が変わる。
      部品を CSS に移したら、ここに data-scope を足す。
      Icon は文の中に置く部品なので、文字サイズを持たせない（足さない）。
+     浮かせて出す部品（Dialog、Popover、Menu など）も足さない。content の CSS に直接書く。
      Separator、Skeleton、Spinner、AspectRatio のように、文字を持たない部品も足さない。
      並べるための箱（Stack、Actions、Toolbar、ScrollArea）も、自分では文字を持たないので足さない（12px の補足の中の Stack が
      16px に変わらないように）。起点かどうかを見るときも、箱は無いものとして扱う
@@ -58,7 +59,8 @@
       [data-scope="breadcrumb"],
       [data-scope="pagination"],
       [data-scope="table"],
-      [data-scope="list"]
+      [data-scope="list"],
+      [data-scope="tabs"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -83,7 +85,8 @@
         [data-scope="breadcrumb"] *,
         [data-scope="pagination"] *,
         [data-scope="table"] *,
-        [data-scope="list"] *
+        [data-scope="list"] *,
+        [data-scope="tabs"] *
       )
     ) {
     font-family: var(--hs-font-sans);

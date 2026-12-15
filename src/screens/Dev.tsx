@@ -335,7 +335,7 @@ export function Dev() {
 
       <Section
         title="Popover"
-        description="Click 型 overlay。Anchor / Positioner / Arrow / ArrowTip / Title / Description / Indicator も dot-namespace に export。quick add (Title+Description+Arrow) / filter (Trigger Indicator で chevron 回転) / share link の 3 パターン。"
+        description="Click 型 overlay。Anchor / Arrow / Title / Description / Indicator も dot-namespace に export。quick add (Title+Description+Arrow) / filter (Trigger Indicator で chevron 回転) / share link の 3 パターン。"
       >
         <PopoverDemo />
       </Section>
@@ -461,7 +461,7 @@ export function Dev() {
 
       <Section
         title="Tabs"
-        description="Indicator が --top/--left/--width/--height CSS var で sliding。pill (Calendar 風) / with icon + count Badge (Inbox 12) / vertical (Settings 左 nav 風) の 3 パターン。"
+        description="Indicator が anchor positioning で sliding。pill (Calendar 風) / with icon + count Badge (Inbox 12) / vertical (Settings 左 nav 風) の 3 パターン。"
       >
         <TabsDemo />
       </Section>

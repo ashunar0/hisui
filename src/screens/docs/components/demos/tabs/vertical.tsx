@@ -7,14 +7,10 @@ export default function TabsVerticalDemo() {
   return (
     <Tabs.Root defaultValue="overview" orientation="vertical">
       <div className="flex gap-6">
-        <Tabs.List className="flex-col">
+        <Tabs.List>
           <Tabs.Indicator />
           {TABS.map((t) => (
-            <Tabs.Trigger
-              key={t.value}
-              value={t.value}
-              className="w-full justify-start"
-            >
+            <Tabs.Trigger key={t.value} value={t.value}>
               {t.label}
             </Tabs.Trigger>
           ))}
