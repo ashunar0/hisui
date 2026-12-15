@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/color-picker/color-picker.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/color-picker/index.ts",
       "type": "registry:ui"
     }
@@ -16,6 +20,8 @@
   ],
   "registryDependencies": [
     "field-context",
-    "portal"
+    "input",
+    "portal",
+    "styles"
   ]
 }

@@ -126,7 +126,9 @@
       ],
       "registryDependencies": [
         "field-context",
-        "portal"
+        "input",
+        "portal",
+        "styles"
       ]
     },
     {
