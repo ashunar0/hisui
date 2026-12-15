@@ -49,7 +49,7 @@ function Header(props: DivProps) {
 function Title({
   asChild = false,
   ...props
-}: ComponentProps<"h2"> & { asChild?: boolean }) {
+}: ComponentProps<"h3"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : "h3";
   return <Comp {...props} data-scope="card" data-part="title" />;
 }

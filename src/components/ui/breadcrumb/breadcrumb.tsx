@@ -1,16 +1,10 @@
-import type {
-  AnchorHTMLAttributes,
-  ButtonHTMLAttributes,
-  HTMLAttributes,
-  LiHTMLAttributes,
-  OlHTMLAttributes,
-} from "react";
+import type { ComponentProps } from "react";
 import "./breadcrumb.css";
 
 // 見た目は breadcrumb.css が当てる。ここは属性を出すだけ
-type LiProps = LiHTMLAttributes<HTMLLIElement>;
+type LiProps = ComponentProps<"li">;
 
-function Root(props: HTMLAttributes<HTMLElement>) {
+function Root(props: ComponentProps<"nav">) {
   return (
     <nav
       aria-label="Breadcrumb"
@@ -21,7 +15,7 @@ function Root(props: HTMLAttributes<HTMLElement>) {
   );
 }
 
-function List(props: OlHTMLAttributes<HTMLOListElement>) {
+function List(props: ComponentProps<"ol">) {
   return <ol {...props} data-scope="breadcrumb" data-part="list" />;
 }
 
@@ -29,11 +23,11 @@ function Item(props: LiProps) {
   return <li {...props} data-scope="breadcrumb" data-part="item" />;
 }
 
-function Link(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
+function Link(props: ComponentProps<"a">) {
   return <a {...props} data-scope="breadcrumb" data-part="link" />;
 }
 
-function CurrentLink(props: HTMLAttributes<HTMLSpanElement>) {
+function CurrentLink(props: ComponentProps<"span">) {
   return (
     <span
       aria-current="page"
@@ -58,7 +52,7 @@ function Separator(props: LiProps) {
 }
 
 // 中身が無ければ CSS が「…」の印を描く
-function Ellipsis(props: ButtonHTMLAttributes<HTMLButtonElement>) {
+function Ellipsis(props: ComponentProps<"button">) {
   return (
     <button
       type="button"

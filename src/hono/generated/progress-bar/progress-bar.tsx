@@ -16,7 +16,7 @@ const BarContext = createContext<BarValue | null>(null);
 // role="progressbar" の中の文字は読まれないので、Root に付けると Label や View が読まれなくなる
 function useBarProps(props: {
   "aria-label"?: string;
-}): ComponentProps<"div"> {
+}) {
   const bar = useContext(BarContext);
   if (!bar) return {};
   return {

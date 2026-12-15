@@ -115,6 +115,9 @@
   --hs-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
   /* 影は hairline + drop + halo の 3 層。mid は置かれた面（Card など）用 */
   --hs-shadow-mid: 0 1px 0 rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.06), 0 0 4px rgba(0, 0, 0, 0.03);
+
+  /* 動きの終わりをゆっくりにする曲線（Tailwind の ease-out と同じ）。CSS の ease-out キーワードは別の曲線で、途中が遅れて見える */
+  --hs-ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
 
 /* L2 は light が既定。dark の中に data-theme="light" を置いたときも、ここで light に戻る */

@@ -1,8 +1,8 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./skeleton.css";
 
 // 見た目は skeleton.css が当てる。ここは属性を出すだけ
-function Skeleton(props: HTMLAttributes<HTMLDivElement>) {
+function Skeleton(props: ComponentProps<"div">) {
   return (
     <div
       aria-hidden="true"

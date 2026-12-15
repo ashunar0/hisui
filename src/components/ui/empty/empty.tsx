@@ -1,8 +1,8 @@
-import type { HTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./empty.css";
 
 // 見た目は empty.css が当てる。ここは属性を出すだけ
-type DivProps = HTMLAttributes<HTMLDivElement>;
+type DivProps = ComponentProps<"div">;
 
 function Root(props: DivProps) {
   return <div {...props} data-scope="empty" data-part="root" />;
@@ -12,11 +12,11 @@ function Icon(props: DivProps) {
   return <div {...props} data-scope="empty" data-part="icon" />;
 }
 
-function Title(props: HTMLAttributes<HTMLHeadingElement>) {
+function Title(props: ComponentProps<"h3">) {
   return <h3 {...props} data-scope="empty" data-part="title" />;
 }
 
-function Description(props: HTMLAttributes<HTMLParagraphElement>) {
+function Description(props: ComponentProps<"p">) {
   return <p {...props} data-scope="empty" data-part="description" />;
 }
 

@@ -1,8 +1,8 @@
-import type { CSSProperties, HTMLAttributes } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import "./aspect-ratio.css";
 
 // 見た目は aspect-ratio.css が当てる。ここは属性と比率を出すだけ
-type AspectRatioProps = HTMLAttributes<HTMLDivElement> & {
+type AspectRatioProps = ComponentProps<"div"> & {
   ratio?: number;
 };
 

@@ -8,9 +8,10 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
+@layer components.hisui.base, components.hisui.shared;
 
-@layer components.hisui {
+@layer components.hisui.shared {
   [data-scope="spinner"][data-part="root"],
   [data-scope="button"][data-part="root"][data-loading]::before {
     flex-shrink: 0;
@@ -29,8 +30,7 @@
 
   /* ハイコントラスト表示では背景色が消えて見えなくなるので、文字の色で塗る */
   @media (forced-colors: active) {
-    [data-scope="spinner"][data-part="root"],
-    [data-scope="button"][data-part="root"][data-loading]::before {
+    [data-scope="spinner"][data-part="root"] {
       background-color: CanvasText;
     }
   }

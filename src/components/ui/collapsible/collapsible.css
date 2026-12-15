@@ -6,9 +6,10 @@
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
-@layer theme, base, components, utilities;
+@layer properties, theme, base, components, utilities;
+@layer components.hisui.base, components.hisui.shared;
 
-@layer components.hisui {
+@layer components.hisui.shared {
   /* ---- 開閉（Accordion と共通） -------------------------------------------- */
   :is([data-scope="collapsible"][data-part="root"], [data-scope="accordion"][data-part="item"]) {
     /* 入れ子の中に外側の向きを受け継がせないよう、開閉する箱ごとに宣言する */
@@ -71,7 +72,9 @@
       background-color: CanvasText;
     }
   }
+}
 
+@layer components.hisui {
   /* ---- Collapsible だけの見た目 -------------------------------------------- */
   [data-scope="collapsible"][data-part="root"] {
     display: flex;
