@@ -3,11 +3,11 @@
   "items": [
     {
       "name": "accordion",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "collapsible",
+        "styles"
+      ]
     },
     {
       "name": "actions",

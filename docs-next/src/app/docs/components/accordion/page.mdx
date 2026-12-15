@@ -20,27 +20,27 @@ export const PARTS = [
   },
   {
     name: "Accordion.Item",
-    description: "1 行分の wrapper。 value 必須。 disabled 個別指定可。",
+    description: "1 行分の details 要素。 value 必須。 disabled 個別指定可。",
   },
   {
     name: "Accordion.ItemTrigger",
-    description: "header 部分の button。 click / Space / Enter で開閉。",
+    description: "見出し。 summary 要素。 click / Space / Enter で開閉。",
   },
   {
     name: "Accordion.ItemIndicator",
     description:
-      "開閉状態を示す icon。 default は ChevronDown、 data-state=open で 180° 回転。",
+      "開閉状態を示す icon。 中身が無ければ下向きの矢印。 開くと 180° 回転。 children で差し替え可。",
   },
   {
     name: "Accordion.ItemContent",
     description:
-      "中身。 data-state に応じて accordion-down / accordion-up animation。 内部に px-4 py-3 の wrapper。",
+      "中身。 高さのアニメーション付きで開閉する (対応していないブラウザではすぐに開閉する)。",
   },
 ];
 
 # Accordion
 
-縦に積まれた expand / collapse panel。 FAQ や設定 group のように、 複数 section の情報を畳んで縦の見通しを良くする。 single (1 つだけ開く) / multiple (複数同時) どちらも対応。
+縦に積まれた expand / collapse panel。 FAQ や設定 group のように、 複数 section の情報を畳んで縦の見通しを良くする。 single (1 つだけ開く) / multiple (複数同時) どちらも対応。 素の details / summary で作っているので、 JS が無くても開閉でき、 閉じた中身もページ内検索で見つかる。
 
 ## Usage
 
@@ -122,7 +122,7 @@ Root の中に Item を並べ、 Item 内に ItemTrigger (+ ItemIndicator) と I
       type: "boolean",
       default: "false",
       description:
-        "single mode (multiple=false) でも開いてる item を再 click で閉じられるか。",
+        "single mode (multiple=false) でも開いてる item を再 click で閉じられるか。 JS が無いときは、 false でも閉じられる。",
     },
     {
       name: "Root.value",
@@ -144,12 +144,6 @@ Root の中に Item を並べ、 Item 内に ItemTrigger (+ ItemIndicator) と I
       type: "boolean",
       default: "false",
       description: "全 item を一括 disabled に。",
-    },
-    {
-      name: "Root.orientation",
-      type: '"horizontal" | "vertical"',
-      default: '"vertical"',
-      description: "並べる向き。 keyboard nav の方向に影響。",
     },
     {
       name: "Item.value",
