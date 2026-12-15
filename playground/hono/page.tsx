@@ -7,7 +7,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
+import { Fieldset } from "@/components/ui/fieldset";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
+import { RadioGroup } from "@/components/ui/radio-group";
+import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
@@ -138,6 +143,71 @@ export function Page({ runtime }: { runtime: Runtime }) {
             <option>Free</option>
           </Field.Select>
         </Field.Root>
+      </Case>
+      <Case id="textarea">
+        <Textarea placeholder="outline" />
+        <Textarea emphasis="subtle" size="sm" placeholder="subtle" />
+        <Textarea flushed invalid placeholder="flushed" />
+      </Case>
+      <Case id="password-input">
+        <Field.Root>
+          <Field.Label>パスワード</Field.Label>
+          <PasswordInput.Root>
+            <PasswordInput.Control>
+              <PasswordInput.Input name="password" {...value("hunter2")} />
+              <PasswordInput.VisibilityTrigger />
+            </PasswordInput.Control>
+          </PasswordInput.Root>
+        </Field.Root>
+      </Case>
+      <Case id="fieldset">
+        <form>
+          <Fieldset.Root invalid>
+            <Fieldset.Legend>お支払い</Fieldset.Legend>
+            <Fieldset.HelperText>クレジットカードのみ利用可能</Fieldset.HelperText>
+            <Field.Root>
+              <Field.Label>カード番号</Field.Label>
+              <Field.Input name="card" />
+            </Field.Root>
+            <Fieldset.ErrorText>このカードは利用できません</Fieldset.ErrorText>
+          </Fieldset.Root>
+          <Fieldset.Root disabled>
+            <Fieldset.Legend>通知先</Fieldset.Legend>
+            <Field.Root>
+              <Field.Label>メールアドレス</Field.Label>
+              <Field.Input name="mail" />
+            </Field.Root>
+          </Fieldset.Root>
+        </form>
+      </Case>
+      <Case id="switch">
+        <form>
+          <Switch.Root>
+            <Switch.Control name="s" value="1" />
+            <Switch.Label>オフ</Switch.Label>
+          </Switch.Root>{" "}
+          <Switch.Root>
+            <Switch.Control name="s" value="2" {...on} />
+            <Switch.Label>オン</Switch.Label>
+          </Switch.Root>{" "}
+          <Switch.Root>
+            <Switch.Control disabled {...on} />
+            <Switch.Label>無効</Switch.Label>
+          </Switch.Root>
+        </form>
+      </Case>
+      <Case id="radio-group">
+        <form>
+          <RadioGroup.Root name="plan" {...value("pro")}>
+            <RadioGroup.Label>プラン</RadioGroup.Label>
+            {["free", "pro", "team"].map((plan) => (
+              <RadioGroup.Item key={plan} value={plan} disabled={plan === "team"}>
+                <RadioGroup.ItemControl />
+                <RadioGroup.ItemText>{plan}</RadioGroup.ItemText>
+              </RadioGroup.Item>
+            ))}
+          </RadioGroup.Root>
+        </form>
       </Case>
       <Case id="dialog">
         <Dialog.Root>

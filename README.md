@@ -60,7 +60,7 @@ src/components/ui/
 
 ## CSS で見た目を持つ primitive
 
-Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
+Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog / Textarea / PasswordInput / Fieldset / Switch / RadioGroup は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
 `hisui add badge card button` などを実行すると、TSX と一緒に部品の CSS が書き出される。`paths.ui`（既定は `src/components/ui/`）の下にある CSS は次のとおり。
 
@@ -95,13 +95,14 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Input | `data-size` | xs / sm / **md** / lg |
 | Input | `data-emphasis` | **outline** / subtle |
 | Input | `data-flushed` | 付けると下線だけの形になる（`data-emphasis` より優先する） |
+| Textarea / PasswordInput | `data-size` / `data-emphasis` / `data-flushed` | Input と同じ（PasswordInput は `Root` の props で指定し、属性は入力欄に付く） |
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
 
-Checkbox / Input / Field / Dialog は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。
+Checkbox / Input / Field / Dialog / Textarea / PasswordInput / Fieldset / Switch / RadioGroup は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。
 
 ### Field の中の入力部品
 
-`Field.Root` の `id` / `disabled` / `invalid` / `required` / `readOnly` は、`Field.Input` などのほか、Field の中に置いた Checkbox / Select / Combobox / NumberInput / PasswordInput などにも渡る。部品に直接渡した値が優先される。
+`Field.Root` の `id` / `disabled` / `invalid` / `required` / `readOnly` は、`Field.Input` などのほか、Field の中に置いた Checkbox / Switch / RadioGroup / Select / Combobox / NumberInput / PasswordInput などにも渡る。部品に直接渡した値が優先される。
 
 ### Dialog の中の候補一覧と Toast
 
@@ -119,7 +120,8 @@ Select / Combobox / Menu / Tooltip などの候補一覧は、Dialog の中で�
 | `<dialog>` | Dialog | 37 / 79 | 98 | 15.4 | 使えない |
 | `command` / `commandfor` | Dialog | 135 | 144 | 26.2 | JS で補うので、開閉できる |
 | `closedby` | Dialog | 134 | 141 | 27.3 | 外側のクリックで閉じない。閉じるボタンと Esc では閉じる |
-| `:has()` | Checkbox、Dialog | 105 | 121 | 15.4 | 背面のスクロールが止まらない |
+| `:has()` | Checkbox、Dialog、Switch、RadioGroup | 105 | 121 | 15.4 | 背面のスクロールが止まらない。無効の項目が薄くならない |
+| CSS Nesting | Input、Field、Textarea、PasswordInput | 112 | 117 | 16.5 | 入力欄の見た目の一部が付かない（ビルドで変換される場合は影響なし） |
 | `@starting-style` | Dialog | 117 | 129 | 17.5 | 開くアニメーションが出ない |
 | `overlay` | Dialog | 117 | 非対応 | 非対応 | 閉じるアニメーションが出ない |
 
