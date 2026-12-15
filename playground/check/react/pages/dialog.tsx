@@ -219,9 +219,56 @@ function Dyn() {
     </Dialog.Root>
   );
 }
+// 中の Dialog を開いたまま、外側だけをページの側から閉じる、または <form method="dialog"> で閉じる
+function OuterOnly() {
+  const [open, set] = useState(false);
+  return (
+    <>
+      <Button onClick={() => set(true)}>open</Button>
+      <Dialog.Root
+        open={open}
+        onOpenChange={(d) => {
+          log("outer:" + d.open);
+          set(d.open);
+        }}
+      >
+        <Dialog.Content>
+          <Dialog.Title>T</Dialog.Title>
+          <form method="dialog" id="outer-form" />
+          <Dialog.Root
+            closedby="none"
+            onOpenChange={(d) => log("inner:" + d.open)}
+          >
+            <Dialog.Trigger asChild>
+              <Button>open2</Button>
+            </Dialog.Trigger>
+            <Dialog.Content>
+              <Dialog.Title>T2</Dialog.Title>
+              <Button onClick={() => set(false)}>close outer</Button>
+              <button type="submit" form="outer-form">
+                submit outer
+              </button>
+              <Dialog.Root onOpenChange={(d) => log("third:" + d.open)}>
+                <Dialog.Trigger asChild>
+                  <Button>open3</Button>
+                </Dialog.Trigger>
+                <Dialog.Content>
+                  <Dialog.Title>T3</Dialog.Title>
+                  <Button onClick={() => set(false)}>close all</Button>
+                </Dialog.Content>
+              </Dialog.Root>
+            </Dialog.Content>
+          </Dialog.Root>
+        </Dialog.Content>
+      </Dialog.Root>
+      <Button onClick={() => log("after")}>after</Button>
+    </>
+  );
+}
 const q = new URLSearchParams(location.search);
 const cases: Record<string, ReactNode> = {
   toast: <ToastCase />,
+  outerOnly: <OuterOnly />,
   controlled: <Controlled />,
   mounted: <Mounted />,
   alert: <Alert />,

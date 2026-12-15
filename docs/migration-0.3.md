@@ -59,6 +59,7 @@ Ark UI をやめた部品（下の一覧で「標準の要素」と書いたも�
 
 - `Item`、`Context`、`RootProvider` が無い
 - `Field.Input` が、単体の Input と同じ `emphasis` / `flushed` / `size` を受け取る
+- Select と TagsInput を中に置いたとき、`Field.Root` の `id` は、`HiddenSelect` / `HiddenInput` ではなく `Trigger` / `Input` に付く
 
 ### Fieldset（標準の要素）
 
@@ -127,12 +128,15 @@ Ark UI をやめた部品（下の一覧で「標準の要素」と書いたも�
 - 角丸が 4px になった。Combobox、TagsInput、Listbox の入力欄の高さが 36px から 40px になった
 - Select の未選択の文字とラベルの色、フォーカスの輪が Input と同じになった。マウスで選択したあとも輪が出る
 - Listbox の見出しが 11px になった。Combobox の長い候補は省略記号で切れる
+- Select の候補の高さは 18rem まで（Combobox と同じ）。超えた分はスクロールする。Content の className で変えられる
 
 ### DatePicker / ColorPicker（Ark UI）
 
 無くした props と動作は無い。Field の中で使えるようになった（DatePicker）。見た目の変化:
 
 - DatePicker: 選択できない月と年、押せない矢印、無効な Trigger が薄くなる
+- DatePicker: 期間の途中の日に色が付く。`numOfMonths` の数だけ月が並ぶ
+- どちらも、画面に収まらない分はスクロールする
 - ColorPicker: 入力欄と Trigger の角丸が 4px になった。AreaThumb が左上に 8px ずれていたのを直した
 
 ## 浮かせて出す部品
@@ -165,6 +169,8 @@ Ark UI をやめた部品（下の一覧で「標準の要素」と書いたも�
 ### Menu / Command / Toast（Ark UI）
 
 無くした props と動作は無い。Menu の RadioItem の間隔が 2px になった。`toaster.create` の使い方は変わらない。
+
+Toast で `type` を省略すると、`info` ではなく neutral（アイコンなし、`data-type="neutral"`）になる。`info` のアイコンが要る場合は `type: "info"` を渡す。
 
 `@ark-ui/react` の更新で変わる動作:
 
@@ -231,6 +237,8 @@ Ark UI をやめた部品（下の一覧で「標準の要素」と書いたも�
 ### QrCode（標準の要素）
 
 - 無くした props: `defaultValue` / `onValueChange` / `pixelSize`（大きさは Frame の CSS で決める）。`Context` も無い
+- dark でも白地に黒で描く。保存する PNG と SVG も、透明ではなく白地になる
+- 周りの余白が 1 マスから 4 マスになり、同じ大きさの中でコードが少し小さくなる。以前の余白は `encoding={{ border: 1 }}`
 
 ### Alert
 

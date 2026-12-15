@@ -1,10 +1,10 @@
 /* ==========================================================================
    Toast — group / root / icon / body / title / description / action-trigger / close-trigger
 
-   data-tone  neutral（既定） / success / danger / warning / info。Root が、Ark UI の type から付ける（error は danger、loading は既定）
+   data-tone  neutral（既定） / success / danger / warning / info。Root が、Ark UI の type から付ける（error は danger、loading と、ここに無い type は既定）
 
    動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにする。icon と body は hisui が足した要素
-     root : data-type = success / error / warning / info / loading（toaster.create で省略すると info）、
+     root : data-type = success / error / warning / info / loading（toaster.create で省略すると neutral）、
             data-state = open / closed、data-placement、data-side、data-align
    積む位置は、Ark UI が group と root の style に書く。root の --x / --y / --opacity は、ここで当てないと動かない
 
@@ -55,7 +55,7 @@
   }
 
   /* ---- icon（Lucide の CircleCheck / CircleAlert / TriangleAlert / Info / LoaderCircle と同じ形） ---- */
-  /* 絵柄が決まっているのは 5 つの type だけ。toaster.update でほかの type にしたときは出さない */
+  /* 絵柄が決まっているのは 5 つの type だけ。neutral など、ほかの type では出さない */
   [data-scope="toast"][data-part="icon"] {
     display: none;
     flex-shrink: 0;

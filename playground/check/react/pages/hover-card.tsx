@@ -5,6 +5,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Drawer } from "@/components/ui/drawer";
 import { HoverCard } from "@/components/ui/hover-card";
 import { Input } from "@/components/ui/input";
+import { Popover } from "@/components/ui/popover";
 import { Tooltip } from "@/components/ui/tooltip";
 import SelectD from "@/screens/docs/components/demos/select/basic";
 import { log } from "../log";
@@ -111,6 +112,31 @@ const cases: Record<string, ReactNode> = {
         </Tooltip.Trigger>
         <Tooltip.Content>tip</Tooltip.Content>
       </Tooltip.Root>
+    </Card>
+  ),
+  popover: (
+    <Card>
+      <Popover.Root onOpenChange={(d) => log("popover:" + d.open)}>
+        <Popover.Trigger asChild>
+          <Button>first</Button>
+        </Popover.Trigger>
+        <Popover.Content>
+          <Input aria-label="inner" />
+        </Popover.Content>
+      </Popover.Root>
+    </Card>
+  ),
+  dialogInCard: (
+    <Card>
+      <Dialog.Root onOpenChange={(d) => log("dialog:" + d.open)}>
+        <Dialog.Trigger asChild>
+          <Button>first</Button>
+        </Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Title>T</Dialog.Title>
+          <Input aria-label="inner" />
+        </Dialog.Content>
+      </Dialog.Root>
     </Card>
   ),
   inDialog: (
