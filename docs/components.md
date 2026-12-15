@@ -226,7 +226,7 @@ Hono 5.0.3 の `hono/jsx/signal` で書く。手本は `src/hono/ui/`。
 
 - `use-machine.ts` は、`@zag-js/vanilla` の公開されていないメソッド `callTrackers` を呼んでいる。`@zag-js/*` を更新するときは、`playground/check/scenarios/zag.mjs` で、`open` を渡して制御する使い方が動くことを確かめる
 - 属性は Ark UI と同じものが出るので、React 版の CSS（`menu.css`）がそのまま当たる
-- Menu で、3 ブラウザの操作が React 版と同じになった。違いは、項目をマウスで選んだ直後のフォーカスだけ（Chromium と WebKit で、Hono はボタン、React は body。原因は未調査）
+- Menu で、3 ブラウザの操作が React 版と同じになった
 - Dialog の中、フォームの送信、Menu 以外の部品は試していない
 
 ## 確かめ方
