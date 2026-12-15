@@ -44,7 +44,8 @@
       [data-scope="fieldset"],
       [data-scope="switch"],
       [data-scope="radio-group"],
-      [data-scope="segment-group"]
+      [data-scope="segment-group"],
+      [data-scope="rating-group"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -56,7 +57,8 @@
         [data-scope="fieldset"] *,
         [data-scope="switch"] *,
         [data-scope="radio-group"] *,
-        [data-scope="segment-group"] *
+        [data-scope="segment-group"] *,
+        [data-scope="rating-group"] *
       )
     ) {
     font-family: var(--hs-font-sans);

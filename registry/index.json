@@ -351,12 +351,11 @@
     },
     {
       "name": "rating-group",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "radio-group",
+        "styles"
       ]
     },
     {

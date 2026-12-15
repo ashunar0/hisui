@@ -1,0 +1,127 @@
+/* ==========================================================================
+   RatingGroup — root / label / control / item / item-input（<input type="radio">）
+
+   状態は標準の疑似クラスと aria で見る
+     :checked / :disabled / :focus-visible / control の [aria-disabled="true"] [aria-invalid="true"]
+
+   星は item の ::before（輪郭）と ::after（塗り）に描く。大きさは item の幅と高さで変わる。
+   選択中の radio と、それより前の星を塗る。ホバー中は、ホバーした値のほうを優先する
+
+   data-half（item-input）  星の左半分に重ねる 0.5 の radio
+   data-fill（item）        表示だけ（readOnly）のときの塗り。full / half
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="rating-group"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+
+  [data-scope="rating-group"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+
+  [data-scope="rating-group"][data-part="control"] {
+    display: flex;
+    align-items: center;
+    gap: var(--hs-spacing);
+    width: fit-content;
+  }
+
+  [data-scope="rating-group"][data-part="item"] {
+    position: relative;
+    display: inline-flex;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  [data-scope="rating-group"][data-part="item"]::before,
+  [data-scope="rating-group"][data-part="item"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--hs-color-fg-subtle);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+  [data-scope="rating-group"][data-part="item"]::after {
+    background-color: var(--hs-color-fg);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3C/svg%3E");
+    opacity: 0;
+    transition: opacity 300ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  /* 見えないまま星に重ねる */
+  [data-scope="rating-group"][data-part="item-input"] {
+    appearance: none;
+    position: absolute;
+    /* 星と星の間でホバーが途切れないよう、左右に間隔の半分ずつ広げる */
+    top: 0;
+    left: calc(var(--hs-spacing) * -0.5);
+    width: calc(100% + var(--hs-spacing));
+    height: 100%;
+    margin: 0;
+    outline: none;
+    cursor: pointer;
+  }
+  [data-scope="rating-group"][data-part="item-input"][data-half] {
+    z-index: 1;
+    width: calc(50% + var(--hs-spacing) * 0.5);
+  }
+
+  /* ---- 塗り ------------------------------------------------------------- */
+  [data-scope="rating-group"][data-part="item"]:where([data-fill], :has([data-scope="rating-group"][data-part="item-input"]:checked), :has(~ [data-scope="rating-group"][data-part="item"] [data-scope="rating-group"][data-part="item-input"]:checked))::after {
+    opacity: 1;
+  }
+  [data-scope="rating-group"][data-part="item"]:where([data-fill="half"], :has([data-scope="rating-group"][data-part="item-input"][data-half]:checked))::after {
+    clip-path: inset(0 50% 0 0);
+  }
+  /* タッチでは、指を離したあともホバーが残るので当てない */
+  @media (hover: hover) {
+    [data-scope="rating-group"][data-part="control"]:where(:has([data-scope="rating-group"][data-part="item-input"]:enabled:hover)) [data-scope="rating-group"][data-part="item"]::after {
+      clip-path: none;
+      opacity: 0;
+    }
+    [data-scope="rating-group"][data-part="control"] [data-scope="rating-group"][data-part="item"]:where(:has([data-scope="rating-group"][data-part="item-input"]:enabled:hover), :has(~ [data-scope="rating-group"][data-part="item"] [data-scope="rating-group"][data-part="item-input"]:enabled:hover))::after {
+      opacity: 1;
+    }
+    [data-scope="rating-group"][data-part="control"] [data-scope="rating-group"][data-part="item"]:where(:has([data-scope="rating-group"][data-part="item-input"][data-half]:enabled:hover))::after {
+      clip-path: inset(0 50% 0 0);
+    }
+  }
+
+  /* ---- state ----------------------------------------------------------- */
+  [data-scope="rating-group"][data-part="control"]:is([aria-disabled="true"], :has([data-scope="rating-group"][data-part="item-input"]:disabled)) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  [data-scope="rating-group"][data-part="item-input"]:disabled {
+    cursor: inherit;
+  }
+  [data-scope="rating-group"][data-part="control"][aria-invalid="true"] [data-scope="rating-group"][data-part="item"]::before {
+    background-color: var(--hs-color-danger-border-strong);
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="rating-group"][data-part="item"]:has([data-scope="rating-group"][data-part="item-input"]:focus-visible) {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+  [data-scope="rating-group"][data-part="control"][aria-invalid="true"] [data-scope="rating-group"][data-part="item"]:has([data-scope="rating-group"][data-part="item-input"]:focus-visible) {
+    box-shadow: 0 0 0 2px var(--hs-color-danger-border-strong);
+  }
+
+  /* ハイコントラスト表示では背景色が消えて星が見えないので、文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="rating-group"][data-part="item"]::before,
+    [data-scope="rating-group"][data-part="item"]::after {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

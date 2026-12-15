@@ -7,15 +7,18 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/rating-group/rating-group.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/rating-group/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react",
-    "lucide-react"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "field-context"
+    "field-context",
+    "radio-group",
+    "styles"
   ]
 }
