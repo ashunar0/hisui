@@ -5,6 +5,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Drawer } from "@/components/ui/drawer";
 import { Input } from "@/components/ui/input";
 import { Popover } from "@/components/ui/popover";
+import { Toaster, toaster } from "@/components/ui/toast";
 import ComboboxD from "@/screens/docs/components/demos/combobox/basic";
 import MenuD from "@/screens/docs/components/demos/menu/basic";
 import SelectD from "@/screens/docs/components/demos/select/basic";
@@ -86,7 +87,43 @@ function Mounted() {
   );
 }
 
+// 中の Dialog を開いたまま、外側の Drawer だけをページの側から閉じる
+function OuterOnly() {
+  const [open, set] = useState(false);
+  return (
+    <>
+      <Button onClick={() => set(true)}>set true</Button>
+      <Box open={open} onOpenChange={(d: { open: boolean }) => set(d.open)}>
+        <Dialog.Root
+          closedby="none"
+          onOpenChange={(d) => log("dialog:" + d.open)}
+        >
+          <Dialog.Trigger asChild>
+            <Button>open dialog</Button>
+          </Dialog.Trigger>
+          <Dialog.Content>
+            <Dialog.Title>T</Dialog.Title>
+            <Button onClick={() => set(false)}>close outer</Button>
+          </Dialog.Content>
+        </Dialog.Root>
+      </Box>
+      <Button onClick={() => log("after")}>after</Button>
+    </>
+  );
+}
+
+const toast = () => toaster.create({ title: "hello", duration: 60000 });
 const cases: Record<string, ReactNode> = {
+  outerOnly: <OuterOnly />,
+  toast: (
+    <>
+      <Box>
+        <Button onClick={toast}>toast</Button>
+      </Box>
+      <Button onClick={() => log("after")}>after</Button>
+      <Toaster />
+    </>
+  ),
   basic: (
     <>
       <Box>

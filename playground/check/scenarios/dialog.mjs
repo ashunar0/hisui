@@ -254,6 +254,16 @@ for (const [m, a] of [
     ],
   };
 }
+// 中の Dialog を開いたまま、外側だけを閉じる
+for (const [name, ...steps] of [
+  ["set", "open", "open2", "close outer", "after", "open", "open2"],
+  ["form", "open", "open2", "submit outer", "after", "open", "open2"],
+  ["3 つ", "open", "open2", "open3", "close all", "after", "open"],
+])
+  scenarios["outer only " + name] = {
+    path: "/?page=dialog&case=outerOnly",
+    steps: steps.map((n) => [n, clk(n)]),
+  };
 scenarios["form enter"] = {
   path: "/?page=dialog&case=form",
   steps: [
