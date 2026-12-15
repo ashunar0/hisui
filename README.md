@@ -60,7 +60,7 @@ src/components/ui/
 
 ## CSS で見た目を持つ primitive
 
-Badge / Card / Button（IconButton）/ Actions / Stack / Icon は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
+Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
 `hisui add badge card button` などを実行すると、TSX と一緒に部品の CSS が書き出される。`paths.ui`（既定は `src/components/ui/`）の下にある CSS は次のとおり。
 
@@ -92,7 +92,30 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Stack | `data-direction` | **縦** / row |
 | Stack | `data-gap` | none 0 / 2xs 2px / xs 4px / sm 8px / **md 16px** / lg 24px / xl 32px / 2xl 48px |
 | Stack | `data-align` / `data-justify` / `data-wrap` | 契約の値すべて |
+| Input | `data-size` | xs / sm / **md** / lg |
+| Input | `data-emphasis` / `data-flushed` | `variant` の `subtle` と `flushed` に対応する（仮・あとで決める） |
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
+
+Checkbox / Input / Field / Dialog は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。
+
+### Field の中の入力部品
+
+`Field.Root` の `id` / `disabled` / `invalid` / `required` / `readOnly` は、`Field.Input` などのほか、Field の中に置いた Checkbox / Select / Combobox / NumberInput / PasswordInput などにも渡る。部品に直接渡した値が優先される。
+
+### Dialog の中の候補一覧と Toast
+
+Select / Combobox / Menu / Tooltip などの候補一覧は、Dialog の中では自動でその Dialog の中に描かれる。`container` の指定は要らない。Toast は、モーダルの Dialog を開いている間、一番手前の Dialog の中に表示される。
+
+### 対応ブラウザ
+
+| 機能 | 使っている部品 | Chrome / Edge | Firefox | Safari | 対応していない場合 |
+|---|---|---|---|---|---|
+| `<dialog>` | Dialog | 37 / 79 | 98 | 15.4 | 使えない |
+| `:has()` | Checkbox、Dialog | 105 | 121 | 15.4 | 背面のスクロールが止まらない |
+| `@starting-style` | Dialog | 117 | 129 | 17.5 | 開くアニメーションが出ない |
+| `command` / `commandfor` | Dialog | 135 | 144 | 26.2 | JS で補う |
+| `closedby` | Dialog | 134 | 141 | 27.3 | JS で補う |
+| `overlay` | Dialog | 117 | 非対応 | 非対応 | JS で補う |
 
 ### 読み込み方
 
@@ -209,6 +232,7 @@ hisui/
 │   ├── index.json             全 primitive 一覧
 │   ├── init.json              base files manifest
 │   └── <name>.json            各 primitive の manifest
+├── playground/hono/           Hono JSX で同じ部品を表示する確認用のページ (配布の対象外)
 ├── scripts/
 │   ├── build-registry.mjs     registry JSON 生成
 │   └── inject-use-client.mjs  必要 primitive に "use client" 注入
