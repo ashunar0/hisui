@@ -6,10 +6,11 @@ type DivProps = HTMLAttributes<HTMLDivElement>;
 
 type Tone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
 
+// 急ぎの danger / warning だけ、読み上げに割り込む alert にする。ほかは区切りのよいところで読まれる status
 function Root({ tone, ...props }: DivProps & { tone?: Tone }) {
   return (
     <div
-      role="alert"
+      role={tone === "danger" || tone === "warning" ? "alert" : "status"}
       data-tone={tone}
       {...props}
       data-scope="alert"
