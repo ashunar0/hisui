@@ -55,8 +55,8 @@ async function parseImports(filePath) {
     if (spec.startsWith("@/components/ui/")) {
       const name = spec.replace("@/components/ui/", "").split("/")[0];
       registryDeps.add(name);
-    } else if (/^\.\.\/[^./]+(\/[^/]+\.css)?$/.test(spec)) {
-      // sibling primitive (e.g. "../dialog"、CSS だけを使うなら "../input/input.css")
+    } else if (/^\.\.\/[^./]+(\/[^/]+)?$/.test(spec)) {
+      // sibling primitive (e.g. "../dialog"、1 つのファイルだけを使うなら "../input/input.css" や "../portal/modal-stack")
       registryDeps.add(spec.split("/")[1]);
     } else if (spec.startsWith("@/lib/")) {
       // base file, skip
@@ -88,10 +88,24 @@ async function buildPrimitives() {
   const items = [];
   for (const name of names) {
     const dir = `src/components/ui/${name}`;
-    const { deps, registryDeps } = await parseImports(
-      join(UI_DIR, name, `${name}.tsx`),
+    // <name>.tsx のほかの ts は、React に依存しない動き（dialog-behavior.ts など）
+    const sources = [
+      `${name}.tsx`,
+      ...(await readdir(join(UI_DIR, name)))
+        .filter((f) => f.endsWith(".ts") && f !== "index.ts")
+        .sort(),
+    ];
+    const imports = await Promise.all(
+      sources.map((f) => parseImports(join(UI_DIR, name, f))),
     );
-    const files = [{ path: `${dir}/${name}.tsx`, type: "registry:ui" }];
+    const deps = [...new Set(imports.flatMap((i) => i.deps))].sort();
+    const registryDeps = [
+      ...new Set(imports.flatMap((i) => i.registryDeps)),
+    ].filter((d) => d !== name);
+    const files = sources.map((f) => ({
+      path: `${dir}/${f}`,
+      type: "registry:ui",
+    }));
     // 見た目を CSS に切り出した primitive は、<name>.css も一緒に配り、共通の土台に依存する
     if (await exists(join(UI_DIR, name, `${name}.css`))) {
       files.push({ path: `${dir}/${name}.css`, type: "registry:style" });

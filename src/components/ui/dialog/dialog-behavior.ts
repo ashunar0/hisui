@@ -1,21 +1,27 @@
 // Dialog の動き。React にも Hono にも依存しない。
-// 「開いているか」の値は持たない。閉じる操作が来たら setOpen で頼み、値が決まったら sync で <dialog> に反映する
-import { modalStack } from "./modal-stack";
+// 「開いているか」の値は持たない。開閉の操作が来たら setOpen で頼み、値が決まったら sync で <dialog> に反映する
+import { modalStack } from "../portal/modal-stack";
 
 export type ClosedBy = "any" | "closerequest" | "none";
 
+/** 描き直しで変わるので、呼ぶたびに最新のものを渡す */
 export type DialogConfig = {
+  id: string;
   modal: boolean;
   role?: "dialog" | "alertdialog";
   closedby: ClosedBy;
   setOpen: (open: boolean) => void;
 };
 
-// Zag の Combobox と TagsInput は、閉じるものが無くても Esc を止める
+type ShowConfig = Pick<DialogConfig, "id" | "modal" | "role">;
+
+// Zag の Combobox と TagsInput は、閉じるものが無くても Esc を止める。
+// 補わないと、これらにフォーカスがある間、Esc で Dialog を閉じられない
 const STOPS_ESCAPE =
   '[data-scope="combobox"][data-part="input"], [data-scope="tags-input"][data-part="input"]';
 
-// ブラウザが command を実行するボタンか。実行しないものは、クリックで同じことをする
+// ブラウザが command を実行するボタンか。実行しないもの（未対応のブラウザ、フォームの送信ボタン、
+// button 以外の要素）は、クリックで同じことをしないと、押しても開閉しない
 function runsCommand(element: HTMLElement) {
   return (
     element instanceof HTMLButtonElement &&
@@ -30,9 +36,12 @@ const layerOf = (element: HTMLElement) =>
     ':scope > [data-scope="dialog"][data-part="layer"]',
   );
 
-/** config は、イベントが来るたびに読む。描き直しで変わった値を使うため */
-export function createDialogBehavior(config: () => DialogConfig) {
+/** Dialog 1 つにつき 1 回だけ呼び、描き直しても同じものを使う */
+export function createDialogBehavior() {
   let content: HTMLDialogElement | null = null;
+  // 開いている Dialog の描く先。閉じたあとの後片付けが済むと null
+  let shownLayer: HTMLElement | null = null;
+  // 開いたボタン。無ければ、開く前にフォーカスのあった要素
   let opener: HTMLElement | null = null;
   let listWasOpen = false;
 
@@ -45,27 +54,32 @@ export function createDialogBehavior(config: () => DialogConfig) {
   };
 
   const afterClose = (element: HTMLDialogElement) => {
+    if (!shownLayer) return;
     window.removeEventListener("keydown", watchEscape, true);
-    const layer = layerOf(element);
-    if (layer) modalStack.remove(layer);
-    // Safari はクリックしたボタンにフォーカスを置かない。DOM から外れたあとに閉じたときは、どのブラウザも戻さない
+    modalStack.remove(shownLayer);
+    shownLayer = null;
+    // ブラウザは開く前にフォーカスのあった要素へ戻すが、Safari はクリックしたボタンにフォーカスを置かない。
+    // DOM から外れたあとに閉じたときは、どのブラウザも戻さない。補わないと、キーボードの操作がページの先頭に戻る
     const focused = document.activeElement;
     if (!focused || focused === document.body || element.contains(focused))
       opener?.focus();
     opener = null;
   };
 
-  const show = (element: HTMLDialogElement) => {
-    const { modal, role } = config();
+  const show = (element: HTMLDialogElement, config: ShowConfig) => {
+    const layer = layerOf(element);
+    if (!layer) return;
     const focused = document.activeElement;
     if (!opener && focused instanceof HTMLElement && focused !== document.body)
       opener = focused;
+    shownLayer = layer;
     window.addEventListener("keydown", watchEscape, true);
-    if (!modal) {
+    if (!config.modal) {
       element.show();
       return;
     }
-    // スクロールバーの幅を CSS に渡さないと、開くたびにページが横にずれる環境がある
+    // 背面のスクロールを止めるとスクロールバーが消える。その幅を CSS に渡さないと、
+    // スクロールバーが場所を取る環境（Windows など）で、開くたびにページが横にずれる
     if (!modalStack.top()) {
       const root = document.documentElement;
       root.style.setProperty(
@@ -74,35 +88,39 @@ export function createDialogBehavior(config: () => DialogConfig) {
       );
     }
     element.showModal();
-    const layer = layerOf(element);
-    if (layer) modalStack.add(layer);
-    // 先頭のボタンが「削除」だと、Enter を押しただけで実行される
-    if (role === "alertdialog") {
+    modalStack.add(layer);
+    // 確認の Dialog は、閉じるボタンに最初のフォーカスを置く。ブラウザに任せると先頭のボタンに置かれ、
+    // それが「削除」だと、Enter を押しただけで実行される
+    if (config.role === "alertdialog") {
       element
         .querySelector<HTMLElement>(
-          `[commandfor="${element.id}"][command="close"]`,
+          `[commandfor="${config.id}"][command="close"]`,
         )
         ?.focus();
     }
   };
 
   return {
-    /** <dialog> を受け取る。返す関数は、外されるときに呼ぶ。DOM から消える前でも後でもよい */
+    /**
+     * <dialog> を受け取る。返す関数は、外されるときに呼ぶ。DOM から消える前でも後でもよい。
+     * 開いたまま外されたときも、ここで閉じてフォーカスを戻す
+     */
     attach(element: HTMLDialogElement) {
       content = element;
       return () => {
-        if (element.open) {
-          element.close();
-          afterClose(element);
-        }
+        if (element.open) element.close();
+        afterClose(element);
         if (content === element) content = null;
       };
     },
-    /** 開閉の値を <dialog> に反映する。要素がページに入り、中身の更新が終わってから呼ぶ */
-    sync(open: boolean) {
+    /**
+     * 開閉の値を <dialog> に反映する。値が変わったときだけ、要素がページに入り、
+     * 中身の更新が終わってから呼ぶ
+     */
+    sync(open: boolean, config: ShowConfig) {
       if (!content || open === content.open) return;
       if (open) {
-        show(content);
+        show(content, config);
       } else {
         content.close();
         afterClose(content);
@@ -110,41 +128,51 @@ export function createDialogBehavior(config: () => DialogConfig) {
     },
 
     // 利用側の onClick などを先に呼び、そのあとに呼ぶ。利用側が preventDefault していたら何もしない
-    onTriggerClick(event: MouseEvent, button: HTMLElement) {
+    onTriggerClick(
+      event: MouseEvent,
+      button: HTMLElement,
+      { setOpen }: DialogConfig,
+    ) {
       if (event.defaultPrevented) return;
       opener = button;
-      if (!runsCommand(button)) config().setOpen(true);
+      if (!runsCommand(button)) setOpen(true);
     },
-    onCloseTriggerClick(event: MouseEvent, button: HTMLElement) {
+    onCloseTriggerClick(
+      event: MouseEvent,
+      button: HTMLElement,
+      { setOpen }: DialogConfig,
+    ) {
       if (event.defaultPrevented || runsCommand(button)) return;
-      config().setOpen(false);
+      setOpen(false);
     },
-    // ブラウザに直接開閉させると、制御している側が止められない
-    onCommand(event: Event) {
+    // ブラウザに直接開閉させると、open の値とずれ、制御している側が閉じるのを止められない
+    onCommand(event: Event, { setOpen }: DialogConfig) {
       if (event.target !== content || !("command" in event)) return;
-      if (event.command === "show-modal") config().setOpen(true);
+      if (event.command === "show-modal") setOpen(true);
       else if (event.command === "close" || event.command === "request-close")
-        config().setOpen(false);
+        setOpen(false);
       else return;
       event.preventDefault();
     },
-    // Esc と外側のクリック。中の input type="file" などの cancel も届くので、自分のものだけ見る
-    onCancel(event: Event) {
+    // Esc と外側のクリック。ブラウザに閉じさせず、open の変化として閉じる。
+    // 中の input type="file" などの cancel も届くので、自分のものだけ見る
+    onCancel(event: Event, { closedby, setOpen }: DialogConfig) {
       if (event.target !== content) return;
       const vetoed = event.defaultPrevented;
       event.preventDefault();
-      const { closedby, setOpen } = config();
       if (!vetoed && closedby !== "none") setOpen(false);
     },
     // <form method="dialog"> などで、ブラウザが直接閉じたとき。
     // 外されるときに閉じた分の close は、content が null になっているので通らない
-    onClose(event: Event) {
+    onClose(event: Event, { setOpen }: DialogConfig) {
       if (!content || event.target !== content || content.open) return;
       afterClose(content);
-      config().setOpen(false);
+      setOpen(false);
     },
-    onKeyDown(event: KeyboardEvent) {
-      const { modal, closedby, setOpen } = config();
+    onKeyDown(
+      event: KeyboardEvent,
+      { modal, closedby, setOpen }: DialogConfig,
+    ) {
       if (event.key !== "Escape" || closedby === "none") return;
       if (event.isComposing || !(event.target instanceof Element)) return;
       // 中の Dialog の Esc も届くので、自分のものだけ見る

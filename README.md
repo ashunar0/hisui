@@ -49,6 +49,9 @@ src/components/ui/
 │   ├── card.tsx    card.css を import している
 │   ├── card.css    CSS で見た目を持つ primitive だけ
 │   └── index.ts    card.tsx を再 export
+├── dialog/
+│   ├── dialog-behavior.ts    開閉やフォーカスの動き。React に依存しない
+│   └── ...
 └── styles/         共通の CSS（トークンなど）。init が書き出す
 ```
 
@@ -280,7 +283,7 @@ hisui/
     ├── lib/{utils,slot}.ts    base utilities
     ├── index.css              consumer の global css に入る @import
     └── components/ui/
-        ├── <name>/            全 66 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css
+        ├── <name>/            全 66 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css と、React に依存しない動きの .ts
         └── styles/            共通の CSS (tokens / part / tailwind)
 ```
 

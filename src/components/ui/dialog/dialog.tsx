@@ -11,29 +11,24 @@ import {
   type ComponentProps,
   type MouseEvent,
   type ReactNode,
-  type RefObject,
 } from "react";
 import { Slot } from "@/lib/slot";
-import { modalStack, PortalContainerContext } from "../portal";
+import { PortalContainerContext } from "../portal";
+import {
+  createDialogBehavior,
+  type ClosedBy,
+  type DialogBehavior,
+  type DialogConfig,
+} from "./dialog-behavior";
 import "./dialog.css";
 
-// 素の <dialog> で作る。見た目は dialog.css。
-// 開く・閉じるはブラウザの command / Esc / 外側のクリックで要求が来る。それを React の open に反映し、
-// open の変化を showModal() / close() で <dialog> に反映する
-type ClosedBy = "any" | "closerequest" | "none";
-
-type DialogContextValue = {
-  id: string;
+// 素の <dialog> で作る。見た目は dialog.css、開閉やフォーカスの動きは dialog-behavior.ts。
+// ここは、open の値を持つことと、HTML を出すことだけをする
+type DialogContextValue = DialogConfig & {
   titleId: string;
   descriptionId: string;
   open: boolean;
-  setOpen: (open: boolean) => void;
-  modal: boolean;
-  role?: "dialog" | "alertdialog";
-  closedby: ClosedBy;
-  contentRef: RefObject<HTMLDialogElement | null>;
-  /** 開いたボタン */
-  openerRef: RefObject<HTMLElement | null>;
+  behavior: DialogBehavior;
 };
 
 const DialogContext = createContext<DialogContextValue | null>(null);
@@ -73,8 +68,7 @@ function Root({
 }: RootProps) {
   const generatedId = useId();
   const contentId = id ?? generatedId;
-  const contentRef = useRef<HTMLDialogElement>(null);
-  const openerRef = useRef<HTMLElement>(null);
+  const [behavior] = useState(createDialogBehavior);
   const [openState, setOpenState] = useState(defaultOpen);
   const open = openProp ?? openState;
   const setOpen = (next: boolean) => {
@@ -93,8 +87,7 @@ function Root({
         modal,
         role,
         closedby,
-        contentRef,
-        openerRef,
+        behavior,
       }}
     >
       {children}
@@ -108,21 +101,11 @@ const invoker = (command: "show-modal" | "close", id: string): object => ({
   commandfor: id,
 });
 
-// ブラウザが command を実行するボタンか。実行しないもの（未対応のブラウザ、フォームの送信ボタン、
-// button 以外の要素）は、onClick で同じことをしないと、押しても開閉しない
-function runsCommand(element: HTMLElement) {
-  return (
-    element instanceof HTMLButtonElement &&
-    "commandForElement" in element &&
-    element.commandForElement !== null &&
-    !(element.type === "submit" && element.form)
-  );
-}
-
 type TriggerProps = ComponentProps<"button"> & { asChild?: boolean };
 
 function Trigger({ asChild = false, onClick, ...props }: TriggerProps) {
-  const { id, open, setOpen, modal, openerRef } = useDialog();
+  const dialog = useDialog();
+  const { id, open, modal, behavior } = dialog;
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
@@ -137,37 +120,33 @@ function Trigger({ asChild = false, onClick, ...props }: TriggerProps) {
       {...props}
       onClick={(event: MouseEvent<HTMLButtonElement>) => {
         onClick?.(event);
-        if (event.defaultPrevented) return;
-        openerRef.current = event.currentTarget;
-        if (!runsCommand(event.currentTarget)) setOpen(true);
+        behavior.onTriggerClick(event.nativeEvent, event.currentTarget, dialog);
       }}
     />
   );
 }
 
 function CloseTrigger({ asChild = false, onClick, ...props }: TriggerProps) {
-  const { id, setOpen } = useDialog();
+  const dialog = useDialog();
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
       {...(asChild ? {} : { type: "button" })}
       data-scope="dialog"
       data-part="close-trigger"
-      {...invoker("close", id)}
+      {...invoker("close", dialog.id)}
       {...props}
       onClick={(event: MouseEvent<HTMLButtonElement>) => {
         onClick?.(event);
-        if (event.defaultPrevented || runsCommand(event.currentTarget)) return;
-        setOpen(false);
+        dialog.behavior.onCloseTriggerClick(
+          event.nativeEvent,
+          event.currentTarget,
+          dialog,
+        );
       }}
     />
   );
 }
-
-// Zag の Combobox と TagsInput は、閉じるものが無くても Esc を止める。
-// 補わないと、これらにフォーカスがある間、Esc で Dialog を閉じられない
-const STOPS_ESCAPE =
-  '[data-scope="combobox"][data-part="input"], [data-scope="tags-input"][data-part="input"]';
 
 function Content({
   ref,
@@ -178,86 +157,23 @@ function Content({
   ...props
 }: ComponentProps<"dialog">) {
   const dialog = useDialog();
-  const { id, open, setOpen, modal, role, closedby, contentRef, openerRef } =
-    dialog;
+  const { id, role, modal, open, behavior } = dialog;
+  const contentRef = useRef<HTMLDialogElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const element = contentRef.current;
-    const layer = layerRef.current;
-    if (!element || !layer || open === element.open) return;
-    if (!open) {
-      modalStack.remove(layer);
-      element.close();
-      // ブラウザは開く前にフォーカスのあった要素へ戻すが、Safari はクリックしたボタンに
-      // フォーカスを置かない。補わないと、閉じたあとキーボードの操作がページの先頭に戻ってしまう
-      const focused = document.activeElement;
-      if (focused === document.body || element.contains(focused))
-        openerRef.current?.focus();
-      openerRef.current = null;
-      return;
-    }
-    if (!modal) {
-      element.show();
-      return;
-    }
-    // 背面のスクロールを止めるとスクロールバーが消える。その幅を CSS に渡さないと、
-    // スクロールバーが場所を取る環境（Windows など）で、開くたびにページが横にずれる
-    if (!modalStack.top()) {
-      const root = document.documentElement;
-      root.style.setProperty(
-        "--hs-dialog-scrollbar-width",
-        `${window.innerWidth - root.clientWidth}px`,
-      );
-    }
-    element.showModal();
-    modalStack.add(layer);
-    // 確認の Dialog は、閉じるボタンに最初のフォーカスを置く。ブラウザに任せると先頭のボタンに置かれ、
-    // それが「削除」だと、Enter を押しただけで実行される
-    if (role === "alertdialog") {
-      element
-        .querySelector<HTMLElement>(`[commandfor="${id}"][command="close"]`)
-        ?.focus();
-    }
-  }, [open, modal, role, id, contentRef, openerRef]);
+    if (contentRef.current) return behavior.attach(contentRef.current);
+  }, [behavior]);
+  // 描き直すたびに呼ぶと、<form method="dialog"> で閉じてから close イベントが届くまでの間に、また開いてしまう
+  useLayoutEffect(
+    () => behavior.sync(open, { id, role, modal }),
+    [behavior, open, id, role, modal],
+  );
 
-  // 開いたまま外されたとき。DOM から消える前に閉じないと、フォーカスが元の場所に戻らず、
-  // この中に移してある Toast も一緒に消える
-  useLayoutEffect(() => {
-    const element = contentRef.current;
-    const layer = layerRef.current;
-    return () => {
-      if (layer) modalStack.remove(layer);
-      if (element?.open) element.close();
-    };
-  }, [contentRef]);
-
-  // 候補一覧が開いているかは、Zag が document で Esc を受けて閉じる前に見ておく
-  const listWasOpen = useRef(false);
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      listWasOpen.current =
-        event.target instanceof Element &&
-        event.target.matches('[aria-expanded="true"]');
-    };
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [open]);
-
-  // React は command イベントを扱わないので、直接受ける。受けないと、ブラウザが直接開閉して
-  // open の値とずれ、open を渡して制御している側が閉じるのを止められない
+  // React は command イベントを扱わないので、直接受ける
   useEffect(() => {
     const element = contentRef.current;
-    const onCommand = (event: Event) => {
-      if (event.target !== element || !("command" in event)) return;
-      if (event.command === "show-modal") setOpen(true);
-      else if (event.command === "close" || event.command === "request-close")
-        setOpen(false);
-      else return;
-      event.preventDefault();
-    };
+    const onCommand = (event: Event) => behavior.onCommand(event, dialog);
     element?.addEventListener("command", onCommand);
     return () => element?.removeEventListener("command", onCommand);
   });
@@ -269,47 +185,24 @@ function Content({
         role={role}
         aria-labelledby={props["aria-label"] ? undefined : dialog.titleId}
         aria-describedby={dialog.descriptionId}
-        closedby={closedby}
+        closedby={dialog.closedby}
         {...props}
         ref={(node) => {
           contentRef.current = node;
           if (typeof ref === "function") ref(node);
           else if (ref) ref.current = node;
         }}
-        // Esc と外側のクリック。ブラウザに閉じさせず、open の変化として閉じる。
-        // 中の input type="file" などの cancel も届くので、自分のものだけ見る
         onCancel={(event) => {
           onCancel?.(event);
-          if (event.target !== event.currentTarget) return;
-          const vetoed = event.defaultPrevented;
-          event.preventDefault();
-          if (!vetoed && closedby !== "none") setOpen(false);
+          behavior.onCancel(event.nativeEvent, dialog);
         }}
-        // <form method="dialog"> などで、ブラウザが直接閉じたとき
         onClose={(event) => {
           onClose?.(event);
-          if (event.target !== event.currentTarget || event.currentTarget.open)
-            return;
-          if (layerRef.current) modalStack.remove(layerRef.current);
-          setOpen(false);
+          behavior.onClose(event.nativeEvent, dialog);
         }}
         onKeyDown={(event) => {
           onKeyDown?.(event);
-          if (event.key !== "Escape" || closedby === "none") return;
-          if (event.nativeEvent.isComposing || !(event.target instanceof Element))
-            return;
-          // 中の Dialog の Esc も届くので、自分のものだけ見る
-          if (event.target.closest("dialog") !== event.currentTarget) return;
-          const stopped =
-            event.defaultPrevented &&
-            event.target.matches(STOPS_ESCAPE) &&
-            !listWasOpen.current;
-          // Safari 27.2 以前は closedby が無く、非モーダルを Esc で閉じられない
-          const unsupported =
-            !event.defaultPrevented &&
-            !modal &&
-            !("closedBy" in HTMLDialogElement.prototype);
-          if (stopped || unsupported) setOpen(false);
+          behavior.onKeyDown(event.nativeEvent, dialog);
         }}
         data-scope="dialog"
         data-part="content"

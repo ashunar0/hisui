@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/dialog/dialog-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/dialog/dialog.css",
       "type": "registry:style"
     },

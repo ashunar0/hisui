@@ -11,7 +11,9 @@ import {
   createDialogBehavior,
   type ClosedBy,
   type DialogBehavior,
-} from "../behavior/dialog";
+  type DialogConfig,
+} from "@/components/ui/dialog/dialog-behavior";
+import "@/components/ui/dialog/dialog.css";
 import {
   read,
   setRef,
@@ -20,13 +22,8 @@ import {
   type Props,
 } from "../props";
 
-type DialogContextValue = {
-  id: string;
+type DialogContextValue = DialogConfig & {
   isOpen: ReadonlySignal<boolean>;
-  setOpen: (open: boolean) => void;
-  modal: boolean;
-  role?: "dialog" | "alertdialog";
-  closedby: ClosedBy;
   behavior: DialogBehavior;
 };
 
@@ -51,6 +48,7 @@ export type RootProps = {
 };
 
 function Root(props: RootProps) {
+  const { modal = true, role } = props;
   const generatedId = useId();
   // 最新の props。computed は描き直しても同じものが返るので、古い描画で作った関数からも最新の値を読める
   const latest = computed(() => props);
@@ -62,21 +60,21 @@ function Root(props: RootProps) {
     openState.value = next;
     latest.peek().onOpenChange?.({ open: next });
   };
-  const settings = () => {
-    const { modal = true, role, closedby } = latest.peek();
-    return {
-      modal,
-      role,
-      closedby:
-        closedby ?? (modal && role !== "alertdialog" ? "any" : "closerequest"),
-      setOpen,
-    };
-  };
-  const behavior = signal(createDialogBehavior(settings)).peek();
+  const behavior = signal(createDialogBehavior()).peek();
 
   return (
     <DialogContext.Provider
-      value={{ id: props.id ?? generatedId, isOpen, behavior, ...settings() }}
+      value={{
+        id: props.id ?? generatedId,
+        modal,
+        role,
+        closedby:
+          props.closedby ??
+          (modal && role !== "alertdialog" ? "any" : "closerequest"),
+        isOpen,
+        setOpen,
+        behavior,
+      }}
     >
       {props.children}
     </DialogContext.Provider>
@@ -90,7 +88,8 @@ const ariaBoolean = (value: ReadonlySignal<boolean>) =>
 type TriggerProps = Props<"button"> & { asChild?: boolean };
 
 function Trigger({ asChild = false, onClick, ...props }: TriggerProps) {
-  const { id, isOpen, modal, behavior } = useDialog();
+  const dialog = useDialog();
+  const { id, isOpen, modal, behavior } = dialog;
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
@@ -105,14 +104,18 @@ function Trigger({ asChild = false, onClick, ...props }: TriggerProps) {
       {...props}
       onClick={(event: MouseEvent) => {
         onClick?.(event);
-        behavior.onTriggerClick(event, event.currentTarget as HTMLElement);
+        behavior.onTriggerClick(
+          event,
+          event.currentTarget as HTMLElement,
+          dialog,
+        );
       }}
     />
   );
 }
 
 function CloseTrigger({ asChild = false, onClick, ...props }: TriggerProps) {
-  const { id, behavior } = useDialog();
+  const dialog = useDialog();
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
@@ -120,11 +123,15 @@ function CloseTrigger({ asChild = false, onClick, ...props }: TriggerProps) {
       data-scope="dialog"
       data-part="close-trigger"
       command="close"
-      commandfor={id}
+      commandfor={dialog.id}
       {...props}
       onClick={(event: MouseEvent) => {
         onClick?.(event);
-        behavior.onCloseTriggerClick(event, event.currentTarget as HTMLElement);
+        dialog.behavior.onCloseTriggerClick(
+          event,
+          event.currentTarget as HTMLElement,
+          dialog,
+        );
       }}
     />
   );
@@ -142,7 +149,8 @@ function Content({
   onKeyDown,
   ...props
 }: ContentProps) {
-  const { id, isOpen, role, closedby, behavior } = useDialog();
+  const dialog = useDialog();
+  const { id, isOpen, role, closedby, behavior } = dialog;
   const latestRef = computed(() => ref);
 
   // 描き直しのたびに新しい関数を渡すと、そのたびに前の関数の後片付けが動き、開いている Dialog が閉じる。
@@ -162,7 +170,7 @@ function Content({
     const open = isOpen.value;
     let active = true;
     queueMicrotask(() => {
-      if (active) behavior.sync(open);
+      if (active) behavior.sync(open, dialog);
     });
     return () => {
       active = false;
@@ -178,18 +186,18 @@ function Content({
       closedby={closedby}
       {...props}
       ref={attach}
-      onCommand={behavior.onCommand}
+      onCommand={(event: Event) => behavior.onCommand(event, dialog)}
       onCancel={(event: Event) => {
         onCancel?.(event);
-        behavior.onCancel(event);
+        behavior.onCancel(event, dialog);
       }}
       onClose={(event: Event) => {
         onClose?.(event);
-        behavior.onClose(event);
+        behavior.onClose(event, dialog);
       }}
       onKeyDown={(event: KeyboardEvent) => {
         onKeyDown?.(event);
-        behavior.onKeyDown(event);
+        behavior.onKeyDown(event, dialog);
       }}
       data-scope="dialog"
       data-part="content"

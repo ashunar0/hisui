@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/portal/modal-stack.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/portal/index.ts",
       "type": "registry:ui"
     }
