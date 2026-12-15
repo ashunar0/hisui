@@ -64,7 +64,9 @@ function run(cmd, args, opts = {}) {
 async function prompt(question, defaultValue) {
   const rl = createInterface({ input, output });
   const q = defaultValue ? `${question} (${defaultValue}): ` : `${question}: `;
-  const answer = (await rl.question(q)).trim();
+  // CI など入力できない環境では、答えが来ないまま閉じる。待ち続けると何も書かずに終わるので、既定値で進む
+  const closed = new Promise((resolve) => rl.once("close", () => resolve("")));
+  const answer = (await Promise.race([rl.question(q), closed])).trim();
   rl.close();
   return answer || defaultValue;
 }
