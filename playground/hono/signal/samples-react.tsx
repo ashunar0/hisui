@@ -2,8 +2,13 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
+import { Editable } from "@/components/ui/editable";
+import { FileUpload } from "@/components/ui/file-upload";
+import { Listbox, createListCollection } from "@/components/ui/listbox";
 import { Menu } from "@/components/ui/menu";
+import { NumberInput } from "@/components/ui/number-input";
 import { Popover } from "@/components/ui/popover";
+import { Slider } from "@/components/ui/slider";
 import { Tabs } from "@/components/ui/tabs";
 import { Tooltip } from "@/components/ui/tooltip";
 
@@ -74,6 +79,44 @@ function RemovableMenu() {
       <button onClick={() => setShown(!shown)}>
         表示の切り替え
       </button>
+    </section>
+  );
+}
+
+const fruits = ["Apple", "Banana", "Cherry"].map((label) => ({
+  label,
+  value: label.toLowerCase(),
+}));
+
+function FilterableListbox() {
+  const [query, setQuery] = useState("");
+  const [value, setValue] = useState(["apple"]);
+  const collection = createListCollection({
+    items: fruits.filter((item) => item.value.includes(query)),
+  });
+  return (
+    <section data-case="listbox" style={box}>
+      <Listbox.Root
+        collection={collection}
+        value={value}
+        onValueChange={(details) => setValue(details.value)}
+      >
+        <Listbox.Label>果物</Listbox.Label>
+        <Listbox.Input
+          aria-label="絞り込み"
+          onInput={(event) => setQuery(event.currentTarget.value)}
+        />
+        <Listbox.Content>
+          <Listbox.Empty>なし</Listbox.Empty>
+          {collection.items.map((item) => (
+            <Listbox.Item key={item.value} item={item}>
+              <Listbox.ItemText>{item.label}</Listbox.ItemText>
+              <Listbox.ItemIndicator />
+            </Listbox.Item>
+          ))}
+        </Listbox.Content>
+      </Listbox.Root>
+      <button onClick={() => setValue(["cherry"])}>Cherry にする</button>
     </section>
   );
 }
@@ -186,6 +229,81 @@ function ControlledCarousel() {
   );
 }
 
+function ControlledInputs() {
+  const [volume, setVolume] = useState([40]);
+  const [count, setCount] = useState("5");
+  const [name, setName] = useState("abc");
+  const [edit, setEdit] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [locked, setLocked] = useState(false);
+  return (
+    <section data-case="inputs" style={box}>
+      <Slider.Root
+        value={volume}
+        onValueChange={(details) => locked || setVolume(details.value)}
+        onValueChangeEnd={(details) => log(`end:${details.value}`)}
+      >
+        <Slider.Label>音量</Slider.Label>
+        <Slider.ValueText />
+        <Slider.Control>
+          <Slider.Track>
+            <Slider.Range />
+          </Slider.Track>
+          <Slider.Thumb />
+        </Slider.Control>
+      </Slider.Root>
+      <NumberInput.Root
+        value={count}
+        max={10}
+        onValueChange={(details) => locked || setCount(details.value)}
+      >
+        <NumberInput.Label>個数</NumberInput.Label>
+        <NumberInput.Control>
+          <NumberInput.Input />
+          <NumberInput.Stepper />
+        </NumberInput.Control>
+      </NumberInput.Root>
+      <Editable.Root
+        value={name}
+        onValueChange={(details) => locked || setName(details.value)}
+        edit={edit}
+        onEditChange={(details) => setEdit(details.edit)}
+      >
+        <Editable.Label>名前</Editable.Label>
+        <Editable.Area>
+          <Editable.Preview />
+          <Editable.Input />
+        </Editable.Area>
+      </Editable.Root>
+      <FileUpload.Root
+        maxFiles={3}
+        acceptedFiles={files}
+        onFileAccept={(details) => locked || setFiles(details.files)}
+      >
+        <FileUpload.Trigger asChild>
+          <Button>ファイルを選択</Button>
+        </FileUpload.Trigger>
+        <FileUpload.HiddenInput />
+      </FileUpload.Root>
+      <button onClick={() => setLocked(!locked)}>変更を断る</button>
+      <button
+        onClick={() => {
+          setVolume([90]);
+          setCount("3");
+          setName("外");
+          setEdit(true);
+          setFiles([]);
+        }}
+      >
+        外から変更
+      </button>
+      <span data-testid="inputs">
+        {`${volume} / ${count} / ${name} / ${files.map((file) => file.name)}`}
+      </span>
+    </section>
+  );
+}
+
 export function Demo() {
   return (
     <div>
@@ -213,6 +331,8 @@ export function Demo() {
       <ControlledMenu />
       <ControlledTooltip />
       <ControlledCarousel />
+      <FilterableListbox />
+      <ControlledInputs />
     </div>
   );
 }

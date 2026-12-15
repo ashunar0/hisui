@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/table/use-table-sort.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/table/table.css",
       "type": "registry:style"
     },

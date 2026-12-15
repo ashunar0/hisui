@@ -1,0 +1,25 @@
+{
+  "name": "steps",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/steps/index.ts",
+      "target": "src/components/ui/steps/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/steps/steps.tsx",
+      "target": "src/components/ui/steps/steps.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/steps/steps.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

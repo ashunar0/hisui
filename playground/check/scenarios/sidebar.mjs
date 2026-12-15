@@ -16,20 +16,26 @@ export const snapshot = () => {
   return [
     `左 ${root.getBoundingClientRect().left} 幅 ${root.getBoundingClientRect().width}`,
     `フォーカス ${document.activeElement.ariaLabel ?? document.activeElement.textContent.trim().slice(0, 8)}`,
-    `その他 ${getComputedStyle(action).opacity} 開いている ${action.ariaExpanded}`,
+    // Hono 版の Menu ができるまで、Menu を使う画面には無い
+    action &&
+      `その他 ${getComputedStyle(action).opacity} 開いている ${action.ariaExpanded}`,
     `ボタン ${trigger.ariaLabel}`,
   ].join(" | ");
 };
 
-const path = "/?page=sidebar&case=basic";
+const path = "/?page=sidebar&case=plain";
 export const scenarios = {
   開閉: {
     path,
     steps: [button("サイドバーを閉じる"), button("サイドバーを開く"), size(800), size(1100), button("サイドバーを閉じる"), size(800), size(1100)],
   },
   幅だけ: { path, steps: [size(800), button("サイドバーを開く"), size(1100), button("サイドバーを閉じる")] },
-  その他のボタン: {
+  "行のボタン": {
     path,
+    steps: [["行に乗せる", (page) => page.getByText("リンク").hover()], button("その他"), ["外に動かす", (page) => page.mouse.move(800, 700)], key("Shift+Tab")],
+  },
+  "その他のボタン（Menu）": {
+    path: "/?page=sidebar&case=basic",
     steps: [
       ["行に乗せる", (page) => page.getByText("リンク").hover()],
       button("その他"),

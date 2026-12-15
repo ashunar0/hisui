@@ -1,4 +1,4 @@
-// Popover、Tabs、Tooltip、Carousel の、React 版と Hono 版。playground/hono で pnpm dev を起動し、
+// Popover、Tabs、Tooltip、Carousel、入力の部品の、React 版と Hono 版。playground/hono で pnpm dev を起動し、
 // 1 つ目に http://localhost:5340/signal/samples-react、2 つ目に http://localhost:5340/signal/samples を渡す
 const button = (name) => [
   name,
@@ -19,7 +19,7 @@ const hover = (name) => [
   (page) => page.getByRole("button", { name, exact: true }).hover(),
 ];
 const away = ["離れる", (page) => page.mouse.move(1000, 700)];
-const slide = (name) => [
+const carousel = (name) => [
   name,
   async (page) => {
     await page.getByRole("button", { name, exact: true }).click();
@@ -49,11 +49,51 @@ export const snapshot = () => {
     `expanded ${all("[aria-haspopup=dialog]").map((e) => e.getAttribute("aria-expanded"))}`,
     `説明 ${all("[aria-describedby]").map((e) => document.getElementById(e.getAttribute("aria-describedby"))?.textContent)}`,
     `スライド ${all("[data-part=progress-text]").map((e) => e.textContent)} 左端 ${all("[data-part=item-group]").map((e) => Math.round(e.scrollLeft))} inert ${all("[data-part=item]").map((e) => e.inert)}`,
+    `入力 ${[...document.querySelectorAll("[data-case=inputs] input")].map((e) => (e.files ? [...e.files].map((f) => f.name) : e.value))} / ${document.querySelector("[data-testid=inputs]").textContent}`,
     `log ${(window.log ?? []).join()}`,
   ].join(" | ");
 };
 
+const input = (part) => (page) =>
+  page.locator(`[data-case=inputs] [data-scope=${part}][data-part=${part === "file-upload" ? "hidden-" : ""}input]`);
+const slide = (ratio) => [
+  `${ratio} へドラッグ`,
+  async (page) => {
+    const target = page.locator("[data-case=inputs] [data-scope=slider][data-part=control]");
+    await target.scrollIntoViewIfNeeded();
+    const box = await target.boundingBox();
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width * 0.4, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * ratio, y, { steps: 4 });
+    await page.mouse.up();
+  },
+];
+const number = (text) => [
+  `個数 ${text}`,
+  async (page) => {
+    await input("number-input")(page).selectText();
+    await page.keyboard.type(text);
+  },
+];
+const typing = (text) => [`入力 ${text}`, (page) => page.keyboard.type(text)];
+const files = (...names) => [
+  `ファイル ${names}`,
+  (page) =>
+    input("file-upload")(page).setInputFiles(
+      names.map((name) => ({ name, mimeType: "text/plain", buffer: Buffer.from("a") })),
+    ),
+];
+
 export const scenarios = {
+  "入力（制御）": {
+    path: "",
+    steps: [slide(0.8), number("7"), files("a.txt"), button("外から変更"), typing("xyz"), key("Enter"), number("99"), key("Enter")],
+  },
+  "入力（断る）": {
+    path: "",
+    steps: [files("a.txt"), button("変更を断る"), slide(0.8), number("7"), files("b.txt"), button("外から変更"), typing("xyz"), key("Enter")],
+  },
   tabs: {
     path: "",
     steps: [tab("B"), key("ArrowRight"), key("ArrowRight"), key("End"), key("Home"), key("Tab"), key("Shift+Tab")],
@@ -84,6 +124,6 @@ export const scenarios = {
   },
   "carousel（制御）": {
     path: "",
-    steps: [slide("最後のスライド"), slide("Previous slide"), slide("スライドを固定"), slide("Next slide"), slide("スライドを固定"), slide("Next slide")],
+    steps: [carousel("最後のスライド"), carousel("Previous slide"), carousel("スライドを固定"), carousel("Next slide"), carousel("スライドを固定"), carousel("Next slide")],
   },
 };

@@ -1,0 +1,30 @@
+{
+  "name": "zag",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/zag/index.ts",
+      "target": "src/components/ui/zag/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/zag/part.tsx",
+      "target": "src/components/ui/zag/part.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/zag/use-machine.ts",
+      "target": "src/components/ui/zag/use-machine.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/core",
+    "@zag-js/types",
+    "@zag-js/utils",
+    "@zag-js/vanilla"
+  ],
+  "registryDependencies": [
+    "hono-jsx"
+  ]
+}

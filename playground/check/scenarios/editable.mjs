@@ -78,6 +78,11 @@ export const scenarios = {
   読み取り専用: { path: path("readonly"), steps: [preview, key("Tab")] },
   "最初から編集": { path: path("open"), steps: [type("xyz"), key("Escape")] },
   制御: { path: path("controlled"), steps: [button("start"), type("xyz"), key("Enter"), button("start"), type("q"), key("Escape")] },
+  断る: { path: path("refuse"), steps: [preview, type("x1y2"), key("Enter")] },
+  "JS でリセット": {
+    path: path("form"),
+    steps: [preview, type("xyz"), ["reset()", (page) => page.evaluate(() => document.querySelector("form").reset())]],
+  },
   フォーム: {
     path: path("form"),
     steps: [preview, type("xyz"), key("Enter"), button("送信"), button("リセット"), button("送信")],

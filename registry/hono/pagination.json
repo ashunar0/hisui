@@ -1,0 +1,25 @@
+{
+  "name": "pagination",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/pagination/index.ts",
+      "target": "src/components/ui/pagination/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/pagination/pagination.tsx",
+      "target": "src/components/ui/pagination/pagination.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/pagination/pagination.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

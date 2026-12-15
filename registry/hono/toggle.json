@@ -1,0 +1,25 @@
+{
+  "name": "toggle",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/toggle/index.ts",
+      "target": "src/components/ui/toggle/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/toggle/toggle.tsx",
+      "target": "src/components/ui/toggle/toggle.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/toggle/toggle.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

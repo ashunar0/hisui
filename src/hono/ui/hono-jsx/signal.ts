@@ -84,3 +84,17 @@ export function afterUpdate(run: () => void): () => void {
     active = false;
   };
 }
+
+/**
+ * 更新が終わってから、入力欄の中身を value に合わせる。入力のイベントのたびに呼ぶ。
+ * Hono は値が変わったときしか入力欄に書かないので、利用側が変更を断ると、入力した文字が残る
+ */
+export function syncInput(
+  input: HTMLInputElement,
+  value: ReadonlySignal<string | number>,
+): () => void {
+  return afterUpdate(() => {
+    const next = String(value.peek());
+    if (input.value !== next) input.value = next;
+  });
+}

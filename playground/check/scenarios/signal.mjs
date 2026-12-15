@@ -1,4 +1,4 @@
-// Dialog と PasswordInput を、利用側の signal や値で制御する使い方。playground/hono で pnpm dev を起動し、
+// Dialog と PasswordInput など、hisui の部品を、利用側の signal や値で制御する使い方。playground/hono で pnpm dev を起動し、
 // 1 つ目に http://localhost:5340/signal/react、2 つ目に http://localhost:5340/signal/a を渡す
 const click = (id, name) => [
   `${id} ${name}`,
@@ -28,6 +28,7 @@ export const snapshot = () => {
     `input ${all("[data-scope=password-input][data-part=input]", (e) => [e.type, e.disabled, e.getAttribute("aria-invalid"), e.spellcheck, e.value, e.selectionStart].join("/"))}`,
     `切り替え ${all("[data-part=visibility-trigger]", (e) => e.getAttribute("aria-label") + e.textContent)}`,
     all("[data-testid]", (e) => e.textContent),
+    `部品 ${all("[data-case=parts] :is(details, input, [data-part=cell], [data-part=item][type])", (e) => (e.localName === "details" ? e.open : e.type === "checkbox" ? e.checked : e.localName === "input" ? e.value : e.textContent + (e.ariaCurrent ?? "")))}`,
     `log ${(window.log ?? []).join()}`,
   ].join(" | ");
 };
@@ -81,6 +82,23 @@ const steps = {
   ],
   "最初から開いて足す": [click("mounted", "足す"), click("mounted", "Dialog ごと外す")],
   非モーダル: [click("non-modal", "開く"), key("Escape")],
+  "部品の制御": [
+    at("同意", "[data-case=parts] [type=checkbox]"),
+    at("項目b", "[data-case=parts] summary >> nth=1"),
+    at("マス", "[data-case=parts] [data-scope=pin-input][data-part=control]"),
+    key("End"),
+    type("3"),
+    click("parts", "page 2"),
+    click("parts", "断るか"),
+    at("同意（断る）", "[data-case=parts] [type=checkbox]"),
+    at("項目a（断る）", "[data-case=parts] summary >> nth=0"),
+    at("マス（断る）", "[data-case=parts] [data-scope=pin-input][data-part=control]"),
+    key("End"),
+    type("4"),
+    key("Backspace"),
+    click("parts", "next page"),
+    click("parts", "外から変更"),
+  ],
   フォーム: [click("form", "開く"), click("form", "保存"), click("form", "開く")],
 };
 export const scenarios = Object.fromEntries(

@@ -2,9 +2,13 @@
 import type { Child } from "hono/jsx";
 import { signal } from "hono/jsx/signal";
 import { Dialog, PasswordInput } from "#ui";
+import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { FieldContext } from "@/components/ui/field-context";
 import { Input } from "@/components/ui/input";
+import { Pagination } from "@/components/ui/pagination";
+import { PinInput } from "@/components/ui/pin-input";
 import { Stack } from "@/components/ui/stack";
 
 function Case({ id, title, children }: { id: string; title: string; children?: Child }) {
@@ -177,6 +181,87 @@ function ControlledPassword() {
   );
 }
 
+// hisui の部品を、利用側の signal で制御する。locked の間は変更を断る
+function ControlledParts() {
+  const locked = signal(false);
+  const checked = signal(false);
+  const items = signal(["a"]);
+  const code = signal("12");
+  const page = signal(1);
+  return (
+    <Case id="parts" title="Checkbox・Accordion・PinInput・Pagination（利用側の signal）">
+      <Button onClick={() => (locked.value = !locked.value)}>断るか</Button>
+      <Button
+        onClick={() => {
+          checked.value = true;
+          items.value = ["b"];
+          code.value = "9876";
+          page.value = 3;
+        }}
+      >
+        外から変更
+      </Button>
+      <Checkbox.Root>
+        <Checkbox.Control
+          checked={checked}
+          onChange={() => {
+            log("checkbox");
+            if (!locked.value) checked.value = !checked.value;
+          }}
+        />
+        <Checkbox.Label>同意</Checkbox.Label>
+      </Checkbox.Root>
+      <Accordion.Root
+        value={items}
+        onValueChange={({ value }) => {
+          log(`accordion:${value}`);
+          if (!locked.value) items.value = value;
+        }}
+      >
+        {["a", "b"].map((value) => (
+          <Accordion.Item key={value} value={value}>
+            <Accordion.ItemTrigger>項目{value}</Accordion.ItemTrigger>
+            <Accordion.ItemContent>中身{value}</Accordion.ItemContent>
+          </Accordion.Item>
+        ))}
+      </Accordion.Root>
+      <PinInput.Root
+        count={4}
+        value={code}
+        onValueChange={({ value }) => {
+          log(`pin:${value}`);
+          if (!locked.value) code.value = value;
+        }}
+      >
+        <PinInput.Control>
+          <PinInput.Input aria-label="コード" />
+        </PinInput.Control>
+      </PinInput.Root>
+      <Pagination.Root
+        count={40}
+        page={page}
+        onPageChange={(details) => {
+          log(`page:${details.page}`);
+          if (!locked.value) page.value = details.page;
+        }}
+      >
+        <Pagination.Context>
+          {({ pages }) =>
+            pages.value.map((item, index) =>
+              item.type === "page" && (
+                <Pagination.Item key={index} {...item}>
+                  {item.value}
+                </Pagination.Item>
+              ),
+            )
+          }
+        </Pagination.Context>
+        <Pagination.NextTrigger />
+      </Pagination.Root>
+    </Case>
+  );
+}
+
 const log = (text: string) => ((globalThis as { log?: string[] }).log ??= []).push(text);
 
 export function Demo({ defaultOpen }: { defaultOpen?: boolean }) {
@@ -307,6 +392,7 @@ export function Demo({ defaultOpen }: { defaultOpen?: boolean }) {
       </Case>
       <Removed />
       <Mounted />
+      <ControlledParts />
     </div>
   );
 }

@@ -2,6 +2,15 @@
   "name": "hisui",
   "items": [
     {
+      "name": "accordion",
+      "dependencies": [],
+      "registryDependencies": [
+        "collapsible",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "actions",
       "dependencies": [],
       "registryDependencies": [
@@ -31,6 +40,22 @@
       "registryDependencies": [
         "hono-jsx",
         "styles"
+      ]
+    },
+    {
+      "name": "avatar",
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar-image",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "avatar-image",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx"
       ]
     },
     {
@@ -75,6 +100,31 @@
       ]
     },
     {
+      "name": "checkbox",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "clipboard",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [
@@ -90,6 +140,16 @@
         "dialog",
         "hono-jsx",
         "portal",
+        "styles"
+      ]
+    },
+    {
+      "name": "editable",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
         "styles"
       ]
     },
@@ -119,6 +179,15 @@
     },
     {
       "name": "fieldset",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "file-upload",
       "dependencies": [],
       "registryDependencies": [
         "field-context",
@@ -189,12 +258,65 @@
       ]
     },
     {
+      "name": "listbox",
+      "dependencies": [
+        "@zag-js/collection",
+        "@zag-js/listbox"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "input",
+        "menu",
+        "styles",
+        "zag"
+      ]
+    },
+    {
+      "name": "menu",
+      "dependencies": [
+        "@zag-js/menu"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
+      "name": "number-input",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "styles"
+      ]
+    },
+    {
+      "name": "pagination",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "password-input",
       "dependencies": [],
       "registryDependencies": [
         "field-context",
         "hono-jsx",
         "input",
+        "styles"
+      ]
+    },
+    {
+      "name": "pin-input",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
         "styles"
       ]
     },
@@ -296,9 +418,27 @@
       ]
     },
     {
+      "name": "sidebar",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "icon-button",
+        "styles"
+      ]
+    },
+    {
       "name": "skeleton",
       "dependencies": [],
       "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "slider",
+      "dependencies": [],
+      "registryDependencies": [
+        "field-context",
         "hono-jsx",
         "styles"
       ]
@@ -320,10 +460,26 @@
       ]
     },
     {
+      "name": "steps",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "switch",
       "dependencies": [],
       "registryDependencies": [
         "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "table",
+      "dependencies": [],
+      "registryDependencies": [
         "hono-jsx",
         "styles"
       ]
@@ -346,6 +502,22 @@
       ]
     },
     {
+      "name": "toggle",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "toolbar",
       "dependencies": [],
       "registryDependencies": [
@@ -362,37 +534,30 @@
         "popup",
         "styles"
       ]
+    },
+    {
+      "name": "zag",
+      "dependencies": [
+        "@zag-js/core",
+        "@zag-js/types",
+        "@zag-js/utils",
+        "@zag-js/vanilla"
+      ],
+      "registryDependencies": [
+        "hono-jsx"
+      ]
     }
   ],
   "unavailable": {
-    "accordion": "Hono 版はまだありません",
-    "avatar": "avatar-image の Hono 版がまだ無いため、使えません",
-    "avatar-image": "Hono 版はまだありません",
     "chart": "recharts が React 専用のため、Hono 版はありません",
-    "checkbox": "Hono 版はまだありません",
-    "clipboard": "Hono 版はまだありません",
-    "collapsible": "Hono 版はまだありません",
     "color-picker": "Hono 版はまだありません",
     "combobox": "Hono 版はまだありません",
     "command": "Hono 版はまだありません",
     "date-picker": "Hono 版はまだありません",
-    "editable": "Hono 版はまだありません",
-    "file-upload": "Hono 版はまだありません",
-    "listbox": "Hono 版はまだありません",
-    "menu": "Hono 版はまだありません",
-    "number-input": "Hono 版はまだありません",
-    "pagination": "Hono 版はまだありません",
-    "pin-input": "Hono 版はまだありません",
     "select": "Hono 版はまだありません",
-    "sidebar": "Hono 版はまだありません",
-    "slider": "Hono 版はまだありません",
     "splitter": "Hono 版はまだありません",
-    "steps": "Hono 版はまだありません",
-    "table": "Hono 版はまだありません",
     "tags-input": "Hono 版はまだありません",
     "toast": "Hono 版はまだありません",
-    "toggle": "Hono 版はまだありません",
-    "toggle-group": "Hono 版はまだありません",
     "tree-view": "Hono 版はまだありません"
   }
 }

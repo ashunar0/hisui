@@ -1,0 +1,155 @@
+# Zag の部品の Hono 版の作り方
+
+README と `docs/components.md` に移す内容。移したら、このファイルは消す。「Hono に伝える候補」だけは、あさひが使い終わるまで残す。
+
+## 始め方
+
+React 版で Ark UI を使っている部品は、Hono 版では `@zag-js/<name>` を `src/hono/ui/zag/` で signal につなぐ。手本は `listbox/`（1 つの要素の中で完結する）と `menu/`（浮かせて出す、入れ子にできる）。
+
+1. `pnpm add -D -E @zag-js/<name>@<バージョン>`。バージョンは `@ark-ui/react` の中の Zag と同じにする（今は 1.49.2）
+2. `src/hono/ui/<name>/` に `<name>.tsx` と `index.ts` を作る
+3. Ark UI の `node_modules/@ark-ui/react/dist/components/<name>/*.js` を開き、各部品が呼んでいる `api.get〇〇Props` と、足している属性や要素を写す
+4. `pnpm build:registry`、`pnpm check:hono`、`pnpm lint`
+5. React 版と比べる（`hisui-hono.md` の「手で書く部品の作り方」）
+
+```tsx
+function Root({ children, ...props }: RootProps) {
+  const [machineProps, rootProps] = listbox.splitProps(props as listbox.Props);
+  const { api } = useMachine(listbox.machine, listbox.connect, machineProps);
+  return (
+    <ListboxContext.Provider value={api}>
+      {usePart("div", () => api.value.getRootProps(), rootProps)}
+    </ListboxContext.Provider>
+  );
+}
+
+function Label(props: PartProps<"span">) {
+  const api = useListbox();
+  return usePart("span", () => api.value.getLabelProps(), props);
+}
+```
+
+| 名前 | すること |
+|---|---|
+| `useMachine(machine, connect, props)` | machine を動かし、`{ api, service }` を返す。`api` は `connect` の結果の signal |
+| `usePart(要素, () => Zag の props, 利用側の props)` | 属性とイベントを付けた要素を返す。`asChild`、`ref`、利用側のイベントも合わせる |
+| `MachineProps<P>` | machine の props の型。イベントのほかは、値でも signal でも受け取る |
+| `PartProps<"div">` | 部品の props の型。`asChild` を含む |
+
+### 守ること
+
+- **部品の本体で `api.value` を読まない。** 読むと、状態が変わるたびに再描画される。`usePart` に渡す関数の中か、`computed` の中で読む
+- **要素を出すかどうかは、その条件だけの `computed` を読む。** `listbox.tsx` の `Empty` は `size === 0` だけを見るので、0 件になったときと戻ったときだけ再描画される
+- **文字は `computed` をそのまま子に渡す**（`ValueText`）
+- **項目の中の部品に渡す値は、`computed` を context に入れる**（`ItemPropsContext`）。オブジェクトをそのまま入れると、項目が再描画されるたびに中も再描画される
+- `usePart` は中で signal を作る。`if` の中や、`return` したあとで呼ばない
+- machine に渡す `collection` などを利用側で作り直しても、`useMachine` が変化を見つける
+
+### 浮かせて出す部品
+
+React 版と同じく、Content の中に `Portal` と `Positioner` を書く。`Portal` は、Dialog と Popover の中ではその中の `layer` に、外では `body` の直下に描く。Menu で、3 つの場所のどれでも手前に出て押せることを確かめた。
+
+Ark UI の `lazyMount`、`unmountOnExit`、`present` などは無い（下の「React 版に無いもの」）。
+
+## 仕組みと、そうした理由
+
+### `callTrackers` を使わずに済んだ
+
+利用側が `open` などを変えたときは、machine に新しい値と見比べさせる必要がある。試作は、`@zag-js/vanilla` の公開されていない `callTrackers` を呼んでいた。公開されている `updateProps({})` に替えた。空のオブジェクトなら前の props に何も足されず、見比べる処理だけが動く。props は、machine が `computed` から直接読む。
+
+公開されたものだけを使うので、`@zag-js/*` のバージョンは固定せずに配る。確かめたのは 1.49.2 だけ。
+
+### 属性の変化は、要素に直接書く
+
+`usePart` は、最初の属性だけを Hono に渡す。そのあとは、要素ごとに 1 つの `computed` を `subscribe` し、変わった属性だけを書く。
+
+- 部品が再描画されない
+- `asChild` の相手には、signal ではなく値が渡る。Button など、どの部品でもそのまま使える
+- `style` を 1 つずつ書ける。Zag は位置（`--x` など）を要素の `style` に直接書くが、Hono は `style` が変わると全部を消して書き直す。そのまま渡すと、開いた Menu の位置が消える
+
+### machine の props の計算を使い回す
+
+`VanillaMachine` は、props を 1 つ読むたびに、全部の既定値を作り直す。`useMachine` は、props が変わるまで前の結果を返す。これが無いと、下の表の「配っている形」は 1.6ms ではなく 4.9ms になる。
+
+## 項目が 200 個の Listbox で、矢印キーを 1 回押したとき
+
+| 実装 | 再描画 | DOM の変更 | 時間（中央値） | 時間（90%） |
+|---|---|---|---|---|
+| React 版 | 1610 | 6 | 2.5ms | 2.8ms |
+| Hono: 本体で `.value` を読む | 1206 | 6 | 5.5ms | 6.1ms |
+| Hono: 属性ごとに `computed` | 0 | 6 | 2.6ms | 3.2ms |
+| **Hono: 要素ごとに 1 つの `computed`（配っている形）** | **0** | 6 | **1.6ms** | 1.9ms |
+
+- 再描画は、部品の関数が呼ばれた回数。React 版の数には、hisui と Ark UI の両方の部品が入る
+- Chromium、本番用のビルド、100 回の中央値を 3 回測った真ん中の値。イベントを送ってから、DOM の変更が終わるまで。レイアウトと描画は含まない。5 人が同時に作業している Mac で測ったので、小さな差に意味は無い
+- 再描画が 0 回でも、項目 200 個ぶんの属性の計算（要素 600 個）は毎回動く。`connect` が状態を 1 つのオブジェクトで返すので、どの項目に関係する変化かを signal が知らないため
+- 属性ごとに `computed` を作る形は、Slider と同じ書き方。要素が少なければこれでよいが、200 項目では signal が約 5000 個になり、つなぐ処理のほうに時間がかかる
+
+## React 版との違い
+
+README の「React 版との違い」の表に足す行。
+
+| 項目 | Hono 版 |
+|---|---|
+| Menu、Listbox などの `open`、`value`、`collection` など | 値と signal のどちらも渡せる。signal を渡すと、変わっても利用側は再描画されない |
+| `Context` と `ItemContext` | React 版と同じく、ただの値が渡る（Dialog などは signal）。状態が変わると、その中だけが再描画される |
+
+- **React 版に無いもの**: `RootProvider`、`lazyMount`、`unmountOnExit`、`present`、`onExitComplete`。説明ページとデモで使っていない。閉じるアニメーションを付けるときは、`@zag-js/presence` をつなぐ必要がある
+- 別の部品の `asChild` で包んだとき、`Menu.Trigger` の `data-scope` と `data-part` は `menu` と `trigger` のまま（React 版は外側の部品の値になる）
+
+操作の比較で残る違いは 3 つ。どれも React 版の側の問題で、Hono 版は直す必要が無い。
+
+| 違い | 理由 |
+|---|---|
+| Menu のサブメニュー（`strict`） | React 版は、StrictMode だとサブメニューが開かない |
+| Listbox の「Dialog の中」 | 項目を押したあとに入力欄を押すと、React 版だけ候補の表示が消える。Enter を押すと選ばれるので、表示されるほうが正しい。Zag が描画のあとに内部の値を変えるため |
+| Dialog の中で、最初から開いた Menu | React 版は、Zag が動き出したときに Content がまだ無く、`--layer-index` が付かない |
+
+## 踏みやすい間違い
+
+| 間違い | 起きること | 正しい書き方 |
+|---|---|---|
+| `@zag-js/vanilla` の `normalizeProps` を使う | イベントが 1 つも届かない。名前が `onkeydown` のように小文字になるため | `useMachine` が渡すものを使う |
+| `@zag-js/vanilla` の `updateProps` に関数や値を渡す | 呼ぶたびに前の props を包んで残り、増え続ける | 空のオブジェクトを渡す（`useMachine` が呼ぶ） |
+| `<select>` に `value` を渡す | `multiple` のとき、選択がすべて外れる | Zag が選択を書き込むので、渡さない |
+
+## Hono に伝える候補（Hono への投稿はしていない）
+
+5.0.3 で動かして確かめた。
+
+**属性をまとめて signal で渡す方法が無い**
+
+```tsx
+const props = computed(() => api.value.getItemProps({ item }));
+<div {...props.value} />;  // 部品ごと再描画される
+<div {...props} />;        // value、peek、subscribe という属性が付く
+```
+
+Zag のように「状態から属性のオブジェクトを作る」ライブラリをつなぐと、属性の名前ごとに `computed` を作るか、`ref` で要素を受け取って自分で書くことになる。今回は後者にした。
+
+**`style` の一部だけが変わっても、全部を消して書き直す**
+
+```tsx
+const color = signal("red");
+<div id="a" style={computed(() => ({ color: color.value }))} />;
+
+document.getElementById("a").style.setProperty("--x", "10px"); // 描画のあとに、外のライブラリが書く
+color.value = "blue"; // --x も消える
+```
+
+React は、前の `style` と比べて変わったものだけを書く。Zag や Floating UI のように、位置を要素に直接書くライブラリと組み合わせると問題になる。
+
+**`hisui-hono.md` にある問題に当たった回数**（つなぐ仕組みと Menu、Listbox の合計）
+
+| 問題 | 回数 | 場所 |
+|---|---|---|
+| effect が DOM の更新より先に動く | 4 | `useMachine` 2、Menu の入れ子と `onSelect` |
+| signal として使わないものを、1 回だけ作って持つ方法が無い | 4 | `useMachine` 2、`usePart` 2 |
+| effect の中で props を読んでも、変化を追わない | 2 | `useMachine`、Menu の `onSelect` |
+| signal かどうかを調べる関数が無い | 2 | `useMachine`、`usePart` |
+
+## 確かめていないこと
+
+- 実機の Safari、iPhone、Android、読み上げソフト、長押し
+- 1.49.2 以外の `@zag-js/*`
+- 時間は Chromium だけで測った
