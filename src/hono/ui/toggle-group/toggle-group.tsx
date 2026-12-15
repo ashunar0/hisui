@@ -2,8 +2,10 @@ import { createContext, useContext, type Child } from "hono/jsx";
 import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import {
   useControllable,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import "./toggle-group.css";
 
@@ -103,14 +105,14 @@ function Item({ value, disabled, onClick, ...props }: ItemProps) {
   );
 }
 
-/** 選択中の値を読む。value は signal */
+/** 選択中の値を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: ToggleGroupContextValue) => Child;
+  children: (context: Values<ToggleGroupContextValue>) => Child;
 }) {
   const { value, setValue } = useToggleGroup();
-  return <>{children({ value, setValue })}</>;
+  return <>{children(useValues({ value, setValue }))}</>;
 }
 
 export const ToggleGroup = { Root, Item, Context };

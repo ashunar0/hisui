@@ -3,9 +3,10 @@ import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import { Slot } from "@/lib/slot";
 import {
   useControllable,
-  useKeepFocus,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import "./pagination.css";
 
@@ -303,14 +304,13 @@ function Ellipsis({ children = "…", ...props }: ComponentProps<"span">) {
   );
 }
 
-/** 番号の並びと、現在の状態を読む。ページを移ると変わるものは signal */
+/** 番号の並びと、現在の状態を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: PaginationContextValue) => Child;
+  children: (context: Values<PaginationContextValue>) => Child;
 }) {
-  useKeepFocus();
-  return <>{children(usePagination())}</>;
+  return <>{children(useValues(usePagination()))}</>;
 }
 
 export const Pagination = {

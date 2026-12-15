@@ -1,7 +1,11 @@
 import { createContext, useContext, type Child } from "hono/jsx";
 import { computed } from "hono/jsx/signal";
 import { Slot } from "@/lib/slot";
-import type { ComponentProps } from "../hono-jsx";
+import {
+  useValues,
+  type ComponentProps,
+  type Values,
+} from "../hono-jsx";
 import {
   usePopup,
   usePopupContent,
@@ -182,14 +186,14 @@ function Indicator(props: ComponentProps<"div">) {
   return <div {...props} data-scope="popover" data-part="indicator" />;
 }
 
-/** 開閉の状態を読む。open は signal */
+/** 開閉の状態を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: Pick<Popup, "open" | "setOpen">) => Child;
+  children: (context: Values<Pick<Popup, "open" | "setOpen">>) => Child;
 }) {
   const { open, setOpen } = usePopover();
-  return <>{children({ open, setOpen })}</>;
+  return <>{children(useValues({ open, setOpen }))}</>;
 }
 
 export const Popover = {

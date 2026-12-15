@@ -16,6 +16,11 @@
       "path": "src/hono/ui/hono-jsx/types.ts",
       "target": "src/components/ui/hono-jsx/types.ts",
       "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/hono-jsx/values.ts",
+      "target": "src/components/ui/hono-jsx/values.ts",
+      "type": "registry:ui"
     }
   ],
   "dependencies": [],

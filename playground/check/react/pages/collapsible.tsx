@@ -3,7 +3,6 @@ import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Collapsible } from "@/components/ui/collapsible";
 import { log } from "../log";
-import { read } from "../runtime";
 
 const parts = (
   <>
@@ -14,8 +13,8 @@ const parts = (
     <Collapsible.Content>中身</Collapsible.Content>
     <Collapsible.Context>
       {({ open, setOpen }) => (
-        <button type="button" onClick={() => setOpen(!read(open))}>
-          {read(open) ? "中から閉じる" : "中から開く"}
+        <button type="button" onClick={() => setOpen(!open)}>
+          {open ? "中から閉じる" : "中から開く"}
         </button>
       )}
     </Collapsible.Context>

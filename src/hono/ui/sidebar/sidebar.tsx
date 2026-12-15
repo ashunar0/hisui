@@ -2,7 +2,10 @@ import { createContext, useContext, type Child } from "hono/jsx";
 import { computed, effect, signal, type ReadonlySignal } from "hono/jsx/signal";
 import { IconButton } from "@/components/ui/icon-button";
 import { Slot } from "@/lib/slot";
-import type { ComponentProps } from "../hono-jsx";
+import {
+  useValues,
+  type ComponentProps,
+} from "../hono-jsx";
 import "./sidebar.css";
 
 // 見た目は sidebar.css。ここは、開閉の状態を持つことと、HTML を出すことだけをする
@@ -22,13 +25,17 @@ type SidebarContextValue = {
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
 
-/** 開閉の状態と操作。open と isAuto は signal */
-export function useSidebar() {
+function useSidebarContext() {
   const ctx = useContext(SidebarContext);
   if (!ctx) {
     throw new Error("useSidebar must be used within Sidebar.Provider");
   }
   return ctx;
+}
+
+/** 開閉の状態と操作。open を読んだ部品は、開閉すると描き直される */
+export function useSidebar() {
+  return useValues(useSidebarContext());
 }
 
 type ProviderProps = {
@@ -62,7 +69,7 @@ function Provider({ children }: ProviderProps) {
 
 /** 開閉を一度も操作していない間は data-state を付けず、開くかどうかを CSS が画面の幅で決める */
 function Root(props: ComponentProps<"aside">) {
-  const { open, isAuto } = useSidebar();
+  const { open, isAuto } = useSidebarContext();
   const state = computed(() =>
     isAuto.value ? undefined : open.value ? "open" : "closed",
   );
@@ -78,7 +85,7 @@ function Root(props: ComponentProps<"aside">) {
 
 /** 中身が無ければ、CSS がアイコンを描く */
 function Trigger({ onClick, children, ...props }: ComponentProps<"button">) {
-  const { open, toggle } = useSidebar();
+  const { open, toggle } = useSidebarContext();
   return (
     <IconButton
       aria-label={open.value ? "サイドバーを閉じる" : "サイドバーを開く"}

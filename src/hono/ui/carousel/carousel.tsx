@@ -16,8 +16,10 @@ import {
   useControllable,
   useElementRef,
   useOnce,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import {
   createCarouselBehavior,
@@ -387,21 +389,22 @@ function ProgressText({ children, ...props }: ComponentProps<"span">) {
   );
 }
 
-/** 今のページを読む、外から移る。page と playing は signal */
+/** 今のページを読む、外から移る。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
   children: (
-    context: Pick<
-      CarouselContextValue,
-      "page" | "pageCount" | "setPage" | "playing" | "setPlaying"
+    context: Values<
+      Pick<
+        CarouselContextValue,
+        "page" | "pageCount" | "setPage" | "playing" | "setPlaying"
+      >
     >,
   ) => Child;
 }) {
   const { page, pageCount, goTo, playing, setPlaying } = useCarousel();
-  return (
-    <>{children({ page, pageCount, setPage: goTo, playing, setPlaying })}</>
-  );
+  const context = { page, pageCount, setPage: goTo, playing, setPlaying };
+  return <>{children(useValues(context))}</>;
 }
 
 export const Carousel = {

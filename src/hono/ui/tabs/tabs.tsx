@@ -2,8 +2,10 @@ import { createContext, useContext, useId, type Child } from "hono/jsx";
 import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import {
   useControllable,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import { onTabsKeyDown, type TabsConfig } from "./tabs-behavior";
 import "./tabs.css";
@@ -155,14 +157,16 @@ function Content({ value, ...props }: ContentProps) {
   );
 }
 
-/** 選択中の値を読む。value は signal */
+/** 選択中の値を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: Pick<TabsContextValue, "value" | "setValue">) => Child;
+  children: (
+    context: Values<Pick<TabsContextValue, "value" | "setValue">>,
+  ) => Child;
 }) {
   const { value, setValue } = useTabs();
-  return <>{children({ value, setValue })}</>;
+  return <>{children(useValues({ value, setValue }))}</>;
 }
 
 export const Tabs = { Root, List, Indicator, Trigger, Content, Context };

@@ -8,8 +8,10 @@ import {
   useControllable,
   useElementRef,
   useOnce,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import {
   formatFileSize,
@@ -430,23 +432,25 @@ function ItemDeleteTrigger(props: TriggerProps) {
   );
 }
 
-/** 選んだファイルの一覧を読む。acceptedFiles、rejectedFiles、dragging は signal */
+/** 選んだファイルの一覧を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
   children: (
-    context: Pick<
-      FileUploadContextValue,
-      | "acceptedFiles"
-      | "rejectedFiles"
-      | "dragging"
-      | "deleteFile"
-      | "clearFiles"
-      | "openFilePicker"
+    context: Values<
+      Pick<
+        FileUploadContextValue,
+        | "acceptedFiles"
+        | "rejectedFiles"
+        | "dragging"
+        | "deleteFile"
+        | "clearFiles"
+        | "openFilePicker"
+      >
     >,
   ) => Child;
 }) {
-  return <>{children(useFileUpload())}</>;
+  return <>{children(useValues(useFileUpload()))}</>;
 }
 
 export const FileUpload = {

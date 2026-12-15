@@ -3,8 +3,10 @@ import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import { syncDetails } from "../collapsible";
 import {
   useControllable,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import "./accordion.css";
 
@@ -162,26 +164,28 @@ function ItemContent(props: ComponentProps<"div">) {
   return <div {...props} data-scope="accordion" data-part="item-content" />;
 }
 
-/** 開いている項目の value を読む。value は signal */
+/** 開いている項目の value を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
   children: (
-    context: Pick<AccordionContextValue, "value" | "setValue">,
+    context: Values<Pick<AccordionContextValue, "value" | "setValue">>,
   ) => Child;
 }) {
   const { value, setValue } = useAccordion();
-  return <>{children({ value, setValue })}</>;
+  return <>{children(useValues({ value, setValue }))}</>;
 }
 
-/** この項目の状態を読む。expanded は signal */
+/** この項目の状態を読む */
 function ItemContext({
   children,
 }: {
-  children: (context: Pick<ItemContextValue, "expanded" | "disabled">) => Child;
+  children: (
+    context: Values<Pick<ItemContextValue, "expanded" | "disabled">>,
+  ) => Child;
 }) {
   const { expanded, disabled } = useItem();
-  return <>{children({ expanded, disabled })}</>;
+  return <>{children(useValues({ expanded, disabled }))}</>;
 }
 
 export const Accordion = {

@@ -2,8 +2,10 @@ import { createContext, useContext, type Child } from "hono/jsx";
 import { type ReadonlySignal } from "hono/jsx/signal";
 import {
   useControllable,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import "./collapsible.css";
 
@@ -117,16 +119,16 @@ function Content(props: ComponentProps<"div">) {
   return <div {...props} data-scope="collapsible" data-part="content" />;
 }
 
-/** 開閉の状態を読む。open は signal */
+/** 開閉の状態を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
   children: (
-    context: Pick<CollapsibleContextValue, "open" | "setOpen">,
+    context: Values<Pick<CollapsibleContextValue, "open" | "setOpen">>,
   ) => Child;
 }) {
   const { open, setOpen } = useCollapsible();
-  return <>{children({ open, setOpen })}</>;
+  return <>{children(useValues({ open, setOpen }))}</>;
 }
 
 export const Collapsible = {

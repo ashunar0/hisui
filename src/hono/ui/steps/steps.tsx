@@ -3,8 +3,10 @@ import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import { Slot } from "@/lib/slot";
 import {
   useControllable,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import "./steps.css";
 
@@ -255,14 +257,14 @@ function Progress(props: ComponentProps<"div">) {
   return <div {...props} data-scope="steps" data-part="progress" />;
 }
 
-/** 今のステップを読む。value は signal */
+/** 今のステップを読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: StepsContextValue) => Child;
+  children: (context: Values<StepsContextValue>) => Child;
 }) {
   const { value, count, setStep } = useSteps();
-  return <>{children({ value, count, setStep })}</>;
+  return <>{children(useValues({ value, count, setStep }))}</>;
 }
 
 export const Steps = {

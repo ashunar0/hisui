@@ -3,7 +3,6 @@ import { useState, type ReactNode } from "react";
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { log } from "../log";
-import { read } from "../runtime";
 
 const query = new URLSearchParams(location.search);
 const look = { multiple: query.has("multiple"), collapsible: query.has("collapsible") };
@@ -19,7 +18,7 @@ const parts = (
         <Accordion.ItemContent>
           中身{value}
           <Accordion.ItemContext>
-            {({ expanded, disabled }) => <i>{`${read(expanded)}/${disabled}`}</i>}
+            {({ expanded, disabled }) => <i>{`${expanded}/${disabled}`}</i>}
           </Accordion.ItemContext>
         </Accordion.ItemContent>
       </Accordion.Item>
@@ -27,7 +26,7 @@ const parts = (
     <Accordion.Context>
       {({ value, setValue }) => (
         <>
-          <output>{read(value).join("+")}</output>
+          <output>{value.join("+")}</output>
           <button type="button" onClick={() => setValue(["b"])}>
             中から B
           </button>

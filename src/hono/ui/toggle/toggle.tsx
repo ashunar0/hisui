@@ -2,8 +2,10 @@ import { createContext, useContext, type Child } from "hono/jsx";
 import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import {
   useControllable,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import "./toggle.css";
 
@@ -72,13 +74,13 @@ function Indicator({
   );
 }
 
-/** 押した状態を読む。pressed は signal */
+/** 押した状態を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: ToggleContextValue) => Child;
+  children: (context: Values<ToggleContextValue>) => Child;
 }) {
-  return <>{children(useToggle())}</>;
+  return <>{children(useValues(useToggle()))}</>;
 }
 
 export const Toggle = { Root, Indicator, Context };

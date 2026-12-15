@@ -247,7 +247,7 @@ function ControlledParts() {
       >
         <Pagination.Context>
           {({ pages }) =>
-            pages.value.map((item, index) =>
+            pages.map((item, index) =>
               item.type === "page" && (
                 <Pagination.Item key={index} {...item}>
                   {item.value}

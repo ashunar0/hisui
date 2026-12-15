@@ -3,7 +3,6 @@ import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { log } from "../log";
-import { read } from "../runtime";
 
 const parts = (
   <>
@@ -12,7 +11,7 @@ const parts = (
     <Pagination.Context>
       {({ pages, page, totalPages, pageRange, previousPage, nextPage }) => (
         <>
-          {read(pages).map((item, index) =>
+          {pages.map((item, index) =>
             item.type === "page" ? (
               <Pagination.Item key={index} {...item}>
                 {item.value}
@@ -22,7 +21,7 @@ const parts = (
             ),
           )}
           <output>
-            {`${read(page)}/${totalPages} ${read(pageRange).start}-${read(pageRange).end} ${read(previousPage)} ${read(nextPage)}`}
+            {`${page}/${totalPages} ${pageRange.start}-${pageRange.end} ${previousPage} ${nextPage}`}
           </output>
         </>
       )}
