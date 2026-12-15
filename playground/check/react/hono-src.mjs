@@ -18,6 +18,8 @@ export function writeHonoSrc(src, out) {
     JSON.parse(readFileSync(join(root, `registry/hono/${name}.json`), "utf8"));
   rmSync(out, { recursive: true, force: true });
   cpSync(join(src, "screens"), join(out, "src/screens"), { recursive: true });
+  // デモが cn を使う。部品には要らないので、目録には入っていない
+  cpSync(join(src, "lib/utils.ts"), join(out, "src/lib/utils.ts"));
 
   const index = manifest("index");
   for (const name of ["init", ...index.items.map((item) => item.name)])

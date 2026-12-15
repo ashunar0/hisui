@@ -5,6 +5,7 @@ import { onFormReset } from "../field-context/form-reset";
 import {
   syncInput,
   useControllable,
+  useInitial,
   useOnce,
   type ComponentProps,
   type MaybeSignal,
@@ -64,7 +65,7 @@ type RootProps = ComponentProps<"div"> &
 
 function Root({
   value: valueProp,
-  defaultValue = "",
+  defaultValue,
   onValueChange,
   min,
   max,
@@ -78,7 +79,9 @@ function Root({
 }: RootProps) {
   const field = useContext(FieldContext);
   const generatedId = useId();
-  const [value, setValue] = useControllable(valueProp, defaultValue, (next) =>
+  // 制御しているときは defaultValue が無いので、最初に渡された値に戻す
+  const initialValue = useInitial(valueProp);
+  const [value, setValue] = useControllable(valueProp, defaultValue ?? "", (next) =>
     onValueChange?.({ value: next, valueAsNumber: toNumber(next) }),
   );
   return (
@@ -88,7 +91,7 @@ function Root({
         value,
         setValue,
         config: () => ({ value: value.peek(), min, max, step, setValue }),
-        reset: () => setValue(defaultValue),
+        reset: () => setValue(defaultValue ?? initialValue ?? ""),
         min,
         max,
         name,
@@ -265,11 +268,15 @@ const DecrementTrigger = (props: TriggerProps) => (
 );
 
 /** 上下に並べた増減のボタン。アイコンは CSS が描く */
-function Stepper(props: ComponentProps<"div">) {
+function Stepper({ children, ...props }: ComponentProps<"div">) {
   return (
     <div {...props} data-scope="number-input" data-part="stepper">
-      <IncrementTrigger />
-      <DecrementTrigger />
+      {children ?? (
+        <>
+          <IncrementTrigger />
+          <DecrementTrigger />
+        </>
+      )}
     </div>
   );
 }

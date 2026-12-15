@@ -1,5 +1,5 @@
 import { createContext, useContext, useId, type Child } from "hono/jsx";
-import { computed, effect, type ReadonlySignal } from "hono/jsx/signal";
+import { computed, effect, signal, type ReadonlySignal } from "hono/jsx/signal";
 import { Slot } from "@/lib/slot";
 import {
   afterUpdate,
@@ -28,6 +28,8 @@ type DrawerContextValue = Omit<DialogConfig, "role"> & {
   descriptionId: string;
   open: ReadonlySignal<boolean>;
   behavior: DialogBehavior;
+  /** 開閉を頼んだ回数。利用側が断ったときも、<dialog> を open の値に戻すために数える */
+  requests: ReadonlySignal<number>;
 };
 
 const DrawerContext = createContext<DrawerContextValue | null>(null);
@@ -70,9 +72,11 @@ function Root({
   const generatedId = useId();
   const contentId = id ?? generatedId;
   const behavior = useOnce(createDialogBehavior);
-  const [open, setOpen] = useControllable(openProp, defaultOpen, (next) =>
-    onOpenChange?.({ open: next }),
-  );
+  const requests = signal(0);
+  const [open, setOpen] = useControllable(openProp, defaultOpen, (next) => {
+    requests.value++;
+    onOpenChange?.({ open: next });
+  });
   return (
     <DrawerContext.Provider
       value={{
@@ -85,6 +89,7 @@ function Root({
         placement,
         closedby,
         behavior,
+        requests,
       }}
     >
       {children}
@@ -154,7 +159,7 @@ function Content({
   ...props
 }: ComponentProps<"dialog">) {
   const drawer = useDrawer();
-  const { id, placement, open, behavior } = drawer;
+  const { id, placement, open, requests, behavior } = drawer;
   const contentRef = useElementRef(ref, behavior.attach);
   const { layer, layerRef } = useLayer();
 
@@ -162,6 +167,7 @@ function Content({
   // close イベントが届くまでの間に、また開いてしまう
   effect(() => {
     const isOpen = open.value;
+    void requests.value;
     return afterUpdate(() => behavior.sync(isOpen, drawer));
   });
 

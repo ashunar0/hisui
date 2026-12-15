@@ -13,6 +13,7 @@ import {
   read,
   syncInput,
   useControllable,
+  useInitial,
   useOnce,
   type ComponentProps,
   type MaybeSignal,
@@ -89,7 +90,7 @@ type RootProps = ComponentProps<"div"> &
 
 function Root({
   value,
-  defaultValue = [0],
+  defaultValue,
   onValueChange,
   onValueChangeEnd,
   min = 0,
@@ -106,7 +107,9 @@ function Root({
 }: RootProps) {
   const field = useContext(FieldContext);
   const generatedId = useId();
-  const [values, set] = useControllable(value, defaultValue, (next) =>
+  // 制御しているときは defaultValue が無いので、最初に渡された値に戻す
+  const initialValue = useInitial(value);
+  const [values, set] = useControllable(value, defaultValue ?? [0], (next) =>
     onValueChange?.({ value: next }),
   );
   const setValues = (next: number[]) => {
@@ -119,7 +122,7 @@ function Root({
         labelId: field?.labelId ?? `${generatedId}-label`,
         values,
         setValues,
-        reset: () => setValues(defaultValue),
+        reset: () => setValues(defaultValue ?? initialValue ?? [0]),
         onValueChangeEnd,
         min,
         max,
