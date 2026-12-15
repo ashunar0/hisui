@@ -535,10 +535,10 @@
     },
     {
       "name": "toggle-group",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "toolbar",
