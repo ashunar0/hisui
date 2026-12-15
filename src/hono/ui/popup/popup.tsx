@@ -121,9 +121,8 @@ export function useHoverPopup({
   effect(() => {
     const next = config.value;
     return afterUpdate(() => {
-      // update は、要素の開閉のあとに呼ぶ。先に呼ぶと、閉じるときに基準の要素へ戻したフォーカスで、
-      // また開く。この effect は Content の effect より先に動くので、開閉もここで済ませる。
-      // 同じ値で 2 回呼んでも、2 回目は何もしない
+      // update は、要素の開閉のあとに呼ぶ決まり。この effect は、子の Content の effect より先に動くので、
+      // 開閉もここで済ませる。Content の effect がもう一度呼んでも、同じ値なら何もしない
       behavior.sync(next.open, id);
       hover.update(next);
     });
