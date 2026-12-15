@@ -26,7 +26,7 @@ function Root({
   return (
     <LookContext.Provider value={{ emphasis, flushed }}>
       <ArkTagsInput.Root
-        {...useArkFieldProps(props, "hiddenInput")}
+        {...useArkFieldProps(props, "input")}
         data-scope="tags-input"
         data-part="root"
       />
@@ -60,6 +60,7 @@ function Control(props: ComponentProps<typeof ArkTagsInput.Control>) {
 function Input(props: ComponentProps<typeof ArkTagsInput.Input>) {
   return (
     <ArkTagsInput.Input
+      aria-describedby={useFieldDescribedBy()}
       {...props}
       data-scope="tags-input"
       data-part="input"
@@ -137,17 +138,12 @@ function ClearTrigger(props: ComponentProps<typeof ArkTagsInput.ClearTrigger>) {
   );
 }
 
-function HiddenInput(props: ComponentProps<typeof ArkTagsInput.HiddenInput>) {
-  return (
-    <ArkTagsInput.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />
-  );
-}
-
 export const TagsInput = {
   // 見た目を持たない部品は、Ark UI のものをそのまま出す
   RootProvider: ArkTagsInput.RootProvider,
   Context: ArkTagsInput.Context,
   ItemContext: ArkTagsInput.ItemContext,
+  HiddenInput: ArkTagsInput.HiddenInput,
   Root,
   Label,
   Control,
@@ -158,5 +154,4 @@ export const TagsInput = {
   ItemDeleteTrigger,
   ItemInput,
   ClearTrigger,
-  HiddenInput,
 };

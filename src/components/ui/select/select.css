@@ -106,6 +106,9 @@
   /* ---- 候補 -------------------------------------------------------------------- */
   [data-scope="select"][data-part="content"] {
     min-width: calc(var(--hs-spacing) * 32);
+    /* 画面に収まる高さまでにして、残りはスクロールする。--available-height は Ark UI が positioner に書く */
+    max-height: min(calc(var(--hs-spacing) * 72), var(--available-height, 100vh));
+    overflow: auto;
   }
   [data-scope="select"][data-part="list"] {
     display: flex;

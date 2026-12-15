@@ -5,8 +5,12 @@ import {
   useColorPickerContext,
 } from "@ark-ui/react/color-picker";
 import { useLocaleContext } from "@ark-ui/react/locale";
-import { createContext, useContext, type ComponentProps } from "react";
-import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import { createContext, useContext, useId, type ComponentProps } from "react";
+import {
+  FieldContext,
+  useArkFieldProps,
+  useFieldDescribedBy,
+} from "../field-context";
 import { Portal } from "../portal";
 // 入力欄の見た目は Input と同じなので、CSS を共有する
 import "../input/input.css";
@@ -20,13 +24,21 @@ const ChannelContext = createContext<
   ComponentProps<typeof ArkColorPicker.ChannelSlider>["channel"] | undefined
 >(undefined);
 
+// Control の中か。同じ channel の入力欄が Content にもあるとき、Field.Label が指すのは Control の中のもの
+const ControlContext = createContext(false);
+// Root の invalid を ChannelInput に渡す。Ark UI は aria-invalid を付けない
+const InvalidContext = createContext<boolean | undefined>(undefined);
+
 function Root(props: ComponentProps<typeof ArkColorPicker.Root>) {
+  const rootProps = useArkFieldProps(props);
   return (
-    <ArkColorPicker.Root
-      {...useArkFieldProps(props, "input")}
-      data-scope="color-picker"
-      data-part="root"
-    />
+    <InvalidContext.Provider value={rootProps.invalid}>
+      <ArkColorPicker.Root
+        {...rootProps}
+        data-scope="color-picker"
+        data-part="root"
+      />
+    </InvalidContext.Provider>
   );
 }
 
@@ -42,18 +54,33 @@ function Label(props: ComponentProps<typeof ArkColorPicker.Label>) {
 
 function Control(props: ComponentProps<typeof ArkColorPicker.Control>) {
   return (
-    <ArkColorPicker.Control
-      {...props}
-      data-scope="color-picker"
-      data-part="control"
-    />
+    <ControlContext.Provider value={true}>
+      <ArkColorPicker.Control
+        {...props}
+        data-scope="color-picker"
+        data-part="control"
+      />
+    </ControlContext.Provider>
   );
 }
 
+// Ark UI の Label と同じく、Control の中の hex の入力欄を Field.Label と結び付ける。
+// 名前は、Ark UI が付ける aria-label（channel の名前）の前に、ラベルの文字を足す
 function ChannelInput(props: ComponentProps<typeof ArkColorPicker.ChannelInput>) {
+  const field = useContext(FieldContext);
+  const inControl = useContext(ControlContext);
+  const invalid = useContext(InvalidContext);
+  const generatedId = useId();
+  const isLabelled = inControl && props.channel === "hex";
+  const id =
+    props.id ?? (field && ((isLabelled && field.controlId) || generatedId));
   return (
     <ArkColorPicker.ChannelInput
+      aria-describedby={field?.describedBy}
+      aria-invalid={invalid ? "true" : undefined}
+      aria-labelledby={field ? `${field.labelId} ${id}` : undefined}
       {...props}
+      id={id ?? undefined}
       data-scope="color-picker"
       data-part="channel-input"
     />
@@ -63,6 +90,7 @@ function ChannelInput(props: ComponentProps<typeof ArkColorPicker.ChannelInput>)
 function Trigger(props: ComponentProps<typeof ArkColorPicker.Trigger>) {
   return (
     <ArkColorPicker.Trigger
+      aria-describedby={useFieldDescribedBy()}
       {...props}
       data-scope="color-picker"
       data-part="trigger"
@@ -290,20 +318,12 @@ function Swatch(props: ComponentProps<typeof ArkColorPicker.Swatch>) {
   );
 }
 
-function HiddenInput(props: ComponentProps<typeof ArkColorPicker.HiddenInput>) {
-  return (
-    <ArkColorPicker.HiddenInput
-      aria-describedby={useFieldDescribedBy()}
-      {...props}
-    />
-  );
-}
-
 export const ColorPicker = {
   // 見た目を持たない部品は、Ark UI のものをそのまま出す
   RootProvider: ArkColorPicker.RootProvider,
   Context: ArkColorPicker.Context,
   View: ArkColorPicker.View,
+  HiddenInput: ArkColorPicker.HiddenInput,
   Root,
   Label,
   Control,
@@ -329,5 +349,4 @@ export const ColorPicker = {
   SwatchTrigger,
   SwatchIndicator,
   Swatch,
-  HiddenInput,
 };

@@ -5,6 +5,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
 import { Popover } from "@/components/ui/popover";
 import { Select, createListCollection } from "@/components/ui/select";
+import ClearableD from "@/screens/docs/components/demos/select/clearable";
 import { log } from "../log";
 
 const items = [
@@ -71,6 +72,7 @@ function Controlled() {
 
 const cases: Record<string, ReactNode> = {
   basic: <Basic />,
+  clearable: <ClearableD />,
   selected: <Basic defaultValue={["apple"]} />,
   multiple: <Basic multiple defaultValue={["apple"]} />,
   disabled: <Basic disabled />,
