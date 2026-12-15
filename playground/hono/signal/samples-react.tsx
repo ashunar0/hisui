@@ -1,8 +1,12 @@
 // samples-signal.tsx と同じ画面の React 版。動作を見比べるために置いている
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Editable } from "@/components/ui/editable";
+import { FileUpload } from "@/components/ui/file-upload";
 import { Menu } from "@/components/ui/menu";
+import { NumberInput } from "@/components/ui/number-input";
 import { Popover } from "@/components/ui/popover";
+import { Slider } from "@/components/ui/slider";
 import { Tabs } from "@/components/ui/tabs";
 
 const box = { margin: "24px 0", maxWidth: "320px" };
@@ -127,6 +131,81 @@ function RemovablePopover() {
   );
 }
 
+function ControlledInputs() {
+  const [volume, setVolume] = useState([40]);
+  const [count, setCount] = useState("5");
+  const [name, setName] = useState("abc");
+  const [edit, setEdit] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [locked, setLocked] = useState(false);
+  return (
+    <section data-case="inputs" style={box}>
+      <Slider.Root
+        value={volume}
+        onValueChange={(details) => locked || setVolume(details.value)}
+        onValueChangeEnd={(details) => log(`end:${details.value}`)}
+      >
+        <Slider.Label>音量</Slider.Label>
+        <Slider.ValueText />
+        <Slider.Control>
+          <Slider.Track>
+            <Slider.Range />
+          </Slider.Track>
+          <Slider.Thumb />
+        </Slider.Control>
+      </Slider.Root>
+      <NumberInput.Root
+        value={count}
+        max={10}
+        onValueChange={(details) => locked || setCount(details.value)}
+      >
+        <NumberInput.Label>個数</NumberInput.Label>
+        <NumberInput.Control>
+          <NumberInput.Input />
+          <NumberInput.Stepper />
+        </NumberInput.Control>
+      </NumberInput.Root>
+      <Editable.Root
+        value={name}
+        onValueChange={(details) => locked || setName(details.value)}
+        edit={edit}
+        onEditChange={(details) => setEdit(details.edit)}
+      >
+        <Editable.Label>名前</Editable.Label>
+        <Editable.Area>
+          <Editable.Preview />
+          <Editable.Input />
+        </Editable.Area>
+      </Editable.Root>
+      <FileUpload.Root
+        maxFiles={3}
+        acceptedFiles={files}
+        onFileAccept={(details) => locked || setFiles(details.files)}
+      >
+        <FileUpload.Trigger asChild>
+          <Button>ファイルを選択</Button>
+        </FileUpload.Trigger>
+        <FileUpload.HiddenInput />
+      </FileUpload.Root>
+      <button onClick={() => setLocked(!locked)}>変更を断る</button>
+      <button
+        onClick={() => {
+          setVolume([90]);
+          setCount("3");
+          setName("外");
+          setEdit(true);
+          setFiles([]);
+        }}
+      >
+        外から変更
+      </button>
+      <span data-testid="inputs">
+        {`${volume} / ${count} / ${name} / ${files.map((file) => file.name)}`}
+      </span>
+    </section>
+  );
+}
+
 export function Demo() {
   return (
     <div>
@@ -152,6 +231,7 @@ export function Demo() {
       <ControlledPopover />
       <RemovableMenu />
       <ControlledMenu />
+      <ControlledInputs />
     </div>
   );
 }

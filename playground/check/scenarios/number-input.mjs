@@ -108,6 +108,10 @@ export const scenarios = {
     path: path("form"),
     steps: [type("99"), key("Enter"), button("リセット"), button("送信"), type("3"), button("送信")],
   },
+  "JS でリセット": {
+    path: path("form"),
+    steps: [type("7"), ["reset()", (page) => page.evaluate(() => document.querySelector("form").reset())]],
+  },
   Field: { path: path("field"), steps: [focus, key("ArrowUp"), ["ラベル", (page) => page.getByText("個数").click()]] },
   "fieldset が無効": { path: path("fieldset"), steps: [key("Tab")] },
   Dialog: {
