@@ -301,10 +301,11 @@ function FormatTrigger(props: PartProps<"button">) {
 
 function FormatSelect(props: Omit<PartProps<"select">, "children">) {
   const api = useColorPicker();
+  const { format: current } = api.peek();
   return usePart("select", () => api.value.getFormatSelectProps(), {
     ...props,
     children: ["rgba", "hsla", "hsba"].map((format) => (
-      <option key={format} value={format}>
+      <option key={format} value={format} selected={format === current}>
         {format}
       </option>
     )),

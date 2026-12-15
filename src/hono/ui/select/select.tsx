@@ -233,7 +233,7 @@ function HiddenSelect(props: PartProps<"select">) {
   const api = useSelect();
   return usePart(
     "select",
-    // value を渡すと、Hono が multiple の選択をすべて外す
+    // 選択は Zag が書き込むので、usePart には書かせない。multiple では value が配列になり、選択がすべて外れる
     () => ({ ...api.value.getHiddenSelectProps(), value: undefined }),
     { ...props, children: <Options /> },
   );

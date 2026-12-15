@@ -112,6 +112,8 @@ export function usePart(
   const first = useOnce(() => toAttributes(merged.peek()));
   const handlers = useOnce(() => new Map<string, (event: Event) => void>());
   const props: Props = { ...first.attributes };
+  // Hono は、select に value があると、描き直すたびに最初の値を書き戻す。最初の選択は option の selected で表す
+  if (tag === "select") delete props.value;
   const style = Object.entries(first.style);
   if (style.length > 0)
     props.style = style.map(([name, value]) => `${name}:${value}`).join(";");
