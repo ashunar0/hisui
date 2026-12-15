@@ -44,6 +44,7 @@ await bundle("react", {
 
 // 試作の版。サーバー用とブラウザ用を 1 つずつ作る。
 // react: hisui の React 版のまま / hooks: それを hono/jsx に差し替えたもの / a: signal、Hono 5.0.3 / b: signal、実験ブランチ
+// zag: Zag.js の Tabs と Menu を signal につないだもの / ark: 同じ画面の React 版（Ark UI）
 const hono = (name) => join(here, "node_modules", name, "dist/jsx");
 const honoAlias = (name) => ({
   react: join(hono(name), "index.js"),
@@ -86,6 +87,20 @@ const variants = {
       ...honoAlias("hono-b"),
       "#demo": signalPart("demo-signal.tsx"),
       "#ui": signalPart("b/index.ts"),
+    },
+  },
+  zag: {
+    title: "Zag.js（Hono 5.0.3）",
+    jsxImportSource: "hono/jsx",
+    alias: { ...honoAlias("hono"), "#demo": signalPart("zag/demo.tsx") },
+  },
+  ark: {
+    title: "Ark UI（React）",
+    jsxImportSource: "react",
+    alias: {
+      "#client": "react-dom/client",
+      "#server": "react-dom/server",
+      "#demo": signalPart("zag/demo-ark.tsx"),
     },
   },
 };

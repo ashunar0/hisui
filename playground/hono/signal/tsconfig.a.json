@@ -23,5 +23,5 @@
       "hono/jsx/signal": ["../node_modules/hono/dist/jsx/signal/index.d.ts"]
     }
   },
-  "files": ["./demo-signal.tsx"]
+  "files": ["./demo-signal.tsx", "./zag/demo.tsx"]
 }
