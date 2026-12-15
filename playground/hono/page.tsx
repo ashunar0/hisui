@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Kbd } from "@/components/ui/kbd";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
@@ -204,6 +205,9 @@ export function Page({ runtime }: { runtime: Runtime }) {
           <Alert.Title>保存容量が残りわずかです</Alert.Title>
           <Alert.Description>不要なファイルを削除してください。</Alert.Description>
         </Alert.Root>
+      </Case>
+      <Case id="spinner">
+        <Spinner />
       </Case>
     </main>
   );

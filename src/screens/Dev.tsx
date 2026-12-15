@@ -419,7 +419,7 @@ export function Dev() {
 
       <Section
         title="Spinner"
-        description="loading spinner (lucide-react の Loader2 を animate-spin で回す薄ラッパー、 role=status + aria-label=Loading)。size は className の size-N で上書き、 色は text-N で追従。sizes (xs/sm/md/lg) / inline + text (banner と center placeholder) / button loading (各 variant で disabled state + Spinner で色追従) の 3 パターン。"
+        description="loading spinner (Lucide の Loader2 と同じ形を CSS で描く、 role=status + aria-label=Loading)。size は className の size-N で上書き、 色は text-N で追従。sizes (xs/sm/md/lg) / inline + text (banner と center placeholder) / button loading (各 variant で disabled state + Spinner で色追従) の 3 パターン。"
       >
         <SpinnerDemo />
       </Section>

@@ -15,7 +15,7 @@ import SpinnerUsageSource from "./demos/spinner/usage?raw";
 
 # Spinner
 
-loading 中の汎用 indicator。 Lucide Loader2 を回転 animation で wrap した SVG。 size と color は className で。 Button / IconButton の中に置けば submit pending、 単体置きで全画面 loading にも。
+loading 中の汎用 indicator。 Lucide Loader2 と同じ形を CSS で描いて回転させる。 Button の loading と同じ見た目。 size と color は className で。 Button / IconButton の中に置けば submit pending、 単体置きで全画面 loading にも。
 
 ## Usage
 
@@ -86,10 +86,10 @@ card / section 全体の loading。 中央に大きめ + 補足 text。
         "size-* で大きさ、 text-* で色。 default は size-4 text-fg-muted。",
     },
     {
-      name: "...SVGProps",
+      name: "...HTMLAttributes<span>",
       type: "—",
       description:
-        "Lucide Loader2 (svg) の prop を pass-through。 role=status / aria-label=Loading は default で付く。",
+        "span の prop を pass-through。 role=status / aria-label=Loading は default で付く。",
     },
   ]}
 />

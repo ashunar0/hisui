@@ -60,6 +60,7 @@
       "name": "button",
       "dependencies": [],
       "registryDependencies": [
+        "spinner",
         "styles"
       ]
     },
@@ -424,10 +425,10 @@
     },
     {
       "name": "spinner",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "splitter",

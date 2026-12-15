@@ -1,16 +1,15 @@
-import { Loader2 } from "lucide-react";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import type { HTMLAttributes } from "react";
+import "./spinner.css";
 
-type SpinnerProps = ComponentProps<typeof Loader2>;
-
-function Spinner({ className, ...props }: SpinnerProps) {
+// 見た目は spinner.css が当てる。ここは属性を出すだけ
+function Spinner(props: HTMLAttributes<HTMLSpanElement>) {
   return (
-    <Loader2
+    <span
       role="status"
       aria-label="Loading"
-      className={cn("size-4 animate-spin text-fg-muted", className)}
       {...props}
+      data-scope="spinner"
+      data-part="root"
     />
   );
 }
