@@ -195,9 +195,9 @@ function Sticky() {
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
         stickyHeader=true で thead が scroll 時に top:0 で固定。 親に max-h
-        + overflow-y-auto が必要。
+        + overflow-auto が必要。
       </p>
-      <div className="max-h-48 overflow-y-auto rounded-lg border border-border">
+      <div className="max-h-48 overflow-auto rounded-lg border border-border">
         <Table.Root variant="line" size="sm" stickyHeader>
           <Table.Header>
             <Table.Row>

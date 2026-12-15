@@ -448,10 +448,10 @@
     },
     {
       "name": "table",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "tabs",

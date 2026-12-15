@@ -16,7 +16,7 @@ export const PARTS = [
   {
     name: "Table.Root",
     description:
-      "外枠。 variant / size / stickyHeader / interactive を Context で全 part に流す。 内部で w-full overflow-x-auto の div + table。",
+      "横スクロールする div と、 その中の table。 variant / size / stickyHeader / interactive は div に属性で付き、 className などは table に渡る。",
   },
   {
     name: "Table.Header / Body / Footer",
@@ -31,18 +31,18 @@ export const PARTS = [
   {
     name: "Table.Head / Cell",
     description:
-      "th / td。 size に応じて padding / height を Context から受ける。",
+      "th / td。 padding / height は Root の size で決まる。",
   },
   {
     name: "Table.SortableHead",
     description:
-      "ソート可能な th。 active / direction / onToggle を渡すと chevron icon を切替表示。 useTableSort と組み合わせる。",
+      "ソート可能な th。 active / direction を渡すと aria-sort が付き、 矢印の向きが変わる。 押すと onToggle を呼ぶ。 useTableSort と組み合わせる。",
   },
 ];
 
 # Table
 
-plain HTML table 上に variant / size / interactive / stickyHeader を Context で配る compound。 ソート用に useTableSort hook + SortableHead も同梱。 Chakra v3 と part 名互換 (Root / Header / Body / Footer / Row / Head / Cell)。
+plain HTML table の compound。 variant / size / interactive / stickyHeader は Root で指定する。 ソート用に useTableSort hook + SortableHead も同梱。 Chakra v3 と part 名互換 (Root / Header / Body / Footer / Row / Head / Cell)。
 
 ## Usage
 
@@ -91,7 +91,7 @@ SortableHead + useTableSort で header click ソート。 Footer は合計行に
 
 ## Sticky header
 
-stickyHeader を true にすると thead が scroll 時に固定。 親に max-h + overflow-y-auto が必要。
+stickyHeader を true にすると thead が scroll 時に固定。 親に max-h + overflow-auto が必要。 Table 自身はスクロールしなくなり、 横スクロールも親が受け持つ。
 
 <Example code={tableStickyHeader.code} html={tableStickyHeader.html}>
   <TableStickyHeaderDemo />
@@ -128,14 +128,14 @@ Header + Body + Footer の 3 段構造。 Row / Head / Cell を中に並べる�
       type: '"sm" | "md" | "lg"',
       default: '"md"',
       description:
-        "Head height と Cell padding を Context で全 part にスケール。",
+        "Head height と Cell padding が変わる。",
     },
     {
       name: "stickyHeader",
       type: "boolean",
       default: "false",
       description:
-        "thead に sticky top-0 を当てる。 親に max-h + overflow-y-auto 必須。",
+        "thead を上端に固定する。 親に max-h + overflow-auto 必須。",
     },
     {
       name: "interactive",

@@ -7,12 +7,16 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/table/table.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/table/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "lucide-react"
-  ],
-  "registryDependencies": []
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
 }

@@ -1,174 +1,75 @@
 "use client";
 
-import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
 import {
-  createContext,
   type HTMLAttributes,
+  type TableHTMLAttributes,
   type TdHTMLAttributes,
   type ThHTMLAttributes,
   useCallback,
-  useContext,
   useMemo,
   useState,
 } from "react";
-import { cn } from "@/lib/utils";
+import "./table.css";
 
+// 見た目は table.css が当てる。variant と size は root に属性で出し、中の part は CSS の変数で受け取る
 export type TableVariant = "line" | "outline" | "striped";
 export type TableSize = "sm" | "md" | "lg";
 
-type TableContextValue = {
-  variant: TableVariant;
-  size: TableSize;
-  stickyHeader: boolean;
-  interactive: boolean;
-};
-
-const TableContext = createContext<TableContextValue>({
-  variant: "line",
-  size: "md",
-  stickyHeader: false,
-  interactive: true,
-});
-
-const useTableContext = () => useContext(TableContext);
-
-const cellPadding: Record<TableSize, string> = {
-  sm: "px-3 py-2",
-  md: "px-4 py-3",
-  lg: "px-5 py-4",
-};
-
-const headPadding: Record<TableSize, string> = {
-  sm: "h-8 px-3 text-xs",
-  md: "h-10 px-4 text-xs",
-  lg: "h-12 px-5 text-sm",
-};
-
-type RootProps = HTMLAttributes<HTMLTableElement> & {
+type RootProps = TableHTMLAttributes<HTMLTableElement> & {
   variant?: TableVariant;
   size?: TableSize;
   stickyHeader?: boolean;
+  /** false にすると、行の hover の色を消す */
   interactive?: boolean;
 };
 
+// 真偽の属性は、真なら空文字で付け、偽なら付けない
+const flag = (value: boolean | undefined) => (value ? "" : undefined);
+
+// 横にはみ出したときにスクロールする箱が root。props は中の <table> に渡す
 function Root({
-  variant = "line",
-  size = "md",
-  stickyHeader = false,
+  variant,
+  size,
+  stickyHeader,
   interactive = true,
-  className,
   ...props
 }: RootProps) {
   return (
-    <TableContext.Provider
-      value={{ variant, size, stickyHeader, interactive }}
+    <div
+      data-variant={variant}
+      data-size={size}
+      data-sticky-header={flag(stickyHeader)}
+      data-static={flag(!interactive)}
+      data-scope="table"
+      data-part="root"
     >
-      <div
-        className={cn(
-          "w-full overflow-x-auto",
-          variant === "outline" && "rounded-lg border border-border",
-        )}
-      >
-        <table className={cn("w-full text-sm", className)} {...props} />
-      </div>
-    </TableContext.Provider>
+      <table {...props} data-scope="table" data-part="table" />
+    </div>
   );
 }
 
-function Header({
-  className,
-  ...props
-}: HTMLAttributes<HTMLTableSectionElement>) {
-  const { variant, stickyHeader } = useTableContext();
-  return (
-    <thead
-      className={cn(
-        "[&_tr:hover]:bg-transparent",
-        variant !== "striped" && "border-b border-border",
-        variant === "striped" && "bg-surface-sunken",
-        stickyHeader && "sticky top-0 z-10 bg-surface",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Header(props: HTMLAttributes<HTMLTableSectionElement>) {
+  return <thead {...props} data-scope="table" data-part="header" />;
 }
 
-function Body({
-  className,
-  ...props
-}: HTMLAttributes<HTMLTableSectionElement>) {
-  const { variant } = useTableContext();
-  return (
-    <tbody
-      className={cn(
-        variant === "line" && "divide-y divide-border-muted",
-        variant === "outline" && "divide-y divide-border",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Body(props: HTMLAttributes<HTMLTableSectionElement>) {
+  return <tbody {...props} data-scope="table" data-part="body" />;
 }
 
-function Footer({
-  className,
-  ...props
-}: HTMLAttributes<HTMLTableSectionElement>) {
-  return (
-    <tfoot
-      className={cn(
-        "border-t border-border bg-surface-sunken font-medium [&_tr:hover]:bg-transparent",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Footer(props: HTMLAttributes<HTMLTableSectionElement>) {
+  return <tfoot {...props} data-scope="table" data-part="footer" />;
 }
 
-function Row({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
-  const { variant, interactive } = useTableContext();
-  return (
-    <tr
-      className={cn(
-        "transition-[background-color]",
-        interactive && "hover:bg-hover",
-        variant === "striped" && "even:bg-surface-sunken/50",
-        className,
-      )}
-      {...props}
-    />
-  );
+function Row(props: HTMLAttributes<HTMLTableRowElement>) {
+  return <tr {...props} data-scope="table" data-part="row" />;
 }
 
-function Head({
-  className,
-  ...props
-}: ThHTMLAttributes<HTMLTableCellElement>) {
-  const { size } = useTableContext();
-  return (
-    <th
-      className={cn(
-        "text-left font-medium text-fg-muted",
-        headPadding[size],
-        className,
-      )}
-      {...props}
-    />
-  );
+function Head(props: ThHTMLAttributes<HTMLTableCellElement>) {
+  return <th {...props} data-scope="table" data-part="head" />;
 }
 
-function Cell({
-  className,
-  ...props
-}: TdHTMLAttributes<HTMLTableCellElement>) {
-  const { size } = useTableContext();
-  return (
-    <td
-      className={cn("text-fg", cellPadding[size], className)}
-      {...props}
-    />
-  );
+function Cell(props: TdHTMLAttributes<HTMLTableCellElement>) {
+  return <td {...props} data-scope="table" data-part="cell" />;
 }
 
 export type SortDirection = "asc" | "desc";
@@ -179,39 +80,30 @@ type SortableHeadProps = ThHTMLAttributes<HTMLTableCellElement> & {
   onToggle?: () => void;
 };
 
+// 並べ替えの向きは aria-sort で表す。矢印は CSS がそれを見て描く
 function SortableHead({
   active = false,
   direction = "asc",
   onToggle,
-  className,
   children,
   ...props
 }: SortableHeadProps) {
-  const { size } = useTableContext();
-  const Icon = active
-    ? direction === "asc"
-      ? ChevronUp
-      : ChevronDown
-    : ChevronsUpDown;
   return (
     <th
-      className={cn(
-        "text-left font-medium text-fg-muted",
-        headPadding[size],
-        className,
-      )}
+      aria-sort={
+        active ? (direction === "asc" ? "ascending" : "descending") : undefined
+      }
       {...props}
+      data-scope="table"
+      data-part="head"
     >
       <button
         type="button"
         onClick={onToggle}
-        className={cn(
-          "-mx-2 inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 transition-colors hover:bg-hover",
-          active && "text-fg",
-        )}
+        data-scope="table"
+        data-part="sort-trigger"
       >
         {children}
-        <Icon className="size-3" />
       </button>
     </th>
   );
