@@ -24,21 +24,13 @@ const store = createToaster({
   max: 3,
 });
 
-// Zag.js は、type を省略すると info にし、決まった 5 つ以外の type では順番を決められずに例外を投げる。
-// 順番（priority）を先に決めて避ける。値は info と同じ
-const KNOWN_TYPES = ["success", "error", "warning", "info", "loading"];
-
+// Zag.js は、type を省略すると info にし、type: undefined を渡すと例外で画面全体が消える
 const create: typeof store.create = ({ type, ...data }) => {
   // 表示中のものを id で指すと更新になる。type が無ければ、今の type を残す
-  if (data.id && store.isVisible(data.id))
-    return store.create(type === undefined ? data : { ...data, type });
-  const priority =
-    type && KNOWN_TYPES.includes(type) ? undefined : data.action ? 6 : 8;
-  return store.create({
-    ...data,
-    type: type ?? "neutral",
-    priority: data.priority ?? priority,
-  });
+  const isUpdate = data.id !== undefined && store.isVisible(data.id);
+  return store.create(
+    isUpdate && type === undefined ? data : { ...data, type: type ?? "neutral" },
+  );
 };
 
 const update: typeof store.update = (id, data) => create({ ...data, id });

@@ -115,11 +115,11 @@ export const scenarios = {
   },
   "中の Popover を Esc で閉じる": {
     path: path("popover"),
-    steps: [hover("a"), toCard, click("first"), key("Escape"), key("Escape")],
+    steps: [focus("main button >> nth=0"), focus("main button >> text=first"), key("Enter"), key("Escape"), key("Escape")],
   },
   "中の Dialog を Esc で閉じる": {
     path: path("dialogInCard"),
-    steps: [hover("a"), toCard, click("first"), key("Escape")],
+    steps: [focus("main button >> nth=0"), focus("main button >> text=first"), key("Enter"), key("Escape")],
   },
   "Dialog の中": {
     path: path("inDialog"),

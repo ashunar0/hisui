@@ -183,7 +183,7 @@ Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu �
 - 開くアニメーションは `@starting-style` で書く。`hidden` が外れたときに動く。閉じるアニメーションを付けるなら、Ark UI が終わりを待つのは `@keyframes` だけなので、`[data-state="closed"]` に `animation` を書く（推測: Ark UI のコードを読んだ範囲。Menu には付けていない）
 - 浮かせて出す面の影は `--hs-shadow-floating`。書体は content に書く。`body` の直下に描かれ、`part.css` の一覧には入れないため
 - 浮かせて出す面の高さは `max-height: var(--available-height, 100vh)` と `overflow: auto` で画面に収める。`--available-height` は Zag.js が positioner に書く。位置を計算する前は値が無いので、代わりの値が要る
-- Toast の `type` は `toast.tsx` の `create` で補う。Zag.js は、決まった 5 つ以外の `type` だと、順番を決めるところで例外を投げる。`priority` を先に渡して避けている
+- Toast の `type` は `toast.tsx` の `create` で補う。Zag.js は、`type: undefined` を渡すと例外を投げ、画面全体が消える
 - DatePicker の期間の色は、マスではなく `td` の背景に描く。マスとマスの間が切れないようにするため
 - ColorPicker の `ChannelContext` は、Ark UI の不具合を避けるためのもの。hex の入力欄からフォーカスが外れると、`format` は変わらずに値だけが RGB になり、例外で画面が消える。5.40.3 でも原因のコードが残っている。直ったら消せる
 - `@ark-ui/react` を更新したら、10 部品の `scenarios/` を更新前と比べる。`playground/hono` の `@zag-js/*` も同じバージョンにそろえる
