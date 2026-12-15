@@ -1,13 +1,21 @@
 // Hono JSX と React の両方で描画する確認用のページ。同じ tsx を 2 回ビルドする（server.mjs 参照）。
 // 値の初期値だけは書き方が違う（Hono JSX は HTML の属性のまま、React は defaultChecked / defaultValue）
+import { Accordion } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Collapsible } from "@/components/ui/collapsible";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { List } from "@/components/ui/list";
+import { Pagination } from "@/components/ui/pagination";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Table } from "@/components/ui/table";
+import { Toolbar } from "@/components/ui/toolbar";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
@@ -155,6 +163,131 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </form>
           </Dialog.Content>
         </Dialog.Root>
+      </Case>
+      <Case id="accordion">
+        <Accordion.Root defaultValue={["a"]}>
+          {["a", "b", "c"].map((value) => (
+            <Accordion.Item key={value} value={value} disabled={value === "c"}>
+              <Accordion.ItemTrigger>
+                項目 {value}
+                <Accordion.ItemIndicator />
+              </Accordion.ItemTrigger>
+              <Accordion.ItemContent>{value} の中身</Accordion.ItemContent>
+            </Accordion.Item>
+          ))}
+        </Accordion.Root>
+      </Case>
+      <Case id="collapsible">
+        <Collapsible.Root>
+          <Collapsible.Content>先に書いた中身</Collapsible.Content>
+          <Collapsible.Trigger>
+            <Collapsible.Indicator />
+            詳細設定
+          </Collapsible.Trigger>
+        </Collapsible.Root>
+      </Case>
+      <Case id="breadcrumb">
+        <Breadcrumb.Root>
+          <Breadcrumb.List>
+            <Breadcrumb.Item>
+              <Breadcrumb.Link href="#x">ホーム</Breadcrumb.Link>
+            </Breadcrumb.Item>
+            <Breadcrumb.Separator />
+            <Breadcrumb.Item>
+              <Breadcrumb.Ellipsis />
+            </Breadcrumb.Item>
+            <Breadcrumb.Separator>/</Breadcrumb.Separator>
+            <Breadcrumb.Item>
+              <Breadcrumb.CurrentLink>設定</Breadcrumb.CurrentLink>
+            </Breadcrumb.Item>
+          </Breadcrumb.List>
+        </Breadcrumb.Root>
+      </Case>
+      <Case id="pagination">
+        <Pagination.Root
+          count={50}
+          page={1}
+          getPageUrl={({ page }) => `?page=${page}`}
+        >
+          <Pagination.PrevTrigger />
+          <Pagination.Context>
+            {({ pages }) =>
+              pages.map((page, index) =>
+                page.type === "page" ? (
+                  <Pagination.Item key={index} {...page}>
+                    {page.value}
+                  </Pagination.Item>
+                ) : (
+                  <Pagination.Ellipsis key={index} />
+                ),
+              )
+            }
+          </Pagination.Context>
+          <Pagination.NextTrigger />
+        </Pagination.Root>
+      </Case>
+      <Case id="table">
+        <Table.Root variant="outline" size="sm">
+          <Table.Header>
+            <Table.Row>
+              <Table.SortableHead active direction="desc">
+                名前
+              </Table.SortableHead>
+              <Table.Head>件数</Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            <Table.Row>
+              <Table.Cell>Acme</Table.Cell>
+              <Table.Cell>24</Table.Cell>
+            </Table.Row>
+            <Table.Row>
+              <Table.Cell>Globex</Table.Cell>
+              <Table.Cell>8</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table.Root>
+      </Case>
+      <Case id="list">
+        <List.Root>
+          <List.Item>印あり</List.Item>
+          <List.Item>印あり</List.Item>
+        </List.Root>
+        <List.Root as="ol">
+          <List.Item>番号付き</List.Item>
+        </List.Root>
+        <List.Root variant="plain">
+          <List.Item>
+            <List.Indicator>
+              <Plus />
+            </List.Indicator>
+            アイコン
+          </List.Item>
+        </List.Root>
+      </Case>
+      <Case id="scroll-area">
+        <ScrollArea.Root style={{ height: "80px" }}>
+          <ScrollArea.Viewport>
+            <ScrollArea.Content>
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <div key={n}>{n} 行目</div>
+              ))}
+            </ScrollArea.Content>
+          </ScrollArea.Viewport>
+        </ScrollArea.Root>
+      </Case>
+      <Case id="toolbar">
+        <Toolbar.Root aria-label="編集">
+          <Button icon aria-label="追加">
+            <Icon>
+              <Plus />
+            </Icon>
+          </Button>
+          <Toolbar.Separator />
+          <Button size="sm" emphasis="ghost">
+            保存
+          </Button>
+        </Toolbar.Root>
       </Case>
     </main>
   );

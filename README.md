@@ -60,7 +60,7 @@ src/components/ui/
 
 ## CSS で見た目を持つ primitive
 
-Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
+Badge / Card / Button（IconButton）/ Actions / Stack / Icon / Checkbox / Input / Field / Dialog / Accordion / Collapsible / Breadcrumb / Pagination / Table / List / ScrollArea / Toolbar は、見た目を TSX ではなく CSS に持つ。React 側は `data-scope` / `data-part` / `data-tone` / `data-emphasis` / `data-size` などの属性を出すだけで、CSS がその属性に当たる。属性の取り決めは kohaku の [マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md) に従う。
 
 `hisui add badge card button` などを実行すると、TSX と一緒に部品の CSS が書き出される。`paths.ui`（既定は `src/components/ui/`）の下にある CSS は次のとおり。
 
@@ -96,8 +96,14 @@ React 側は契約の値をすべて受けて属性に出す。CSS が用意し�
 | Input | `data-emphasis` | **outline** / subtle |
 | Input | `data-flushed` | 付けると下線だけの形になる（`data-emphasis` より優先する） |
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
+| Table | `data-variant` | **line** / outline / striped |
+| Table | `data-size` | sm / **md** / lg |
+| Table | `data-sticky-header` / `data-static` | 付けると有効（`data-static` は行の hover の色を消す） |
+| Toolbar | `data-orientation` | **horizontal** / vertical |
+| List | `data-variant` | **marker** / plain |
+| List | `data-ordered` | 付けると番号付きになる |
 
-Checkbox / Input / Field / Dialog は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。
+Checkbox / Input / Field / Dialog / Accordion / Collapsible / Breadcrumb / Pagination / Table / List / ScrollArea / Toolbar は素の HTML 要素で作っている。状態は `data-*` ではなく、`:checked`・`:disabled`・`[aria-invalid="true"]`・`[open]` などの標準の疑似クラスと属性で見る。
 
 ### Field の中の入力部品
 
@@ -106,6 +112,21 @@ Checkbox / Input / Field / Dialog は素の HTML 要素で作っている。状�
 ### Dialog の中の候補一覧と Toast
 
 Select / Combobox / Menu / Tooltip などの候補一覧は、Dialog の中では自動でその Dialog の中に描かれる。`container` の指定は要らない。Toast は、モーダルの Dialog を開いている間、一番手前の Dialog の中に表示される。
+
+### Accordion と Collapsible
+
+`<details>` / `<summary>` で作っている。JS が無くても開閉でき、閉じた中身もページ内検索の対象になる。JS が無いときは、次の 2 点が変わる。
+
+- Accordion の `collapsible={false}`（開いている項目をもう一度押しても閉じない）は働かず、閉じられる
+- `Context` / `ItemContext` で出し分けた文言やアイコンは、開閉しても変わらない
+
+### Pagination のリンク
+
+`getPageUrl` を渡すと、番号と矢印が `<a href>` になり、JS が無くても移動できる。渡さない場合は `<button>` で、JS が必要。
+
+### ScrollArea のスクロールバー
+
+ブラウザのスクロールバーの太さと色だけを変えている。常に表示される環境では場所を取り、中身がその分（Chrome と Firefox で 11px）狭くなる。
 
 ### 対応ブラウザ
 
@@ -119,7 +140,12 @@ Select / Combobox / Menu / Tooltip などの候補一覧は、Dialog の中で�
 | `<dialog>` | Dialog | 37 / 79 | 98 | 15.4 | 使えない |
 | `command` / `commandfor` | Dialog | 135 | 144 | 26.2 | JS で補うので、開閉できる |
 | `closedby` | Dialog | 134 | 141 | 27.3 | 外側のクリックで閉じない。閉じるボタンと Esc では閉じる |
-| `:has()` | Checkbox、Dialog | 105 | 121 | 15.4 | 背面のスクロールが止まらない |
+| `:has()` | Checkbox、Dialog、List、Accordion、Collapsible | 105 | 121 | 15.4 | 背面のスクロールが止まらない。List の Indicator と文字の間隔が詰まる |
+| `<details name>` | Accordion | 120 | 130 | 17.2 | JS が無いとき、複数の項目を同時に開ける。JS があれば 1 つだけ開く |
+| `::details-content` | Accordion、Collapsible | 131 | 143 | 18.4 | 開閉のアニメーションが出ない |
+| `interpolate-size` | Accordion、Collapsible | 129 | 非対応 | Technology Preview のみ | 開閉のアニメーションが出ない |
+| 閉じた `<details>` のページ内検索 | Accordion、Collapsible | 97 | 139 | 26.2 | 閉じた中身が検索で見つからない |
+| `scrollbar-width` / `scrollbar-color` | ScrollArea | 121 | 64 | 18.2 / 26.2 | ブラウザの既定のスクロールバーになる |
 | `@starting-style` | Dialog | 117 | 129 | 17.5 | 開くアニメーションが出ない |
 | `overlay` | Dialog | 117 | 非対応 | 非対応 | 閉じるアニメーションが出ない |
 
