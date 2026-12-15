@@ -1,0 +1,25 @@
+{
+  "name": "collapsible",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/collapsible/collapsible.tsx",
+      "target": "src/components/ui/collapsible/collapsible.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/collapsible/index.ts",
+      "target": "src/components/ui/collapsible/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/collapsible/collapsible.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

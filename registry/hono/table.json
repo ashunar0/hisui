@@ -1,0 +1,30 @@
+{
+  "name": "table",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/table/index.ts",
+      "target": "src/components/ui/table/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/table/table.tsx",
+      "target": "src/components/ui/table/table.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/table/use-table-sort.ts",
+      "target": "src/components/ui/table/use-table-sort.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/table/table.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

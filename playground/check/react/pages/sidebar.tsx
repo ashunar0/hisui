@@ -3,8 +3,18 @@ import type { ReactNode } from "react";
 import { Menu } from "@/components/ui/menu";
 import { Sidebar } from "@/components/ui/sidebar";
 
-const cases: Record<string, ReactNode> = {
-  basic: (
+const menu = (
+  <Menu.Root>
+    <Menu.Trigger asChild>
+      <Sidebar.MenuAction aria-label="その他">…</Sidebar.MenuAction>
+    </Menu.Trigger>
+    <Menu.Content>
+      <Menu.Item value="x">項目</Menu.Item>
+    </Menu.Content>
+  </Menu.Root>
+);
+
+const page = (action: ReactNode) => (
     <Sidebar.Provider>
       <div style={{ display: "flex", height: 400, overflow: "hidden" }}>
         <Sidebar.Root>
@@ -23,14 +33,7 @@ const cases: Record<string, ReactNode> = {
                 <Sidebar.MenuButton asChild>
                   <a href="#b">リンク</a>
                 </Sidebar.MenuButton>
-                <Menu.Root>
-                  <Menu.Trigger asChild>
-                    <Sidebar.MenuAction aria-label="その他">…</Sidebar.MenuAction>
-                  </Menu.Trigger>
-                  <Menu.Content>
-                    <Menu.Item value="x">項目</Menu.Item>
-                  </Menu.Content>
-                </Menu.Root>
+                {action}
               </Sidebar.MenuItem>
             </Sidebar.Group>
           </Sidebar.Content>
@@ -41,7 +44,11 @@ const cases: Record<string, ReactNode> = {
         </div>
       </div>
     </Sidebar.Provider>
-  ),
+);
+
+const cases: Record<string, ReactNode> = {
+  basic: page(menu),
+  plain: page(<Sidebar.MenuAction aria-label="その他">…</Sidebar.MenuAction>),
 };
 
 export default function Page({ name }: { name: string }) {

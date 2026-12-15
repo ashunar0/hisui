@@ -32,6 +32,7 @@
     "spinner",
     "stack",
     "switch",
+    "table",
     "textarea",
     "toolbar"
   ],
@@ -64,7 +65,6 @@
     "slider",
     "splitter",
     "steps",
-    "table",
     "tabs",
     "tags-input",
     "toast",
