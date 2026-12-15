@@ -9,6 +9,7 @@ import { Field } from "@/components/ui/field";
 import { Heading } from "@/components/ui/heading";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { Kbd } from "@/components/ui/kbd";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
@@ -162,6 +163,9 @@ export function Page({ runtime }: { runtime: Runtime }) {
           大見出し
         </Heading>
         <Heading>見出し</Heading>
+      </Case>
+      <Case id="kbd">
+        <Kbd>⌘</Kbd> <Kbd>K</Kbd>
       </Case>
     </main>
   );

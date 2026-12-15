@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Kbd — <kbd data-scope="kbd" data-part="root">
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="kbd"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.25rem;
+    min-width: 1.25rem;
+    padding: 0 calc(var(--hs-spacing) * 1.5);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-color-surface);
+    /* 下側だけに厚みを付けて、物理キーのように見せる */
+    box-shadow: 0 1px 0 var(--hs-color-border);
+    /* <kbd> はブラウザの既定が等幅の書体なので、どこに置いても hisui の書体にする */
+    font-family: var(--hs-font-sans);
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
