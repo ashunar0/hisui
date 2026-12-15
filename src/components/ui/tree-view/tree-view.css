@@ -1,0 +1,205 @@
+/* ==========================================================================
+   TreeView — root / label / tree / branch / branch-control / branch-trigger / branch-indicator / branch-text /
+              branch-content / branch-indent-guide / item / item-text / item-indicator / node-checkbox / node-rename-input
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
+     branch-control と item : data-selected、data-disabled。この 2 つが 1 行になる
+     branch-indicator       : data-state = open / closed
+     node-checkbox          : data-state = checked / unchecked / indeterminate、data-disabled
+   閉じた branch-content と、選択していない item-indicator には hidden
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="tree-view"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+  [data-scope="tree-view"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+  [data-scope="tree-view"][data-part="tree"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 0.5);
+    padding: calc(var(--hs-spacing) * 2);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+  }
+
+  /* ---- 行 ------------------------------------------------------------------------ */
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]) {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 1.5);
+    padding: var(--hs-spacing) calc(var(--hs-spacing) * 2);
+    border-radius: var(--hs-radius-md);
+    outline: none;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-soft);
+    cursor: pointer;
+    transition:
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* branch-indicator の幅と gap の分だけ下げて、文字の位置を branch-control とそろえる */
+  [data-scope="tree-view"][data-part="item"] {
+    padding-left: calc(var(--hs-spacing) * 7.5);
+  }
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]):hover:not([data-disabled]) {
+    background-color: var(--hs-color-hover);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"])[data-selected][data-part] {
+    background-color: var(--hs-color-surface-sunken);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"])[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"], [data-part="branch-trigger"], [data-part="node-checkbox"]):focus-visible {
+    outline: 2px solid transparent; /* 影が描かれないハイコントラスト表示のため */
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+
+  [data-scope="tree-view"]:is([data-part="branch-text"], [data-part="item-text"]) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-scope="tree-view"][data-part="item-indicator"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--hs-color-fg);
+  }
+
+  /* ---- branch -------------------------------------------------------------------- */
+  [data-scope="tree-view"][data-part="branch-trigger"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--hs-radius-sm);
+    cursor: pointer;
+  }
+  [data-scope="tree-view"][data-part="branch-indicator"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    color: var(--hs-color-fg-muted);
+    transition: rotate 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="tree-view"][data-part="branch-indicator"][data-state="open"] {
+    rotate: 90deg;
+  }
+  [data-scope="tree-view"][data-part="branch-content"] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 0.5);
+    padding-left: calc(var(--hs-spacing) * 4);
+  }
+  [data-scope="tree-view"][data-part="branch-indent-guide"] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--hs-spacing) * 2);
+    width: 1px;
+    background-color: var(--hs-color-border);
+  }
+
+  /* ---- node-checkbox --------------------------------------------------------------- */
+  [data-scope="tree-view"][data-part="node-checkbox"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-color-surface);
+    color: var(--hs-color-bg);
+    cursor: pointer;
+    transition:
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="tree-view"][data-part="node-checkbox"][data-state="unchecked"]:hover:not([data-disabled]) {
+    border-color: var(--hs-color-fg-muted);
+  }
+  [data-scope="tree-view"][data-part="node-checkbox"]:is([data-state="checked"], [data-state="indeterminate"]) {
+    border-color: var(--hs-color-fg);
+    background-color: var(--hs-color-fg);
+  }
+  [data-scope="tree-view"][data-part="node-checkbox"][data-disabled] {
+    cursor: not-allowed;
+  }
+
+  /* 名前の変更中だけ出る入力欄。枠は付けず、行の文字と同じ見た目にする */
+  [data-scope="tree-view"][data-part="node-rename-input"] {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  /* ---- 既定のアイコン。Lucide の ChevronRight / Check / Minus と同じ形 ---------------------- */
+  [data-scope="tree-view"][data-part="branch-indicator"]:empty::before,
+  [data-scope="tree-view"][data-part="node-checkbox"]:is([data-state="checked"], [data-state="indeterminate"]):empty::before {
+    content: "";
+    background-color: currentColor;
+  }
+  [data-scope="tree-view"][data-part="branch-indicator"]:empty::before {
+    width: 0.875rem;
+    height: 0.875rem;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="tree-view"][data-part="node-checkbox"]:empty::before {
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="tree-view"][data-part="node-checkbox"][data-state="indeterminate"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  }
+
+  /* ハイコントラスト表示では背景色が消えるので、システムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"])[data-selected][data-part] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="tree-view"]:is([data-part="branch-indent-guide"], [data-part="item-indicator"]),
+    [data-scope="tree-view"][data-part="branch-indicator"]:empty::before,
+    [data-scope="tree-view"][data-part="node-checkbox"]:is([data-state="checked"], [data-state="indeterminate"]):empty::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    /* 選択中の行の中では、行の文字と同じ色にする */
+    [data-scope="tree-view"][data-selected] > [data-scope="tree-view"][data-part="item-indicator"],
+    [data-scope="tree-view"][data-part="branch-control"][data-selected] > [data-scope="tree-view"][data-part="branch-indicator"]:empty::before {
+      background-color: HighlightText;
+    }
+  }
+}

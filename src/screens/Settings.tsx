@@ -1,4 +1,4 @@
-import { Bell, Calendar, Check, ChevronDown, Search } from "lucide-react";
+import { Bell, Calendar, Check, Search } from "lucide-react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SettingsRow } from "@/components/settings-row";
 import { type Theme, useTheme } from "@/components/theme-context";
@@ -115,17 +115,13 @@ export function Settings() {
                 >
                   <Select.Trigger className="md:w-72">
                     <Select.ValueText placeholder="言語を選択" />
-                    <Select.Indicator>
-                      <ChevronDown className="size-4" />
-                    </Select.Indicator>
+                    <Select.Indicator />
                   </Select.Trigger>
                   <Select.Content>
                     {LANGUAGE_COLLECTION.items.map((item) => (
                       <Select.Item key={item.value} item={item}>
                         <Select.ItemText>{item.label}</Select.ItemText>
-                        <Select.ItemIndicator>
-                          <Check className="size-4" />
-                        </Select.ItemIndicator>
+                        <Select.ItemIndicator />
                       </Select.Item>
                     ))}
                   </Select.Content>

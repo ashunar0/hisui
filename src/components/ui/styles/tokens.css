@@ -83,6 +83,8 @@
   --hs-radius-xl: 0.75rem;
 
   --hs-font-sans: "Wix Madefor Text Variable", ui-sans-serif, system-ui, sans-serif;
+  /* 色の値など、桁をそろえて見せる文字用（Tailwind の font-mono と同じ） */
+  --hs-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* 文字の大きさと、その大きさのときの行の高さ（Tailwind の text-* と同じ組） */
   --hs-text-xs: 0.75rem;

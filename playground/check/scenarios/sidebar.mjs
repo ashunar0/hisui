@@ -1,0 +1,43 @@
+// Sidebar の操作。画面は react/pages/sidebar.tsx（起動は react/serve.sh）
+const button = (name) => [
+  name,
+  (page) => page.getByRole("button", { name, exact: true }).click(),
+];
+const key = (name) => [name, (page) => page.keyboard.press(name)];
+const size = (width) => [
+  `幅 ${width}`,
+  (page) => page.setViewportSize({ width, height: 800 }),
+];
+
+export const snapshot = () => {
+  const root = document.querySelector("aside");
+  const action = document.querySelector("[aria-label=その他]");
+  const trigger = document.querySelector("[aria-label^=サイドバー]");
+  return [
+    `左 ${root.getBoundingClientRect().left} 幅 ${root.getBoundingClientRect().width}`,
+    `フォーカス ${document.activeElement.ariaLabel ?? document.activeElement.textContent.trim().slice(0, 8)}`,
+    `その他 ${getComputedStyle(action).opacity} 開いている ${action.ariaExpanded}`,
+    `ボタン ${trigger.ariaLabel}`,
+  ].join(" | ");
+};
+
+const path = "/?page=sidebar&case=basic";
+export const scenarios = {
+  開閉: {
+    path,
+    steps: [button("サイドバーを閉じる"), button("サイドバーを開く"), size(800), size(1100), button("サイドバーを閉じる"), size(800), size(1100)],
+  },
+  幅だけ: { path, steps: [size(800), button("サイドバーを開く"), size(1100), button("サイドバーを閉じる")] },
+  その他のボタン: {
+    path,
+    steps: [
+      ["行に乗せる", (page) => page.getByText("リンク").hover()],
+      button("その他"),
+      ["外に動かす", (page) => page.mouse.move(800, 700)],
+      key("Escape"),
+      key("Shift+Tab"),
+    ],
+  },
+};
+
+export const modes = { normal: {}, strict: { query: "&strict" } };

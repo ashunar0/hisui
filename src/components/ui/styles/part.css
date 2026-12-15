@@ -65,7 +65,21 @@
       [data-scope="pagination"],
       [data-scope="table"],
       [data-scope="list"],
-      [data-scope="tabs"]
+      [data-scope="tabs"],
+      [data-scope="toggle"],
+      [data-scope="toggle-group"],
+      [data-scope="steps"],
+      [data-scope="pin-input"],
+      [data-scope="qr-code"],
+      [data-scope="clipboard"],
+      [data-scope="sidebar"],
+      [data-scope="listbox"],
+      [data-scope="select"],
+      [data-scope="combobox"],
+      [data-scope="tags-input"],
+      [data-scope="tree-view"],
+      [data-scope="date-picker"],
+      [data-scope="color-picker"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -91,7 +105,21 @@
         [data-scope="pagination"] *,
         [data-scope="table"] *,
         [data-scope="list"] *,
-        [data-scope="tabs"] *
+        [data-scope="tabs"] *,
+        [data-scope="toggle"] *,
+        [data-scope="toggle-group"] *,
+        [data-scope="steps"] *,
+        [data-scope="pin-input"] *,
+        [data-scope="qr-code"] *,
+        [data-scope="clipboard"] *,
+        [data-scope="sidebar"] *,
+        [data-scope="listbox"] *,
+        [data-scope="select"] *,
+        [data-scope="combobox"] *,
+        [data-scope="tags-input"] *,
+        [data-scope="tree-view"] *,
+        [data-scope="date-picker"] *,
+        [data-scope="color-picker"] *
       )
     ) {
     font-family: var(--hs-font-sans);

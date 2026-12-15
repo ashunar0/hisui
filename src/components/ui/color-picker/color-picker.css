@@ -1,0 +1,250 @@
+/* ==========================================================================
+   ColorPicker — root / label / control / channel-input / trigger / value-text / positioner / content / view /
+                 area / area-background / area-thumb / eye-dropper-trigger /
+                 channel-slider / channel-slider-label / channel-slider-value-text / channel-slider-track / channel-slider-thumb /
+                 transparency-grid / format-trigger / format-select / swatch-group / swatch-trigger / swatch / swatch-indicator
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
+     content        : data-state = open / closed。閉じているときは hidden
+     swatch-trigger : data-state = checked / unchecked。選んでいない swatch-indicator には hidden
+     channel-input  : data-invalid、data-disabled
+   swatch は、ValueSwatch と Swatch の両方に付く。swatch-trigger の中にあるものが Swatch
+   channel-input の見た目は input.css が当てる。色、つまみの位置、グラデーションは、Ark UI が style に書く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="color-picker"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+  [data-scope="color-picker"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+  [data-scope="color-picker"][data-part="control"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="color-picker"][data-part="channel-input"] {
+    --hs-input-height: 2.25rem;
+    flex: 1;
+    min-width: 0;
+    font-family: var(--hs-font-mono);
+  }
+  [data-scope="color-picker"][data-part="value-text"] {
+    font-family: var(--hs-font-mono);
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg);
+  }
+
+  /* ---- ボタン ------------------------------------------------------------------------ */
+  [data-scope="color-picker"]:is([data-part="trigger"], [data-part="eye-dropper-trigger"], [data-part="format-trigger"], [data-part="swatch-trigger"]) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--hs-radius-md);
+    background-color: transparent;
+    color: var(--hs-color-fg-soft);
+    cursor: pointer;
+  }
+  [data-scope="color-picker"]:is([data-part="trigger"], [data-part="eye-dropper-trigger"], [data-part="format-trigger"]) {
+    transition:
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="color-picker"][data-part="trigger"] {
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: calc(var(--hs-spacing) * 0.5);
+    border: 1px solid var(--hs-color-border);
+    /* 隣に並ぶ channel-input（input.css）とそろえる */
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-color-surface);
+  }
+  [data-scope="color-picker"][data-part="eye-dropper-trigger"] {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  [data-scope="color-picker"][data-part="format-trigger"] {
+    justify-content: flex-start;
+    gap: var(--hs-spacing);
+    height: 1.75rem;
+    padding: 0 calc(var(--hs-spacing) * 2);
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-weight: var(--hs-font-medium);
+  }
+  [data-scope="color-picker"]:is([data-part="trigger"], [data-part="eye-dropper-trigger"], [data-part="format-trigger"]):hover:not(:disabled) {
+    background-color: var(--hs-color-hover);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="color-picker"][data-part="format-select"] {
+    height: 1.75rem;
+    margin: 0;
+    padding: 0 calc(var(--hs-spacing) * 2);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    color: var(--hs-color-fg);
+    cursor: pointer;
+  }
+  [data-scope="color-picker"]:is([data-part="trigger"], [data-part="eye-dropper-trigger"], [data-part="format-trigger"], [data-part="format-select"]):focus-visible {
+    outline: 2px solid transparent; /* 影が描かれないハイコントラスト表示のため */
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+  [data-scope="color-picker"]:is([data-part="trigger"], [data-part="eye-dropper-trigger"], [data-part="format-select"], [data-part="swatch-trigger"]):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* ---- content ------------------------------------------------------------------------ */
+  [data-scope="color-picker"][data-part="content"] {
+    /* Ark UI が positioner の z-index に写す */
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 3);
+    width: calc(var(--hs-spacing) * 64);
+    padding: calc(var(--hs-spacing) * 3);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    box-shadow: var(--hs-shadow-floating);
+    outline: none;
+
+    /* body の直下に描くので、ページの文字の指定に頼らない */
+    font-family: var(--hs-font-sans);
+    font-size: var(--hs-text-base);
+    line-height: var(--hs-leading-normal);
+
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
+  }
+  /* hidden が外れた瞬間の、アニメーションの始点。閉じるときは、すぐに消える */
+  @starting-style {
+    [data-scope="color-picker"][data-part="content"] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  /* ---- area / channel-slider --------------------------------------------------------------- */
+  [data-scope="color-picker"][data-part="area"] {
+    width: 100%;
+    height: calc(var(--hs-spacing) * 40);
+    overflow: hidden;
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+  }
+  [data-scope="color-picker"][data-part="area-background"] {
+    width: 100%;
+    height: 100%;
+  }
+  [data-scope="color-picker"][data-part="channel-slider"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+  [data-scope="color-picker"]:is([data-part="channel-slider-label"], [data-part="channel-slider-value-text"]) {
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    color: var(--hs-color-fg-soft);
+  }
+  [data-scope="color-picker"][data-part="channel-slider-value-text"] {
+    font-family: var(--hs-font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="color-picker"][data-part="channel-slider-track"] {
+    width: 100%;
+    height: calc(var(--hs-spacing) * 3);
+    border: 1px solid var(--hs-color-border);
+    border-radius: 9999px;
+  }
+  [data-scope="color-picker"][data-part="transparency-grid"] {
+    border-radius: 9999px;
+  }
+  /* つまみは、どの色の上でも見えるように、テーマに関係なく白い枠と黒い線で描く */
+  [data-scope="color-picker"]:is([data-part="area-thumb"], [data-part="channel-slider-thumb"]) {
+    --hs-color-picker-thumb-line: 0 0 0 1px rgba(0, 0, 0, 0.4);
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #fff;
+    border-radius: 9999px;
+    box-shadow: var(--hs-color-picker-thumb-line);
+    outline: none;
+  }
+  /* area-thumb は、Ark UI が style の transform で中央にそろえる */
+  [data-scope="color-picker"][data-part="channel-slider-thumb"] {
+    translate: -50% -50%;
+  }
+  [data-scope="color-picker"]:is([data-part="area-thumb"], [data-part="channel-slider-thumb"]):focus-visible {
+    box-shadow:
+      var(--hs-color-picker-thumb-line),
+      0 0 0 3px var(--hs-color-fg-subtle);
+  }
+
+  /* ---- swatch ---------------------------------------------------------------------------- */
+  [data-scope="color-picker"][data-part="swatch-group"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+  [data-scope="color-picker"][data-part="swatch"] {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--hs-radius-sm);
+  }
+  [data-scope="color-picker"][data-part="swatch-trigger"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    /* 選択中とフォーカスの輪は、色の見本との間を 2px 空けて描く */
+    outline: none;
+    outline-offset: 2px;
+    transition: scale 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="color-picker"][data-part="swatch-trigger"] > [data-scope="color-picker"][data-part="swatch"] {
+    border: 1px solid color-mix(in oklab, var(--hs-color-border) 40%, transparent);
+    border-radius: var(--hs-radius-md);
+  }
+  [data-scope="color-picker"][data-part="swatch-trigger"]:hover:not(:disabled) {
+    scale: 1.1;
+  }
+  [data-scope="color-picker"][data-part="swatch-trigger"][data-state="checked"] {
+    outline: 2px solid var(--hs-color-fg);
+  }
+  [data-scope="color-picker"][data-part="swatch-trigger"]:focus-visible {
+    outline: 2px solid var(--hs-color-fg-subtle);
+  }
+  [data-scope="color-picker"][data-part="swatch-indicator"] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
+  }
+
+  /* 色の見本は、ハイコントラスト表示でも元の色で見せる */
+  @media (forced-colors: active) {
+    [data-scope="color-picker"][data-part="swatch"] {
+      forced-color-adjust: none;
+    }
+  }
+}

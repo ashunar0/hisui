@@ -11,7 +11,7 @@ export const PARTS = [
   {
     name: "Toggle.Root",
     description:
-      "2 状態 button。 pressed / unpressed を data-state=on/off で持つ。 default は outline + 押下で塗りつぶし。",
+      "2 状態 button。 pressed / unpressed を aria-pressed で持つ。 default は outline + 押下で塗りつぶし。",
   },
   {
     name: "Toggle.Indicator",
@@ -22,7 +22,7 @@ export const PARTS = [
 
 # Toggle
 
-2 状態 button。 押下で data-state=on になる以外は plain button。 ToggleGroup のように mutually-exclusive にせず、単独で on/off を持たせたい時に使う (ex. bold / italic / wifi toggle)。
+2 状態 button。 押下で aria-pressed=true になる以外は plain button。 ToggleGroup のように mutually-exclusive にせず、単独で on/off を持たせたい時に使う (ex. bold / italic / wifi toggle)。
 
 ## Usage
 
@@ -96,7 +96,7 @@ Indicator は任意。 icon を on/off で切替たい時だけ使う。
     },
     {
       name: "onPressedChange",
-      type: "(pressed: boolean) => void",
+      type: "(details: { pressed: boolean }) => void",
       default: "—",
       description: "状態変化の callback。",
     },
@@ -104,7 +104,7 @@ Indicator は任意。 icon を on/off で切替たい時だけ使う。
       name: "disabled",
       type: "boolean",
       default: "false",
-      description: "data-disabled が付き opacity-50 + cursor-not-allowed。",
+      description: "button の disabled。 opacity-50 + cursor-not-allowed。",
     },
   ]}
 />

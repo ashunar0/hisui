@@ -1,33 +1,30 @@
 "use client";
 
-import { PanelLeft } from "lucide-react";
 import {
   createContext,
-  type AnchorHTMLAttributes,
-  type ButtonHTMLAttributes,
-  type CSSProperties,
-  type HTMLAttributes,
-  type ReactNode,
   useContext,
   useState,
   useSyncExternalStore,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
 } from "react";
-import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/icon-button";
 import { Slot } from "@/lib/slot";
-import { cn } from "@/lib/utils";
+import "./sidebar.css";
 
+// 見た目は sidebar.css。ここは、開閉の状態を持つことと、HTML を出すことだけをする
 const SIDEBAR_MEDIA_QUERY = "(min-width: 1024px)";
 
 // 「explicit に user が toggle した state」 と 「viewport で決まる default」 を分離。
-// SSR では explicit=null → CSS の lg: responsive variant で default 表示が決まり、
+// SSR では explicit=null → CSS の @media で default 表示が決まり、
 // JS / viewport を読む必要が無いので hydration mismatch / flash どちらも起きない。
 // user が toggle した瞬間 explicit が boolean になり CSS responsive を上書きする。
 type SidebarContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
   toggle: () => void;
-  /** explicit override が無い (auto) かどうか。 Root の class 分岐用 */
+  /** explicit override が無い (auto) かどうか。 Root が data-state を出すかの分岐用 */
   isAuto: boolean;
 };
 
@@ -76,73 +73,67 @@ function Provider({ children }: ProviderProps) {
   );
 }
 
-function Root({ className, style, ...props }: HTMLAttributes<HTMLElement>) {
+/** 開閉を一度も操作していない間は data-state を付けず、開くかどうかを CSS が画面の幅で決める */
+function Root(props: ComponentProps<"aside">) {
   const { open, isAuto } = useSidebar();
   return (
     <aside
-      style={{ "--sidebar-w": "16rem", ...style } as CSSProperties}
-      className={cn(
-        "flex w-(--sidebar-w) flex-col border-r border-border bg-surface-muted",
-        "transition-[margin-left] duration-200 ease-out",
-        isAuto
-          ? // auto: mobile 閉じ / desktop 開きを CSS で制御
-            "-ml-(--sidebar-w) lg:ml-0"
-          : !open && "-ml-(--sidebar-w)",
-        className,
-      )}
       {...props}
+      data-state={isAuto ? undefined : open ? "open" : "closed"}
+      data-scope="sidebar"
+      data-part="root"
     />
   );
 }
 
-function Trigger(props: ButtonHTMLAttributes<HTMLButtonElement>) {
+/** 中身が無ければ、CSS がアイコンを描く */
+function Trigger({ onClick, children, ...props }: ComponentProps<"button">) {
   const { open, toggle } = useSidebar();
   return (
     <IconButton
-      {...props}
-      onClick={toggle}
       aria-label={open ? "サイドバーを閉じる" : "サイドバーを開く"}
+      {...props}
+      onClick={(event: MouseEvent<HTMLButtonElement>) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) toggle();
+      }}
     >
-      <Icon>
-        <PanelLeft />
-      </Icon>
+      {children ?? <span data-scope="sidebar" data-part="trigger-icon" />}
     </IconButton>
   );
 }
 
-function Header({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return <header className={cn("p-3", className)} {...props} />;
+function Header(props: ComponentProps<"header">) {
+  return <header {...props} data-scope="sidebar" data-part="header" />;
 }
 
-function Content({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return (
-    <nav
-      className={cn("flex min-h-0 flex-1 flex-col gap-4 p-4", className)}
-      {...props}
-    />
-  );
+function Content(props: ComponentProps<"nav">) {
+  return <nav {...props} data-scope="sidebar" data-part="content" />;
 }
 
-function Footer({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return <footer className={cn("p-3", className)} {...props} />;
+function Footer(props: ComponentProps<"footer">) {
+  return <footer {...props} data-scope="sidebar" data-part="footer" />;
 }
 
-type GroupProps = HTMLAttributes<HTMLDivElement> & {
+type GroupProps = ComponentProps<"div"> & {
   label?: ReactNode;
 };
 
-function Group({ label, className, children, ...props }: GroupProps) {
+function Group({ label, children, ...props }: GroupProps) {
   return (
-    <div className={cn("flex flex-col gap-1", className)} {...props}>
+    <div {...props} data-scope="sidebar" data-part="group">
       {label && (
-        <h2 className="px-3 pb-1 text-xs font-medium text-fg-muted">{label}</h2>
+        <h2 data-scope="sidebar" data-part="group-label">
+          {label}
+        </h2>
       )}
       {children}
     </div>
   );
 }
 
-type MenuButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+type MenuButtonProps = ComponentProps<"a"> & {
+  /** 今のページ。aria-current="page" を付ける */
   active?: boolean;
   asChild?: boolean;
 };
@@ -150,52 +141,36 @@ type MenuButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 function MenuButton({
   active = false,
   asChild = false,
-  className,
   ...props
 }: MenuButtonProps) {
   const Comp = asChild ? Slot : "a";
   return (
     <Comp
-      className={cn(
-        "flex items-center gap-3 rounded-md px-3 py-2 text-sm",
-        active
-          ? "bg-surface-sunken font-semibold text-fg [&_svg]:stroke-[2.5]"
-          : "text-fg-soft hover:bg-hover",
-        className,
-      )}
+      aria-current={active ? "page" : undefined}
       {...props}
+      data-scope="sidebar"
+      data-part="menu-button"
     />
   );
 }
 
-function MenuItem({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div className={cn("group/menu-item relative", className)} {...props} />
-  );
+function MenuItem(props: ComponentProps<"div">) {
+  return <div {...props} data-scope="sidebar" data-part="menu-item" />;
 }
 
-type MenuActionProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type MenuActionProps = ComponentProps<"button"> & {
   asChild?: boolean;
 };
 
-function MenuAction({
-  asChild = false,
-  className,
-  type = "button",
-  ...props
-}: MenuActionProps) {
+/** 行の右端のボタン。行にマウスを乗せるかフォーカスが入ったときと、開いている間だけ見える */
+function MenuAction({ asChild = false, ...props }: MenuActionProps) {
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
-      type={asChild ? undefined : type}
-      className={cn(
-        "-translate-y-1/2 absolute top-1/2 right-1 inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-fg-soft opacity-0 transition-opacity",
-        "hover:bg-hover",
-        "group-hover/menu-item:opacity-100 group-focus-within/menu-item:opacity-100",
-        "data-[state=open]:opacity-100",
-        className,
-      )}
+      {...(asChild ? {} : { type: "button" as const })}
       {...props}
+      data-scope="sidebar"
+      data-part="menu-action"
     />
   );
 }

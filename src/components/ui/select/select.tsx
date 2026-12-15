@@ -6,131 +6,111 @@ import {
   type CollectionItem,
 } from "@ark-ui/react/select";
 import { type ComponentProps, createContext, useContext } from "react";
-import { cn } from "@/lib/utils";
 import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import type { InputProps } from "../input";
 import { Portal, type PortalProps } from "../portal";
+// trigger と候補の見た目は Input と Menu と同じなので、CSS を共有する
+import "../input/input.css";
+import "../menu/menu.css";
+import "./select.css";
 
-type SelectSize = "xs" | "sm" | "md" | "lg";
+// 動きは Ark UI（Zag.js）、見た目は select.css と上の 2 つ。
+// data-scope と data-part は Ark UI も付けるが、見た目のある部品では {...props} の後ろにも書く（理由は menu.tsx と同じ）
 
-const SelectSizeContext = createContext<SelectSize>("md");
-const useSelectSize = () => useContext(SelectSizeContext);
-
-type RootProps<T extends CollectionItem> = ArkSelect.RootProps<T> & {
-  size?: SelectSize;
-};
+// 見た目の指定は Root で受け、Trigger が属性にして出す
+type Look = Pick<InputProps, "emphasis" | "flushed" | "size">;
+const LookContext = createContext<Look>({});
 
 function Root<T extends CollectionItem>({
-  size = "md",
-  className,
+  emphasis,
+  flushed,
+  size,
   ...props
-}: RootProps<T>) {
+}: ArkSelect.RootProps<T> & Look) {
   return (
-    <SelectSizeContext.Provider value={size}>
+    <LookContext.Provider value={{ emphasis, flushed, size }}>
       <ArkSelect.Root
-        className={cn("flex flex-col gap-2", className)}
         {...useArkFieldProps(props, "hiddenSelect")}
+        data-scope="select"
+        data-part="root"
       />
-    </SelectSizeContext.Provider>
+    </LookContext.Provider>
   );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.Label>) {
+function Label(props: ComponentProps<typeof ArkSelect.Label>) {
   return (
     <ArkSelect.Label
-      className={cn("block text-sm font-medium text-fg", className)}
       {...props}
+      data-scope="select"
+      data-part="label"
     />
   );
 }
 
-function Control({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.Control>) {
+function Control(props: ComponentProps<typeof ArkSelect.Control>) {
   return (
     <ArkSelect.Control
-      className={cn("relative inline-flex items-center", className)}
       {...props}
+      data-scope="select"
+      data-part="control"
     />
   );
 }
 
-const triggerSizeClasses: Record<SelectSize, string> = {
-  xs: "h-7 px-2 text-xs",
-  sm: "h-8 px-2.5 text-sm",
-  md: "h-10 px-3 text-sm",
-  lg: "h-12 px-4 text-base",
-};
-
-function Trigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.Trigger>) {
-  const size = useSelectSize();
+function Trigger(props: ComponentProps<typeof ArkSelect.Trigger>) {
+  const { emphasis, flushed, size } = useContext(LookContext);
   return (
     <ArkSelect.Trigger
-      className={cn(
-        "inline-flex cursor-pointer items-center justify-between gap-2 rounded-md border border-border bg-surface text-fg outline-none transition-colors",
-        "hover:bg-hover",
-        "focus-visible:ring-2 focus-visible:ring-fg/20",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        "data-placeholder-shown:text-fg-muted",
-        triggerSizeClasses[size],
-        className,
-      )}
+      data-emphasis={emphasis}
+      data-flushed={flushed ? "" : undefined}
+      data-size={size}
       {...props}
+      data-scope="select"
+      data-part="trigger"
     />
   );
 }
 
-function ValueText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.ValueText>) {
+function ValueText(props: ComponentProps<typeof ArkSelect.ValueText>) {
   return (
-    <ArkSelect.ValueText className={cn("truncate", className)} {...props} />
+    <ArkSelect.ValueText
+      {...props}
+      data-scope="select"
+      data-part="value-text"
+    />
   );
 }
 
-function Indicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.Indicator>) {
+/** Trigger の中に置く。開くと 180 度回る。中身が無ければ CSS が矢印を描く */
+function Indicator(props: ComponentProps<typeof ArkSelect.Indicator>) {
   return (
     <ArkSelect.Indicator
-      className={cn(
-        "text-fg-muted transition-transform data-[state=open]:rotate-180",
-        className,
-      )}
       {...props}
+      data-scope="select"
+      data-part="indicator"
     />
   );
 }
 
-function ClearTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.ClearTrigger>) {
+/** 選択を消すボタン。中身が無ければ CSS が × を描く */
+function ClearTrigger(props: ComponentProps<typeof ArkSelect.ClearTrigger>) {
   return (
     <ArkSelect.ClearTrigger
-      className={cn(
-        "inline-flex size-5 cursor-pointer items-center justify-center rounded text-fg-muted hover:bg-hover hover:text-fg",
-        className,
-      )}
       {...props}
+      data-scope="select"
+      data-part="clear-trigger"
     />
   );
 }
 
-function Positioner({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.Positioner>) {
+function Positioner(props: ComponentProps<typeof ArkSelect.Positioner>) {
   return (
-    <ArkSelect.Positioner className={cn("z-50!", className)} {...props} />
+    <ArkSelect.Positioner
+      {...props}
+      data-scope="select"
+      data-part="positioner"
+    />
   );
 }
 
@@ -158,100 +138,89 @@ type ContentProps = ComponentProps<typeof ArkSelect.Content> & {
  * `portalled={false}` でもよい。その場合は Select.Root の位置に出るので、
  * 親に `overflow: hidden` があると切れる。
  */
-function Content({
-  className,
-  container,
-  portalled = true,
-  ...props
-}: ContentProps) {
+function Content({ container, portalled = true, ...props }: ContentProps) {
   return (
     <Portal container={container} disabled={!portalled}>
-      <ArkSelect.Positioner className="z-50!">
-        <ArkSelect.Content
-          className={cn(
-            "min-w-32 rounded-md border border-border bg-surface p-1 shadow-md focus:outline-none",
-            "data-[state=open]:animate-menu-open",
-            className,
-          )}
-          {...props}
-        />
-      </ArkSelect.Positioner>
+      <Positioner>
+        <ArkSelect.Content {...props} data-scope="select" data-part="content" />
+      </Positioner>
     </Portal>
   );
 }
 
-function List({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.List>) {
+function List(props: ComponentProps<typeof ArkSelect.List>) {
   return (
     <ArkSelect.List
-      className={cn("flex flex-col gap-0.5", className)}
       {...props}
+      data-scope="select"
+      data-part="list"
     />
   );
 }
 
-function ItemGroup({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.ItemGroup>) {
+function ItemGroup(props: ComponentProps<typeof ArkSelect.ItemGroup>) {
   return (
     <ArkSelect.ItemGroup
-      className={cn("flex flex-col gap-0.5", className)}
       {...props}
+      data-scope="select"
+      data-part="item-group"
     />
   );
 }
 
-function ItemGroupLabel({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.ItemGroupLabel>) {
+function ItemGroupLabel(props: ComponentProps<typeof ArkSelect.ItemGroupLabel>) {
   return (
     <ArkSelect.ItemGroupLabel
-      className={cn(
-        "px-2 pt-1.5 pb-1 text-[11px] font-medium tracking-wide text-fg-muted uppercase",
-        className,
-      )}
       {...props}
+      data-scope="select"
+      data-part="item-group-label"
     />
   );
 }
 
-function Item({ className, ...props }: ComponentProps<typeof ArkSelect.Item>) {
+function Item(props: ComponentProps<typeof ArkSelect.Item>) {
   return (
     <ArkSelect.Item
-      className={cn(
-        "flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-sm text-fg-soft outline-none data-highlighted:bg-hover data-highlighted:text-fg data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
       {...props}
+      data-scope="select"
+      data-part="item"
     />
   );
 }
 
-function ItemText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkSelect.ItemText>) {
+function ItemText(props: ComponentProps<typeof ArkSelect.ItemText>) {
   return (
-    <ArkSelect.ItemText className={cn("truncate", className)} {...props} />
+    <ArkSelect.ItemText
+      {...props}
+      data-scope="select"
+      data-part="item-text"
+    />
   );
 }
 
-const ItemIndicator = ArkSelect.ItemIndicator;
-const Context = ArkSelect.Context;
-const ItemContext = ArkSelect.ItemContext;
-const RootProvider = ArkSelect.RootProvider;
+/** 選択中の印。中身が無ければ CSS がチェックを描く */
+function ItemIndicator(props: ComponentProps<typeof ArkSelect.ItemIndicator>) {
+  return (
+    <ArkSelect.ItemIndicator
+      {...props}
+      data-scope="select"
+      data-part="item-indicator"
+    />
+  );
+}
 
 function HiddenSelect(props: ComponentProps<typeof ArkSelect.HiddenSelect>) {
-  return <ArkSelect.HiddenSelect aria-describedby={useFieldDescribedBy()} {...props} />;
+  return (
+    <ArkSelect.HiddenSelect aria-describedby={useFieldDescribedBy()} {...props} />
+  );
 }
 
 export const Select = {
+  // 見た目を持たない部品は、Ark UI のものをそのまま出す
+  RootProvider: ArkSelect.RootProvider,
+  Context: ArkSelect.Context,
+  ItemContext: ArkSelect.ItemContext,
   Root,
-  RootProvider,
   Label,
   Control,
   Trigger,
@@ -267,8 +236,6 @@ export const Select = {
   ItemText,
   ItemIndicator,
   HiddenSelect,
-  Context,
-  ItemContext,
 };
 
 export { createListCollection };

@@ -1,159 +1,154 @@
 "use client";
 
-import { TagsInput as ArkTagsInput } from "@ark-ui/react/tags-input";
-import { X } from "lucide-react";
-import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import {
+  TagsInput as ArkTagsInput,
+  useTagsInputContext,
+} from "@ark-ui/react/tags-input";
+import { type ComponentProps, createContext, useContext } from "react";
 import { useArkFieldProps, useFieldDescribedBy } from "../field-context";
+import type { InputProps } from "../input";
+// 枠の見た目は Input と同じなので、CSS を共有する
+import "../input/input.css";
+import "./tags-input.css";
+
+// 動きは Ark UI（Zag.js）、見た目は tags-input.css と input.css。
+// data-scope と data-part は Ark UI も付けるが、見た目のある部品では {...props} の後ろにも書く（理由は menu.tsx と同じ）
+
+// 見た目の指定は Root で受け、Control が属性にして出す
+type Look = Pick<InputProps, "emphasis" | "flushed">;
+const LookContext = createContext<Look>({});
 
 function Root({
-  className,
+  emphasis,
+  flushed,
   ...props
-}: ComponentProps<typeof ArkTagsInput.Root>) {
+}: ComponentProps<typeof ArkTagsInput.Root> & Look) {
   return (
-    <ArkTagsInput.Root
-      className={cn("flex flex-col gap-1.5", className)}
-      {...useArkFieldProps(props, "hiddenInput")}
-    />
+    <LookContext.Provider value={{ emphasis, flushed }}>
+      <ArkTagsInput.Root
+        {...useArkFieldProps(props, "hiddenInput")}
+        data-scope="tags-input"
+        data-part="root"
+      />
+    </LookContext.Provider>
   );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTagsInput.Label>) {
+function Label(props: ComponentProps<typeof ArkTagsInput.Label>) {
   return (
     <ArkTagsInput.Label
-      className={cn("text-sm font-medium text-fg-soft", className)}
       {...props}
+      data-scope="tags-input"
+      data-part="label"
     />
   );
 }
 
-function Control({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTagsInput.Control>) {
+function Control(props: ComponentProps<typeof ArkTagsInput.Control>) {
+  const { emphasis, flushed } = useContext(LookContext);
   return (
     <ArkTagsInput.Control
-      className={cn(
-        "flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-border bg-surface p-1.5 transition-colors",
-        "focus-within:ring-2 focus-within:ring-fg/20",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
+      data-emphasis={emphasis}
+      data-flushed={flushed ? "" : undefined}
       {...props}
+      data-scope="tags-input"
+      data-part="control"
     />
   );
 }
 
-function Input({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTagsInput.Input>) {
+function Input(props: ComponentProps<typeof ArkTagsInput.Input>) {
   return (
     <ArkTagsInput.Input
-      className={cn(
-        "min-w-24 flex-1 bg-transparent px-1 text-sm text-fg placeholder:text-fg-subtle focus:outline-none",
-        className,
-      )}
       {...props}
+      data-scope="tags-input"
+      data-part="input"
     />
   );
 }
 
-function Item({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTagsInput.Item>) {
+function Item(props: ComponentProps<typeof ArkTagsInput.Item>) {
   return (
     <ArkTagsInput.Item
-      className={cn(
-        "inline-flex items-center rounded-sm bg-surface-sunken text-xs text-fg transition-colors data-highlighted:bg-active",
-        className,
-      )}
       {...props}
+      data-scope="tags-input"
+      data-part="item"
     />
   );
 }
 
-function ItemPreview({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTagsInput.ItemPreview>) {
+function ItemPreview(props: ComponentProps<typeof ArkTagsInput.ItemPreview>) {
   return (
     <ArkTagsInput.ItemPreview
-      className={cn("flex items-center gap-1 px-2 py-0.5", className)}
       {...props}
+      data-scope="tags-input"
+      data-part="item-preview"
     />
   );
 }
 
-function ItemText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTagsInput.ItemText>) {
-  return <ArkTagsInput.ItemText className={cn(className)} {...props} />;
+function ItemText(props: ComponentProps<typeof ArkTagsInput.ItemText>) {
+  return (
+    <ArkTagsInput.ItemText
+      {...props}
+      data-scope="tags-input"
+      data-part="item-text"
+    />
+  );
 }
 
+/** タグを削除するボタン。中身が無ければ CSS が × を描く */
 function ItemDeleteTrigger({
-  className,
+  onFocus,
   ...props
 }: ComponentProps<typeof ArkTagsInput.ItemDeleteTrigger>) {
+  const { focus } = useTagsInputContext();
   return (
     <ArkTagsInput.ItemDeleteTrigger
-      className={cn(
-        "flex size-3.5 cursor-pointer items-center justify-center rounded-full text-fg-muted hover:bg-active hover:text-fg",
-        className,
-      )}
       {...props}
-    >
-      <X className="size-2.5" strokeWidth={2.5} />
-    </ArkTagsInput.ItemDeleteTrigger>
+      // Tab では移らないボタンだが、WebKit は Popover や Dialog を開いたときのフォーカス先に選ぶ。入力欄に渡す
+      onFocus={(event) => {
+        onFocus?.(event);
+        if (!event.defaultPrevented) focus();
+      }}
+      data-scope="tags-input"
+      data-part="item-delete-trigger"
+    />
   );
 }
 
-function ItemInput({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTagsInput.ItemInput>) {
+function ItemInput(props: ComponentProps<typeof ArkTagsInput.ItemInput>) {
   return (
     <ArkTagsInput.ItemInput
-      className={cn("bg-transparent px-2 py-0.5 text-xs focus:outline-none", className)}
       {...props}
+      data-scope="tags-input"
+      data-part="item-input"
     />
   );
 }
 
-function ClearTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTagsInput.ClearTrigger>) {
+function ClearTrigger(props: ComponentProps<typeof ArkTagsInput.ClearTrigger>) {
   return (
     <ArkTagsInput.ClearTrigger
-      className={cn(
-        "inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-medium text-fg-muted outline-none transition-colors",
-        "hover:bg-hover hover:text-fg",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent data-disabled:hover:text-fg-muted",
-        className,
-      )}
       {...props}
+      data-scope="tags-input"
+      data-part="clear-trigger"
     />
   );
 }
 
-const Context = ArkTagsInput.Context;
-const ItemContext = ArkTagsInput.ItemContext;
-const RootProvider = ArkTagsInput.RootProvider;
-
 function HiddenInput(props: ComponentProps<typeof ArkTagsInput.HiddenInput>) {
-  return <ArkTagsInput.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />;
+  return (
+    <ArkTagsInput.HiddenInput aria-describedby={useFieldDescribedBy()} {...props} />
+  );
 }
 
 export const TagsInput = {
+  // 見た目を持たない部品は、Ark UI のものをそのまま出す
+  RootProvider: ArkTagsInput.RootProvider,
+  Context: ArkTagsInput.Context,
+  ItemContext: ArkTagsInput.ItemContext,
   Root,
-  RootProvider,
   Label,
   Control,
   Input,
@@ -164,6 +159,4 @@ export const TagsInput = {
   ItemInput,
   ClearTrigger,
   HiddenInput,
-  Context,
-  ItemContext,
 };

@@ -7,14 +7,21 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/pin-input/pin-input-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/pin-input/pin-input.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/pin-input/index.ts",
       "type": "registry:ui"
     }
   ],
-  "dependencies": [
-    "@ark-ui/react"
-  ],
+  "dependencies": [],
   "registryDependencies": [
-    "field-context"
+    "field-context",
+    "styles"
   ]
 }

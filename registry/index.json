@@ -106,11 +106,10 @@
     },
     {
       "name": "clipboard",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "collapsible",
@@ -126,7 +125,9 @@
       ],
       "registryDependencies": [
         "field-context",
-        "portal"
+        "input",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -136,7 +137,10 @@
       ],
       "registryDependencies": [
         "field-context",
-        "portal"
+        "input",
+        "menu",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -152,11 +156,13 @@
     {
       "name": "date-picker",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
       "registryDependencies": [
-        "portal"
+        "field-context",
+        "input",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -279,10 +285,13 @@
     {
       "name": "listbox",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "input",
+        "menu",
+        "styles"
+      ]
     },
     {
       "name": "menu",
@@ -322,11 +331,10 @@
     },
     {
       "name": "pin-input",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "styles"
       ]
     },
     {
@@ -369,9 +377,11 @@
     {
       "name": "qr-code",
       "dependencies": [
-        "@ark-ui/react"
+        "uqr"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "radio-group",
@@ -412,7 +422,10 @@
       ],
       "registryDependencies": [
         "field-context",
-        "portal"
+        "input",
+        "menu",
+        "portal",
+        "styles"
       ]
     },
     {
@@ -424,12 +437,10 @@
     },
     {
       "name": "sidebar",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "icon",
-        "icon-button"
+        "icon-button",
+        "styles"
       ]
     },
     {
@@ -458,7 +469,9 @@
       "dependencies": [
         "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "stack",
@@ -469,11 +482,10 @@
     },
     {
       "name": "steps",
-      "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "switch",
@@ -500,11 +512,12 @@
     {
       "name": "tags-input",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
       "registryDependencies": [
-        "field-context"
+        "field-context",
+        "input",
+        "styles"
       ]
     },
     {
@@ -527,17 +540,17 @@
     },
     {
       "name": "toggle",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "toggle-group",
-      "dependencies": [
-        "@ark-ui/react"
-      ],
-      "registryDependencies": []
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "toolbar",
@@ -558,10 +571,11 @@
     {
       "name": "tree-view",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     }
   ]
 }

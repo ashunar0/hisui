@@ -1,4 +1,4 @@
-import { Check, ChevronDown, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, createListCollection } from "@/components/ui/select";
 
@@ -28,18 +28,14 @@ function BasicSelect() {
       <Select.Control className="mt-1.5">
         <Select.Trigger className="w-56">
           <Select.ValueText placeholder="Select a framework" />
-          <Select.Indicator>
-            <ChevronDown className="size-4" />
-          </Select.Indicator>
+          <Select.Indicator />
         </Select.Trigger>
       </Select.Control>
       <Select.Content className="w-56">
         {FRAMEWORKS.items.map((item) => (
           <Select.Item key={item.value} item={item}>
             <Select.ItemText>{item.label}</Select.ItemText>
-            <Select.ItemIndicator>
-              <Check className="size-4" />
-            </Select.ItemIndicator>
+            <Select.ItemIndicator />
           </Select.Item>
         ))}
       </Select.Content>
@@ -68,9 +64,7 @@ function GroupedSelect() {
       <Select.Control className="mt-1.5">
         <Select.Trigger className="w-56">
           <Select.ValueText placeholder="Select a country" />
-          <Select.Indicator>
-            <ChevronDown className="size-4" />
-          </Select.Indicator>
+          <Select.Indicator />
         </Select.Trigger>
       </Select.Control>
       <Select.Content className="w-56">
@@ -82,9 +76,7 @@ function GroupedSelect() {
               .map((item) => (
                 <Select.Item key={item.value} item={item}>
                   <Select.ItemText>{item.label}</Select.ItemText>
-                  <Select.ItemIndicator>
-                    <Check className="size-4" />
-                  </Select.ItemIndicator>
+                  <Select.ItemIndicator />
                 </Select.Item>
               ))}
           </Select.ItemGroup>
@@ -118,9 +110,7 @@ function ClearableSelect() {
         <Select.Control className="mt-1.5 gap-2">
           <Select.Trigger className="w-56">
             <Select.ValueText placeholder="No priority" />
-            <Select.Indicator>
-              <ChevronDown className="size-4" />
-            </Select.Indicator>
+            <Select.Indicator />
           </Select.Trigger>
           <Select.ClearTrigger>
             <X className="size-4" />
@@ -132,9 +122,7 @@ function ClearableSelect() {
           {PRIORITIES.items.map((item) => (
             <Select.Item key={item.value} item={item}>
               <Select.ItemText>{item.label}</Select.ItemText>
-              <Select.ItemIndicator>
-                <Check className="size-4" />
-              </Select.ItemIndicator>
+              <Select.ItemIndicator />
             </Select.Item>
           ))}
         </Select.Content>

@@ -30,7 +30,7 @@ export const PARTS = [
   {
     name: "TagsInput.Item / ItemPreview / ItemText / ItemDeleteTrigger / ItemInput",
     description:
-      "1 つの chip の構成。 Preview は表示モード、 Input は double-click で編集モードに切替。 DeleteTrigger は X。",
+      "1 つの chip の構成。 Preview は表示モード、 Input は double-click で編集モードに切替。 DeleteTrigger は中身を省略すると × を表示。",
   },
   {
     name: "TagsInput.ClearTrigger",
@@ -142,6 +142,24 @@ Context render-prop で value を回して Item を map するのが基本契約
       type: "boolean",
       default: "true",
       description: "Preview を double-click → ItemInput で編集できるか。",
+    },
+    {
+      name: "emphasis",
+      type: '"outline" | "subtle"',
+      default: '"outline"',
+      description: "Control の塗り方。 Input と同じ。",
+    },
+    {
+      name: "flushed",
+      type: "boolean",
+      default: "false",
+      description: "下線だけの形にする。 Input と同じ。",
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      default: "false",
+      description: "エラー表示。 枠が赤くなる。 Field.Root の invalid も受け継ぐ。",
     },
   ]}
 />

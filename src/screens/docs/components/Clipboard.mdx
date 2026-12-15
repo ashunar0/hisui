@@ -11,7 +11,7 @@ export const PARTS = [
   {
     name: "Clipboard.Root",
     description:
-      "外枠。 value / defaultValue / timeout を受ける。 Indicator の copied 状態を管理。",
+      "外枠。 value / timeout を受ける。 Indicator の copied 状態を管理。",
   },
   {
     name: "Clipboard.Label",
@@ -24,7 +24,7 @@ export const PARTS = [
   {
     name: "Clipboard.Input",
     description:
-      "Input 風の readonly text field。 copy 対象の文字列を表示。",
+      "readonly の input。 copy 対象の文字列を表示し、 focus で全体を選択。",
   },
   {
     name: "Clipboard.ValueText",
@@ -38,7 +38,7 @@ export const PARTS = [
   {
     name: "Clipboard.Indicator",
     description:
-      "コピー前/後で children と copied prop を swap。 default は Copy ↔ Check。",
+      "コピー前/後で children と copied prop を swap。 default は Copy ↔ Check。 コピーできたことは Root が読み上げでも伝える。",
   },
 ];
 
@@ -48,7 +48,7 @@ clipboard API を使った copy 動作を内蔵した primitive。 Trigger を�
 
 ## Usage
 
-Label + Input + Trigger の定番 layout。 Input readonly で編集不可に。 install command の典型。
+Label + Input + Trigger の定番 layout。 install command の典型。
 
 <Example code={ClipboardInstallCommandSource}>
   <ClipboardInstallCommandDemo />
@@ -61,10 +61,10 @@ import { Clipboard } from "@/components/ui/clipboard";
 ```
 
 ```tsx
-<Clipboard.Root defaultValue="...">
+<Clipboard.Root value="...">
   <Clipboard.Label />
   <Clipboard.Control>
-    <Clipboard.Input readOnly />
+    <Clipboard.Input />
     <Clipboard.Trigger>
       <Clipboard.Indicator />
     </Clipboard.Trigger>
@@ -111,13 +111,13 @@ Input は readonly text field、 ValueText は plain span。 必要な方を選�
       name: "value",
       type: "string",
       default: "—",
-      description: "コピー対象。 controlled。",
+      description: "必須。 コピー対象。",
     },
     {
-      name: "defaultValue",
+      name: "copiedLabel",
       type: "string",
-      default: "—",
-      description: "uncontrolled 初期値。",
+      default: "Copied to clipboard",
+      description: "コピーできた時に読み上げる文。 画面には出ない。",
     },
     {
       name: "timeout",
@@ -130,7 +130,7 @@ Input は readonly text field、 ValueText は plain span。 必要な方を選�
       name: "onStatusChange",
       type: "(details: { copied: boolean }) => void",
       default: "—",
-      description: "copied 状態が変化した時の callback。",
+      description: "コピーできた時と、 timeout で元に戻った時の callback。",
     },
   ]}
 />

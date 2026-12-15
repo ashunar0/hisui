@@ -40,11 +40,11 @@ export const PARTS = [
   },
   {
     name: "Select.Indicator",
-    description: "chevron。 開閉で rotate。",
+    description: "開閉で回る矢印。 中身を省略すると既定の矢印を表示。",
   },
   {
     name: "Select.ClearTrigger",
-    description: "選択クリアボタン。 値があるときだけ表示。",
+    description: "選択クリアボタン。 値があるときだけ表示。 中身を省略すると × を表示。",
   },
   {
     name: "Select.Content / List / Item",
@@ -190,6 +190,24 @@ Root → (Label + Control(Trigger + Indicator) + Content(List + Item))。 ItemTe
       default: '"md"',
       description:
         "Trigger の高さ・padding・font-size を Input と同じ scale に揃える。 Context 経由で Trigger に流れる。",
+    },
+    {
+      name: "emphasis",
+      type: '"outline" | "subtle"',
+      default: '"outline"',
+      description: "Trigger の塗り方。 Input と同じ。",
+    },
+    {
+      name: "flushed",
+      type: "boolean",
+      default: "false",
+      description: "下線だけの形にする。 Input と同じ。",
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      default: "false",
+      description: "エラー表示。 枠が赤くなる。 Field.Root の invalid も受け継ぐ。",
     },
   ]}
 />

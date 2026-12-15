@@ -4,249 +4,172 @@ import {
   TreeView as ArkTreeView,
   type TreeNode,
 } from "@ark-ui/react/tree-view";
-import { Check, ChevronRight, Minus } from "lucide-react";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/utils";
+import "./tree-view.css";
 
-function Root<T extends TreeNode>({
-  className,
-  ...props
-}: ArkTreeView.RootProps<T>) {
+// 動きは Ark UI（Zag.js）、見た目は tree-view.css。
+// data-scope と data-part は Ark UI も付けるが、見た目のある部品では {...props} の後ろにも書く（理由は menu.tsx と同じ）
+
+function Root<T extends TreeNode>(props: ArkTreeView.RootProps<T>) {
   return (
-    <ArkTreeView.Root
-      className={cn("flex flex-col gap-1.5", className)}
-      {...props}
-    />
+    <ArkTreeView.Root {...props} data-scope="tree-view" data-part="root" />
   );
 }
 
-function Label({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.Label>) {
+function Label(props: ComponentProps<typeof ArkTreeView.Label>) {
   return (
     <ArkTreeView.Label
-      className={cn("text-sm font-medium text-fg-soft", className)}
       {...props}
+      data-scope="tree-view"
+      data-part="label"
     />
   );
 }
 
-function Tree({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.Tree>) {
+function Tree(props: ComponentProps<typeof ArkTreeView.Tree>) {
   return (
     <ArkTreeView.Tree
-      className={cn(
-        "flex flex-col gap-0.5 rounded-md border border-border bg-surface p-2",
-        className,
-      )}
       {...props}
+      data-scope="tree-view"
+      data-part="tree"
     />
   );
 }
 
-const rowStyles = cn(
-  "flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-fg-soft outline-none transition-colors",
-  "hover:bg-hover hover:text-fg",
-  "focus-visible:ring-2 focus-visible:ring-fg/30",
-  "data-selected:bg-surface-sunken data-selected:text-fg",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent",
-);
-
-function BranchControl({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.BranchControl>) {
+function BranchControl(props: ComponentProps<typeof ArkTreeView.BranchControl>) {
   return (
     <ArkTreeView.BranchControl
-      className={cn(rowStyles, "cursor-pointer", className)}
       {...props}
+      data-scope="tree-view"
+      data-part="branch-control"
     />
   );
 }
 
-function BranchIndicator({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkTreeView.BranchIndicator>) {
+/** 開くと 90 度回る。中身が無ければ CSS が矢印を描く */
+function BranchIndicator(props: ComponentProps<typeof ArkTreeView.BranchIndicator>) {
   return (
     <ArkTreeView.BranchIndicator
-      className={cn(
-        "inline-flex size-4 shrink-0 items-center justify-center text-fg-muted transition-transform duration-150",
-        "data-[state=open]:rotate-90",
-        className,
-      )}
       {...props}
-    >
-      {children ?? <ChevronRight className="size-3.5" strokeWidth={2.25} />}
-    </ArkTreeView.BranchIndicator>
+      data-scope="tree-view"
+      data-part="branch-indicator"
+    />
   );
 }
 
-function BranchText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.BranchText>) {
+function BranchText(props: ComponentProps<typeof ArkTreeView.BranchText>) {
   return (
     <ArkTreeView.BranchText
-      className={cn("truncate", className)}
       {...props}
+      data-scope="tree-view"
+      data-part="branch-text"
     />
   );
 }
 
-function BranchContent({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.BranchContent>) {
+function BranchContent(props: ComponentProps<typeof ArkTreeView.BranchContent>) {
   return (
     <ArkTreeView.BranchContent
-      className={cn("relative flex flex-col gap-0.5 pl-4", className)}
       {...props}
+      data-scope="tree-view"
+      data-part="branch-content"
     />
   );
 }
 
-function BranchIndentGuide({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.BranchIndentGuide>) {
+function BranchIndentGuide(props: ComponentProps<typeof ArkTreeView.BranchIndentGuide>) {
   return (
     <ArkTreeView.BranchIndentGuide
-      className={cn(
-        "absolute top-0 bottom-0 left-2 w-px bg-border",
-        className,
-      )}
       {...props}
+      data-scope="tree-view"
+      data-part="branch-indent-guide"
     />
   );
 }
 
-function Item({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.Item>) {
-  return (
-    <ArkTreeView.Item
-      className={cn(rowStyles, "cursor-pointer pl-[1.875rem]", className)}
-      {...props}
-    />
-  );
-}
-
-function ItemText({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.ItemText>) {
-  return (
-    <ArkTreeView.ItemText className={cn("truncate", className)} {...props} />
-  );
-}
-
-function ItemIndicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.ItemIndicator>) {
-  return (
-    <ArkTreeView.ItemIndicator
-      className={cn(
-        "inline-flex size-1.5 shrink-0 rounded-full bg-fg",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function BranchTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.BranchTrigger>) {
+function BranchTrigger(props: ComponentProps<typeof ArkTreeView.BranchTrigger>) {
   return (
     <ArkTreeView.BranchTrigger
-      className={cn(
-        "inline-flex cursor-pointer items-center justify-center rounded outline-none",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        className,
-      )}
       {...props}
+      data-scope="tree-view"
+      data-part="branch-trigger"
     />
   );
 }
 
-function NodeCheckbox({
-  className,
-  children,
-  ...props
-}: ComponentProps<typeof ArkTreeView.NodeCheckbox>) {
+function Item(props: ComponentProps<typeof ArkTreeView.Item>) {
+  return (
+    <ArkTreeView.Item
+      {...props}
+      data-scope="tree-view"
+      data-part="item"
+    />
+  );
+}
+
+function ItemText(props: ComponentProps<typeof ArkTreeView.ItemText>) {
+  return (
+    <ArkTreeView.ItemText
+      {...props}
+      data-scope="tree-view"
+      data-part="item-text"
+    />
+  );
+}
+
+/** 選択中の印。選択していない行では hidden になる */
+function ItemIndicator(props: ComponentProps<typeof ArkTreeView.ItemIndicator>) {
+  return (
+    <ArkTreeView.ItemIndicator
+      {...props}
+      data-scope="tree-view"
+      data-part="item-indicator"
+    />
+  );
+}
+
+/** 中身が無ければ CSS がチェックか横線を描く */
+function NodeCheckbox(props: ComponentProps<typeof ArkTreeView.NodeCheckbox>) {
   return (
     <ArkTreeView.NodeCheckbox
-      className={cn(
-        "group inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border bg-surface text-bg outline-none transition-colors",
-        "hover:border-fg-muted",
-        "focus-visible:ring-2 focus-visible:ring-fg/30",
-        "data-[state=checked]:border-fg data-[state=checked]:bg-fg",
-        "data-[state=indeterminate]:border-fg data-[state=indeterminate]:bg-fg",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-        className,
-      )}
       {...props}
-    >
-      {children ?? <NodeCheckboxIndicator />}
-    </ArkTreeView.NodeCheckbox>
+      data-scope="tree-view"
+      data-part="node-checkbox"
+    />
   );
 }
 
-function NodeCheckboxIndicator({
-  className,
-  ...props
-}: ComponentProps<typeof ArkTreeView.NodeCheckboxIndicator>) {
+function NodeRenameInput(props: ComponentProps<typeof ArkTreeView.NodeRenameInput>) {
   return (
-    <ArkTreeView.NodeCheckboxIndicator
-      className={cn("inline-flex items-center justify-center", className)}
+    <ArkTreeView.NodeRenameInput
       {...props}
-    >
-      <Check
-        className="hidden size-3 group-data-[state=checked]:block"
-        strokeWidth={3}
-      />
-      <Minus
-        className="hidden size-3 group-data-[state=indeterminate]:block"
-        strokeWidth={3}
-      />
-    </ArkTreeView.NodeCheckboxIndicator>
+      data-scope="tree-view"
+      data-part="node-rename-input"
+    />
   );
 }
-
-const Branch = ArkTreeView.Branch;
-const NodeProvider = ArkTreeView.NodeProvider;
-const NodeContext = ArkTreeView.NodeContext;
-const NodeRenameInput = ArkTreeView.NodeRenameInput;
-const Context = ArkTreeView.Context;
-const RootProvider = ArkTreeView.RootProvider;
 
 export const TreeView = {
+  // 見た目を持たない部品は、Ark UI のものをそのまま出す
+  RootProvider: ArkTreeView.RootProvider,
+  Context: ArkTreeView.Context,
+  Branch: ArkTreeView.Branch,
+  NodeProvider: ArkTreeView.NodeProvider,
+  NodeContext: ArkTreeView.NodeContext,
+  // 要素を出さず、状態に合わせて children / indeterminate / fallback のどれかを描く
+  NodeCheckboxIndicator: ArkTreeView.NodeCheckboxIndicator,
   Root,
-  RootProvider,
   Label,
   Tree,
-  Branch,
   BranchControl,
-  BranchTrigger,
   BranchIndicator,
   BranchText,
   BranchContent,
   BranchIndentGuide,
+  BranchTrigger,
   Item,
   ItemText,
   ItemIndicator,
-  NodeProvider,
-  NodeContext,
   NodeCheckbox,
-  NodeCheckboxIndicator,
   NodeRenameInput,
-  Context,
 };

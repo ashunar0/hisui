@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, ChevronDown, X } from "lucide-react";
 import { Combobox, useListCollection } from "@/components/ui/combobox";
 
 type City = { value: string; label: string; country: string };
@@ -41,12 +40,8 @@ export default function ComboboxGroupedDemo() {
         <Combobox.Label>City</Combobox.Label>
         <Combobox.Control>
           <Combobox.Input placeholder="Search cities..." />
-          <Combobox.ClearTrigger>
-            <X className="size-3.5" />
-          </Combobox.ClearTrigger>
-          <Combobox.Trigger>
-            <ChevronDown className="size-4" />
-          </Combobox.Trigger>
+          <Combobox.ClearTrigger />
+          <Combobox.Trigger />
         </Combobox.Control>
         <Combobox.Content>
           <Combobox.Empty>No cities</Combobox.Empty>
@@ -56,9 +51,7 @@ export default function ComboboxGroupedDemo() {
               {cities.map((city) => (
                 <Combobox.Item key={city.value} item={city}>
                   <Combobox.ItemText>{city.label}</Combobox.ItemText>
-                  <Combobox.ItemIndicator>
-                    <Check className="size-4" />
-                  </Combobox.ItemIndicator>
+                  <Combobox.ItemIndicator />
                 </Combobox.Item>
               ))}
             </Combobox.ItemGroup>

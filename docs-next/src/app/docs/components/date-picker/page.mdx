@@ -24,7 +24,7 @@ export const PARTS = [
   },
   {
     name: "DatePicker.Control",
-    description: "Input + Trigger を並べる枠。 relative で trigger 重ねる土台。",
+    description: "Input + Trigger を横に並べる枠。",
   },
   {
     name: "DatePicker.Input",
@@ -32,7 +32,7 @@ export const PARTS = [
   },
   {
     name: "DatePicker.Trigger",
-    description: "click で calendar popup を開く button。 Input の右端に被せる。",
+    description: "click で calendar popup を開く button。 icon は children で渡す。",
   },
   {
     name: "DatePicker.Content",
@@ -42,7 +42,7 @@ export const PARTS = [
   {
     name: "DatePicker.Calendar",
     description:
-      "ui-lab helper。 DayView + MonthView + YearView を 1 つにまとめた compound。 単純な calendar はこれだけで OK。",
+      "DayView + MonthView + YearView を 1 つにまとめた compound。 単純な calendar はこれだけで OK。",
   },
   {
     name: "DatePicker.View / ViewControl / ViewTrigger",
@@ -58,7 +58,7 @@ export const PARTS = [
 
 # DatePicker
 
-日付選択用の compound。 calendar grid (day / month / year の 3 view 切替)、 Input への直接入力、 range / multiple、 preset jump まで全部入り。 popup は Portal で escape する。
+日付選択用の compound。 calendar grid (day / month / year の 3 view 切替)、 Input への直接入力、 range / multiple、 preset jump まで全部入り。 popup は Portal で escape する。 Field.Root の中では、 Field.Label が最初の Input に結び付き、 disabled / invalid / required / readOnly も反映される。
 
 ## Usage
 

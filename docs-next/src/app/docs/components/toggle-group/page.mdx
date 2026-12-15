@@ -21,7 +21,7 @@ export const PARTS = [
   {
     name: "ToggleGroup.Item",
     description:
-      "1 つの toggle button。 value 必須。 data-state=on で塗りつぶし。 横並びの segmented control 風 layout。",
+      "1 つの toggle button。 value 必須。 aria-pressed=true で塗りつぶし。 横並びの segmented control 風 layout。",
   },
 ];
 
@@ -44,7 +44,7 @@ import { ToggleGroup } from "@/components/ui/toggle-group";
 ```
 
 ```tsx
-<ToggleGroup.Root>
+<ToggleGroup.Root aria-label="...">
   <ToggleGroup.Item value="...">...</ToggleGroup.Item>
 </ToggleGroup.Root>
 ```
@@ -75,7 +75,7 @@ Root に disabled で全体、 Item に disabled で個別。
 
 ## Anatomy
 
-Root の中に Item を並べるだけのシンプル compound。 Item は data-state=on で塗りつぶし表示。
+Root の中に Item を並べるだけのシンプル compound。 Item は aria-pressed=true で塗りつぶし表示。 Root には aria-label で group の名前を付ける。 常に 1 つを選ばせる場合は、 radio の SegmentGroup を使う。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -114,16 +114,10 @@ Root の中に Item を並べるだけのシンプル compound。 Item は data-
       description: "true で複数同時 ON 可。 false (single) で 1 つだけ。",
     },
     {
-      name: "orientation",
-      type: '"horizontal" | "vertical"',
-      default: '"horizontal"',
-      description: "Item の並び方向。 keyboard nav の方向に影響。",
-    },
-    {
-      name: "rovingFocus",
+      name: "deselectable",
       type: "boolean",
       default: "true",
-      description: "true で Tab 1 回で group に入り矢印キーで item 移動。",
+      description: "single で、 ON の item をもう一度押して OFF にできる。",
     },
     {
       name: "disabled",

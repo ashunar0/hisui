@@ -6,15 +6,15 @@ import { Toggle } from "@/components/ui/toggle";
 export default function ToggleUsageDemo() {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Toggle.Root aria-label="Wifi off">
+      <Toggle.Root>
         <Wifi className="size-4" strokeWidth={2} />
         Wifi
       </Toggle.Root>
-      <Toggle.Root aria-label="Wifi on" defaultPressed>
+      <Toggle.Root defaultPressed>
         <Wifi className="size-4" strokeWidth={2} />
         Wifi
       </Toggle.Root>
-      <Toggle.Root aria-label="Wifi disabled" disabled>
+      <Toggle.Root disabled>
         <Wifi className="size-4" strokeWidth={2} />
         Wifi
       </Toggle.Root>

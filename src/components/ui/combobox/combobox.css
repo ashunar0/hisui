@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Combobox — root / label / control / input / trigger / clear-trigger / positioner / content / list / empty /
+              item / item-text / item-indicator / item-group / item-group-label
+
+   動きは Ark UI（Zag.js）。data-scope と data-part の名前は Ark UI と同じにし、状態は Ark UI が付ける属性で見る
+     control : data-disabled、data-invalid。emphasis / flushed の属性は input.css と同じ
+     trigger : data-state = open / closed
+   control の枠は input.css、content と候補（item など）の見た目は menu.css が当てる
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="combobox"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--hs-spacing) * 1.5);
+  }
+  [data-scope="combobox"][data-part="label"] {
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-soft);
+  }
+
+  /* ---- control ----------------------------------------------------------------- */
+  /* input.css の値を変えるので、詳細度を 1 つ上げる（[data-part] の重ね書き）。
+     利用側がページごとに CSS を分けると、input.css が後に読まれることがあり、同じ詳細度だと負ける */
+  [data-scope="combobox"][data-part="control"][data-part] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0;
+  }
+  [data-scope="combobox"][data-part="input"] {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 calc(var(--hs-spacing) * 3);
+    border: 0;
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    outline: none;
+  }
+  [data-scope="combobox"][data-part="input"]::placeholder {
+    color: var(--hs-color-fg-subtle);
+    opacity: 1;
+  }
+
+  [data-scope="combobox"]:is([data-part="trigger"], [data-part="clear-trigger"]) {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--hs-spacing) * 9);
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--hs-color-fg-muted);
+    cursor: pointer;
+  }
+  [data-scope="combobox"][data-part="clear-trigger"] {
+    width: calc(var(--hs-spacing) * 7);
+  }
+  [data-scope="combobox"]:is([data-part="trigger"], [data-part="clear-trigger"]):hover {
+    color: var(--hs-color-fg);
+  }
+  [data-scope="combobox"]:is([data-part="trigger"], [data-part="clear-trigger"]):disabled {
+    color: var(--hs-color-fg-muted);
+    cursor: not-allowed;
+  }
+
+  /* 既定のアイコン。Lucide の ChevronDown / X と同じ形 */
+  [data-scope="combobox"]:is([data-part="trigger"], [data-part="clear-trigger"]):empty::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="combobox"][data-part="clear-trigger"]:empty::before {
+    width: 0.875rem;
+    height: 0.875rem;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="combobox"][data-part="trigger"]:empty::before,
+  [data-scope="combobox"][data-part="trigger"] > svg {
+    transition: rotate 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="combobox"][data-part="trigger"][data-state="open"]:empty::before,
+  [data-scope="combobox"][data-part="trigger"][data-state="open"] > svg {
+    rotate: 180deg;
+  }
+
+  /* ---- 候補 -------------------------------------------------------------------- */
+  [data-scope="combobox"][data-part="content"] {
+    min-width: var(--reference-width);
+    max-height: calc(var(--hs-spacing) * 72);
+    overflow: auto;
+  }
+  [data-scope="combobox"][data-part="empty"] {
+    padding: calc(var(--hs-spacing) * 3) calc(var(--hs-spacing) * 2);
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    text-align: center;
+    color: var(--hs-color-fg-muted);
+  }
+  /* グループの間に線を引く */
+  [data-scope="combobox"][data-part="item-group"]:not(:first-child) {
+    margin-top: var(--hs-spacing);
+    padding-top: var(--hs-spacing);
+    border-top: 1px solid var(--hs-color-border-muted);
+  }
+
+  /* ハイコントラスト表示では背景色が消えるので、文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="combobox"]:is([data-part="trigger"], [data-part="clear-trigger"]):empty::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}

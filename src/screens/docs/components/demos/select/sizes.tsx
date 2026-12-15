@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
 import { Select, createListCollection } from "@/components/ui/select";
 
 const FRAMEWORKS = createListCollection({
@@ -22,9 +21,7 @@ export default function SelectSizesDemo() {
           <Select.Control>
             <Select.Trigger className="w-48">
               <Select.ValueText placeholder={`size=${s}`} />
-              <Select.Indicator>
-                <ChevronDown className="size-4" />
-              </Select.Indicator>
+              <Select.Indicator />
             </Select.Trigger>
           </Select.Control>
           <Select.Content>
@@ -32,9 +29,7 @@ export default function SelectSizesDemo() {
               {FRAMEWORKS.items.map((f) => (
                 <Select.Item key={f.value} item={f}>
                   <Select.ItemText>{f.label}</Select.ItemText>
-                  <Select.ItemIndicator>
-                    <Check className="size-4" />
-                  </Select.ItemIndicator>
+                  <Select.ItemIndicator />
                 </Select.Item>
               ))}
             </Select.List>
