@@ -19,15 +19,15 @@ export const PARTS = [
   {
     name: "QrCode.Center",
     description:
-      "Frame + Overlay の center 配置専用 wrapper (relative box)。 Ark の Overlay は Root center に absolute するので、 DownloadTrigger 等が同居すると center がずれるため必須。",
+      "Frame + Overlay の center 配置専用 wrapper (relative box)。 Overlay はこの box の center に重なる。",
   },
   {
     name: "QrCode.Frame",
-    description: "SVG container。 size-N で物理サイズ、 中の Pattern が paint。",
+    description: "SVG container。 size-N で物理サイズ、 中の Pattern が paint。 aria-label で読み上げの名前を変えられる。",
   },
   {
     name: "QrCode.Pattern",
-    description: "実際の QR pattern。 fill-current で text 色を継承。",
+    description: "実際の QR pattern。 Frame の text 色で塗る。",
   },
   {
     name: "QrCode.Overlay",
@@ -43,7 +43,7 @@ export const PARTS = [
 
 # QR Code
 
-Ark UI ベースの QR code generator。 value を渡せば SVG pattern を描画。 中央に logo を重ねたい時は Overlay と encoding.ecc=H をセットで。 Center wrapper で Frame と Overlay の center を保つのが落とし穴。
+QR code generator (生成は uqr)。 value を渡せば SVG pattern を描画。 中央に logo を重ねたい時は Overlay と encoding.ecc=H をセットで。 Center wrapper で Frame と Overlay の center を保つのが落とし穴。
 
 ## Usage
 
@@ -87,7 +87,7 @@ Root を flex-row + 小さい Frame にすると ticket / chit-style に。
 
 ## Anatomy
 
-Center は ui-lab 独自の relative wrapper。 Frame だけなら Center は省略可だが、 Overlay や DownloadTrigger を併用する時は必須。
+Frame だけなら Center は省略可だが、 Overlay や DownloadTrigger を併用する時は必須。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -116,12 +116,6 @@ Center は ui-lab 独自の relative wrapper。 Frame だけなら Center は省
       default: '{ ecc: "L" }',
       description:
         "誤り訂正レベル。 L (低) → H (高)。 Overlay で中央を隠す時は H を推奨。",
-    },
-    {
-      name: "pixelSize",
-      type: "number",
-      default: "—",
-      description: "1 cell の px。 通常は Frame size-N に合わせて自動 fit。",
     },
   ]}
 />

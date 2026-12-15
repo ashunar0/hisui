@@ -369,9 +369,11 @@
     {
       "name": "qr-code",
       "dependencies": [
-        "@ark-ui/react"
+        "uqr"
       ],
-      "registryDependencies": []
+      "registryDependencies": [
+        "styles"
+      ]
     },
     {
       "name": "radio-group",

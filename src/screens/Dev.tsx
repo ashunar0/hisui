@@ -349,7 +349,7 @@ export function Dev() {
 
       <Section
         title="QR Code"
-        description="RootProvider も dot-namespace に export。Center wrapper で Overlay 中央配置 (DownloadTrigger と同居しても center ズレない)。basic share URL (size-48 + URL text) / logo overlay + download (encoding.ecc=H で誤り訂正、 2FA setup 風 + Download PNG) / compact inline ticket (size-24 small QR + 横に event info) の 3 パターン。"
+        description="Center wrapper で Overlay 中央配置 (DownloadTrigger と同居しても center ズレない)。basic share URL (size-48 + URL text) / logo overlay + download (encoding.ecc=H で誤り訂正、 2FA setup 風 + Download PNG) / compact inline ticket (size-24 small QR + 横に event info) の 3 パターン。"
       >
         <QrCodeDemo />
       </Section>
