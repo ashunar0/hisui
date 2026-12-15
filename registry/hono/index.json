@@ -67,6 +67,31 @@
       ]
     },
     {
+      "name": "combobox",
+      "dependencies": [
+        "@zag-js/combobox"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "menu",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
+      "name": "command",
+      "dependencies": [],
+      "registryDependencies": [
+        "dialog",
+        "hono-jsx",
+        "listbox",
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [
@@ -182,7 +207,6 @@
     {
       "name": "listbox",
       "dependencies": [
-        "@zag-js/collection",
         "@zag-js/listbox"
       ],
       "registryDependencies": [
@@ -315,6 +339,21 @@
       ]
     },
     {
+      "name": "select",
+      "dependencies": [
+        "@zag-js/select"
+      ],
+      "registryDependencies": [
+        "field-context",
+        "hono-jsx",
+        "input",
+        "menu",
+        "portal",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "separator",
       "dependencies": [],
       "registryDependencies": [
@@ -385,6 +424,7 @@
     {
       "name": "zag",
       "dependencies": [
+        "@zag-js/collection",
         "@zag-js/core",
         "@zag-js/types",
         "@zag-js/utils",
@@ -405,14 +445,11 @@
     "clipboard": "Hono 版はまだありません",
     "collapsible": "Hono 版はまだありません",
     "color-picker": "Hono 版はまだありません",
-    "combobox": "Hono 版はまだありません",
-    "command": "Hono 版はまだありません",
     "date-picker": "Hono 版はまだありません",
     "drawer": "Hono 版はまだありません",
     "hover-card": "Hono 版はまだありません",
     "pagination": "Hono 版はまだありません",
     "pin-input": "Hono 版はまだありません",
-    "select": "Hono 版はまだありません",
     "sidebar": "Hono 版はまだありません",
     "splitter": "Hono 版はまだありません",
     "steps": "Hono 版はまだありません",
