@@ -2,7 +2,7 @@
 import { readFile, writeFile, mkdir, access, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 
@@ -246,6 +246,40 @@ function dropDuplicateImports(tokens, existingCss) {
     .trim();
 }
 
+/** global css から見た ui/styles/ の相対パス */
+function stylesImportBase(config) {
+  const rel = relative(
+    dirname(join(cwd, config.css)),
+    join(cwd, config.paths.ui, "styles"),
+  ).replaceAll("\\", "/");
+  return rel.startsWith(".") ? rel : `./${rel}`;
+}
+
+/** src/index.css の @import を、利用側の global css から見たパスに書き換える */
+function transformGlobalCss(content, config) {
+  return content.replaceAll(
+    '"./components/ui/styles/',
+    `"${stylesImportBase(config)}/`,
+  );
+}
+
+/**
+ * @import はほかのルールより前に書く必要があるので、先頭にある
+ * コメント・@charset・@import・@layer 宣言の直後に入れる。
+ */
+function insertImports(css, block) {
+  const head =
+    /^(?:\s+|\/\*[\s\S]*?\*\/|@charset[^;{}]*;|@import\s+(?:url\([^)]*\)|"[^"]*"|'[^']*')[^;{}]*;|@layer[^;{}]*;)+/;
+  const leading = css.match(head)?.[0] ?? "";
+  // 末尾のコメントは次のルールの説明なので、最後の宣言の直後で区切る
+  const end = leading
+    .replace(/\/\*[\s\S]*?\*\//g, (c) => " ".repeat(c.length))
+    .trimEnd().length;
+  const before = css.slice(0, end).trim();
+  const after = css.slice(end).trim();
+  return [before, block.trim(), after].filter(Boolean).join("\n\n") + "\n";
+}
+
 function resolveTargetPath(sourcePath, config) {
   // sourcePath like "src/components/ui/button/button.tsx" or "src/lib/utils.ts" or "src/index.css"
   if (sourcePath.startsWith("src/components/ui/")) {
@@ -339,6 +373,30 @@ async function handleLegacyFiles(manifests, config) {
   warn("kept the old files. Move your changes over and delete them yourself.");
 }
 
+// ---------- global css ----------
+
+/** ui/styles/ が global css から読まれていないと、部品の色や余白が出ない */
+async function warnMissingStyles(manifests, config) {
+  if (!manifests.some((m) => m.name === "styles")) return;
+  const cssPath = join(cwd, config.css);
+  const css = (await exists(cssPath)) ? await readFile(cssPath, "utf8") : "";
+  const base = stylesImportBase(config);
+  const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const missing = ["index.css", "tailwind.css"].filter(
+    (f) => !code.includes(`${base}/${f}`),
+  );
+  if (missing.length === 0) return;
+
+  log("");
+  warn(`${config.css} does not import the hisui styles. Add these at the top:`);
+  for (const f of missing) log(`    @import "${base}/${f}";`);
+  if (css.includes(TOKEN_MARKER_START) && /^\.dark\b/m.test(code)) {
+    log(
+      '  Then remove the old tokens between the hisui-ui:tokens markers (keep its @import lines),\n  and switch dark mode from class="dark" to data-theme="dark".',
+    );
+  }
+}
+
 // ---------- commands ----------
 
 async function cmdInit() {
@@ -393,24 +451,33 @@ async function cmdInit() {
     const content = await fetchText(url);
 
     if (file.path === "src/index.css") {
-      // append token block (idempotent via markers)
+      // insert import block (idempotent via markers)
       let existing = "";
       if (await exists(target)) existing = await readFile(target, "utf8");
       const re = new RegExp(
         `${TOKEN_MARKER_START.replace(/[/*]/g, "\\$&")}[\\s\\S]*?${TOKEN_MARKER_END.replace(/[/*]/g, "\\$&")}\\n?`,
         "g",
       );
+      const hadDarkClass = (existing.match(re) ?? []).some((b) =>
+        /^\.dark\b/m.test(b),
+      );
       existing = existing.replace(re, "");
       // 既に同じ @import を持つ CSS (astro add tailwind 済み等) にそのまま
       // マージすると二重に入る。既存側にある @import はブロックから落とす。
-      const tokens = dropDuplicateImports(content.trim(), existing);
+      const tokens = dropDuplicateImports(
+        transformGlobalCss(content.trim(), config),
+        existing,
+      );
       const block = `${TOKEN_MARKER_START}\n${tokens}\n${TOKEN_MARKER_END}\n`;
-      const merged = existing.trim()
-        ? `${existing.trim()}\n\n${block}`
-        : block;
+      const merged = insertImports(existing, block);
       await mkdir(dirname(target), { recursive: true });
       await writeFile(target, merged);
-      ok(`merged tokens into ${file.path} → ${config.css}`);
+      ok(`added hisui imports to ${config.css}`);
+      if (hadDarkClass) {
+        warn(
+          'dark mode now follows data-theme="dark" instead of class="dark". Update your theme switcher.',
+        );
+      }
     } else {
       const transformed = transformImports(content, aliases);
       await mkdir(dirname(target), { recursive: true });
@@ -455,6 +522,7 @@ async function cmdAdd(names) {
   }
 
   await handleLegacyFiles(manifests, config);
+  await warnMissingStyles(manifests, config);
 
   await installDeps([...allDeps], pm);
   ok("add complete");
@@ -485,7 +553,7 @@ async function main() {
   if (!cmd || cmd === "-h" || cmd === "--help") {
     log(`hisui-ui
 usage:
-  hisui init                 setup hisui.json + base files + tokens
+  hisui init                 setup hisui.json + base files + styles
   hisui add <name...>        add primitives (deps auto-resolved)
   hisui add --all            add all primitives
   hisui list                 list all available primitives (one per line)
