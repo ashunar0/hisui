@@ -526,11 +526,11 @@
     {
       "name": "toast",
       "dependencies": [
-        "@ark-ui/react",
-        "lucide-react"
+        "@ark-ui/react"
       ],
       "registryDependencies": [
-        "portal"
+        "portal",
+        "styles"
       ]
     },
     {
