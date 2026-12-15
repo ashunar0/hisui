@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Chart — root / tooltip / tooltip-label / tooltip-list / tooltip-item /
+           tooltip-swatch / tooltip-name / tooltip-value
+
+   グラフ本体は recharts が SVG で描く。線や塗りの色は、利用側が stroke や fill に --hs-color-* を渡して決める。
+   tooltip-swatch の色は、系列の色を tsx が style に書く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="chart"][data-part="root"] {
+    width: 100%;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+  }
+
+  [data-scope="chart"][data-part="tooltip"] {
+    padding: calc(var(--hs-spacing) * 2) calc(var(--hs-spacing) * 3);
+    border: 1px solid var(--hs-color-border);
+    border-radius: var(--hs-radius-md);
+    background-color: var(--hs-color-surface);
+    box-shadow: var(--hs-shadow-floating);
+  }
+  [data-scope="chart"][data-part="tooltip-label"] {
+    margin-bottom: calc(var(--hs-spacing) * 1.5);
+    font-size: var(--hs-text-xs);
+    line-height: var(--hs-text-xs-leading);
+    font-weight: var(--hs-font-medium);
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="chart"][data-part="tooltip-list"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hs-spacing);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-scope="chart"][data-part="tooltip-item"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="chart"][data-part="tooltip-swatch"] {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--hs-radius-sm);
+    /* ハイコントラスト表示でも、グラフの線と同じ色で見せる */
+    forced-color-adjust: none;
+  }
+  [data-scope="chart"][data-part="tooltip-name"] {
+    color: var(--hs-color-fg-soft);
+  }
+  [data-scope="chart"][data-part="tooltip-value"] {
+    margin-left: calc(var(--hs-spacing) * 3);
+    font-weight: var(--hs-font-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--hs-color-fg);
+  }
+}

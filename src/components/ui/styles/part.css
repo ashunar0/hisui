@@ -76,7 +76,8 @@
       [data-scope="listbox"],
       [data-scope="select"],
       [data-scope="combobox"],
-      [data-scope="tags-input"]
+      [data-scope="tags-input"],
+      [data-scope="chart"]
     ):where(
       :not(
         [data-scope="badge"] *,
@@ -113,7 +114,8 @@
         [data-scope="listbox"] *,
         [data-scope="select"] *,
         [data-scope="combobox"] *,
-        [data-scope="tags-input"] *
+        [data-scope="tags-input"] *,
+        [data-scope="chart"] *
       )
     ) {
     font-family: var(--hs-font-sans);

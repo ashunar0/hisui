@@ -14,7 +14,7 @@ export const metadata = { title: "Chart | Hisui UI" };
 
 # Chart
 
-recharts ベースのデータ可視化 wrapper。 ui-lab 独自の薄 wrap は Container (ResponsiveContainer + aspect) と Tooltip (token 色に揃えた cursor + content) の 2 つだけで、 中の chart 本体は recharts の AreaChart / LineChart / BarChart / PieChart 等をそのまま使う。 軸 / grid / 色は CSS 変数 (`--color-fg-muted` / `--color-border` / 等) で token と同期させる。
+recharts ベースのデータ可視化 wrapper。 ui-lab 独自の薄 wrap は Container (ResponsiveContainer + aspect) と Tooltip (token 色に揃えた cursor + content) の 2 つだけで、 中の chart 本体は recharts の AreaChart / LineChart / BarChart / PieChart 等をそのまま使う。 軸 / grid / 色は CSS 変数 (`--hs-color-fg-muted` / `--hs-color-border` / `--hs-color-success-solid` 等) を渡して token と同期させる。 dark でも、 その場の token の色に変わる。
 
 ## Area chart
 

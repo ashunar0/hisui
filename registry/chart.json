@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/chart/chart.css",
+      "type": "registry:style"
+    },
+    {
       "path": "src/components/ui/chart/index.ts",
       "type": "registry:ui"
     }

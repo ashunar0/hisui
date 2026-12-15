@@ -32,10 +32,10 @@ const CHANNELS = [
 ];
 
 const PIE_COLORS = [
-  "var(--color-emerald-500)",
-  "var(--color-sky-500)",
-  "var(--color-amber-500)",
-  "var(--color-rose-500)",
+  "var(--hs-color-success-solid)",
+  "var(--hs-color-info-solid)",
+  "var(--hs-color-warning-solid)",
+  "var(--hs-color-danger-solid)",
 ];
 
 export function ChartDemo() {
@@ -64,17 +64,17 @@ function Area_() {
             data={REVENUE}
             margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
           >
-            <CartesianGrid stroke="var(--color-border)" vertical={false} />
+            <CartesianGrid stroke="var(--hs-color-border)" vertical={false} />
             <XAxis
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
               tickFormatter={(v: number) => `$${v}k`}
             />
             <Chart.Tooltip />
@@ -82,8 +82,8 @@ function Area_() {
               dataKey="value"
               name="Revenue"
               type="monotone"
-              stroke="var(--color-emerald-600)"
-              fill="var(--color-emerald-500)"
+              stroke="var(--hs-color-success-solid)"
+              fill="var(--hs-color-success-solid)"
               fillOpacity={0.15}
               strokeWidth={2}
             />
@@ -110,24 +110,24 @@ function LineMulti() {
             data={data}
             margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
           >
-            <CartesianGrid stroke="var(--color-border)" vertical={false} />
+            <CartesianGrid stroke="var(--hs-color-border)" vertical={false} />
             <XAxis
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
             />
             <Chart.Tooltip />
             <Line
               dataKey="value"
               name="Actual"
               type="monotone"
-              stroke="var(--color-emerald-600)"
+              stroke="var(--hs-color-success-solid)"
               strokeWidth={2}
               dot={false}
             />
@@ -135,7 +135,7 @@ function LineMulti() {
               dataKey="target"
               name="Target"
               type="monotone"
-              stroke="var(--color-sky-500)"
+              stroke="var(--hs-color-info-solid)"
               strokeWidth={2}
               strokeDasharray="4 4"
               dot={false}
@@ -159,24 +159,24 @@ function Bar_() {
             data={CHANNELS}
             margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
           >
-            <CartesianGrid stroke="var(--color-border)" vertical={false} />
+            <CartesianGrid stroke="var(--hs-color-border)" vertical={false} />
             <XAxis
               dataKey="name"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
               tickFormatter={(v: number) => `${v}%`}
             />
             <Chart.Tooltip />
             <Bar
               dataKey="value"
               name="Share"
-              fill="var(--color-sky-500)"
+              fill="var(--hs-color-info-solid)"
               radius={[4, 4, 0, 0]}
             />
           </BarChart>
@@ -203,7 +203,7 @@ function Pie_() {
                 innerRadius="55%"
                 outerRadius="80%"
                 strokeWidth={2}
-                stroke="var(--color-surface)"
+                stroke="var(--hs-color-surface)"
               >
                 {CHANNELS.map((_, i) => (
                   <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />

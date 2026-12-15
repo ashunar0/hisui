@@ -17,24 +17,24 @@ export default function ChartLineMultiDemo() {
   return (
     <Chart.Container aspect={16 / 6}>
       <LineChart data={DATA} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-        <CartesianGrid stroke="var(--color-border)" vertical={false} />
+        <CartesianGrid stroke="var(--hs-color-border)" vertical={false} />
         <XAxis
           dataKey="date"
           axisLine={false}
           tickLine={false}
-          tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+          tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
         />
         <YAxis
           axisLine={false}
           tickLine={false}
-          tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+          tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
         />
         <Chart.Tooltip />
         <Line
           dataKey="value"
           name="Actual"
           type="monotone"
-          stroke="var(--color-emerald-600)"
+          stroke="var(--hs-color-success-solid)"
           strokeWidth={2}
           dot={false}
         />
@@ -42,7 +42,7 @@ export default function ChartLineMultiDemo() {
           dataKey="target"
           name="Target"
           type="monotone"
-          stroke="var(--color-sky-500)"
+          stroke="var(--hs-color-info-solid)"
           strokeWidth={2}
           strokeDasharray="4 4"
           dot={false}

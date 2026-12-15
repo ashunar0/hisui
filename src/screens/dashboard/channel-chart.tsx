@@ -23,26 +23,26 @@ export function ChannelChart() {
             data={DATA}
             margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
           >
-            <CartesianGrid stroke="var(--color-border)" vertical={false} />
+            <CartesianGrid stroke="var(--hs-color-border)" vertical={false} />
             <XAxis
               dataKey="channel"
               axisLine={false}
               tickLine={false}
-              stroke="var(--color-fg-muted)"
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              stroke="var(--hs-color-fg-muted)"
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              stroke="var(--color-fg-muted)"
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              stroke="var(--hs-color-fg-muted)"
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
               tickFormatter={(v: number) => `¥${(v / 1000).toFixed(0)}k`}
             />
             <Chart.Tooltip />
             <Bar
               dataKey="value"
               name="売上"
-              fill="var(--color-sky-500)"
+              fill="var(--hs-color-info-solid)"
               radius={[4, 4, 0, 0]}
             />
           </BarChart>

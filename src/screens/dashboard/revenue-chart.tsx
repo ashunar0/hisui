@@ -25,19 +25,19 @@ export function RevenueChart() {
             data={DATA}
             margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
           >
-            <CartesianGrid stroke="var(--color-border)" vertical={false} />
+            <CartesianGrid stroke="var(--hs-color-border)" vertical={false} />
             <XAxis
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              stroke="var(--color-fg-muted)"
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              stroke="var(--hs-color-fg-muted)"
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              stroke="var(--color-fg-muted)"
-              tick={{ fill: "var(--color-fg-muted)", fontSize: 12 }}
+              stroke="var(--hs-color-fg-muted)"
+              tick={{ fill: "var(--hs-color-fg-muted)", fontSize: 12 }}
               tickFormatter={(v: number) => `¥${(v / 1000).toFixed(0)}k`}
             />
             <Chart.Tooltip />
@@ -45,8 +45,8 @@ export function RevenueChart() {
               dataKey="value"
               name="売上"
               type="monotone"
-              stroke="var(--color-emerald-600)"
-              fill="var(--color-emerald-500)"
+              stroke="var(--hs-color-success-solid)"
+              fill="var(--hs-color-success-solid)"
               fillOpacity={0.15}
               strokeWidth={2}
             />
