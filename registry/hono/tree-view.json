@@ -1,0 +1,29 @@
+{
+  "name": "tree-view",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/ui/tree-view/index.ts",
+      "target": "src/components/ui/tree-view/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/ui/tree-view/tree-view.tsx",
+      "target": "src/components/ui/tree-view/tree-view.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/tree-view/tree-view.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [
+    "@zag-js/collection",
+    "@zag-js/tree-view"
+  ],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles",
+    "zag"
+  ]
+}

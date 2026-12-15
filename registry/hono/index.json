@@ -424,6 +424,17 @@
       ]
     },
     {
+      "name": "splitter",
+      "dependencies": [
+        "@zag-js/splitter"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "stack",
       "dependencies": [],
       "registryDependencies": [
@@ -491,6 +502,18 @@
       ]
     },
     {
+      "name": "tree-view",
+      "dependencies": [
+        "@zag-js/collection",
+        "@zag-js/tree-view"
+      ],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles",
+        "zag"
+      ]
+    },
+    {
       "name": "zag",
       "dependencies": [
         "@zag-js/core",
@@ -513,11 +536,9 @@
     "drawer": "Hono 版はまだありません",
     "hover-card": "Hono 版はまだありません",
     "select": "Hono 版はまだありません",
-    "splitter": "Hono 版はまだありません",
     "tabs": "Hono 版はまだありません",
     "tags-input": "Hono 版はまだありません",
     "toast": "Hono 版はまだありません",
-    "tooltip": "Hono 版はまだありません",
-    "tree-view": "Hono 版はまだありません"
+    "tooltip": "Hono 版はまだありません"
   }
 }

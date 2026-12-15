@@ -44,12 +44,24 @@ importers:
       '@zag-js/collection':
         specifier: 1.49.2
         version: 1.49.2
+      '@zag-js/color-picker':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/color-utils':
+        specifier: 1.49.2
+        version: 1.49.2
       '@zag-js/combobox':
         specifier: 1.49.2
         version: 1.49.2
       '@zag-js/core':
         specifier: 1.49.2
         version: 1.49.2
+      '@zag-js/date-picker':
+        specifier: 1.49.2
+        version: 1.49.2(@internationalized/date@3.12.4)
+      '@zag-js/date-utils':
+        specifier: 1.49.2
+        version: 1.49.2(@internationalized/date@3.12.4)
       '@zag-js/listbox':
         specifier: 1.49.2
         version: 1.49.2
@@ -57,6 +69,18 @@ importers:
         specifier: 1.49.2
         version: 1.49.2
       '@zag-js/select':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/splitter':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/tags-input':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/toast':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/tree-view':
         specifier: 1.49.2
         version: 1.49.2
       '@zag-js/types':
