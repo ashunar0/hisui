@@ -9,8 +9,9 @@ README とコードのコメントに書いてあることは繰り返さず、�
 
 ## いまの状態（2026-12-16）
 
-- 37 部品は CSS に移し終わり、Ark UI に依存しない。残りは 29 部品
-- Hono 版の部品は、まだ配っていない。`playground/hono/signal/` に PasswordInput、Dialog、Tabs、Menu の試作がある
+- 40 部品を CSS に移した。Menu だけが Ark UI で動き、ほかは Ark UI に依存しない。残りは 26 部品
+- Popover、Tabs、Menu は、残りの部品の見本。Tooltip と HoverCard 用に、共通の `popup/` がある
+- Hono 版の部品は、まだ配っていない。`playground/hono/signal/` に PasswordInput、Dialog、Popover、Tabs、Menu の試作がある
 
 ## 3 層に分ける
 
@@ -22,9 +23,9 @@ README とコードのコメントに書いてあることは繰り返さず、�
 
 動きを素の JS に分けるのは、複数の部品や React と Hono で共有する分量があるときだけ。PasswordInput のように状態を 1 つ切り替えるだけなら、tsx に書く。
 
-## 残り 29 部品の分け方
+## 部品の分け方
 
-上から順に検討し、当てはまったものにする。
+上から順に検討し、当てはまったものにする。Popover、Tabs、Menu は移し終わった。
 
 1. **標準の要素だけ**: ブラウザの動作と、状態を持つ tsx だけで足りる
 2. **標準の要素 + 共通の JS**: 短い JS を足せば、キーボード操作と読み上げを保てる
@@ -33,7 +34,7 @@ README とコードのコメントに書いてあることは繰り返さず、�
 | 分け方 | 部品（かっこ内は、共通の JS の行数の見積もり） |
 |---|---|
 | 標準の要素だけ（6） | Toggle、ToggleGroup、Steps、PinInput、QrCode（コードの生成は `uqr`）、Sidebar |
-| 標準 + 共通の JS（11） | Popover / Tooltip / HoverCard（3 つで共有して 120）、Drawer（Dialog の JS を使う）、Tabs（60）、Clipboard（20）、Editable（60）、FileUpload（60）、NumberInput（90）、Slider（60）、Carousel（120） |
+| 標準 + 共通の JS（11） | Popover / Tooltip / HoverCard（3 つで `popup/` を共有）、Drawer（Dialog の JS を使う）、Tabs、Clipboard（20）、Editable（60）、FileUpload（60）、NumberInput（90）、Slider（60）、Carousel（120） |
 | Zag.js のまま（10） | Combobox、Select、Listbox、Menu、DatePicker、ColorPicker、TagsInput、TreeView、Splitter、Toast |
 | その他（2） | Command は Dialog と Listbox を組み合わせる。Chart は recharts が React 専用なので、Hono 版を作らない |
 
@@ -53,13 +54,12 @@ README の「対応ブラウザ」の、見劣りするだけなら補わない�
 
 ### 順番
 
-1. 見本を 1 人で作る: Popover、Tabs、Menu
-2. 4 つに分けて並列で進める
+1. 4 つに分けて並列で進める
    - Tooltip、HoverCard、Drawer
    - Toggle、ToggleGroup、Steps、PinInput、QrCode、Sidebar、Clipboard
    - NumberInput、Slider、Editable、FileUpload、Carousel
    - Zag.js の残り。Listbox、Select、Combobox を先に、DatePicker と ColorPicker を最後にする
-3. Toast、Command、Chart
+2. Toast、Command、Chart
 
 並列で進めるときは、`registry/`、README、`part.css`、`playground/hono/page.tsx` がぶつかりやすい。取り込む側でまとめて直す。
 
@@ -128,9 +128,11 @@ readOnly={readOnly || undefined}
 ### props とイベント
 
 - 部品が状態を持つときは、`open` / `defaultOpen` / `onOpenChange({ open })` の形にする。値を渡すだけで、閉じるのを断ることもできる
-- 素の `<input>` などをそのまま出す部品は、`onChange(event)` を通す
 - 利用側の `onClick` などを先に呼び、`event.defaultPrevented` なら部品の動作をしない
-- まだ決まっていないこと: 上の 2 通りのイベントをそろえるか、props の型を `HTMLAttributes` 系と `ComponentProps` のどちらにそろえるか
+- 変更のイベントは、素の入力欄をそのまま出す部品が `onChange(event)`、部品が値を持つものが `onXxxChange({ ... })`
+- props の型は `ComponentProps<"button">` の形にする。`ref` も受け取れるため。`HTMLAttributes` 系を使っている部品は、あとでまとめて直す
+- `variant` は使わず、`emphasis` などの決まった名前にする。例: Tabs の `enclosed` は既定（`subtle`）、`line` は `emphasis="plain"`
+- `asChild` は、ボタンを渡す Trigger と CloseTrigger にだけ用意する
 
 ### registry
 
@@ -140,9 +142,44 @@ readOnly={readOnly || undefined}
 - `"use client"` は、hooks を使う tsx に自動で付く
 - `src/lib/` に新しいファイルや関数を足さない。`lib/` を書き出すのは `hisui init` だけなので、`hisui add` をした利用側には届かず、動かなくなる。共有するものは部品のフォルダに置く（例: `field-context`）
 
+## 浮かせて出す部品（`popup/`）
+
+Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu など）は、Zag.js が位置を決めるので使わない。
+
+| ファイル | 中身 |
+|---|---|
+| `popup.css` | 位置（anchor positioning）、開閉のアニメーション、矢印。`popover` 属性の付いた `data-part="content"` に当たる |
+| `popup-behavior.ts` | 開閉、フォーカスの復帰、矢印の向き。React と Hono で同じ |
+| `popup.tsx` | React の状態。`usePopup` と `usePopupContent` |
+
+- 開いたときに中へフォーカスを移すなら `<dialog popover="auto">`、移さないなら `<div popover="manual">` にする。`<dialog>` なら、最初の操作できる要素へブラウザがフォーカスを移す。`manual` は、Esc と外側のクリックでは閉じない
+- 位置の基準は、開閉するボタンの `popovertarget`。`popovertarget` を付けない部品（Tooltip など）では、基準の要素に `data-popup-anchor="<content の id>"` を付ける。このときは、閉じてもフォーカスを動かさない。`manual` と `data-popup-anchor` の組み合わせは、`popup-behavior.ts` を直接呼んで 3 ブラウザで試しただけで、部品としては作っていない
+- 最前面に出るので Portal は要らず、書いた場所に描く。`<dialog>` と `<div>` は `<p>` の中に置けない
+- 中で Select などを開けるように、content の先頭に `layer` を置き、`PortalContainerContext` に渡す（Dialog と同じ）
+- **`showPopover()` を、ブラウザが閉じている途中に呼ばない。** 例外になり、React では画面全体が消える。`focusout` は閉じている途中にも届く
+- **`toggle` だけに頼らない。** WebKit は、中のボタンでモーダルの Dialog を開くと、`toggle` を出さずに Popover を閉じる
+- 利用側が閉じるのを断ったときは、一度閉じてから開き直す。フォーカスは、中の最初の要素に移る
+- Ark UI の Drawer の中で Popover を開くと、Esc で Drawer のほうが閉じる。Zag.js は標準の Popover を知らないため（3 ブラウザで確かめた）。**Drawer を `<dialog>` に替えるまで公開しない。** 替えたら `scenarios/popover.mjs` の「Drawer の中」で確かめる
+
+## Ark UI の部品に CSS を当てる
+
+手本は `menu/`。動きと HTML は Ark UI のままにし、Tailwind のクラスを CSS に移す。
+
+- **`data-scope` と `data-part` の名前は、Ark UI と同じにする。** 名前の一覧は、その部品の `node_modules/@zag-js/<name>/dist/<name>.anatomy.mjs`（`.pnpm/node_modules/` の下）にある。Ark UI に無い要素を足すときは、一覧に無い名前にする
+- **見た目のある部品では、`{...props}` の後ろにも `data-scope` と `data-part` を書く。** 別の部品の `asChild` で包まれると、外側の `data-scope` が props で届き、CSS が当たらなくなるため。見た目の無い部品は、`Root: ArkMenu.Root` のようにそのまま出す
+- **`asChild` で hisui の部品を渡すと、渡した部品の `data-scope` と `data-part` が残る。** 見た目は渡した部品のものになる。Trigger はこれでよい。Zag.js が `data-part` で要素を探す部品では動かなくなるので、次には渡さない: DatePicker の `Input` と `TableCellTrigger`、TagsInput の `Item` と `ItemPreview`、TreeView の `Item` と `BranchControl`、Splitter の `Panel`、矢印の `Arrow`
+- **1 つの `data-part` が、複数の部品に付くことがある。** Menu では、`RadioItemGroup` も `item-group` になり、`CheckboxItem` と `RadioItem` は `item` に `data-type` が付く。React の部品の名前ではなく、出てくる HTML を見て CSS を書く
+- 状態は、Ark UI が付ける `data-state`、`data-highlighted`、`data-disabled` などで見る。真偽の値は `[data-disabled]` のように、属性があるかで見る
+- 契約の `data-tone`、`data-emphasis`、`data-size` は、この 10 部品では Ark UI が使わないので、そのまま足してよい。`data-align` は Toast が、`data-orientation` は Listbox、ColorPicker、Splitter が使う
+- 閉じた一覧などは `hidden` で隠れる。`display` を書いても隠れるように、`part.css` でまとめて `!important` にしてある
+- 重なりの順番は content の `z-index` に書く。Ark UI が positioner に写す。`z-50!` は要らない
+- 開くアニメーションは `@starting-style` で書く。`hidden` が外れたときに動く。閉じるアニメーションを付けるなら、Ark UI が終わりを待つのは `@keyframes` だけなので、`[data-state="closed"]` に `animation` を書く（推測: Ark UI のコードを読んだ範囲。Menu には付けていない）
+- 浮かせて出す面の影は `--hs-shadow-floating`。書体は content に書く。`body` の直下に描かれ、`part.css` の一覧には入れないため
+- Select、Combobox、Listbox の項目は、Menu の `item` と見た目がほぼ同じ。写さずに共有する（例: `collapsible.css` と Accordion）
+
 ## 動きを素の JS に分ける
 
-手本は `src/components/ui/dialog/dialog-behavior.ts`。React にも Hono にも依存させない。
+手本は `dialog/dialog-behavior.ts` と `popup/popup-behavior.ts`。覚えておくことが無ければ、`tabs/tabs-behavior.ts` のように関数 1 つにする。React にも Hono にも依存させない。
 
 - **値を持たない。** 開いているかどうかは tsx が持つ。操作が来たら `setOpen` で頼み、値が変わったら tsx が `sync` を呼んで DOM に反映する。利用側が値を渡して制御できるのは、このため
 - **設定は、呼ぶたびに引数で渡す。** 作るときに渡すと、描き直したあとも古い `modal` や `onOpenChange` を使ってしまう
@@ -172,6 +209,7 @@ Hono 5.0.3 の `hono/jsx/signal` で書く。手本は `playground/hono/signal/a
 | `ref` の関数をその場で書き、後片付けを返す | 描き直すたびに後片付けが動き、開いている Dialog が閉じる | `signal(関数).peek()` に入れて固定する |
 | `ref={signal}` | 型エラーも例外も出ないまま、要素が入らない | 関数で受け取る |
 | `{open && <p />}` | signal そのものは常に真なので、いつも表示される | `{open.value && <p />}` |
+| `onBlur` で、中の要素からフォーカスが外れたことを見る | 親まで伝わらない（React では伝わる） | `onFocusOut` |
 | `aria-expanded={真偽の signal}` | `""` か属性なしになる | `computed(() => (open.value ? "true" : "false"))` |
 | `let` や、その場で作った関数に値を残す | 描き直すと消える | `signal` か `signal(...).peek()` |
 | effect の中で props を読む | props が変わっても動かない | `computed(() => props)` を通して読む |
@@ -185,9 +223,11 @@ Hono 5.0.3 の `hono/jsx/signal` で書く。手本は `playground/hono/signal/a
 
 `playground/hono/signal/zag/use-machine.ts` を使う。注意点はコメントにある。`@zag-js/*` のバージョンは、`@ark-ui/react` の中のものにそろえる。
 
-- Tabs と Menu で、3 ブラウザの操作が Ark UI の React 版と同じになった。違いは、Menu の項目をマウスで選んだ直後のフォーカスだけ（Chromium と WebKit で、Hono はボタン、Ark は body。原因は未調査）
+- `use-machine.ts` は、`@zag-js/vanilla` の公開されていないメソッド `callTrackers` を呼んでいる。`@zag-js/*` を更新するときは、`playground/check/scenarios/zag.mjs` で、`open` を渡して制御する使い方が動くことを確かめる
+- 属性は Ark UI と同じものが出るので、React 版の CSS（`menu.css`）がそのまま当たる
+- Menu で、3 ブラウザの操作が React 版と同じになった。違いは、項目をマウスで選んだ直後のフォーカスだけ（Chromium と WebKit で、Hono はボタン、React は body。原因は未調査）
 - 状態が変わるたびに、`.value` を読んでいる子がすべて描き直される。項目の多い一覧での速さは測っていない
-- Dialog の中、フォームの送信、Tabs と Menu 以外の部品は試していない。Hono 版の Portal もまだ無い
+- Dialog の中、フォームの送信、Menu 以外の部品は試していない。Hono 版の Portal もまだ無い
 
 ## 確かめ方
 
@@ -216,16 +256,19 @@ cd playground/check
 # 属性。部品を CSS に移したら attributes/cases.tsx に足す
 node attributes.mjs ../../../hisui-before/src
 
-# React の Dialog。別々のターミナルで起動しておく。全部で 666 件、10 分ほどかかる
-sh dialog/serve.sh 5451 ../../../hisui-before/src
-sh dialog/serve.sh 5452 ../../src
+# React の部品。別々のターミナルで起動しておく。dialog.mjs は 666 件あり、10 分ほどかかる。ほかに popover、tabs、menu
+sh react/serve.sh 5451 ../../../hisui-before/src
+sh react/serve.sh 5452 ../../src
 node operate.mjs scenarios/dialog.mjs http://localhost:5451 http://localhost:5452
 
-# JS なしの Hono と React、Zag.js と Ark UI。playground/hono で pnpm dev を起動しておく
+# JS なしの Hono と React、signal で書いた Popover と Tabs（samples）と Menu（zag）。playground/hono で pnpm dev を起動しておく
 node pages.mjs http://localhost:5340/react http://localhost:5340/hono
-node operate.mjs scenarios/zag.mjs http://localhost:5340/signal/ark http://localhost:5340/signal/zag
+node operate.mjs scenarios/zag.mjs http://localhost:5340/signal/samples-react http://localhost:5340/signal/samples
+node operate.mjs scenarios/samples.mjs http://localhost:5340/signal/samples-react http://localhost:5340/signal/samples
 ```
 
+- React の部品を足すときは、`react/pages/<name>.tsx` と `scenarios/<name>.mjs` を作る。変更前と変更後の両方で動くように、名前の変わった props は両方渡す（例: `tabs.tsx`）
+- `operate.mjs` が表示するのは、件ごとに最初の違いだけ。受け入れた違いがあると、その後ろの違いは出ない
 - `pages.mjs` で React と Hono を比べると、HTML は属性の順番などで「違う」になる。画素の差が 0 ならよい
 - `operate.mjs` が「1 つ目の画面で操作できなかった手順」を出したら、手順の間違い。違いが 0 件でも信用しない
 - 部品を CSS に移したら、JS なしの Hono で描けるかを見るために `playground/hono/page.tsx` に足す
@@ -244,7 +287,9 @@ README の `HISUI_REGISTRY` の手順で、手元の registry を読ませる。
 | 素の入力欄と Field | `checkbox/`、`password-input/` |
 | 複数の部品で共有する入力の処理 | `radio-group/`（SegmentGroup と RatingGroup も使う） |
 | ブラウザの開閉を、状態に合わせる | `collapsible/`、`accordion/` |
-| 標準の要素 + 共通の JS | `dialog/` |
+| 標準の要素 + 共通の JS | `dialog/`、`tabs/`（短い例） |
+| 浮かせて出す部品 | `popover/`（共通の部分は `popup/`） |
+| Ark UI の部品に CSS を当てる | `menu/` |
 | 中身が空のときに描くアイコン | `pagination/pagination.css` |
 | Hono の signal 版 | `playground/hono/signal/a/`（リポジトリのルートから） |
-| Zag.js と signal | `playground/hono/signal/zag/`（同上） |
+| Zag.js と signal | `playground/hono/signal/zag/menu.tsx`（同上） |
