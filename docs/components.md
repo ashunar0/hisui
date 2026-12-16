@@ -114,7 +114,7 @@ HTML の `readonly` は checkbox と radio には効かない。`readOnly` の�
 
 ### Portal
 
-浮かせて出すものは、Ark UI の Portal ではなく、共通の `../portal` を使う。モーダルの `<dialog>` の外に描くと、後ろに隠れて押せなくなるため。Dialog の中では、自動で Dialog の中の `layer` に描かれる。`modal-stack.ts` は、Toast が一番手前の Dialog を知るためのもの。
+浮かせて出すものは、Ark UI の Portal ではなく、共通の `../portal` を使う。モーダルの `<dialog>` の外に描くと、後ろに隠れて押せなくなるため。Dialog の中では、自動で Dialog の中の `layer` に描かれる。`layer` は大きさ 0 の `position: fixed` で、候補の位置の基準を画面にする。content に `overflow: auto` を付けても候補が切り取られないのは、このため。content に `transform` や `filter` があると基準が content に戻るので、開くアニメーションが終わったら `layer-position.ts` で位置を計算し直す。`modal-stack.ts` は、Toast が一番手前の Dialog を知るためのもの。
 
 ### props とイベント
 
@@ -141,7 +141,7 @@ HTML の `readonly` は checkbox と radio には効かない。`readOnly` の�
 - `<input type="range">` には `tabIndex={0}` を付ける。無いと、WebKit では Tab で止まらず、押してもフォーカスが当たらない。ドラッグの終わりは、`change` ではなく `document` の `pointerup` で見る。途中で値を戻すと、WebKit が `change` を出さないことがある
 - 入力欄を離れずにボタンを押させるときは、ボタンの `mousedown` で `preventDefault` する。WebKit は押したボタンにフォーカスを移さないので、`relatedTarget` では見分けられない
 - 長押しは `button.click()` を繰り返す。描き直したあとのハンドラが呼ばれるので、古い値から数えない
-- 押したボタンが無効になる部品は、`disabled` ではなく `aria-disabled` にする（例: Carousel の端のページ）。`disabled` にするとフォーカスが外れる。一覧から項目を削除したときも、残ったボタンにフォーカスを移す（例: FileUpload）
+- 押したボタンが無効になる部品は、`disabled` ではなく `aria-disabled` にする（例: Carousel、Pagination、Steps の端）。`disabled` にするとフォーカスが外れる。一覧から項目を削除したときも、残ったボタンにフォーカスを移す（例: FileUpload）
 - React の `onBeforeInput` には、Enter も改行として届くことがある。止めるとフォームを送信できなくなる
 - Safari は、Tab で入力欄に入ると、`focus` のあとで全体を選択する。選択範囲を決め直すなら `keyup` の Tab で行う
 
@@ -159,6 +159,7 @@ Popover、Tooltip、HoverCard で共有する。Zag.js で動く部品（Menu �
 - 開いたときに中へフォーカスを移すなら `<dialog popover="auto">`、移さないなら `<div popover="manual">` にする。`<dialog>` なら、最初の操作できる要素へブラウザがフォーカスを移す。`manual` は、Esc と外側のクリックでは閉じない
 - 開いたときのフォーカス先は、WebKit だけ `tabindex="-1"` のボタンも対象になる。TagsInput の削除ボタンは、フォーカスを受け取ると入力欄に渡す
 - 位置の基準は、開閉するボタンの `popovertarget`。`popovertarget` を付けない部品（Tooltip など）では、基準の要素に `data-popup-anchor="<content の id>"` を付ける。このときは、閉じてもフォーカスを動かさない
+- **位置の候補（`position-try-fallbacks`）は 5 つまでにする。** Chromium は、8 つ並べると後ろのものを使わなかった。真下と真上の候補は、広い側の高さに収めて、中をスクロールさせる
 - 最前面に出るので Portal は要らず、書いた場所に描く。`<dialog>` と `<div>` は `<p>` の中に置けない
 - 中で Select などを開けるように、content の先頭に `layer` を置き、`PortalContainerContext` に渡す（Dialog と同じ）
 - **`showPopover()` を、ブラウザが閉じている途中に呼ばない。** 例外になり、React では画面全体が消える。`focusout` は閉じている途中にも届く
@@ -248,7 +249,7 @@ node operate.mjs scenarios/samples.mjs http://localhost:5340/signal/samples-reac
 
 - React の部品を足すときは、`react/pages/<name>.tsx` と `scenarios/<name>.mjs` を作る。変更前と変更後の両方で動くように、名前の変わった props は両方渡す（例: `tabs.tsx`）
 - `operate.mjs` が表示するのは、件ごとに最初の違いだけ。受け入れた違いがあると、その後ろの違いは出ない
-- 部品をまたぐシナリオもある。`field-controls` は Field のラベルとエラー文の結び付き、`popup-height` は浮かせて出す面の高さ、`shared` は ref の後片付け、`asChild`、リセット、`readOnly` など多くの部品に共通の動きを見る
+- 部品をまたぐシナリオもある。`field-controls` は Field のラベルとエラー文の結び付き、`popup-height` は候補の一覧の高さ、`surface-height` は画面より高い Dialog などと、その中の候補、`shared` は ref の後片付け、`asChild`、リセット、`readOnly` など多くの部品に共通の動きを見る
 - Playwright の `click()` は、開くアニメーションの途中の項目を押すと、ページをスクロールさせることがある。スクロールの位置を見るときは、`page.mouse` で座標を押す
 - `operate.mjs` が「1 つ目の画面で操作できなかった手順」を出したら、手順の間違いか、部品の不具合。違いが 0 件でも信用しない
 - `operate.mjs` は、2 つの画面が同じ例外で落ちても「一致」にする。新しい scenarios を書いたら、`error:` が出ていないことを 1 度見る

@@ -4,7 +4,7 @@ import "../input/input.css";
 import "./textarea.css";
 
 // 見た目は input.css と textarea.css が当てる。ここは属性を出すだけ
-type TextareaProps = ComponentProps<"textarea"> & {
+export type TextareaProps = ComponentProps<"textarea"> & {
   emphasis?: "outline" | "subtle";
   /** 下線だけの形にする */
   flushed?: boolean;

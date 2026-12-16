@@ -3,6 +3,7 @@
 // 「開いているか」の値は持たない。開閉の操作が来たら setOpen で頼み、値が決まったら sync で要素に反映する
 import { createEscapeWatch } from "../portal/escape-watch";
 import { closeInnerDialogs } from "../portal/inner-dialogs";
+import { followLayer } from "../portal/layer-position";
 
 /** 描き直しで変わるので、呼ぶたびに最新のものを渡す */
 export type PopupConfig = {
@@ -104,7 +105,9 @@ export function createPopupBehavior() {
     /** content を受け取る。返す関数は、外されるときに呼ぶ。DOM から消える前でも後でもよい */
     attach(element: HTMLElement, id: string) {
       content = element;
+      const unfollow = followLayer(element);
       return () => {
+        unfollow();
         // 先に空にして、ここで閉じた分を利用側に知らせない
         content = null;
         closeInnerDialogs(element);

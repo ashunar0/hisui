@@ -64,7 +64,21 @@ function Controlled() {
   );
 }
 
+// 子の Button が処理中の間も、aria-disabled が残ること
+function Loading() {
+  const [loading, setLoading] = useState(false);
+  return (
+    <Steps.Root count={3} onStepChange={(details) => log(`${details.step}`)}>
+      <Steps.List><Steps.Item index={0}><Steps.Trigger><Steps.Indicator /></Steps.Trigger></Steps.Item></Steps.List>
+      <Steps.PrevTrigger asChild onClick={() => log("戻る")}><Button>戻る</Button></Steps.PrevTrigger>
+      <Steps.NextTrigger asChild><Button loading={loading}>次へ</Button></Steps.NextTrigger>
+      <Button onClick={() => setLoading(true)}>処理</Button>
+    </Steps.Root>
+  );
+}
+
 const cases: Record<string, ReactNode> = {
+  loading: <Loading />,
   basic: (
     <Steps.Root
       {...look}

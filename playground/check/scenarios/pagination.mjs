@@ -14,6 +14,12 @@ const path = (name) => `/?page=pagination&case=${name}`;
 const arrows = [part("next-trigger"), part("last-trigger"), part("prev-trigger"), part("first-trigger")];
 export const scenarios = {
   基本: { path: path("basic"), steps: [...arrows, button("page 4"), button("page 5"), button("page 5"), key("Tab"), key("Enter")] },
+  "端で押したあとのキーボード操作": {
+    path: path("short"),
+    steps: [["next に移る", (page) => page.locator("[data-part=next-trigger]").focus()], ...Array(4).fill(key("Enter")), key("Shift+Tab"), key("Enter")],
+  },
+  "利用側の disabled": { path: path("off"), steps: [key("Tab")] },
+  "端で押したリンク": { path: path("clientLink"), steps: [["次に移る", (page) => page.getByText("次").focus()], key("Enter"), key("Enter"), key("Shift+Tab"), key("Enter")] },
   "左右と両端を増やす": { path: path("wide"), steps: [...arrows] },
   "0 件": { path: path("empty"), steps: [] },
   リンク: { path: path("link"), steps: [part("next-trigger"), link("2")] },

@@ -259,7 +259,7 @@ Select / Combobox / Menu などの候補一覧は、Dialog / Drawer / Popover / 
 
 ### Drawer
 
-Dialog と同じ `<dialog>` で作っている。出てくる辺は `placement` で指定する。`<p>` の中には置けない。中身をスクロールさせる場合は、Content の中の要素に `overflow` を付ける。Content に付けると、中で開いた候補一覧も切り取られる。
+Dialog と同じ `<dialog>` で作っている。出てくる辺は `placement` で指定する。`<p>` の中には置けない。画面に収まらない中身は、Content の中でスクロールする。見出しやボタンを固定する場合は、スクロールさせる要素に `overflow` と `flex: 1` を付ける。
 
 ### Tooltip と HoverCard
 

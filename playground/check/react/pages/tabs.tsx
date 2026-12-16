@@ -67,7 +67,34 @@ function Controlled() {
   );
 }
 
+// 値に空白があり、選択中のタブが無くなったり、無効になったり、減ったりする
+function Changing() {
+  const [value, setValue] = useState("山 田");
+  const [disabled, setDisabled] = useState(false);
+  const [values, setValues] = useState(["山 田", "b  c", "b c"]);
+  return (
+    <>
+      <Button>前</Button>
+      <Tabs.Root {...props} value={value} onValueChange={(d) => { log(d.value); setValue(d.value); }}>
+        <Tabs.List>
+          {values.map((item, index) => (
+            <Tabs.Trigger key={item} value={item} disabled={disabled && index === 0}>{`タブ${index}`}</Tabs.Trigger>
+          ))}
+        </Tabs.List>
+        {values.map((item, index) => <Tabs.Content key={item} value={item}>中身{index}</Tabs.Content>)}
+      </Tabs.Root>
+      <Button onClick={() => setValue("z")}>無い値</Button>
+      <Button onClick={() => setValue("山 田")}>最初の値</Button>
+      <Button onClick={() => setDisabled(!disabled)}>無効</Button>
+      <Button onClick={() => setValues(values.slice(1))}>減らす</Button>
+    </>
+  );
+}
+
 const cases: Record<string, ReactNode> = {
+  changing: <Changing />,
+  missing: <Tabs.Root {...props} defaultValue="z"><Parts /></Tabs.Root>,
+  selectedDisabled: <Tabs.Root {...props} defaultValue="c"><Parts /></Tabs.Root>,
   basic: (
     <Tabs.Root defaultValue="a" {...props}>
       <Parts />

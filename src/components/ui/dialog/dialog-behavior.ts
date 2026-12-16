@@ -2,6 +2,7 @@
 // 「開いているか」の値は持たない。開閉の操作が来たら setOpen で頼み、値が決まったら sync で <dialog> に反映する
 import { createEscapeWatch } from "../portal/escape-watch";
 import { closeInnerDialogs, waitForOuter } from "../portal/inner-dialogs";
+import { followLayer } from "../portal/layer-position";
 import { modalStack } from "../portal/modal-stack";
 
 export type ClosedBy = "any" | "closerequest" | "none";
@@ -110,7 +111,9 @@ export function createDialogBehavior() {
      */
     attach(element: HTMLDialogElement) {
       content = element;
+      const unfollow = followLayer(element);
       return () => {
+        unfollow();
         stopWaiting?.();
         stopWaiting = null;
         // 中の Dialog が開いたままだと、外側を開いたボタンにフォーカスを戻せない

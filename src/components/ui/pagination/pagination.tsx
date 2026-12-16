@@ -149,7 +149,7 @@ type TriggerProps = ComponentProps<"button"> & {
 
 type TargetProps = TriggerProps & {
   part: string;
-  /** 移る先のページ。null なら押せない */
+  /** 移る先のページ。端で、移る先が無ければ null */
   target: number | null;
 };
 
@@ -171,7 +171,12 @@ function Target({
     return (
       <a
         {...(disabled
-          ? { role: "link", "aria-disabled": "true" }
+          ? {
+              role: "link",
+              "aria-disabled": "true",
+              // href が無くなっても、押したリンクからフォーカスが外れないようにする
+              tabIndex: disabledProp ? undefined : 0,
+            }
           : { href: getPageUrl({ page: target, pageSize }) })}
         {...(props as ComponentProps<"a">)}
         onClick={onClick as unknown as ComponentProps<"a">["onClick"]}
@@ -191,8 +196,8 @@ function Target({
   if (asChild) {
     return (
       <Slot
-        aria-disabled={disabled ? "true" : undefined}
-        tabIndex={disabled ? -1 : undefined}
+        // undefined も渡さない。子の Button が付けた aria-disabled（処理中など）を消してしまう
+        {...(disabled && { "aria-disabled": "true", tabIndex: -1 })}
         {...props}
         onClick={handleClick}
         {...attrs}
@@ -201,9 +206,11 @@ function Target({
   }
   return (
     <button
+      // 端で disabled にすると、押したボタンからフォーカスが外れる
+      aria-disabled={target === null ? "true" : undefined}
       {...props}
       type="button"
-      disabled={disabled}
+      disabled={disabledProp}
       onClick={handleClick}
       {...attrs}
     />

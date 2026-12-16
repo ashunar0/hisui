@@ -32,7 +32,10 @@
 - **className での Ark UI の状態の指定。** 標準の要素に替えた部品には、`data-state` や `data-disabled` が付かない。`data-[state=open]:` などは、`open:`、`checked:`、`disabled:`、`aria-*:` に替える
 - **`data-scope` と `data-part` を見ている CSS とテスト。** 名前が変わったものがある。HTML を見て合わせる
 - **浮かせて出す部品を描く場所。** Dialog、Drawer、Popover、Tooltip、HoverCard は、`body` の直下ではなく、書いた場所に描く。Tooltip のほかは `<p>` の中に置けない。最前面に表示されるので、`z-index` の指定は要らない
-- **Dialog と Drawer の Content に付けた `overflow`。** 中で開いた候補一覧も切り取られる。中の要素に付ける
+- **Dialog、Drawer、Popover、HoverCard の、画面に収まらない中身。** Content の中でスクロールする。Content の枠の外に置いた要素（角からはみ出す閉じるボタンなど）は切り取られるので、Content に `overflow: visible` を付ける。`Popover.Arrow` と `HoverCard.Arrow` を置いた場合は切り取らない
+- **Pagination と Steps の「前へ」「次へ」の、端での状態。** `disabled` ではなく `aria-disabled="true"` になり、押したあともフォーカスが残る。`:disabled` や `disabled:` を使った CSS は `[aria-disabled="true"]` や `aria-disabled:` に、テストの `toBeDisabled()` は `aria-disabled` 属性の確認に替える。`disabled` を渡した場合は、これまでどおり `disabled` になる
+- **Button の `asChild` と、`loading` か `disabled`。** 渡した要素の `onClick` は呼ばれない。`disabled` でも `aria-disabled="true"` が付き、薄くなる
+- **Sidebar.Trigger の既定の `aria-label`。** 「サイドバーを開く」「サイドバーを閉じる」から、`Open sidebar` と `Close sidebar` になった。日本語にする場合は、`useSidebar()` の `open` を見て `aria-label` を渡す
 - **Sidebar の幅の変数。**  `--sidebar-w` は使えない。`--hs-sidebar-width` に替える
 - **`asChild` で渡した要素の `onClick`。** 部品の処理より先に呼ばれる。`event.preventDefault()` を呼ぶと、部品は開閉しない。`lib/slot.ts` を更新した場合の動作
 - **`asChild` で重なった `className`。** つなげるだけになり、`tailwind-merge` での整理はしない。`p-2` と `p-4` のように同じ性質のクラスが重なると、どちらが効くかは Tailwind の CSS の順番で決まる。片方だけに書く。`lib/slot.ts` を更新した場合の動作
@@ -77,7 +80,7 @@ Ark UI をやめた部品（下の一覧で「標準の要素」と書いたも�
 ### Field（標準の要素）
 
 - `Item`、`Context`、`RootProvider` が無い
-- `Field.Input` が、単体の Input と同じ `emphasis` / `flushed` / `size` を受け取る
+- `Field.Input`、`Field.Textarea`、`Field.Select` が、単体の Input と同じ `emphasis` / `flushed` / `size` を受け取る。`Field.Select` に、表示する行数の `size` は渡せない
 - Select と TagsInput を中に置いたとき、`Field.Root` の `id` は、`HiddenSelect` / `HiddenInput` ではなく `Trigger` / `Input` に付く
 
 ### Fieldset（標準の要素）
@@ -211,6 +214,8 @@ Toast で `type` を省略すると、`info` ではなく neutral（アイコン
 - `variant="enclosed"` → 指定しない（既定）。`variant="line"` → `emphasis="plain"`
 - 無くした props（Root）: `loopFocus`（常に端から端へ移る） / `composite` / `deselectable` / `navigate` / `onFocusChange` / `lazyMount` / `unmountOnExit`。各部品の `asChild`
 - Content は、中に操作できる要素があっても Tab で止まる
+- 選択中のタブが無いか無効なときは、先頭の押せるタブに Tab で止まる
+- `value` に空白があると、Trigger と Content の `id` では `_32_` などに置き換わる
 
 ### Steps（標準の要素）
 

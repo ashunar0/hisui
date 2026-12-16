@@ -4,7 +4,8 @@
 
    data-orientation  horizontal（既定） / vertical。root、list、item、separator に付ける
    data-complete     終わったステップ。indicator と separator に付ける
-   状態は標準の属性で見る: trigger の [aria-current="step"] :disabled / content の [hidden]
+   状態は標準の属性で見る: trigger の [aria-current="step"] :disabled / content の [hidden] /
+   prev-trigger と next-trigger の :disabled と、端での [aria-disabled="true"]
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
@@ -141,6 +142,11 @@
   }
   [data-scope="steps"][data-part="completed-content"] {
     text-align: center;
+  }
+
+  [data-scope="steps"]:is([data-part="prev-trigger"], [data-part="next-trigger"]):is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    opacity: 0.5;
   }
 
   [data-scope="steps"][data-part="progress"] {

@@ -89,7 +89,7 @@ placement=bottom で下から出る sheet。 mobile の sort / filter / action s
 
 Root の直下に Trigger と Content を置くだけ。
 
-Content に <code>overflow-hidden</code> を付けると、 中で開いた Select などの候補一覧も枠で切れる。 中身をスクロールさせたいときは、 Content の中の要素に付ける。
+画面より高い中身は、 Content の中でスクロールする。 中で開いた Select などの候補一覧は切れない。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
