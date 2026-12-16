@@ -9,6 +9,7 @@ import {
   useElementRef,
   useInitial,
   useOnce,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
 } from "../hono-jsx";
@@ -383,30 +384,27 @@ const CancelTrigger = (props: TriggerProps) => (
   <FinishTrigger {...props} action="cancel" />
 );
 
-/** 編集中かどうかで表示を変える、外から編集を始める。value と editing は signal */
+/** 編集中かどうかで表示を変える、外から編集を始める。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
   children: (context: {
-    value: ReadonlySignal<string>;
-    editing: ReadonlySignal<boolean>;
+    value: string;
+    editing: boolean;
     edit: () => void;
     submit: () => void;
     cancel: () => void;
   }) => Child;
 }) {
   const { value, editing, setEditing, behavior, config } = useEditable();
-  return (
-    <>
-      {children({
-        value,
-        editing,
-        edit: () => setEditing(true),
-        submit: () => behavior.submit(config()),
-        cancel: () => behavior.cancel(config()),
-      })}
-    </>
-  );
+  const context = {
+    value,
+    editing,
+    edit: () => setEditing(true),
+    submit: () => behavior.submit(config()),
+    cancel: () => behavior.cancel(config()),
+  };
+  return <>{children(useValues(context))}</>;
 }
 
 export const Editable = {

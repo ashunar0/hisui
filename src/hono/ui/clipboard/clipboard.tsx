@@ -1,6 +1,11 @@
 import { createContext, useContext, useId, type Child } from "hono/jsx";
 import { computed, effect, signal, type ReadonlySignal } from "hono/jsx/signal";
-import { useOnce, type ComponentProps } from "../hono-jsx";
+import {
+  useOnce,
+  useValues,
+  type ComponentProps,
+  type Values,
+} from "../hono-jsx";
 import { createClipboardBehavior } from "./clipboard-behavior";
 import "./clipboard.css";
 
@@ -167,14 +172,14 @@ function ValueText({ children, ...props }: ComponentProps<"span">) {
   );
 }
 
-/** コピーできたかを読む。copied は signal */
+/** コピーできたかを読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: ClipboardContextValue) => Child;
+  children: (context: Values<ClipboardContextValue>) => Child;
 }) {
   const { copied, copy } = useClipboard();
-  return <>{children({ copied, copy })}</>;
+  return <>{children(useValues({ copied, copy }))}</>;
 }
 
 export const Clipboard = {

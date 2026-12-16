@@ -15,6 +15,7 @@ import {
   useControllable,
   useInitial,
   useOnce,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
 } from "../hono-jsx";
@@ -372,17 +373,17 @@ function DraggingIndicator({ children, ...props }: ComponentProps<"span">) {
   );
 }
 
-/** 値を読む、外から変える。value は signal */
+/** 値を読む、外から変える。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
   children: (context: {
-    value: ReadonlySignal<number[]>;
+    value: number[];
     setValue: (value: number[]) => void;
   }) => Child;
 }) {
   const { values, setValues } = useSlider();
-  return <>{children({ value: values, setValue: setValues })}</>;
+  return <>{children(useValues({ value: values, setValue: setValues }))}</>;
 }
 
 export const Slider = {

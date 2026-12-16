@@ -7,6 +7,7 @@ import {
   useControllable,
   useInitial,
   useOnce,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
 } from "../hono-jsx";
@@ -290,19 +291,19 @@ function ValueText({ children, ...props }: ComponentProps<"span">) {
   );
 }
 
-/** 値を読む、外から変える。value と valueAsNumber は signal */
+/** 値を読む、外から変える。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
   children: (context: {
-    value: ReadonlySignal<string>;
-    valueAsNumber: ReadonlySignal<number>;
+    value: string;
+    valueAsNumber: number;
     setValue: (value: string) => void;
   }) => Child;
 }) {
   const { value, setValue } = useNumberInput();
   const valueAsNumber = computed(() => toNumber(value.value));
-  return <>{children({ value, valueAsNumber, setValue })}</>;
+  return <>{children(useValues({ value, valueAsNumber, setValue }))}</>;
 }
 
 export const NumberInput = {

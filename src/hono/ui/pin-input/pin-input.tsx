@@ -7,8 +7,10 @@ import {
   useElementRef,
   useInitial,
   useOnce,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import {
   afterPinInput,
@@ -317,14 +319,14 @@ function Input({
   );
 }
 
-/** 値と、全桁が入力されたかを読む。value と complete は signal */
+/** 値と、全桁が入力されたかを読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: PinInputContextValue) => Child;
+  children: (context: Values<PinInputContextValue>) => Child;
 }) {
   const { value, count, complete, setValue } = usePinInput();
-  return <>{children({ value, count, complete, setValue })}</>;
+  return <>{children(useValues({ value, count, complete, setValue }))}</>;
 }
 
 export const PinInput = { Root, Label, Control, Input, Context };

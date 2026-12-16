@@ -6,8 +6,10 @@ import {
   useControllable,
   useElementRef,
   useOnce,
+  useValues,
   type ComponentProps,
   type MaybeSignal,
+  type Values,
 } from "../hono-jsx";
 import { PortalContainerContext, useLayer } from "../portal";
 import {
@@ -228,14 +230,16 @@ function Description(props: ComponentProps<"div">) {
   );
 }
 
-/** 開閉の状態を読む。open は signal */
+/** 開閉の状態を読む。読んだ値が変わると、この中だけが描き直される */
 function Context({
   children,
 }: {
-  children: (context: Pick<DrawerContextValue, "open" | "setOpen">) => Child;
+  children: (
+    context: Values<Pick<DrawerContextValue, "open" | "setOpen">>,
+  ) => Child;
 }) {
   const { open, setOpen } = useDrawer();
-  return <>{children({ open, setOpen })}</>;
+  return <>{children(useValues({ open, setOpen }))}</>;
 }
 
 export const Drawer = {
