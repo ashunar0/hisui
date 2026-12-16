@@ -35,6 +35,7 @@ const cell = (value, options) => [
   (page) => page.locator(`[data-part=table-cell-trigger][data-value="${value}"]:visible`).first().click(options),
 ];
 const fill = (text) => [`${text} と入力`, (page) => page.locator("[data-scope=date-picker][data-part=input]").first().fill(text)];
+const typed = (text) => [`${text} を打つ`, (page) => page.keyboard.type(text)];
 const trigger = part("trigger");
 const path = (name) => `/?page=date-picker&case=${name}`;
 export const scenarios = {
@@ -42,6 +43,11 @@ export const scenarios = {
   キーボード: { path: path("basic"), steps: [trigger, key("ArrowRight"), key("ArrowDown"), key("PageDown"), key("Home"), key("Enter"), trigger, key("Escape")] },
   年と月: { path: path("basic"), steps: [trigger, part("view-trigger"), part("view-trigger"), cell("2024"), cell("5"), cell("2024-05-08")] },
   入力: { path: path("empty"), steps: [fill("04/05/2025"), key("Enter"), trigger, key("Escape"), part("clear-trigger")] },
+  // 変更前は 9999 年になる
+  "年を 5 桁にして Enter": { path: path("basic"), steps: [part("input"), key("End"), typed("x9"), key("Enter"), trigger] },
+  "年を 5 桁にして外に移る": { path: path("basic"), steps: [part("input"), key("End"), typed("9"), key("Tab"), trigger] },
+  "空の入力欄で年を 5 桁にする": { path: path("empty"), steps: [fill("04/05/20259"), key("Enter"), fill("04/05/20259"), key("Tab"), trigger] },
+  "範囲の 2 つ目で年を 5 桁にする": { path: path("range"), steps: [["2 つ目に入力", (page) => page.locator("[data-scope=date-picker][data-part=input]").nth(1).fill("03/20/20259")], key("Enter"), key("Tab")] },
   候補の日付: { path: path("basic"), steps: [trigger, part("preset-trigger")] },
   範囲: { path: path("range"), steps: [trigger, cell("2025-03-18"), cell("2025-03-21")] },
   範囲を選び直す: { path: path("range"), steps: [trigger, cell("2025-03-18"), ["2025-03-21 に乗せる", (page) => page.locator('[data-part=table-cell-trigger][data-value="2025-03-21"]').hover()], cell("2025-03-18")] },

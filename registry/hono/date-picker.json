@@ -13,6 +13,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/date-picker/date-picker-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/date-picker/date-picker.css",
       "type": "registry:style"
     }

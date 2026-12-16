@@ -1,9 +1,13 @@
 "use client";
 
-import { DatePicker as ArkDatePicker } from "@ark-ui/react/date-picker";
+import {
+  DatePicker as ArkDatePicker,
+  useDatePickerContext,
+} from "@ark-ui/react/date-picker";
 import { useContext, type ComponentProps } from "react";
 import { FieldContext, useFieldDescribedBy } from "../field-context";
 import { Portal } from "../portal";
+import { restoreLongYear } from "./date-picker-behavior";
 // 入力欄の見た目は Input と同じなので、CSS を共有する
 import "../input/input.css";
 import "./date-picker.css";
@@ -64,14 +68,29 @@ function Control(props: ComponentProps<typeof ArkDatePicker.Control>) {
   );
 }
 
-function Input(props: ComponentProps<typeof ArkDatePicker.Input>) {
+function Input({
+  onKeyDownCapture,
+  onBlurCapture,
+  ...props
+}: ComponentProps<typeof ArkDatePicker.Input>) {
   const field = useContext(FieldContext);
+  const picker = useDatePickerContext();
+  const { index = 0, fixOnBlur = true } = props;
   return (
     <ArkDatePicker.Input
       aria-describedby={useFieldDescribedBy()}
       // Label の for が指すのは 1 つ目の入力欄だけなので、2 つ目からはここで名前を付ける
       aria-labelledby={props.index ? field?.labelId : undefined}
       {...props}
+      onKeyDownCapture={(event) => {
+        onKeyDownCapture?.(event);
+        restoreLongYear(event.nativeEvent, event.currentTarget, index, picker);
+      }}
+      onBlurCapture={(event) => {
+        onBlurCapture?.(event);
+        if (fixOnBlur)
+          restoreLongYear(event.nativeEvent, event.currentTarget, index, picker);
+      }}
       data-scope="date-picker"
       data-part="input"
     />

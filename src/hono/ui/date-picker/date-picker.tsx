@@ -3,6 +3,7 @@ import { createContext, useContext, useId, type Child } from "hono/jsx";
 import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import { FieldContext, useFieldDescribedBy } from "../field-context";
 import { Portal } from "../portal";
+import { restoreLongYear } from "./date-picker-behavior";
 import {
   useFields,
   useMachine,
@@ -81,13 +82,23 @@ function Control(props: PartProps<"div">) {
 }
 
 function Input({
-  index,
-  fixOnBlur,
+  index = 0,
+  fixOnBlur = true,
   ...props
 }: PartProps<"input"> & datePicker.InputProps) {
   const api = useDatePicker();
   const field = useContext(FieldContext);
+  // Zag.js が値を読む前に動くように、キャプチャで受ける
+  const restore = (event: Event) =>
+    restoreLongYear(
+      event as KeyboardEvent | FocusEvent,
+      event.currentTarget as HTMLInputElement,
+      index,
+      api.peek(),
+    );
   const own = {
+    onKeyDownCapture: restore,
+    onBlurCapture: fixOnBlur ? restore : undefined,
     "aria-describedby": useFieldDescribedBy(),
     // Label の for が指すのは 1 つ目の入力欄だけなので、2 つ目からはここで名前を付ける
     "aria-labelledby": index ? field?.labelId : undefined,
