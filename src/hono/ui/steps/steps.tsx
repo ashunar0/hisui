@@ -220,20 +220,25 @@ function MoveTrigger({
   part,
   by,
   asChild = false,
-  disabled,
   onClick,
   ...props
 }: MoveTriggerProps & { part: string; by: number }) {
   const { value, count, setStep } = useSteps();
-  // asChild で渡す先の部品が disabled を計算に使えるよう、signal ではなく値を渡す
   const target = value.value + by;
+  const atEnd = target < 0 || target > count;
   const Comp = asChild ? Slot : "button";
   return (
     <Comp
       type="button"
+      // disabled にすると、押したボタンからフォーカスが外れる。
+      // undefined も渡さない。子の Button が付けた aria-disabled（処理中など）を消してしまう
+      {...(atEnd && { "aria-disabled": "true" })}
       {...props}
-      disabled={disabled || target < 0 || target > count}
       onClick={(event: MouseEvent) => {
+        if (atEnd) {
+          event.preventDefault();
+          return;
+        }
         onClick?.(event);
         if (!event.defaultPrevented) setStep(target);
       }}

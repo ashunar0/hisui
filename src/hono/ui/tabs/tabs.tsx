@@ -2,12 +2,13 @@ import { createContext, useContext, useId, type Child } from "hono/jsx";
 import { computed, type ReadonlySignal } from "hono/jsx/signal";
 import {
   useControllable,
+  useElementRef,
   useValues,
   type ComponentProps,
   type MaybeSignal,
   type Values,
 } from "../hono-jsx";
-import { onTabsKeyDown, type TabsConfig } from "./tabs-behavior";
+import { onTabsKeyDown, watchTabStop, type TabsConfig } from "./tabs-behavior";
 import "./tabs.css";
 
 // 素の button と role で作る。見た目は tabs.css、キーボード操作は tabs-behavior.ts。
@@ -28,8 +29,13 @@ function useTabs() {
   return context;
 }
 
-const triggerId = (id: string, value: string) => `${id}-trigger-${value}`;
-const contentId = (id: string, value: string) => `${id}-content-${value}`;
+// aria-controls などは空白で区切って複数の id を書くので、id に空白を入れない
+const idPart = (value: string) =>
+  value.replace(/\s/g, (space) => `_${space.charCodeAt(0)}_`);
+const triggerId = (id: string, value: string) =>
+  `${id}-trigger-${idPart(value)}`;
+const contentId = (id: string, value: string) =>
+  `${id}-content-${idPart(value)}`;
 
 type RootProps = Omit<ComponentProps<"div">, "defaultValue"> &
   Partial<Pick<TabsConfig, "orientation" | "activationMode">> & {
@@ -71,14 +77,16 @@ function Root({
   );
 }
 
-function List({ onKeyDown, ...props }: ComponentProps<"div">) {
+function List({ ref, onKeyDown, ...props }: ComponentProps<"div">) {
   const tabs = useTabs();
+  const listRef = useElementRef(ref, watchTabStop);
   return (
     <div
       role="tablist"
       aria-orientation={tabs.orientation}
       data-emphasis={tabs.emphasis}
       {...props}
+      ref={listRef}
       onKeyDown={(event: KeyboardEvent) => {
         onKeyDown?.(event);
         onTabsKeyDown(event, event.currentTarget as HTMLElement, tabs);
@@ -111,7 +119,7 @@ function Trigger({ value, onClick, ...props }: TriggerProps) {
   const controls = computed(() =>
     current.value === value ? contentId(id, value) : undefined,
   );
-  // Tab で止まるのは選択中のタブだけ。ほかへは矢印キーで移る
+  // Tab で止まるのは選択中のタブだけ。ほかへは矢印キーで移る。選択中のタブに止まれないときは watchTabStop が決める
   const tabindex = computed(() =>
     current.value === value || current.value === undefined ? 0 : -1,
   );

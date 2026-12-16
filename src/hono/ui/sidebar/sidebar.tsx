@@ -88,7 +88,7 @@ function Trigger({ onClick, children, ...props }: ComponentProps<"button">) {
   const { open, toggle } = useSidebarContext();
   return (
     <IconButton
-      aria-label={open.value ? "サイドバーを閉じる" : "サイドバーを開く"}
+      aria-label={open.value ? "Close sidebar" : "Open sidebar"}
       {...props}
       onClick={(event: MouseEvent) => {
         onClick?.(event);

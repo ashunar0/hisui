@@ -303,9 +303,13 @@ function MoveTrigger({
       aria-disabled={disabled}
       {...props}
       onClick={(event: MouseEvent) => {
-        onClick?.(event);
         const to = next.peek();
-        if (!event.defaultPrevented && to !== undefined) carousel.goTo(to);
+        if (to === undefined) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+        if (!event.defaultPrevented) carousel.goTo(to);
       }}
       data-scope="carousel"
       data-part={direction > 0 ? "next-trigger" : "prev-trigger"}
