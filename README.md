@@ -23,6 +23,19 @@ npx hisui-ui add button dialog menu
 npx hisui-ui add --all
 ```
 
+Vite では、`vite.config.ts` に Tailwind のプラグインと `@/` の設定を足す。元からあるプラグインは残す。
+
+```ts
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { tsconfigPaths: true }, // "@/" を解決する。Vite 8 以降
+});
+```
+
 ## Commands
 
 0.2.0 から更新する場合は、先に [docs/migration-0.3.md](docs/migration-0.3.md) を読む。
@@ -30,7 +43,7 @@ npx hisui-ui add --all
 ### `hisui init`
 
 1. `package.json` から framework (next / vite) を検出
-2. `tsconfig.json` の `paths` から alias を検出 (default `@/*`)
+2. `tsconfig.json` の `paths` から alias を検出。無ければ `@/*` を書き足す。Vite のひな形のように `references` で分かれている場合は、`src/` の型検査に使う `tsconfig.app.json` にも足す
 3. `hisui.json` を生成
 4. `src/lib/slot.ts` を書き出し
 5. 共通の CSS を `paths.ui` の下の `styles/` に書き出し、 それを読み込む `@import` を consumer の global css に追加 (`/* hisui-ui:tokens:start */` ... `:end */` で囲む、 idempotent)

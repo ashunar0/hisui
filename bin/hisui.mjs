@@ -127,19 +127,14 @@ async function detectCssPath(framework) {
 }
 
 async function detectAliases(framework) {
-  const ts = await readTsconfig();
-  const paths = ts?.compilerOptions?.paths;
   let basePrefix = "@/";
-  let baseTarget = framework === "next" ? "src" : "src";
-  if (paths) {
-    for (const key of Object.keys(paths)) {
-      if (key.endsWith("/*")) {
-        basePrefix = key.replace("*", "");
-        const target = paths[key][0];
-        baseTarget = target.replace(/\/\*$/, "").replace(/^\.\//, "");
-        break;
-      }
-    }
+  let baseTarget = "src";
+  for (const { json } of await sourceTsconfigs()) {
+    const alias = findAlias(json);
+    if (!alias) continue;
+    basePrefix = alias[0].replace("*", "");
+    baseTarget = alias[1][0].replace(/\/?\*$/, "").replace(/^\.\/?/, "");
+    break;
   }
   // Next.js without src/ uses "" as base
   const hasSrc = await exists(join(cwd, "src"));
@@ -156,65 +151,118 @@ async function detectAliases(framework) {
   };
 }
 
-async function readTsconfig() {
-  for (const name of ["tsconfig.json", "jsconfig.json"]) {
-    const p = join(cwd, name);
-    if (await exists(p)) {
-      const raw = await readFile(p, "utf8");
-      // strip // and /* */ comments (allow JSONC)
-      const clean = raw
-        .replace(/\/\*[\s\S]*?\*\//g, "")
-        .replace(/^\s*\/\/.*$/gm, "");
-      try {
-        return JSON.parse(clean);
-      } catch {
-        return null;
-      }
-    }
+/** コメントを、同じ長さの空白に替える。文字列の中の "@/*" や "//" はそのまま残す */
+function blankComments(text) {
+  return text.replace(
+    /"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+    (m) => (m[0] === '"' ? m : m.replace(/[^\n]/g, " ")),
+  );
+}
+
+/** コメントと末尾のカンマがある JSON を読む。読めなければ null */
+function parseJsonc(text) {
+  const clean = blankComments(text).replace(
+    /"(?:\\.|[^"\\])*"|,(?=\s*[}\]])/g,
+    (m) => (m === "," ? "" : m),
+  );
+  try {
+    return JSON.parse(clean);
+  } catch {
+    return null;
   }
-  return null;
+}
+
+/** "@/*" のような別名。[名前, 指す先の配列] を返す */
+function findAlias(json) {
+  return Object.entries(json?.compilerOptions?.paths ?? {}).find(
+    ([key, targets]) => key.endsWith("/*") && targets.length > 0,
+  );
+}
+
+async function readTsconfig(name) {
+  const raw = await readFile(join(cwd, name), "utf8");
+  return { name, raw, json: parseJsonc(raw) };
 }
 
 /**
- * `@/*` の paths が無い tsconfig (Astro の既定など) に書き足す。
+ * src/ の型検査に使う tsconfig。tsconfig.json と、そこから references で分かれたもの。
+ * Vite のひな形では、src/ に効くのは tsconfig.json ではなく tsconfig.app.json
+ */
+async function sourceTsconfigs() {
+  const root = ["tsconfig.json", "jsconfig.json"].find((name) =>
+    existsSync(join(cwd, name)),
+  );
+  if (!root) return [];
+  const configs = [await readTsconfig(root)];
+  for (const { path = "" } of configs[0].json?.references ?? []) {
+    const name = path.replace(/^\.\//, "");
+    // ほかのフォルダのものは、別のパッケージの設定なので触らない
+    if (!/^[^/]+\.json$/.test(name) || !existsSync(join(cwd, name))) continue;
+    const config = await readTsconfig(name);
+    const include = config.json?.include ?? (config.json?.files ? [] : ["**/*"]);
+    if (include.some((glob) => /^(\.\/)?(src(\/|$)|\*\*)/.test(glob)))
+      configs.push(config);
+  }
+  return configs;
+}
+
+/** extends で読み込む、手元の設定ファイルに別名があるか */
+async function inheritsAlias(json) {
+  for (const path of [json?.extends ?? []].flat()) {
+    if (!/^\.\/[^/]+$/.test(path)) continue;
+    const name = path.endsWith(".json") ? path : `${path}.json`;
+    if (!existsSync(join(cwd, name))) continue;
+    const base = await readTsconfig(name);
+    if (findAlias(base.json) || (await inheritsAlias(base.json))) return true;
+  }
+  return false;
+}
+
+/** 元の書式とコメントを残したまま、compilerOptions.paths に 1 行足す */
+function insertPath(raw, json, entry) {
+  const options = json.compilerOptions;
+  const [open, text, isEmpty] = options?.paths
+    ? [/"paths"\s*:\s*\{/, entry, Object.keys(options.paths).length === 0]
+    : options
+      ? [
+          /"compilerOptions"\s*:\s*\{/,
+          `"paths": { ${entry} }`,
+          Object.keys(options).length === 0,
+        ]
+      : [
+          /\{/,
+          `"compilerOptions": { "paths": { ${entry} } }`,
+          Object.keys(json).length === 0,
+        ];
+  const match = open.exec(blankComments(raw));
+  const at = match.index + match[0].length;
+  const indent = /^\s*\n([ \t]+)/.exec(raw.slice(at))?.[1];
+  const added = `${indent ? `\n${indent}` : " "}${text}${isEmpty ? " " : ","}`;
+  return raw.slice(0, at) + added + raw.slice(at);
+}
+
+/**
+ * `@/*` の paths が無い tsconfig（Vite や Astro のひな形など）に書き足す。
  * これが無いと配布したコンポーネントの import が解決できない。
- * コメント付き (JSONC) の場合は書き換えでコメントが消えるため、案内だけ出す。
+ * baseUrl は TypeScript 7.0 で廃止された。paths は tsconfig の位置を基準に解決されるので、無くてよい。
  */
 async function ensureTsconfigPaths() {
-  for (const name of ["tsconfig.json", "jsconfig.json"]) {
-    const path = join(cwd, name);
-    if (!(await exists(path))) continue;
-
-    const raw = await readFile(path, "utf8");
-    let parsed;
-    try {
-      parsed = JSON.parse(
-        raw.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, ""),
-      );
-    } catch {
-      warn(`could not parse ${name}; add "@/*" paths manually`);
-      return;
+  const configs = await sourceTsconfigs();
+  const [key, targets] = configs
+    .map(({ json }) => findAlias(json))
+    .find(Boolean) ?? ["@/*", ["./src/*"]];
+  const entry = `${JSON.stringify(key)}: [${targets.map((t) => JSON.stringify(t)).join(", ")}]`;
+  for (const { name, raw, json } of configs) {
+    if (findAlias(json) || (await inheritsAlias(json))) continue;
+    const next = json && insertPath(raw, json, entry);
+    // 書き足したあとも読めることを確かめてから保存する
+    if (!next || !findAlias(parseJsonc(next))) {
+      warn(`could not update ${name}. Add this to compilerOptions yourself:`);
+      log(`    "paths": { ${entry} }`);
+      continue;
     }
-
-    const existing = parsed?.compilerOptions?.paths ?? {};
-    if (Object.keys(existing).some((key) => key.endsWith("/*"))) return;
-
-    // baseUrl は TypeScript 7.0 で廃止される。paths は tsconfig の位置を
-    // 基準に解決されるため、baseUrl なしで足りる。
-    const snippet = `"compilerOptions": { "paths": { "@/*": ["./src/*"] } }`;
-    if (/\/\*[\s\S]*?\*\/|^\s*\/\//m.test(raw)) {
-      warn(`${name} has comments; add it yourself to keep them:`);
-      log(`  ${snippet}`);
-      return;
-    }
-
-    parsed.compilerOptions = {
-      ...(parsed.compilerOptions ?? {}),
-      paths: { ...existing, "@/*": ["./src/*"] },
-    };
-    await writeFile(path, JSON.stringify(parsed, null, 2) + "\n");
-    ok(`added "@/*" paths to ${name}`);
-    return;
+    await writeFile(join(cwd, name), next);
+    ok(`added "${key}" paths to ${name}`);
   }
 }
 
