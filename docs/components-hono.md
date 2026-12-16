@@ -241,5 +241,7 @@ node operate.mjs scenarios/<name>.mjs http://localhost:5451 http://localhost:545
 | Menu のサブメニュー（`strict`） | React 版は、StrictMode だとサブメニューが開かない |
 | DatePicker の「マウス」 | 外側を押して閉じると、Hono 版は `Trigger` にフォーカスが戻る |
 | Toast の「待つ」 | 移動の途中を比べるので、位置が数 px ずれる |
+| Button の「押せる」「無効」 | React は合成イベントを使うので、外側の要素で見た `defaultPrevented` が違う。シナリオが無効なボタンに `dispatchEvent` で送るクリックも、React だけが捨てる。利用者の操作では差が出ない |
+| `shared` の「ref の後片付け」（`strict`） | React 版は、StrictMode だと ref が 2 回呼ばれる |
 | PinInput の「制御のリセット」 | [known-issues.md](known-issues.md) |
 | Checkbox の「断る」 | 値で渡したときは元に戻さない |
