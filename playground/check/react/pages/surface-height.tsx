@@ -12,6 +12,8 @@ import ComboboxD from "@/screens/docs/components/demos/combobox/basic";
 import MenuD from "@/screens/docs/components/demos/menu/basic";
 import DateD from "@/screens/docs/components/demos/date-picker/basic";
 import ColorD from "@/screens/docs/components/demos/color-picker/full";
+import { Tooltip } from "@/components/ui/tooltip";
+import { log } from "../log";
 import TooltipD from "@/screens/docs/components/demos/tooltip/basic";
 import CommandD from "@/screens/docs/components/demos/command/dialog";
 
@@ -62,8 +64,19 @@ const body = (
 // 中の候補より手前に描く指定があっても、候補が上に出るか
 const overlap = <div style={{ position: "relative", zIndex: 60, marginTop: 8, height: 200, background: "#eee" }}>重なる</div>;
 const open = !query.has("closed");
+// 最初にフォーカスが当たるボタンに Tooltip が付いている
+const first = (
+  <Tooltip.Root openDelay={Number(query.get("delay") ?? 0)}>
+    <Tooltip.Trigger>first</Tooltip.Trigger>
+    <Tooltip.Content>説明</Tooltip.Content>
+  </Tooltip.Root>
+);
+const onScroll = () => log("scroll");
 
 const cases: Record<string, ReactNode> = {
+  dialogTooltip: <Dialog.Root><Dialog.Trigger>open</Dialog.Trigger><Dialog.Content onScroll={onScroll}>{first}</Dialog.Content></Dialog.Root>,
+  drawerTooltip: <Drawer.Root><Drawer.Trigger>open</Drawer.Trigger><Drawer.Content onScroll={onScroll}>{first}</Drawer.Content></Drawer.Root>,
+  popoverTooltip: <Popover.Root><Popover.Trigger>open</Popover.Trigger><Popover.Content onScroll={onScroll}>{first}</Popover.Content></Popover.Root>,
   dialog: (
     <Dialog.Root defaultOpen={open}>
       <Dialog.Trigger>open</Dialog.Trigger>

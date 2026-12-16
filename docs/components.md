@@ -141,7 +141,7 @@ HTML の `readonly` は checkbox と radio には効かない。`readOnly` の�
 - `<input type="range">` には `tabIndex={0}` を付ける。無いと、WebKit では Tab で止まらず、押してもフォーカスが当たらない。ドラッグの終わりは、`change` ではなく `document` の `pointerup` で見る。途中で値を戻すと、WebKit が `change` を出さないことがある
 - 入力欄を離れずにボタンを押させるときは、ボタンの `mousedown` で `preventDefault` する。WebKit は押したボタンにフォーカスを移さないので、`relatedTarget` では見分けられない
 - 長押しは `button.click()` を繰り返す。描き直したあとのハンドラが呼ばれるので、古い値から数えない
-- 押したボタンが無効になる部品は、`disabled` ではなく `aria-disabled` にする（例: Carousel、Pagination、Steps の端）。`disabled` にするとフォーカスが外れる。一覧から項目を削除したときも、残ったボタンにフォーカスを移す（例: FileUpload）
+- 押したボタンが無効になる部品は、`disabled` ではなく `aria-disabled` にする（例: Carousel、Pagination、Steps の端）。`disabled` にするとフォーカスが外れる。押しても、利用側の `onClick` を呼ばない。一覧から項目を削除したときも、残ったボタンにフォーカスを移す（例: FileUpload）
 - React の `onBeforeInput` には、Enter も改行として届くことがある。止めるとフォームを送信できなくなる
 - Safari は、Tab で入力欄に入ると、`focus` のあとで全体を選択する。選択範囲を決め直すなら `keyup` の Tab で行う
 

@@ -33,7 +33,7 @@
 - **`data-scope` と `data-part` を見ている CSS とテスト。** 名前が変わったものがある。HTML を見て合わせる
 - **浮かせて出す部品を描く場所。** Dialog、Drawer、Popover、Tooltip、HoverCard は、`body` の直下ではなく、書いた場所に描く。Tooltip のほかは `<p>` の中に置けない。最前面に表示されるので、`z-index` の指定は要らない
 - **Dialog、Drawer、Popover、HoverCard の、画面に収まらない中身。** Content の中でスクロールする。Content の枠の外に置いた要素（角からはみ出す閉じるボタンなど）は切り取られるので、Content に `overflow: visible` を付ける。`Popover.Arrow` と `HoverCard.Arrow` を置いた場合は切り取らない
-- **Pagination と Steps の「前へ」「次へ」の、端での状態。** `disabled` ではなく `aria-disabled="true"` になり、押したあともフォーカスが残る。`:disabled` や `disabled:` を使った CSS は `[aria-disabled="true"]` や `aria-disabled:` に、テストの `toBeDisabled()` は `aria-disabled` 属性の確認に替える。`disabled` を渡した場合は、これまでどおり `disabled` になる
+- **Pagination と Steps の「前へ」「次へ」の、端での状態。** `disabled` ではなく `aria-disabled="true"` になり、押したあともフォーカスが残る。押しても、渡した `onClick` は呼ばれない。`:disabled` や `disabled:` を使った CSS は `[aria-disabled="true"]` や `aria-disabled:` に、テストの `toBeDisabled()` は `aria-disabled` 属性の確認に替える。`disabled` を渡した場合は、これまでどおり `disabled` になる
 - **Button の `asChild` と、`loading` か `disabled`。** 渡した要素の `onClick` は呼ばれない。`disabled` でも `aria-disabled="true"` が付き、薄くなる
 - **Sidebar.Trigger の既定の `aria-label`。** 「サイドバーを開く」「サイドバーを閉じる」から、`Open sidebar` と `Close sidebar` になった。日本語にする場合は、`useSidebar()` の `open` を見て `aria-label` を渡す
 - **Sidebar の幅の変数。**  `--sidebar-w` は使えない。`--hs-sidebar-width` に替える
@@ -233,7 +233,7 @@ Toast で `type` を省略すると、`info` ではなく neutral（アイコン
 - `spacing` → Root の `--hs-carousel-gap`
 - 無くした props: Root の `padding` / `snapType` / `allowMouseDrag` / `autoSize` / `inViewThreshold` / `onDragStatusChange` / `onAutoplayStatusChange`、`onPageChange` の `pageSnapPoint`、Item の `snapAlign`、Indicator の `readOnly`
 - 無くした部品: `AutoplayIndicator`。アイコンは CSS が描く。差し替える場合は `Context` の `playing` を見る
-- 端のページの「前へ」「次へ」は、`disabled` ではなく `aria-disabled="true"` になる。見えていないスライドは `inert` になる
+- 端のページの「前へ」「次へ」は、`disabled` ではなく `aria-disabled="true"` になる。押しても `onClick` は呼ばれない。見えていないスライドは `inert` になる
 - 動きを減らす設定では、再生を押すまで自動再生しない
 
 ### Sidebar（標準の要素）

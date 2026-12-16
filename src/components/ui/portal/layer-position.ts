@@ -7,8 +7,9 @@
  */
 export function followLayer(content: HTMLElement) {
   const onEnd = (event: Event) => {
-    // 候補の位置を決める Floating UI は、ボタンの外側のスクロールで計算し直す
-    if (event.target === content) content.dispatchEvent(new Event("scroll"));
+    // 候補の位置を決める Floating UI は、ボタンの外側の要素に届く scroll と resize で計算し直す。
+    // scroll だと、中の Tooltip が閉じ、利用側の onScroll にも届く
+    if (event.target === content) content.dispatchEvent(new Event("resize"));
   };
   content.addEventListener("transitionend", onEnd);
   return () => content.removeEventListener("transitionend", onEnd);

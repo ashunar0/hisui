@@ -95,6 +95,15 @@ const cases: Record<string, ReactNode> = {
   autoplay: <Box count={3} autoplay={{ delay: 500 }} loop />,
   controlled: <Controlled />,
   resize: <Resize />,
+  click: (
+    <Carousel.Root slideCount={2} onPageChange={(d) => log(String(d.page))}>
+      <Carousel.ItemGroup>
+        {[0, 1].map((index) => <Carousel.Item key={index} index={index}>{index}</Carousel.Item>)}
+      </Carousel.ItemGroup>
+      <Carousel.PrevTrigger onClick={() => log("prev")} />
+      <Carousel.NextTrigger onClick={() => log("next")} />
+    </Carousel.Root>
+  ),
   dialog: (
     <Dialog.Root>
       <Dialog.Trigger>open</Dialog.Trigger>

@@ -268,8 +268,12 @@ function MoveTrigger({
       aria-disabled={next === undefined ? "true" : undefined}
       {...props}
       onClick={(event: MouseEvent<HTMLButtonElement>) => {
+        if (next === undefined) {
+          event.preventDefault();
+          return;
+        }
         onClick?.(event);
-        if (!event.defaultPrevented && next !== undefined) carousel.goTo(next);
+        if (!event.defaultPrevented) carousel.goTo(next);
       }}
       data-scope="carousel"
       data-part={direction > 0 ? "next-trigger" : "prev-trigger"}
