@@ -1,15 +1,12 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
 export default function AlertWithActionsDemo() {
   return (
     <Alert.Root tone="warning">
-      <Alert.Icon>
-        <AlertTriangle />
-      </Alert.Icon>
+      <Alert.Icon />
       <Alert.Title>Subscription expires in 3 days</Alert.Title>
       <Alert.Description>
         Renew now to avoid service interruption.

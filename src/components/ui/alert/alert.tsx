@@ -6,12 +6,22 @@ type DivProps = ComponentProps<"div">;
 
 type Tone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
 
-// 急ぎの danger / warning だけ、読み上げに割り込む alert にする。ほかは区切りのよいところで読まれる status
-function Root({ tone, ...props }: DivProps & { tone?: Tone }) {
+type Emphasis =
+  | "solid"
+  | "subtle"
+  | "outline"
+  | "surface"
+  | "ghost"
+  | "plain";
+
+type RootProps = DivProps & { tone?: Tone; emphasis?: Emphasis };
+
+// role は付けない。読み上げが要るかは、tone ではなく、あとから表示するかどうかで決まる。使う側が付ける
+function Root({ tone, emphasis, ...props }: RootProps) {
   return (
     <div
-      role={tone === "danger" || tone === "warning" ? "alert" : "status"}
       data-tone={tone}
+      data-emphasis={emphasis}
       {...props}
       data-scope="alert"
       data-part="root"
@@ -19,6 +29,7 @@ function Root({ tone, ...props }: DivProps & { tone?: Tone }) {
   );
 }
 
+// 中身を空にすると、alert.css が tone に合った絵柄を描く
 function Icon(props: ComponentProps<"span">) {
   return <span {...props} data-scope="alert" data-part="icon" />;
 }

@@ -235,7 +235,7 @@ Button などは、契約の値をすべて受けて属性に出す。CSS が用
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
 | Heading | `data-size` | xs 14px / sm 16px / **md 18px** / lg 20px / xl 24px / 2xl 30px / 3xl 36px / 4xl 48px |
 | Separator | `data-orientation` | **horizontal** / vertical |
-| Alert | `data-tone` | **neutral** / accent / success / danger / warning / info（accent の色は仮・あとで決める。今は teal） |
+| Alert | `data-tone` | **neutral** / accent / success / danger / warning / info（accent の色は仮・あとで決める。今は teal）。空の `icon` に、tone に合った絵柄を描く（neutral を除く）。`role` は使う側が付ける |
 | Progress | `data-state`（Root が値から決める） | loading / complete / indeterminate |
 | Avatar | `data-size` | xs 24px / sm 32px / **md 40px** / lg 48px / xl 64px / 2xl 80px |
 | Avatar | `data-shape` | **circle** / rounded / square |

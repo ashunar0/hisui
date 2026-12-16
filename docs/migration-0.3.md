@@ -269,7 +269,10 @@ Toast で `type` を省略すると、`info` ではなく neutral（アイコン
 ### Alert
 
 - `variant` → `tone`
-- `danger` と `warning` 以外は、`role="alert"` ではなく `role="status"` になった
+- `role` が自動で付かなくなった（以前は、すべての Alert に `role="alert"`）。最初から画面にある Alert には要らない。操作のあとに表示するものは、すぐに伝える必要があれば `role="alert"` を渡す。急がないものは、`role="status"` を付けた空の要素を先に置き、その中に表示する。テストの `getByRole("alert")` も見直す
+- 空の `Alert.Icon` は、`tone` に合った絵柄を表示する。中に svg を入れていれば、それを表示する。幅をそろえるために空で置いていた場合は削除する。`neutral` には絵柄が無く、空の `Alert.Icon` は表示されない
+- `Alert.Icon` を省くと、アイコンの幅を空けない。文の左端が、以前より左に寄る
+- `emphasis` を受け取る。今は、どの値でも見た目は同じ
 
 ### Table
 
