@@ -29,20 +29,16 @@ type FallbackProps = ComponentProps<"span"> & {
   name?: string;
 };
 
-function getInitials(name: string): string {
-  return name
-    .split(/\s+/)
-    .map((word) => word[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+// 姓と名の間の空白の有無で表示が変わらないように、先頭の 1 文字だけにする。
+// name[0] では、絵文字や「𠮷」のような文字が半分に切れる
+function getInitial(name: string): string {
+  return (Array.from(name.trim())[0] ?? "").toUpperCase();
 }
 
 function Fallback({ name, children, ...props }: FallbackProps) {
   return (
     <span {...props} data-scope="avatar" data-part="fallback">
-      {children ?? (name ? getInitials(name) : null)}
+      {children ?? (name ? getInitial(name) : null)}
     </span>
   );
 }

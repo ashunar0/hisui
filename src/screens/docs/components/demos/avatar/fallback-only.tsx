@@ -6,7 +6,7 @@ export default function AvatarFallbackOnlyDemo() {
   return (
     <div className="flex items-center gap-3">
       <Avatar.Root>
-        <Avatar.Fallback name="Asahi K" />
+        <Avatar.Fallback name="佐藤 太郎" />
       </Avatar.Root>
       <Avatar.Root>
         <Avatar.Fallback name="Taro Yamada" />

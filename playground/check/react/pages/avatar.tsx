@@ -18,6 +18,11 @@ export default function Page() {
       <Avatar.Root>
         <Avatar.Fallback>?</Avatar.Fallback>
       </Avatar.Root>
+      {["佐藤 太郎", "佐藤太郎", "　佐藤", "𠮷田 花子", "taro yamada", " "].map((name) => (
+        <Avatar.Root key={name}>
+          <Avatar.Fallback name={name} />
+        </Avatar.Root>
+      ))}
       <Button onClick={() => setSrc(image("red"))}>赤</Button>
       <Button onClick={() => setSrc(image("blue"))}>青</Button>
       <Button onClick={() => setSrc("data:image/png;base64,broken")}>壊れた画像</Button>

@@ -46,14 +46,14 @@ function ShapeAndFallbackRow() {
             />
             <Avatar.Fallback name="Asahi K" />
           </Avatar.Root>
-          <span className="text-[10px] text-fg-muted">image + initials fallback</span>
+          <span className="text-[10px] text-fg-muted">image + 頭文字</span>
         </div>
         <div className="flex flex-col items-center gap-1">
           <Avatar.Root>
             <Avatar.Image src="broken-url" alt="will fail" />
             <Avatar.Fallback name="Asahi K" />
           </Avatar.Root>
-          <span className="text-[10px] text-fg-muted">broken src → initials</span>
+          <span className="text-[10px] text-fg-muted">broken src → 頭文字</span>
         </div>
         <div className="flex flex-col items-center gap-1">
           <Avatar.Root shape="rounded">

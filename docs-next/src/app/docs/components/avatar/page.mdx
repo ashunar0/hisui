@@ -26,17 +26,17 @@ export const PARTS = [
   {
     name: "Avatar.Fallback",
     description:
-      "Image の下に置かれ、 Image が失敗 / 未指定 / 読み込み中の時に見える。 name を渡すと 自動で initials 生成、 children でアイコン等にも差替可。",
+      "Image の下に置かれ、 Image が失敗 / 未指定 / 読み込み中の時に見える。 name を渡すと先頭の 1 文字を表示、 children でアイコン等にも差替可。",
   },
 ];
 
 # Avatar
 
-ユーザーの顔写真 / initials を表示する円 (or 角丸 / 角あり) 枠。 Image が失敗したら Fallback に自動切替 (JS が必要)。 Fallback は name から initials を生成できる。
+ユーザーの顔写真 / 名前の頭文字を表示する円 (or 角丸 / 角あり) 枠。 Image が失敗したら Fallback に自動切替 (JS が必要)。 Fallback に name を渡すと、 先頭の 1 文字を表示する。
 
 ## Usage
 
-Image + Fallback(name) の最小構成。 src が読めなければ initials が出る。
+Image + Fallback(name) の最小構成。 src が読めなければ頭文字が出る。
 
 <Example code={avatarUsage.code} html={avatarUsage.html}>
   <AvatarUsageDemo />
@@ -57,7 +57,7 @@ import { Avatar } from "@/components/ui/avatar";
 
 ## Fallback only
 
-src を渡さない / 失敗時の表示。 name で initials、 children でアイコン。
+src を渡さない / 失敗時の表示。 name で頭文字、 children でアイコン。
 
 <Example code={avatarFallbackOnly.code} html={avatarFallbackOnly.html}>
   <AvatarFallbackOnlyDemo />
@@ -130,7 +130,7 @@ Root の中に Image と Fallback を並べる。 Image は常に Fallback の�
       name: "name",
       type: "string",
       description:
-        "名前から initials を自動生成 (2 文字、 大文字化)。 children が無い時のみ使われる。",
+        "先頭の 1 文字を大文字で表示する。 「佐藤 太郎」も「佐藤太郎」も「佐」になる。 children が無い時のみ使われる。",
     },
   ]}
 />

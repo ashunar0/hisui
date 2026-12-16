@@ -306,6 +306,7 @@ Toast で `type` を省略すると、`info` ではなく neutral（アイコン
 ### Avatar
 
 - 読み込めなかった画像は取り除かれ、Fallback が表示される
+- `Avatar.Fallback` の `name` から表示するのは、単語ごとの頭文字 2 文字ではなく、先頭の 1 文字だけになった。「佐藤 太郎」は「佐太」ではなく「佐」になる。2 文字にする場合は、children で渡す
 
 ### Chart
 

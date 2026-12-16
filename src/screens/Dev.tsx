@@ -111,7 +111,7 @@ export function Dev() {
 
       <Section
         title="Avatar"
-        description="Image + Fallback の組み合わせ。sizes (xs〜2xl) / shapes (circle / rounded / square) + fallback (initials / icon child / broken src) / avatar group (-space-x-2 + ring で重ね合わせ、+N more)。"
+        description="Image + Fallback の組み合わせ。sizes (xs〜2xl) / shapes (circle / rounded / square) + fallback (頭文字 / icon child / broken src) / avatar group (-space-x-2 + ring で重ね合わせ、+N more)。"
       >
         <AvatarDemo />
       </Section>
