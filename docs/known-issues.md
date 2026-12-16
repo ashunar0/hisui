@@ -5,6 +5,7 @@
 ## 決める必要があるもの
 
 - Chart の系列の色は、状態の色（success など）の流用。「成功」「エラー」と読まれるおそれがある。グラフ専用のトークンを作るか
+- Button と IconButton は、`loading` か、`asChild` と `disabled` の組み合わせを Server Component から使うと、エラーになる。押下を止める関数をサーバー側で渡すため。Button を `"use client"` にするか、分けるか（0.2.0 の `loading` も同じ）
 
 ## 動作
 
@@ -18,6 +19,7 @@
 
 - DatePicker は、フォームをリセットしても値が戻らない。Zag.js に処理が無い
 - ColorPicker の `FormatSelect` は、フォームをリセットすると、実際の書式と違う項目が表示されることがある（React 版だけ）
+- サーバーで描いた日本語の DatePicker を開くと、WebKit の開発モードで hydration の警告が出る。日付の `aria-label` の曜日の前の空白が、Node と WebKit で違うため。操作には影響しない
 - サーバーで `toaster.create` を呼ぶと、表示されないままメモリに残る。ブラウザだけで呼ぶ
 
 ### Hono 版
@@ -36,4 +38,3 @@ DatePicker のほかは、原因が Hono 5.0.3 にある。詳しくは [hono-fe
 - 実機の Safari、iOS、Android、読み上げソフト、Windows のハイコントラスト表示
 - Firefox と WebKit での日本語入力の変換、ファイルの実際のドラッグ、指でのスワイプ
 - Hono 版: HonoX、`hono/jsx/dom` を `jsxImportSource` にした構成、`@zag-js/*` の 1.49.2 以外のバージョン、Cloudflare への実際のデプロイ（`wrangler dev` では動く）
-- Next のプロジェクトでの `hisui add`（`docs-next` を除く）

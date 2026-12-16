@@ -5,7 +5,7 @@ React component registry。 Web 標準の要素と CSS で組んだ 66 個の pr
 - **66 primitive** + 5 foundations (Colors / Typography / Spacing / Shadow / Radius)
 - **Next.js (App Router) + Vite** 両対応 (framework 自動判定)
 - **Hono JSX 版**: Chart 以外を `hono/jsx` でも使える（[使い方](#hono-jsx-で使う)）
-- **`"use client"` 自動付与**: 必要な primitive にのみ注入済 (server-safe 24 個は plain)
+- **`"use client"` 自動付与**: 必要な primitive にのみ注入済 (Server Component でも使える 23 個は plain。 [一覧](#nextjs-の-server-component-で使う))
 - 依存も自動 install (pnpm / yarn / npm / bun 自動検出)
 
 ## Quick start
@@ -47,7 +47,7 @@ export default defineConfig({
 3. `hisui.json` を生成
 4. `src/lib/slot.ts` を書き出し
 5. 共通の CSS を `paths.ui` の下の `styles/` に書き出し、 それを読み込む `@import` を consumer の global css に追加 (`/* hisui-ui:tokens:start */` ... `:end */` で囲む、 idempotent)
-6. base deps を install (`tailwindcss`, `@tailwindcss/vite`, `@fontsource-variable/wix-madefor-text`)
+6. base deps を install (`tailwindcss`, `@tailwindcss/vite`（Next.js を除く）, `@fontsource-variable/wix-madefor-text`)
 
 ### `hisui add <name...>`
 
@@ -76,6 +76,16 @@ src/components/ui/
 `ui/card.tsx` と `ui/card/index.ts` の両方があると、`@/components/ui/card` は `ui/card.tsx` に解決され、新しい primitive は使われない。`add` は追加した primitive（依存先を含む）の旧ファイルを見つけると一覧を表示し、削除するか確認する。既定は「削除しない」。CI など対話できない環境では、警告だけを表示して削除しない。
 
 旧ファイルを編集している場合は、変更を `ui/card/card.tsx` に移してから削除する。
+
+## Next.js の Server Component で使う
+
+次の 23 個は、Server Component の中にそのまま書ける。
+
+Actions / Alert / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / Empty / Heading / Icon / IconButton / Input / Kbd / List / Progress / ScrollArea / Separator / Skeleton / Spinner / Stack / Table / Textarea
+
+- ほかの部品は、`"use client"` を書いた自分のファイルの中で使う。Server Component に `Dialog.Root` などを直接書くと、`Element type is invalid` のエラーになる
+- `onClick` などの関数を渡すときも、`"use client"` のファイルで使う。Button と IconButton の `loading`、`asChild` と `disabled` の組み合わせも同じ
+- `cacheComponents` を有効にした Next.js では、DatePicker を `<Suspense>` で囲む。描くときに今日の日付を読むため、囲まないと `next build` がエラーになる
 
 ## Hono JSX で使う
 
