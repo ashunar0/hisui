@@ -10,6 +10,9 @@ const step = (name, run) => [
 const key = (name) => step(name, (page) => page.keyboard.press(name));
 const part = (name) =>
   step(name, (page) => page.locator(`[data-part=${name}-trigger]`).click());
+// Playwright の click は、aria-disabled のボタンが押せるようになるまで待つ
+const press = (name) =>
+  step(name, (page) => page.locator(`[data-part=${name}-trigger]`).dispatchEvent("click"));
 const dot = (index) =>
   step(`印 ${index}`, (page) => page.locator("[data-part=indicator]").nth(index).click());
 const button = (name) =>
@@ -41,7 +44,7 @@ export const snapshot = () => {
   const focused = document.activeElement;
   return [
     `見えている ${seen}`,
-    `表示 ${find("progress-text").textContent}`,
+    `表示 ${find("progress-text")?.textContent}`,
     `印 ${dots.findIndex((e) => e.matches("[aria-current=true], [data-current]"))}`,
     `押せない ${["prev", "next"].filter((n) => find(`${n}-trigger`)?.matches(":disabled, [aria-disabled=true]"))}`,
     `再生 ${find("autoplay-trigger")?.getAttribute("aria-label") ?? "-"}`,
@@ -74,6 +77,8 @@ export const scenarios = {
       key("Space"), key("Space"), key("Space"), key("Space"),
     ],
   },
+  // 変更前は、端でも onClick を呼んだ
+  "端で押したときの onClick": { path: path("click"), steps: [press("prev"), press("next"), press("next")] },
   Tab: { path: path("basic"), steps: [["Tab", (page) => page.keyboard.press("Tab")], ["Tab", (page) => page.keyboard.press("Tab")], ["Tab", (page) => page.keyboard.press("Tab")]] },
   スクロール: { path: path("basic"), steps: [wheel(400, 0), part("next"), wheel(-800, 0)] },
   ループ: { path: path("loop"), steps: [part("prev"), part("next")] },
