@@ -5,7 +5,7 @@
 ## 決める必要があるもの
 
 - Chart の系列の色は、状態の色（success など）の流用。「成功」「エラー」と読まれるおそれがある。グラフ専用のトークンを作るか
-- Button と IconButton は、`loading` か、`asChild` と `disabled` の組み合わせを Server Component から使うと、エラーになる。押下を止める関数をサーバー側で渡すため。Button を `"use client"` にするか、分けるか（0.2.0 の `loading` も同じ）
+- Button と IconButton は、`loading` か、`asChild` と `disabled` の組み合わせを Server Component から使うと、エラーになる。押下を止める関数をサーバー側で渡すため。0.3.0 ではこのまま出し、`"use client"` にするか、分けるかはあとで決める（0.2.0 の `loading` も同じ）
 
 ## 動作
 
