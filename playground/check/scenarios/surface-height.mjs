@@ -25,6 +25,7 @@ export const snapshot = () => {
     }),
     last && shown(last) ? `最後のボタン ${front(last) ? "見える" : "見えない"}` : "",
     `フォーカス ${document.activeElement.dataset.part ?? document.activeElement.localName}`,
+    `log ${(window.log ?? []).join()}`,
     `横スクロール ${contents.filter(isSurface).map((e) => e.scrollWidth > e.clientWidth)}`,
   ].join(" | ");
 };
@@ -88,6 +89,13 @@ for (const surface of ["dialog", "nonmodal", "drawer", "drawer&bottom", "popover
     path: path(surface, "&sub=selectOpen&height=300"),
     steps: [],
   };
+// 開くアニメーションが終わっても Tooltip が消えず、利用側の onScroll にも届かないこと
+for (const surface of ["dialog", "drawer", "popover"])
+  for (const delay of [0, 150])
+    scenarios[`${surface} 最初のボタンの Tooltip ${delay}`] = {
+      path: path(`${surface}Tooltip`, `&delay=${delay}`),
+      steps: [["open に移る", (page) => page.getByText("open", { exact: true }).focus()], key("Enter"), ["待つ", (page) => page.waitForTimeout(500)]],
+    };
 scenarios["途中で押して開く"] = {
   path: path("drawer", "&sub=select&closed"),
   steps: [["開いてすぐ select を押す", (page) => page.evaluate(() => {
