@@ -574,7 +574,11 @@ async function cmdInit(args) {
     }
   }
 
-  await installDeps(initManifest.dependencies, pm);
+  // Next は Vite を使わない。Tailwind の組み込みは、Next のひな形の設定のまま動く
+  const deps = initManifest.dependencies.filter(
+    (dep) => framework !== "next" || dep !== "@tailwindcss/vite",
+  );
+  await installDeps(deps, pm);
   ok("init complete");
 }
 
