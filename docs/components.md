@@ -249,7 +249,7 @@ node operate.mjs scenarios/samples.mjs http://localhost:5340/signal/samples-reac
 
 - React の部品を足すときは、`react/pages/<name>.tsx` と `scenarios/<name>.mjs` を作る。変更前と変更後の両方で動くように、名前の変わった props は両方渡す（例: `tabs.tsx`）
 - `operate.mjs` が表示するのは、件ごとに最初の違いだけ。受け入れた違いがあると、その後ろの違いは出ない
-- 部品をまたぐシナリオもある。`field-controls` は Field のラベルとエラー文の結び付き、`popup-height` は候補の一覧の高さ、`surface-height` は画面より高い Dialog などと、その中の候補、`shared` は ref の後片付け、`asChild`、リセット、`readOnly` など多くの部品に共通の動きを見る
+- 部品をまたぐシナリオもある。`in-modal` は Dialog と Drawer の中で浮かせて出す部品を押せるか、`field-controls` は Field のラベルとエラー文の結び付き、`popup-height` は候補の一覧の高さ、`surface-height` は画面より高い Dialog などと、その中の候補、`shared` は ref の後片付け、`asChild`、リセット、`readOnly` など多くの部品に共通の動きを見る
 - Playwright の `click()` は、開くアニメーションの途中の項目を押すと、ページをスクロールさせることがある。スクロールの位置を見るときは、`page.mouse` で座標を押す
 - `operate.mjs` が「1 つ目の画面で操作できなかった手順」を出したら、手順の間違いか、部品の不具合。違いが 0 件でも信用しない
 - `operate.mjs` は、2 つの画面が同じ例外で落ちても「一致」にする。新しい scenarios を書いたら、`error:` が出ていないことを 1 度見る
