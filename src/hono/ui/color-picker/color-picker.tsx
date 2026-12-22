@@ -6,9 +6,9 @@ import {
   useArkFieldProps,
   useFieldDescribedBy,
 } from "../field-context";
-import { read, type MaybeSignal } from "../hono-jsx";
+import { read, useElementRef, type MaybeSignal } from "../hono-jsx";
 import { Portal } from "../portal";
-import { isUnchanged } from "./color-picker-behavior";
+import { isUnchanged, syncDefaultFormat } from "./color-picker-behavior";
 import { useFields, useMachine, usePart, type MachineProps, type PartProps } from "../zag";
 // 入力欄の見た目は Input と同じなので、CSS を共有する
 import "../input/input.css";
@@ -313,11 +313,19 @@ function FormatTrigger(props: PartProps<"button">) {
   return usePart("button", () => api.value.getFormatTriggerProps(), props);
 }
 
-function FormatSelect(props: Omit<PartProps<"select">, "children">) {
+function FormatSelect({
+  ref,
+  ...props
+}: Omit<PartProps<"select">, "children">) {
   const api = useColorPicker();
   const { format: current } = api.peek();
+  const format = computed(() => api.value.format);
+  const selectRef = useElementRef(ref, (select: HTMLSelectElement) =>
+    format.subscribe((next) => syncDefaultFormat(select, next)),
+  );
   return usePart("select", () => api.value.getFormatSelectProps(), {
     ...props,
+    ref: selectRef,
     children: ["rgba", "hsla", "hsba"].map((format) => (
       <option key={format} value={format} selected={format === current}>
         {format}

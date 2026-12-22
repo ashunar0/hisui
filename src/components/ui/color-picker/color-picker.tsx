@@ -9,8 +9,11 @@ import { useLocaleContext } from "@ark-ui/react/locale";
 import { mergeProps } from "@ark-ui/react/utils";
 import {
   createContext,
+  useCallback,
   useContext,
+  useEffect,
   useId,
+  useRef,
   type ComponentProps,
   type FocusEvent,
 } from "react";
@@ -20,7 +23,7 @@ import {
   useFieldDescribedBy,
 } from "../field-context";
 import { Portal } from "../portal";
-import { isUnchanged } from "./color-picker-behavior";
+import { isUnchanged, syncDefaultFormat } from "./color-picker-behavior";
 // 入力欄の見た目は Input と同じなので、CSS を共有する
 import "../input/input.css";
 import "./color-picker.css";
@@ -294,10 +297,27 @@ function FormatTrigger(props: ComponentProps<typeof ArkColorPicker.FormatTrigger
   );
 }
 
-function FormatSelect(props: ComponentProps<typeof ArkColorPicker.FormatSelect>) {
+function FormatSelect({
+  ref,
+  ...props
+}: ComponentProps<typeof ArkColorPicker.FormatSelect>) {
+  const { format } = useColorPickerContext();
+  const selectRef = useRef<HTMLSelectElement>(null);
+  const setRef = useCallback(
+    (node: HTMLSelectElement | null) => {
+      selectRef.current = node;
+      if (typeof ref === "function") return ref(node);
+      if (ref) ref.current = node;
+    },
+    [ref],
+  );
+  useEffect(() => {
+    if (selectRef.current) syncDefaultFormat(selectRef.current, format);
+  }, [format]);
   return (
     <ArkColorPicker.FormatSelect
       {...props}
+      ref={setRef}
       data-scope="color-picker"
       data-part="format-select"
     />

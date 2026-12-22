@@ -46,6 +46,6 @@ export const scenarios = {
   FileUpload: scenario("fileUpload", file),
   TagsInput: scenario("tagsInput", click("input:not([hidden])"), type("b"), key("Enter")),
   DatePicker: scenario("datePicker", click("[data-part=input]"), type("12/15/2026"), key("Enter")),
-  // リセットすると、React 版の FormatSelect は、実際の書式と違う表示になる
-  ColorPicker: { path: path("colorPicker"), steps: [rerender, format, rerender, rerender] },
+  // リセットしても書式は戻らないので、FormatSelect の表示も戻らない
+  ColorPicker: scenario("colorPicker", format),
 };
