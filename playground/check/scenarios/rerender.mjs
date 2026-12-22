@@ -45,8 +45,7 @@ export const scenarios = {
   Editable: scenario("editable", part("preview"), type("xyz"), key("Enter")),
   FileUpload: scenario("fileUpload", file),
   TagsInput: scenario("tagsInput", click("input:not([hidden])"), type("b"), key("Enter")),
-  // Zag.js の DatePicker は、フォームのリセットで戻らない
-  DatePicker: { path: path("datePicker"), steps: [click("[data-part=input]"), type("12/15/2026"), key("Enter"), rerender, rerender] },
+  DatePicker: scenario("datePicker", click("[data-part=input]"), type("12/15/2026"), key("Enter")),
   // リセットすると、React 版の FormatSelect は、実際の書式と違う表示になる
   ColorPicker: { path: path("colorPicker"), steps: [rerender, format, rerender, rerender] },
 };

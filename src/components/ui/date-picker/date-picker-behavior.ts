@@ -1,5 +1,20 @@
 // DatePicker の入力欄の動き。React にも Hono にも依存しない
 
+/**
+ * フォームがリセットされたら、最初の日付に戻す。Zag.js はリセットを見ていない。
+ * 空に戻すときに clearValue を使うのは、範囲の 1 つ目だけを選んだ状態も最初に戻すため
+ */
+export function resetValue<Value extends unknown[]>(
+  initial: Value,
+  picker: {
+    setValue: (value: Value) => void;
+    clearValue: (options: { focus: boolean }) => void;
+  },
+) {
+  if (initial.length > 0) picker.setValue(initial);
+  else picker.clearValue({ focus: false });
+}
+
 type Day = { set: (fields: { year: number }) => unknown };
 /** Zag.js の api のうち、ここで使うもの */
 type Picker = {

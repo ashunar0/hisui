@@ -56,6 +56,10 @@ export const scenarios = {
   無効: { path: path("disabled"), steps: [["trigger", (page) => page.locator("[data-scope=date-picker][data-part=trigger]").click({ force: true })], key("Tab")] },
   制御: { path: path("controlled"), steps: [trigger, cell("2025-03-12"), button("lock"), trigger, cell("2025-03-13")] },
   フォーム: { path: path("form"), steps: [trigger, cell("2025-03-12"), button("submit")] },
+  // 変更前は、選んだ日付のまま戻らない
+  "フォームのリセット": { path: path("form"), steps: [trigger, cell("2025-03-12"), button("reset"), trigger, key("Escape"), fill("04/05/2025"), button("reset"), button("submit"), part("clear-trigger"), button("reset"), button("submit")] },
+  "範囲の途中でリセット": { path: path("formRange"), steps: [fill("03/10/2025"), key("Enter"), trigger, key("Escape"), button("reset"), fill("03/12/2025"), key("Enter"), button("reset"), trigger, key("Escape")] },
+  "制御のリセット": { path: path("formControlled"), steps: [trigger, cell("2025-03-12"), button("reset")] },
   "Dialog の中": { path: path("inDialog"), steps: [trigger, key("ArrowRight"), key("Escape"), trigger, cell("2025-03-12"), key("Escape")] },
   "Popover の中": { path: path("inPopover"), steps: [button("popover"), trigger, cell("2025-03-12"), trigger, key("Escape"), key("Escape")] },
   // 変更前の DatePicker は Field の値を読まないので、ここから下は違いが出る

@@ -1,9 +1,11 @@
 import * as datePicker from "@zag-js/date-picker";
 import { createContext, useContext, useId, type Child } from "hono/jsx";
-import { computed, type ReadonlySignal } from "hono/jsx/signal";
+import { computed, effect, type ReadonlySignal } from "hono/jsx/signal";
 import { FieldContext, useFieldDescribedBy } from "../field-context";
+import { onFormReset } from "../field-context/form-reset";
+import { useOnce } from "../hono-jsx";
 import { Portal } from "../portal";
-import { restoreLongYear } from "./date-picker-behavior";
+import { resetValue, restoreLongYear } from "./date-picker-behavior";
 import {
   useFields,
   useMachine,
@@ -88,6 +90,16 @@ function Input({
 }: PartProps<"input"> & datePicker.InputProps) {
   const api = useDatePicker();
   const field = useContext(FieldContext);
+  const initialValue = useOnce(() => api.peek().value);
+  const id = computed<string>(
+    () => props.id ?? api.value.getInputProps({ index }).id,
+  );
+  // 範囲では入力欄が 2 つあるが、戻すのは 1 回でよい
+  effect(() =>
+    index === 0
+      ? onFormReset(id.value, () => resetValue(initialValue, api.peek()))
+      : undefined,
+  );
   // Zag.js が値を読む前に動くように、キャプチャで受ける
   const restore = (event: Event) =>
     restoreLongYear(

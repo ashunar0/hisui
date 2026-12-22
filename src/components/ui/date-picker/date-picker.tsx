@@ -4,10 +4,11 @@ import {
   DatePicker as ArkDatePicker,
   useDatePickerContext,
 } from "@ark-ui/react/date-picker";
-import { useContext, type ComponentProps } from "react";
+import { useContext, useEffect, useState, type ComponentProps } from "react";
 import { FieldContext, useFieldDescribedBy } from "../field-context";
+import { onFormReset } from "../field-context/form-reset";
 import { Portal } from "../portal";
-import { restoreLongYear } from "./date-picker-behavior";
+import { resetValue, restoreLongYear } from "./date-picker-behavior";
 // 入力欄の見た目は Input と同じなので、CSS を共有する
 import "../input/input.css";
 import "./date-picker.css";
@@ -76,6 +77,14 @@ function Input({
   const field = useContext(FieldContext);
   const picker = useDatePickerContext();
   const { index = 0, fixOnBlur = true } = props;
+  const [initialValue] = useState(picker.value);
+  const id = props.id ?? picker.getInputProps({ index }).id!;
+  // 範囲では入力欄が 2 つあるが、戻すのは 1 回でよい
+  useEffect(() =>
+    index === 0
+      ? onFormReset(id, () => resetValue(initialValue, picker))
+      : undefined,
+  );
   return (
     <ArkDatePicker.Input
       aria-describedby={useFieldDescribedBy()}

@@ -42,7 +42,7 @@ function Controlled() {
   const [lock, setLock] = useState(false);
   return (
     <>
-      <Button onClick={() => setLock(!lock)}>lock</Button>
+      <Button type="button" onClick={() => setLock(!lock)}>lock</Button>
       <Basic
         defaultValue={undefined}
         value={value}
@@ -101,6 +101,19 @@ const cases: Record<string, ReactNode> = {
     >
       <Basic name="date" />
       <Button type="submit">submit</Button>
+      <Button type="reset">reset</Button>
+    </form>
+  ),
+  formRange: (
+    <form>
+      <Basic name="date" selectionMode="range" defaultValue={[]} />
+      <Button type="reset">reset</Button>
+    </form>
+  ),
+  formControlled: (
+    <form>
+      <Controlled />
+      <Button type="reset">reset</Button>
     </form>
   ),
   field: <InField invalid required />,
