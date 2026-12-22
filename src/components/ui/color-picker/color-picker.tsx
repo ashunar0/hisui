@@ -4,14 +4,23 @@ import {
   ColorPicker as ArkColorPicker,
   useColorPickerContext,
 } from "@ark-ui/react/color-picker";
+import { ark } from "@ark-ui/react/factory";
 import { useLocaleContext } from "@ark-ui/react/locale";
-import { createContext, useContext, useId, type ComponentProps } from "react";
+import { mergeProps } from "@ark-ui/react/utils";
+import {
+  createContext,
+  useContext,
+  useId,
+  type ComponentProps,
+  type FocusEvent,
+} from "react";
 import {
   FieldContext,
   useArkFieldProps,
   useFieldDescribedBy,
 } from "../field-context";
 import { Portal } from "../portal";
+import { isUnchanged } from "./color-picker-behavior";
 // 入力欄の見た目は Input と同じなので、CSS を共有する
 import "../input/input.css";
 import "./color-picker.css";
@@ -65,21 +74,38 @@ function Control(props: ComponentProps<typeof ArkColorPicker.Control>) {
 }
 
 // Ark UI の Label と同じく、Control の中の hex の入力欄を Field.Label と結び付ける。
-// 名前は、Ark UI が付ける aria-label（channel の名前）の前に、ラベルの文字を足す
-function ChannelInput(props: ComponentProps<typeof ArkColorPicker.ChannelInput>) {
+// 名前は、Ark UI が付ける aria-label（channel の名前）の前に、ラベルの文字を足す。
+// onBlur を差し替えるので、ArkColorPicker.ChannelInput は使わず、同じものをここで組み立てる
+function ChannelInput({
+  channel,
+  orientation,
+  ...props
+}: ComponentProps<typeof ArkColorPicker.ChannelInput>) {
+  const picker = useColorPickerContext();
   const field = useContext(FieldContext);
   const inControl = useContext(ControlContext);
   const invalid = useContext(InvalidContext);
   const generatedId = useId();
-  const isLabelled = inControl && props.channel === "hex";
+  const isLabelled = inControl && channel === "hex";
   const id =
     props.id ?? (field && ((isLabelled && field.controlId) || generatedId));
+  const inputProps = picker.getChannelInputProps({ channel, orientation });
+  const onBlur = (event: FocusEvent<HTMLInputElement>) => {
+    // 変えていなければ、フォーカスが外れたことだけを伝える
+    const unchanged = isUnchanged(event.currentTarget, inputProps.defaultValue);
+    (unchanged ? picker.getTriggerProps() : inputProps).onBlur?.(event as never);
+  };
   return (
-    <ArkColorPicker.ChannelInput
-      aria-describedby={field?.describedBy}
-      aria-invalid={invalid ? "true" : undefined}
-      aria-labelledby={field ? `${field.labelId} ${id}` : undefined}
-      {...props}
+    <ark.input
+      {...mergeProps(
+        { ...inputProps, onBlur },
+        {
+          "aria-describedby": field?.describedBy,
+          "aria-invalid": invalid ? "true" : undefined,
+          "aria-labelledby": field ? `${field.labelId} ${id}` : undefined,
+          ...props,
+        },
+      )}
       id={id ?? undefined}
       data-scope="color-picker"
       data-part="channel-input"

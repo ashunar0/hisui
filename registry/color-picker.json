@@ -7,6 +7,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/color-picker/color-picker-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/color-picker/color-picker.css",
       "type": "registry:style"
     },

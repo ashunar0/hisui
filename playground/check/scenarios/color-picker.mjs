@@ -38,6 +38,9 @@ export const scenarios = {
   マウス: { path: path("basic"), steps: [trigger, at("area", 60, 40), at("channel-slider-track", 100, 5), swatch("#EF4444"), outside, trigger, trigger] },
   キーボード: { path: path("basic"), steps: [trigger, key("ArrowRight"), key("ArrowUp"), key("Tab"), key("ArrowRight"), key("End"), key("Escape")] },
   入力: { path: path("basic"), steps: [fill("#ff0000"), key("Enter"), key("Tab")] },
+  // 変更前は、どちらの外し方でも onValueChangeEnd が呼ばれる
+  "変えずに外す": { path: path("basic"), steps: [part("channel-input"), key("Tab"), part("channel-input"), outside, fill("#ff0000"), key("Enter"), key("Tab"), fill("zzz"), key("Tab"), fill("#0000ff"), key("Tab")] },
+  "開いたまま変えずに外す": { path: path("basic"), steps: [trigger, part("format-trigger"), part("channel-input"), key("Tab"), trigger] },
   書式: { path: path("basic"), steps: [trigger, part("format-trigger"), part("format-trigger")] },
   無効: { path: path("disabled"), steps: [["trigger", (page) => page.locator("[data-scope=color-picker][data-part=trigger]").click({ force: true })], key("Tab")] },
   制御: { path: path("controlled"), steps: [trigger, swatch("#EF4444"), key("Escape"), button("lock"), trigger, swatch("#F8FAFC")] },

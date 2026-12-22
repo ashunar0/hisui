@@ -8,6 +8,7 @@ import {
 } from "../field-context";
 import { read, type MaybeSignal } from "../hono-jsx";
 import { Portal } from "../portal";
+import { isUnchanged } from "./color-picker-behavior";
 import { useFields, useMachine, usePart, type MachineProps, type PartProps } from "../zag";
 // 入力欄の見た目は Input と同じなので、CSS を共有する
 import "../input/input.css";
@@ -88,6 +89,8 @@ function Control(props: PartProps<"div">) {
   );
 }
 
+type ZagProps = { value?: unknown; onFocusOut?: (event: FocusEvent) => void };
+
 // Zag の Label と同じく、Control の中の hex の入力欄を Field.Label と結び付ける。
 // 名前は、Zag が付ける aria-label（channel の名前）の前に、ラベルの文字を足す
 function ChannelInput({
@@ -110,11 +113,22 @@ function ChannelInput({
     ...props,
     id,
   };
-  return usePart(
-    "input",
-    () => api.value.getChannelInputProps({ channel, orientation }),
-    own,
-  );
+  const getProps = () => {
+    // useMachine が、onBlur を onFocusOut に、defaultValue を value に変えている
+    const inputProps = api.value.getChannelInputProps({
+      channel,
+      orientation,
+    }) as ZagProps;
+    const triggerProps = api.value.getTriggerProps() as ZagProps;
+    const onFocusOut = (event: FocusEvent) => {
+      // 変えていなければ、フォーカスが外れたことだけを伝える
+      const input = event.currentTarget as HTMLInputElement;
+      const unchanged = isUnchanged(input, inputProps.value);
+      (unchanged ? triggerProps : inputProps).onFocusOut?.(event);
+    };
+    return { ...inputProps, onFocusOut };
+  };
+  return usePart("input", getProps, own);
 }
 
 function Trigger(props: PartProps<"button">) {
