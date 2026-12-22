@@ -190,7 +190,7 @@ function AddMember() {
 | `createTreeCollection`、`parseColor`、`parseDate` | `@/components/ui/tree-view`、`color-picker`、`date-picker` から import する |
 | Ark UI の `RootProvider`、`lazyMount`、`unmountOnExit` | 無い（`RootProvider` は Listbox と Command だけにある） |
 
-Toast の `toaster.create` は、ブラウザだけで呼ぶ。サーバーで呼ぶと、表示されないままメモリに残る。
+Toast の `toaster.create` は、ブラウザで呼ぶ。サーバーで呼んでも、何も表示されない。
 
 ## CSS で見た目を持つ primitive
 

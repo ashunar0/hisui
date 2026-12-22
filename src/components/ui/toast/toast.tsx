@@ -14,29 +14,36 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { modalStack } from "../portal";
+import { createForRuntime } from "./toast-behavior";
 import "./toast.css";
 
 // 動きは Ark UI（Zag.js）、見た目は toast.css。
 // data-scope と data-part は Ark UI も付けるが、{...props} の後ろにも書く（理由は menu.tsx と同じ）
 
-const store = createToaster({
-  placement: "bottom-end",
-  max: 3,
-});
+function createNeutralToaster() {
+  const store = createToaster({
+    placement: "bottom-end",
+    max: 3,
+  });
 
-// Zag.js は、type を省略すると info にし、type: undefined を渡すと例外で画面全体が消える
-const create: typeof store.create = ({ type, ...data }) => {
-  // 表示中のものを id で指すと更新になる。type が無ければ、今の type を残す
-  const isUpdate = data.id !== undefined && store.isVisible(data.id);
-  return store.create(
-    isUpdate && type === undefined ? data : { ...data, type: type ?? "neutral" },
-  );
-};
+  // Zag.js は、type を省略すると info にし、type: undefined を渡すと例外で画面全体が消える
+  const create: typeof store.create = ({ type, ...data }) => {
+    // 表示中のものを id で指すと更新になる。type が無ければ、今の type を残す
+    const isUpdate = data.id !== undefined && store.isVisible(data.id);
+    return store.create(
+      isUpdate && type === undefined
+        ? data
+        : { ...data, type: type ?? "neutral" },
+    );
+  };
 
-const update: typeof store.update = (id, data) => create({ ...data, id });
+  const update: typeof store.update = (id, data) => create({ ...data, id });
 
-/** type を省略すると、アイコンの無い neutral になる */
-export const toaster = { ...store, create, update };
+  return { ...store, create, update };
+}
+
+/** type を省略すると、アイコンの無い neutral になる。サーバーで呼んでも何も表示されない */
+export const toaster = createForRuntime(createNeutralToaster);
 
 // Ark UI の type を、ほかの部品と同じ data-tone に直す。ほかの type は既定（neutral）
 const TONE_BY_TYPE: Record<string, string | undefined> = {

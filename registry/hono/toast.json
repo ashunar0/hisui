@@ -13,6 +13,10 @@
       "type": "registry:ui"
     },
     {
+      "path": "src/components/ui/toast/toast-behavior.ts",
+      "type": "registry:ui"
+    },
+    {
       "path": "src/components/ui/toast/toast.css",
       "type": "registry:style"
     }

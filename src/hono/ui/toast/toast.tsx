@@ -4,33 +4,40 @@ import { computed, effect, type ReadonlySignal } from "hono/jsx/signal";
 import { afterUpdate, useOnce, type ComponentProps } from "../hono-jsx";
 import { modalStack, Portal } from "../portal";
 import { useFields, useMachine, usePart, type PartProps } from "../zag";
+import { createForRuntime } from "./toast-behavior";
 import "./toast.css";
 
 // 動きは Zag.js、見た目は toast.css。部品の名前と props は、React 版（Ark UI の形）にそろえている。
 // 通知は signal ではなく Zag の store に入れる。サーバーの Toaster は何も描かないので、ほかの人への通知が混ざらない
-const store = toast.createStore({
-  placement: "bottom-end",
-  max: 3,
-});
+function createNeutralToaster() {
+  const store = toast.createStore({
+    placement: "bottom-end",
+    max: 3,
+  });
 
-// Zag.js は、type を省略すると info にする
-const create: typeof store.create = ({ type, ...data }) => {
-  // 表示中のものを id で指すと更新になる。type が無ければ、今の type を残す
-  const isUpdate = data.id !== undefined && store.isVisible(data.id);
-  return store.create(
-    isUpdate && type === undefined ? data : { ...data, type: type ?? "neutral" },
-  );
-};
+  // Zag.js は、type を省略すると info にする
+  const create: typeof store.create = ({ type, ...data }) => {
+    // 表示中のものを id で指すと更新になる。type が無ければ、今の type を残す
+    const isUpdate = data.id !== undefined && store.isVisible(data.id);
+    return store.create(
+      isUpdate && type === undefined
+        ? data
+        : { ...data, type: type ?? "neutral" },
+    );
+  };
 
-/** type を省略すると、アイコンの無い neutral になる。部品の外からも呼べる */
-export const toaster = {
-  ...store,
-  create,
-  update: ((id, data) =>
-    typeof data === "function"
-      ? store.update(id, data)
-      : create({ ...data, id })) as typeof store.update,
-};
+  return {
+    ...store,
+    create,
+    update: ((id, data) =>
+      typeof data === "function"
+        ? store.update(id, data)
+        : create({ ...data, id })) as typeof store.update,
+  };
+}
+
+/** type を省略すると、アイコンの無い neutral になる。部品の外からも呼べる。サーバーで呼んでも何も表示されない */
+export const toaster = createForRuntime(createNeutralToaster);
 
 // Zag の type を、ほかの部品と同じ data-tone に直す。ほかの type は既定（neutral）
 const TONE_BY_TYPE: Record<string, string | undefined> = {
