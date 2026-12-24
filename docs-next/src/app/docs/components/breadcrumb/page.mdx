@@ -23,12 +23,12 @@ export const PARTS = [
   },
   {
     name: "Breadcrumb.Item",
-    description: "li。 inline-flex で link / separator を 1 単位に。",
+    description: "li。 隣り合う Item の間に、 CSS が右向きの矢印を描く。",
   },
   {
     name: "Breadcrumb.Link",
     description:
-      "a 要素。 通常は text-fg-muted、 hover で text-fg。 href / onClick を渡す。",
+      "a 要素。 通常は text-fg-muted、 hover で text-fg。 href / onClick を渡す。 ルーターのリンクは asChild で渡す。",
   },
   {
     name: "Breadcrumb.CurrentLink",
@@ -38,7 +38,7 @@ export const PARTS = [
   {
     name: "Breadcrumb.Separator",
     description:
-      "li。 読み上げの対象から外す。 中身が無ければ右向きの矢印。 children で記号差し替え。",
+      "li。 矢印以外の記号にするときだけ置く。 読み上げの対象から外す。 中身が無ければ右向きの矢印。",
   },
   {
     name: "Breadcrumb.Ellipsis",
@@ -53,7 +53,7 @@ export const PARTS = [
 
 ## Usage
 
-Link を辿って末尾だけ CurrentLink にする。 Separator は default の矢印。
+途中は Link、 末尾だけ CurrentLink にする。 Item の間の矢印は CSS が描く。
 
 <Example code={breadcrumbBasic.code} html={breadcrumbBasic.html}>
   <BreadcrumbBasicDemo />
@@ -71,7 +71,6 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
     <Breadcrumb.Item>
       <Breadcrumb.Link href="/" />
     </Breadcrumb.Item>
-    <Breadcrumb.Separator />
     <Breadcrumb.Item>
       <Breadcrumb.CurrentLink />
     </Breadcrumb.Item>
@@ -81,7 +80,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 
 ## Custom separator
 
-Separator に children を渡すと icon や記号に切り替えられる。 slash / dot がよく使われる。
+矢印以外の記号にする場合は、 Item の間に Separator を置いて children を渡す。 置いた所では矢印を描かない。
 
 <Example code={breadcrumbCustomSeparator.code} html={breadcrumbCustomSeparator.html}>
   <BreadcrumbCustomSeparatorDemo />
@@ -105,7 +104,7 @@ Link / CurrentLink の中に icon を直接入れる。 inline-flex + gap-1.5 �
 
 ## Anatomy
 
-末尾は CurrentLink、 途中は Link + Separator の繰り返し。
+Item を並べ、 途中には Link、 末尾には CurrentLink を置く。
 
 <ul className="flex flex-col gap-2 rounded-md border border-border p-4">
   {PARTS.map((p) => (
@@ -134,6 +133,12 @@ Link / CurrentLink の中に icon を直接入れる。 inline-flex + gap-1.5 �
       name: "Link",
       type: "AnchorHTMLAttributes<HTMLAnchorElement>",
       description: "標準 a prop。 href / onClick を渡す。",
+    },
+    {
+      name: "Link asChild",
+      type: "boolean",
+      default: "false",
+      description: "a を出さず、 子の要素に属性を渡す。",
     },
     {
       name: "CurrentLink",

@@ -9,15 +9,12 @@ export default function BreadcrumbCollapsedDemo() {
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Home</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator />
         <Breadcrumb.Item>
           <Breadcrumb.Ellipsis />
         </Breadcrumb.Item>
-        <Breadcrumb.Separator />
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Settings</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator />
         <Breadcrumb.Item>
           <Breadcrumb.CurrentLink>Billing</Breadcrumb.CurrentLink>
         </Breadcrumb.Item>

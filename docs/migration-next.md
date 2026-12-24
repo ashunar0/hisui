@@ -19,3 +19,9 @@
 - `size` で大きさを指定できる。`className="size-6"` などもこれまでどおり使える
 - 絵を描く場所が、要素そのものから `::before` に変わった。`mask` や `animation` を自分の CSS で上書きしている場合は、`::before` に当てる
 - 隣に「保存中」などの文字があるときは、二重に読み上げないように `aria-hidden="true"` を渡す
+
+### Breadcrumb
+
+- `Breadcrumb.Separator` を置かなくても、`Item` の間に矢印を描く。`Separator` を置いている所は、これまでと同じ見た目になる
+- `Separator` を置かず、自分の CSS で区切りを描いている場合や、`Item` の中に区切りを入れている場合は、二重になる。自分の区切りを削除するか、`Item` の間に `Separator` を置く
+- `Breadcrumb.Link` に `asChild` を追加した。ルーターの Link を渡せる

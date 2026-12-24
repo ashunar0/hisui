@@ -1,4 +1,5 @@
 import type { ComponentProps } from "../hono-jsx";
+import { Slot } from "@/lib/slot";
 import "./breadcrumb.css";
 
 // 見た目は breadcrumb.css が当てる。ここは属性を出すだけ
@@ -23,8 +24,14 @@ function Item(props: LiProps) {
   return <li {...props} data-scope="breadcrumb" data-part="item" />;
 }
 
-function Link(props: ComponentProps<"a">) {
-  return <a {...props} data-scope="breadcrumb" data-part="link" />;
+type LinkProps = ComponentProps<"a"> & {
+  /** 子の要素に属性だけを渡す。ルーターの Link に使う */
+  asChild?: boolean;
+};
+
+function Link({ asChild = false, ...props }: LinkProps) {
+  const Comp = asChild ? Slot : "a";
+  return <Comp {...props} data-scope="breadcrumb" data-part="link" />;
 }
 
 function CurrentLink(props: ComponentProps<"span">) {
@@ -38,7 +45,7 @@ function CurrentLink(props: ComponentProps<"span">) {
   );
 }
 
-// 区切り。中身が無ければ CSS が矢印を描く。<ol> の直下に置けるのは <li> だけなので、li にして読み上げから外す
+// 区切りは、置かなくても CSS が item の間に描く。絵柄を替えるときだけ置く。<ol> の直下に置けるのは <li> だけなので、li にして読み上げから外す
 function Separator(props: LiProps) {
   return (
     <li

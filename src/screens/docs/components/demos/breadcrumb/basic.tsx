@@ -9,11 +9,9 @@ export default function BreadcrumbBasicDemo() {
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Home</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator />
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Docs</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator />
         <Breadcrumb.Item>
           <Breadcrumb.CurrentLink>Breadcrumb</Breadcrumb.CurrentLink>
         </Breadcrumb.Item>
