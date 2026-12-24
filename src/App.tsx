@@ -33,6 +33,7 @@ import HoverCardDoc from "@/screens/docs/components/HoverCard.mdx";
 import IconButtonDoc from "@/screens/docs/components/IconButton.mdx";
 import InputDoc from "@/screens/docs/components/Input.mdx";
 import KbdDoc from "@/screens/docs/components/Kbd.mdx";
+import LinkDoc from "@/screens/docs/components/Link.mdx";
 import ListboxDoc from "@/screens/docs/components/Listbox.mdx";
 import MenuDoc from "@/screens/docs/components/Menu.mdx";
 import NumberInputDoc from "@/screens/docs/components/NumberInput.mdx";
@@ -149,6 +150,7 @@ function App() {
             <Route path="components/icon-button" element={<IconButtonDoc />} />
             <Route path="components/input" element={<InputDoc />} />
             <Route path="components/kbd" element={<KbdDoc />} />
+            <Route path="components/link" element={<LinkDoc />} />
             <Route path="components/listbox" element={<ListboxDoc />} />
             <Route path="components/menu" element={<MenuDoc />} />
             <Route

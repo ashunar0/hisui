@@ -272,6 +272,13 @@
       ]
     },
     {
+      "name": "link",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
       "name": "list",
       "dependencies": [],
       "registryDependencies": [

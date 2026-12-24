@@ -303,6 +303,14 @@
       ]
     },
     {
+      "name": "link",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "list",
       "dependencies": [],
       "registryDependencies": [

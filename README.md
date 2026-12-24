@@ -1,11 +1,11 @@
 # Hisui UI
 
-React component registry。 Web 標準の要素と CSS で組んだ 67 個の primitive を shadcn 方式 (copy-paste) で consumer project に配布する。 候補の移動や日付の計算などが要る 11 個は Ark UI、 Chart は recharts を使う。
+React component registry。 Web 標準の要素と CSS で組んだ 68 個の primitive を shadcn 方式 (copy-paste) で consumer project に配布する。 候補の移動や日付の計算などが要る 11 個は Ark UI、 Chart は recharts を使う。
 
-- **67 primitive** + 5 foundations (Colors / Typography / Spacing / Shadow / Radius)
+- **68 primitive** + 5 foundations (Colors / Typography / Spacing / Shadow / Radius)
 - **Next.js (App Router) + Vite** 両対応 (framework 自動判定)
 - **Hono JSX 版**: Chart 以外を `hono/jsx` でも使える（[使い方](#hono-jsx-で使う)）
-- **`"use client"` 自動付与**: 必要な primitive にのみ注入済 (Server Component でも使える 24 個は plain。 [一覧](#nextjs-の-server-component-で使う))
+- **`"use client"` 自動付与**: 必要な primitive にのみ注入済 (Server Component でも使える 25 個は plain。 [一覧](#nextjs-の-server-component-で使う))
 - 依存も自動 install (pnpm / yarn / npm / bun 自動検出)
 
 ## Quick start
@@ -79,9 +79,9 @@ src/components/ui/
 
 ## Next.js の Server Component で使う
 
-次の 24 個は、Server Component の中にそのまま書ける。
+次の 25 個は、Server Component の中にそのまま書ける。
 
-Actions / Alert / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / Empty / Heading / Icon / IconButton / Input / Kbd / List / Progress / ScrollArea / Separator / Skeleton / Spinner / Stack / Table / Textarea / VisuallyHidden
+Actions / Alert / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / Empty / Heading / Icon / IconButton / Input / Kbd / Link / List / Progress / ScrollArea / Separator / Skeleton / Spinner / Stack / Table / Textarea / VisuallyHidden
 
 - ほかの部品は、`"use client"` を書いた自分のファイルの中で使う。Server Component に `Dialog.Root` などを直接書くと、`Element type is invalid` のエラーになる
 - `onClick` などの関数を渡すときも、`"use client"` のファイルで使う。Button と IconButton の `loading`、`asChild` と `disabled` の組み合わせも同じ
@@ -456,12 +456,12 @@ global css に `styles/` の `@import` が無い場合、`hisui add` は追加�
 
 ## Available primitives
 
-全 67 個。 各 primitive の demo / props は dev で `pnpm dev` → `/docs` で確認できる。
+全 68 個。 各 primitive の demo / props は dev で `pnpm dev` → `/docs` で確認できる。
 
 <details>
 <summary>List (alphabetical)</summary>
 
-Accordion / Actions / Alert / AlertDialog / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / Carousel / Chart / Checkbox / Clipboard / Collapsible / ColorPicker / Combobox / Command / DatePicker / Dialog / Drawer / Editable / Empty / Field / Fieldset / FileUpload / Heading / HoverCard / Icon / IconButton / Input / Kbd / List / Listbox / Menu / NumberInput / Pagination / PasswordInput / PinInput / Popover / Progress / QrCode / RadioGroup / RatingGroup / ScrollArea / SegmentGroup / Select / Separator / Sidebar / Skeleton / Slider / Spinner / Splitter / Stack / Steps / Switch / Table / Tabs / TagsInput / Textarea / Toast / Toggle / ToggleGroup / Toolbar / Tooltip / TreeView / VisuallyHidden
+Accordion / Actions / Alert / AlertDialog / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / Carousel / Chart / Checkbox / Clipboard / Collapsible / ColorPicker / Combobox / Command / DatePicker / Dialog / Drawer / Editable / Empty / Field / Fieldset / FileUpload / Heading / HoverCard / Icon / IconButton / Input / Kbd / Link / List / Listbox / Menu / NumberInput / Pagination / PasswordInput / PinInput / Popover / Progress / QrCode / RadioGroup / RatingGroup / ScrollArea / SegmentGroup / Select / Separator / Sidebar / Skeleton / Slider / Spinner / Splitter / Stack / Steps / Switch / Table / Tabs / TagsInput / Textarea / Toast / Toggle / ToggleGroup / Toolbar / Tooltip / TreeView / VisuallyHidden
 
 </details>
 
@@ -488,7 +488,7 @@ hisui/
     ├── lib/slot.ts            asChild で子の要素に props を渡す (init が配る)。utils.ts は画面の例だけが使う
     ├── index.css              consumer の global css に入る @import
     └── components/ui/
-        ├── <name>/            全 67 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css と、React に依存しない動きの .ts
+        ├── <name>/            全 68 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css と、React に依存しない動きの .ts
         └── styles/            共通の CSS (tokens / part / tailwind)
 ```
 
