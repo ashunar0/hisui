@@ -3,7 +3,7 @@ import { createContext, useContext, useId, type Child } from "hono/jsx";
 import { computed, effect, type ReadonlySignal } from "hono/jsx/signal";
 import { FieldContext, useFieldDescribedBy } from "../field-context";
 import { onFormReset } from "../field-context/form-reset";
-import { useOnce } from "../hono-jsx";
+import { useOnce, type ComponentProps } from "../hono-jsx";
 import { Portal } from "../portal";
 import { resetValue, restoreLongYear } from "./date-picker-behavior";
 import {
@@ -117,6 +117,20 @@ function Input({
     ...props,
   };
   return usePart("input", () => api.value.getInputProps({ index, fixOnBlur }), own);
+}
+
+/** 範囲の入力欄の間に置く「〜」。読み上げない */
+function RangeSeparator({ children = "〜", ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      aria-hidden="true"
+      {...props}
+      data-scope="date-picker"
+      data-part="range-separator"
+    >
+      {children}
+    </span>
+  );
 }
 
 function Trigger(props: PartProps<"button">) {
@@ -453,6 +467,7 @@ export const DatePicker = {
   Label,
   Control,
   Input,
+  RangeSeparator,
   Trigger,
   ClearTrigger,
   PresetTrigger,

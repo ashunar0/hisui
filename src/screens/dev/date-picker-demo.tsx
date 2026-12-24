@@ -39,7 +39,7 @@ function RangeDatePicker() {
       <DatePicker.Label>旅行の日程 (range)</DatePicker.Label>
       <DatePicker.Control className="mt-1.5 gap-2">
         <DatePicker.Input index={0} placeholder="開始日" />
-        <span className="text-fg-muted">–</span>
+        <DatePicker.RangeSeparator />
         <DatePicker.Input index={1} placeholder="終了日" />
         <DatePicker.Trigger className="static size-10 shrink-0 rounded-sm border border-border bg-surface hover:bg-hover">
           <CalendarDays className="size-4" />

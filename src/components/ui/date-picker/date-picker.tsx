@@ -106,6 +106,20 @@ function Input({
   );
 }
 
+/** 範囲の入力欄の間に置く「〜」。読み上げない */
+function RangeSeparator({ children = "〜", ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      aria-hidden="true"
+      {...props}
+      data-scope="date-picker"
+      data-part="range-separator"
+    >
+      {children}
+    </span>
+  );
+}
+
 function Trigger(props: ComponentProps<typeof ArkDatePicker.Trigger>) {
   return (
     <ArkDatePicker.Trigger
@@ -407,6 +421,7 @@ export const DatePicker = {
   Label,
   Control,
   Input,
+  RangeSeparator,
   Trigger,
   ClearTrigger,
   PresetTrigger,

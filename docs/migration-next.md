@@ -52,3 +52,7 @@
 - `aria-describedby` は、置いてある `HelperText` と `ErrorText` だけを指す。どちらも置いていなければ、属性が付かない。これまでは、置いていないものの id も指していた。サーバーで描いた HTML では、これまでと同じく両方を指し、ブラウザで動き始めたときに直る
 - `HelperText` と `ErrorText` に自分の `id` を渡した場合も、入力欄がその id を指す
 - `Field.Label` に `optional` を、`Fieldset.Legend` に `required` と `optional` を追加した。`*` や「任意」の印を表示する
+
+### DatePicker
+
+- `DatePicker.RangeSeparator` を追加した。範囲を選ぶときに、2 つの `Input` の間に「〜」を表示する
