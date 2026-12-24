@@ -617,6 +617,14 @@
       ]
     },
     {
+      "name": "timeline",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "toast",
       "dependencies": [
         "@zag-js/toast"

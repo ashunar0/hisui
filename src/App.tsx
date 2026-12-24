@@ -63,6 +63,7 @@ import TabsDoc from "@/screens/docs/components/Tabs.mdx";
 import TagDoc from "@/screens/docs/components/Tag.mdx";
 import TagsInputDoc from "@/screens/docs/components/TagsInput.mdx";
 import TextareaDoc from "@/screens/docs/components/Textarea.mdx";
+import TimelineDoc from "@/screens/docs/components/Timeline.mdx";
 import ToastDoc from "@/screens/docs/components/Toast.mdx";
 import ToggleDoc from "@/screens/docs/components/Toggle.mdx";
 import ToggleGroupDoc from "@/screens/docs/components/ToggleGroup.mdx";
@@ -197,6 +198,7 @@ function App() {
             <Route path="components/tag" element={<TagDoc />} />
             <Route path="components/tags-input" element={<TagsInputDoc />} />
             <Route path="components/textarea" element={<TextareaDoc />} />
+            <Route path="components/timeline" element={<TimelineDoc />} />
             <Route path="components/toast" element={<ToastDoc />} />
             <Route path="components/toggle" element={<ToggleDoc />} />
             <Route

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Timeline — root（<ol>） / item（<li>） / indicator（<span>） / body
+
+   data-state  waiting（既定） / done / current / rejected。item に付ける
+
+   色だけに頼らず、丸の形でも見分ける: done は塗り + チェック、current は輪 + 点、rejected は塗り + ×、waiting は輪。
+   次の段階への線は item の ::after に描く。最後の item には描かない
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="timeline"][data-part="root"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="timeline"][data-part="item"] {
+    --hs-timeline-color: var(--hs-color-border);
+    --hs-timeline-line: var(--hs-color-border);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    column-gap: calc(var(--hs-spacing) * 3);
+  }
+  [data-scope="timeline"][data-part="item"]:not(:last-child) {
+    padding-bottom: calc(var(--hs-spacing) * 4);
+  }
+  [data-scope="timeline"][data-part="item"][data-state="done"] {
+    --hs-timeline-color: var(--hs-color-fg);
+    --hs-timeline-mark: var(--hs-color-bg);
+    --hs-timeline-line: var(--hs-color-fg);
+  }
+  [data-scope="timeline"][data-part="item"][data-state="current"] {
+    --hs-timeline-color: var(--hs-color-fg);
+  }
+  [data-scope="timeline"][data-part="item"][data-state="rejected"] {
+    --hs-timeline-color: var(--hs-color-danger-solid);
+    --hs-timeline-mark: var(--hs-color-danger-solid-fg);
+  }
+
+  /* ---- 線 ---------------------------------------------------------------- */
+  [data-scope="timeline"][data-part="item"]:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.25rem;
+    bottom: 0;
+    left: calc(0.625rem - 0.5px);
+    width: 1px;
+    background-color: var(--hs-timeline-line);
+  }
+
+  /* ---- 丸 ---------------------------------------------------------------- */
+  [data-scope="timeline"][data-part="indicator"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--hs-timeline-color);
+    border-radius: 9999px;
+    background-color: var(--hs-color-surface);
+  }
+  [data-scope="timeline"][data-part="item"]:is([data-state="done"], [data-state="rejected"]) > [data-scope="timeline"][data-part="indicator"] {
+    background-color: var(--hs-timeline-color);
+    color: var(--hs-timeline-mark);
+  }
+  /* Lucide の Check / X と同じ形 */
+  [data-scope="timeline"][data-part="item"]:is([data-state="done"], [data-state="rejected"]) > [data-scope="timeline"][data-part="indicator"]:empty::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  [data-scope="timeline"][data-part="item"][data-state="rejected"] > [data-scope="timeline"][data-part="indicator"]:empty::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  }
+  [data-scope="timeline"][data-part="item"][data-state="current"] > [data-scope="timeline"][data-part="indicator"]:empty::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--hs-timeline-color);
+  }
+
+  /* ハイコントラスト表示では背景色が消えるので、丸と線をシステムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="timeline"][data-part="item"] {
+      --hs-timeline-color: CanvasText;
+      --hs-timeline-mark: Canvas;
+      --hs-timeline-line: CanvasText;
+    }
+    [data-scope="timeline"][data-part="item"]:is([data-state="done"], [data-state="current"], [data-state="rejected"]) {
+      --hs-timeline-color: CanvasText;
+      --hs-timeline-mark: Canvas;
+      --hs-timeline-line: CanvasText;
+    }
+    [data-scope="timeline"][data-part="item"]::after,
+    [data-scope="timeline"][data-part="indicator"],
+    [data-scope="timeline"][data-part="indicator"]:empty::before {
+      forced-color-adjust: none;
+    }
+    [data-scope="timeline"][data-part="indicator"] {
+      background-color: Canvas;
+    }
+  }
+}

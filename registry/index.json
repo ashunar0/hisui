@@ -547,6 +547,13 @@
       ]
     },
     {
+      "name": "timeline",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
       "name": "toast",
       "dependencies": [
         "@ark-ui/react"

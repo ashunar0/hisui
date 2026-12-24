@@ -84,6 +84,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { label: "Tag", to: "/docs/components/tag" },
       { label: "TagsInput", to: "/docs/components/tags-input" },
       { label: "Textarea", to: "/docs/components/textarea" },
+      { label: "Timeline", to: "/docs/components/timeline" },
       { label: "Toast", to: "/docs/components/toast" },
       { label: "Toggle", to: "/docs/components/toggle" },
       { label: "ToggleGroup", to: "/docs/components/toggle-group" },
