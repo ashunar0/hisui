@@ -19,6 +19,14 @@
       ]
     },
     {
+      "name": "affix",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "alert",
       "dependencies": [],
       "registryDependencies": [
@@ -252,6 +260,14 @@
       "dependencies": [],
       "registryDependencies": [
         "field-context",
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "group",
+      "dependencies": [],
+      "registryDependencies": [
         "hono-jsx",
         "styles"
       ]

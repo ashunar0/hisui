@@ -1,6 +1,7 @@
 {
   "generate": [
     "actions",
+    "affix",
     "alert",
     "alert-dialog",
     "aspect-ratio",
@@ -15,6 +16,7 @@
     "field",
     "field-context",
     "fieldset",
+    "group",
     "heading",
     "icon",
     "icon-button",

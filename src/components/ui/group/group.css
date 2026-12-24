@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Group — <div data-scope="group" data-part="root">
+
+   入力欄とボタン、入力欄と単位（Affix）を横に並べる箱。文字組みは持たない
+
+   data-size      xs / sm / md / lg。中の入力欄とボタンの高さをそろえる。段は Input と Button の data-size と同じ。
+                  中の部品に data-size を付けると、その部品だけはそちらになる
+   data-attached  隙間なく連結し、内側の角丸を消す
+
+   大きさと角丸は、input.css と button.css が読む変数で渡す。Select の trigger のように、
+   直下に無い入力欄にも届くようにするため
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="group"][data-part="root"] {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--hs-spacing) * 2);
+  }
+  /* 縮むのは入力欄だけにする */
+  [data-scope="group"][data-part="root"] > [data-scope="button"][data-part="root"] {
+    flex-shrink: 0;
+  }
+
+  /* ---- size ------------------------------------------------------------ */
+  [data-scope="group"][data-part="root"][data-size="xs"] {
+    --hs-input-height: 1.75rem;
+    --hs-input-padding-x: calc(var(--hs-spacing) * 2);
+    --hs-input-font-size: var(--hs-text-xs);
+    --hs-input-leading: var(--hs-text-xs-leading);
+    --hs-button-gap: calc(var(--hs-spacing) * 1.5);
+    --hs-button-padding-x: calc(var(--hs-spacing) * 2);
+  }
+  [data-scope="group"][data-part="root"][data-size="sm"] {
+    --hs-input-height: 2rem;
+    --hs-input-padding-x: calc(var(--hs-spacing) * 2.5);
+    --hs-button-padding-x: calc(var(--hs-spacing) * 3);
+  }
+  [data-scope="group"][data-part="root"][data-size="md"] {
+    --hs-input-height: 2.5rem;
+  }
+  [data-scope="group"][data-part="root"][data-size="lg"] {
+    --hs-input-height: 3rem;
+    --hs-input-padding-x: calc(var(--hs-spacing) * 4);
+    --hs-input-font-size: var(--hs-text-base);
+    --hs-input-leading: var(--hs-text-base-leading);
+    --hs-button-padding-x: calc(var(--hs-spacing) * 6);
+  }
+  [data-scope="group"][data-part="root"][data-size] {
+    --hs-button-height: var(--hs-input-height);
+    --hs-button-font-size: var(--hs-input-font-size, var(--hs-text-sm));
+    --hs-button-leading: var(--hs-input-leading, var(--hs-text-sm-leading));
+  }
+  /* アイコンだけのボタンと NumberInput は、自分で高さを決めている。ここでは入力欄の高さに合わせる */
+  [data-scope="group"][data-part="root"]:is([data-size], [data-attached]) > [data-scope="button"][data-part="root"][data-icon]:not([data-size]) {
+    --hs-button-height: var(--hs-input-height, 2.5rem);
+  }
+  [data-scope="group"][data-part="root"][data-size] [data-scope="number-input"][data-part="control"] {
+    --hs-input-height: inherit;
+  }
+
+  /* ---- 連結 ---------------------------------------------------------------- */
+  [data-scope="group"][data-part="root"][data-attached] {
+    gap: 0;
+  }
+  [data-scope="group"][data-part="root"][data-attached] > * {
+    --hs-group-radius: 0;
+    --hs-input-radius: var(--hs-group-radius);
+    --hs-button-radius: var(--hs-group-radius);
+  }
+  [data-scope="group"][data-part="root"][data-attached] > :first-child {
+    --hs-group-radius: var(--hs-radius-md) 0 0 var(--hs-radius-md);
+  }
+  [data-scope="group"][data-part="root"][data-attached] > :last-child {
+    --hs-group-radius: 0 var(--hs-radius-md) var(--hs-radius-md) 0;
+  }
+  [data-scope="group"][data-part="root"][data-attached] > :only-child {
+    --hs-group-radius: var(--hs-radius-md);
+  }
+  [data-scope="group"][data-part="root"][data-attached] [data-scope="number-input"][data-part="control"] {
+    --hs-input-radius: inherit;
+  }
+  /* 隣り合う枠線を重ねる */
+  [data-scope="group"][data-part="root"][data-attached] > :not(:first-child) {
+    margin-left: -1px;
+  }
+  /* フォーカスの輪が、隣の部品の下に隠れないようにする */
+  [data-scope="group"][data-part="root"][data-attached] > :focus-within {
+    position: relative;
+    z-index: 1;
+  }
+}

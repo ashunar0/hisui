@@ -1,0 +1,25 @@
+{
+  "name": "group",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/group/group.tsx",
+      "target": "src/components/ui/group/group.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/group/index.ts",
+      "target": "src/components/ui/group/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/group/group.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

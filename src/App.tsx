@@ -6,6 +6,7 @@ import { Chat } from "@/screens/Chat";
 import { Dashboard } from "@/screens/Dashboard";
 import { Dev } from "@/screens/Dev";
 import AccordionDoc from "@/screens/docs/components/Accordion.mdx";
+import AffixDoc from "@/screens/docs/components/Affix.mdx";
 import AlertDoc from "@/screens/docs/components/Alert.mdx";
 import AlertDialogDoc from "@/screens/docs/components/AlertDialog.mdx";
 import AspectRatioDoc from "@/screens/docs/components/AspectRatio.mdx";
@@ -29,6 +30,7 @@ import EditableDoc from "@/screens/docs/components/Editable.mdx";
 import EmptyDoc from "@/screens/docs/components/Empty.mdx";
 import FieldDoc from "@/screens/docs/components/Field.mdx";
 import FileUploadDoc from "@/screens/docs/components/FileUpload.mdx";
+import GroupDoc from "@/screens/docs/components/Group.mdx";
 import HeadingDoc from "@/screens/docs/components/Heading.mdx";
 import HoverCardDoc from "@/screens/docs/components/HoverCard.mdx";
 import IconButtonDoc from "@/screens/docs/components/IconButton.mdx";
@@ -108,6 +110,7 @@ function App() {
             <Route path="foundations/shadow" element={<Shadow />} />
             <Route path="foundations/radius" element={<Radius />} />
             <Route path="components/accordion" element={<AccordionDoc />} />
+            <Route path="components/affix" element={<AffixDoc />} />
             <Route path="components/alert" element={<AlertDoc />} />
             <Route
               path="components/alert-dialog"
@@ -149,6 +152,7 @@ function App() {
               path="components/file-upload"
               element={<FileUploadDoc />}
             />
+            <Route path="components/group" element={<GroupDoc />} />
             <Route path="components/heading" element={<HeadingDoc />} />
             <Route path="components/hover-card" element={<HoverCardDoc />} />
             <Route path="components/icon-button" element={<IconButtonDoc />} />

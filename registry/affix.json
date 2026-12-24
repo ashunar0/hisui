@@ -1,0 +1,22 @@
+{
+  "name": "affix",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/affix/affix.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/affix/affix.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/affix/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

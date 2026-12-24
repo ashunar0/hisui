@@ -1,0 +1,62 @@
+import { Example } from "@/screens/docs/parts/example";
+import { PropsTable } from "@/screens/docs/parts/props-table";
+import GroupAttachedDemo from "./demos/group/attached";
+import GroupAttachedSource from "./demos/group/attached?raw";
+import GroupSizesDemo from "./demos/group/sizes";
+import GroupSizesSource from "./demos/group/sizes?raw";
+import GroupUsageDemo from "./demos/group/usage";
+import GroupUsageSource from "./demos/group/usage?raw";
+
+# Group
+
+入力欄とボタン、 入力欄と単位を、 横に並べる箱。
+
+## Usage
+
+既定は 8px の間隔で並べる。 単位は Affix で添える。
+
+<Example code={GroupUsageSource}>
+  <GroupUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { Group } from "@/components/ui/group";
+```
+
+## Attached
+
+attached で隙間なく連結し、 内側の角丸を消す。
+
+<Example code={GroupAttachedSource}>
+  <GroupAttachedDemo />
+</Example>
+
+## Sizes
+
+size で、 中の入力欄とボタンの高さをそろえる。 中の部品に size を渡すと、 その部品だけはそちらになる。
+
+<Example code={GroupSizesSource}>
+  <GroupSizesDemo />
+</Example>
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "size",
+      type: '"xs" | "sm" | "md" | "lg"',
+      description:
+        "中の入力欄とボタンの高さをそろえる。 段は Input と Button の size と同じ。",
+    },
+    {
+      name: "attached",
+      type: "boolean",
+      default: "false",
+      description:
+        "隙間なく連結し、内側の角丸を消す。",
+    },
+  ]}
+/>

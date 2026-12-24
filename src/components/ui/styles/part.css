@@ -89,7 +89,8 @@
     [data-scope="color-picker"],
     [data-scope="tag"],
     [data-scope="description-list"],
-    [data-scope="timeline"]
+    [data-scope="timeline"],
+    [data-scope="affix"]
   ) {
     /* 一覧の部品の中にいないものだけ */
     &:where(:not(& *)) {

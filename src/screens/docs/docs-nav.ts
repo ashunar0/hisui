@@ -26,6 +26,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
     label: "Components",
     items: [
       { label: "Accordion", to: "/docs/components/accordion" },
+      { label: "Affix", to: "/docs/components/affix" },
       { label: "Alert", to: "/docs/components/alert" },
       { label: "AlertDialog", to: "/docs/components/alert-dialog" },
       { label: "AspectRatio", to: "/docs/components/aspect-ratio" },
@@ -49,6 +50,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { label: "Empty", to: "/docs/components/empty" },
       { label: "Field", to: "/docs/components/field" },
       { label: "FileUpload", to: "/docs/components/file-upload" },
+      { label: "Group", to: "/docs/components/group" },
       { label: "Heading", to: "/docs/components/heading" },
       { label: "HoverCard", to: "/docs/components/hover-card" },
       { label: "IconButton", to: "/docs/components/icon-button" },

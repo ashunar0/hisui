@@ -1,0 +1,35 @@
+import { Example } from "@/screens/docs/parts/example";
+import { PropsTable } from "@/screens/docs/parts/props-table";
+import AffixUsageDemo from "./demos/affix/usage";
+import AffixUsageSource from "./demos/affix/usage?raw";
+
+# Affix
+
+入力欄の外に添える単位。 Group の中で、 入力欄の隣に置く。
+
+## Usage
+
+読み上げないので、 単位の意味はラベルか aria-label に書く。
+
+<Example code={AffixUsageSource}>
+  <AffixUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { Affix } from "@/components/ui/affix";
+```
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "...HTMLAttributes<span>",
+      type: "—",
+      description:
+        "span の props をそのまま渡す。",
+    },
+  ]}
+/>

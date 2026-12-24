@@ -1,0 +1,38 @@
+import { Example } from "@hisui/screens/docs/parts/example";
+import { PropsTable } from "@hisui/screens/docs/parts/props-table";
+import AffixUsageDemo from "@hisui/screens/docs/components/demos/affix/usage";
+import { loadDemo } from "@/lib/read-source";
+
+export const affixUsage = await loadDemo("affix/usage.tsx");
+export const metadata = { title: "Affix | Hisui UI" };
+
+# Affix
+
+入力欄の外に添える単位。 Group の中で、 入力欄の隣に置く。
+
+## Usage
+
+読み上げないので、 単位の意味はラベルか aria-label に書く。
+
+<Example code={affixUsage.code} html={affixUsage.html}>
+  <AffixUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { Affix } from "@/components/ui/affix";
+```
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "...HTMLAttributes<span>",
+      type: "—",
+      description:
+        "span の props をそのまま渡す。",
+    },
+  ]}
+/>
