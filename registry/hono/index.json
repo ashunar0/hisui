@@ -580,6 +580,14 @@
       ]
     },
     {
+      "name": "tag",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "tags-input",
       "dependencies": [
         "@zag-js/tags-input"

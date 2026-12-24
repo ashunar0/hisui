@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Tag — root / type / remove（<button>）
+
+   選んだ値を示す札。状態を示すだけの Badge と見分けられるように、面の色の地に枠線を付け、両端を丸くする。
+   remove は、中身が無いとき（:empty）だけ × を描く
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="tag"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--hs-spacing);
+    height: calc(var(--hs-spacing) * 6);
+    padding: 0 calc(var(--hs-spacing) * 2.5);
+    border: 1px solid var(--hs-color-border);
+    border-radius: 9999px;
+    background-color: var(--hs-color-surface);
+    font-size: var(--hs-text-sm);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--hs-color-fg);
+  }
+  [data-scope="tag"][data-part="root"]:has(> [data-scope="tag"][data-part="remove"]) {
+    padding-inline-end: 1px;
+  }
+
+  [data-scope="tag"][data-part="type"] {
+    font-size: var(--hs-text-xs);
+    color: var(--hs-color-fg-muted);
+  }
+
+  [data-scope="tag"][data-part="remove"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: transparent;
+    color: var(--hs-color-fg-muted);
+    cursor: pointer;
+  }
+  [data-scope="tag"][data-part="remove"]:hover:not(:disabled) {
+    background-color: var(--hs-color-active);
+    color: var(--hs-color-fg);
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="tag"][data-part="remove"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+  [data-scope="tag"][data-part="remove"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  /* 既定のアイコン。Lucide の X と同じ形 */
+  [data-scope="tag"][data-part="remove"]:empty::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* ハイコントラスト表示では背景色が置き換わって × が消えるので、ボタンの文字の色で描く */
+  @media (forced-colors: active) {
+    [data-scope="tag"][data-part="remove"]:empty::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
+  }
+}

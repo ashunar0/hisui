@@ -59,6 +59,7 @@ import StepsDoc from "@/screens/docs/components/Steps.mdx";
 import SwitchDoc from "@/screens/docs/components/Switch.mdx";
 import TableDoc from "@/screens/docs/components/Table.mdx";
 import TabsDoc from "@/screens/docs/components/Tabs.mdx";
+import TagDoc from "@/screens/docs/components/Tag.mdx";
 import TagsInputDoc from "@/screens/docs/components/TagsInput.mdx";
 import TextareaDoc from "@/screens/docs/components/Textarea.mdx";
 import ToastDoc from "@/screens/docs/components/Toast.mdx";
@@ -191,6 +192,7 @@ function App() {
             <Route path="components/switch" element={<SwitchDoc />} />
             <Route path="components/table" element={<TableDoc />} />
             <Route path="components/tabs" element={<TabsDoc />} />
+            <Route path="components/tag" element={<TagDoc />} />
             <Route path="components/tags-input" element={<TagsInputDoc />} />
             <Route path="components/textarea" element={<TextareaDoc />} />
             <Route path="components/toast" element={<ToastDoc />} />

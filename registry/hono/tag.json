@@ -1,0 +1,25 @@
+{
+  "name": "tag",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/tag/index.ts",
+      "target": "src/components/ui/tag/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/tag/tag.tsx",
+      "target": "src/components/ui/tag/tag.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/tag/tag.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}
