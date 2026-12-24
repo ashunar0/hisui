@@ -1,0 +1,25 @@
+{
+  "name": "description-list",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/description-list/description-list.tsx",
+      "target": "src/components/ui/description-list/description-list.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/description-list/index.ts",
+      "target": "src/components/ui/description-list/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/description-list/description-list.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

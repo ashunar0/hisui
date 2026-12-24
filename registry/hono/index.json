@@ -178,6 +178,14 @@
       ]
     },
     {
+      "name": "description-list",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [

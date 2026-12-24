@@ -1,0 +1,82 @@
+import { Example } from "@/screens/docs/parts/example";
+import { PropsTable } from "@/screens/docs/parts/props-table";
+import DescriptionListTermWidthDemo from "./demos/description-list/term-width";
+import DescriptionListTermWidthSource from "./demos/description-list/term-width?raw";
+import DescriptionListUsageDemo from "./demos/description-list/usage";
+import DescriptionListUsageSource from "./demos/description-list/usage?raw";
+
+export const PARTS = [
+  {
+    name: "DescriptionList.Root",
+    description:
+      "dl。",
+  },
+  {
+    name: "DescriptionList.Item",
+    description:
+      "div。 1 項目を包む。",
+  },
+  {
+    name: "DescriptionList.Term",
+    description:
+      "dt。 項目名。 中に見出し（h3 など）は置けない。",
+  },
+  {
+    name: "DescriptionList.Details",
+    description:
+      "dd。 値。",
+  },
+];
+
+# DescriptionList
+
+項目名と値の並び。 申請の詳細など、 1 件の内容を表示するときに使う。
+
+## Usage
+
+項目名を左、 値を右に並べる。 値がアイコンと名前を並べた 1 行の場合は、 Item に align="center" を指定する。
+
+<Example code={DescriptionListUsageSource}>
+  <DescriptionListUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { DescriptionList } from "@/components/ui/description-list";
+```
+
+## 項目名の列の幅
+
+既定は 8rem。 Root の --hs-description-list-term-width で変えられる。
+
+<Example code={DescriptionListTermWidthSource}>
+  <DescriptionListTermWidthDemo />
+</Example>
+
+## Anatomy
+
+<ul className="flex flex-col gap-2 rounded-md border border-border p-4">
+  {PARTS.map((p) => (
+    <li key={p.name} className="grid grid-cols-[14rem_1fr] gap-3">
+      <span className="font-mono text-fg text-xs">{p.name}</span>
+      <span className="text-fg-muted text-xs leading-relaxed">
+        {p.description}
+      </span>
+    </li>
+  ))}
+</ul>
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "Item align",
+      type: '"baseline" | "center"',
+      default: '"baseline"',
+      description:
+        "項目名と値の縦の位置。 baseline は、 項目名を値の 1 行目の文字とそろえる。",
+    },
+  ]}
+/>

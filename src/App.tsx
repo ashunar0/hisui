@@ -22,6 +22,7 @@ import ColorPickerDoc from "@/screens/docs/components/ColorPicker.mdx";
 import ComboboxDoc from "@/screens/docs/components/Combobox.mdx";
 import CommandDoc from "@/screens/docs/components/Command.mdx";
 import DatePickerDoc from "@/screens/docs/components/DatePicker.mdx";
+import DescriptionListDoc from "@/screens/docs/components/DescriptionList.mdx";
 import DialogDoc from "@/screens/docs/components/Dialog.mdx";
 import DrawerDoc from "@/screens/docs/components/Drawer.mdx";
 import EditableDoc from "@/screens/docs/components/Editable.mdx";
@@ -137,6 +138,7 @@ function App() {
               path="components/date-picker"
               element={<DatePickerDoc />}
             />
+            <Route path="components/description-list" element={<DescriptionListDoc />} />
             <Route path="components/dialog" element={<DialogDoc />} />
             <Route path="components/drawer" element={<DrawerDoc />} />
             <Route path="components/editable" element={<EditableDoc />} />

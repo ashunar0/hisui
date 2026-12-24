@@ -42,6 +42,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { label: "Combobox", to: "/docs/components/combobox" },
       { label: "Command", to: "/docs/components/command" },
       { label: "DatePicker", to: "/docs/components/date-picker" },
+      { label: "DescriptionList", to: "/docs/components/description-list" },
       { label: "Dialog", to: "/docs/components/dialog" },
       { label: "Drawer", to: "/docs/components/drawer" },
       { label: "Editable", to: "/docs/components/editable" },

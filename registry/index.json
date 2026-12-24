@@ -164,6 +164,13 @@
       ]
     },
     {
+      "name": "description-list",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [

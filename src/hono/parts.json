@@ -10,6 +10,7 @@
     "button",
     "card",
     "command",
+    "description-list",
     "empty",
     "field",
     "field-context",
