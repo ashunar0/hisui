@@ -40,6 +40,7 @@ const targets = [
   ...["defaultOpen", "arrow"].flatMap((name) => [{ page: "tooltip", name }, { page: "hover-card", name }]),
   { page: "popover", name: "basic", click: `${trigger("popover")}, button` },
   { page: "alert", name: "" },
+  ...["field", "fieldset", "tag", "link", "row"].map((name) => ({ page: "markup", name })),
   { page: "dialog", name: "alert", click: "button" },
   { page: "drawer", name: "basic", click: "button" },
   { page: "toast", name: "shownAction" },
