@@ -243,6 +243,9 @@ Button などは、契約の値をすべて受けて属性に出す。CSS が用
 | Table | `data-emphasis` | outline（指定しなければ、枠なしで行の間の線だけ） |
 | Table | `data-size` | sm / **md** / lg |
 | Table | `data-striped` / `data-sticky-header` / `data-static` | 付けると有効（`data-striped` は 1 行おきに塗る。`data-static` は行の hover の色を消す） |
+| Table | `data-numeric` / `data-fit`（head と cell） | 付けると有効（右に寄せて数字の幅をそろえる / 列を中身の幅まで縮める） |
+| Table | `data-align`（head と cell） | **start** / center / end |
+| Table | `data-selected` / `data-empty`（row） | 付けると有効（選択中の行 / 該当なしの行） |
 | Toolbar | `data-orientation` | **horizontal** / vertical |
 | List | `data-ordered` / `data-unmarked` | 付けると有効（番号付きにする / 行頭の印を消す） |
 | DescriptionList | `data-align`（item） | **baseline** / center |

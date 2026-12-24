@@ -96,7 +96,7 @@ function Sizes() {
               <Table.Row>
                 <Table.Head>Name</Table.Head>
                 <Table.Head>Seats</Table.Head>
-                <Table.Head className="text-right">MRR</Table.Head>
+                <Table.Head numeric>MRR</Table.Head>
               </Table.Row>
             </Table.Header>
             <Table.Body>
@@ -104,7 +104,7 @@ function Sizes() {
                 <Table.Row key={p.id}>
                   <Table.Cell>{p.name}</Table.Cell>
                   <Table.Cell>{p.seats}</Table.Cell>
-                  <Table.Cell className="text-right tabular-nums">
+                  <Table.Cell numeric>
                     ${p.mrr.toLocaleString()}
                   </Table.Cell>
                 </Table.Row>
@@ -174,7 +174,7 @@ function SortableWithFooter() {
                   {p.status}
                 </Badge>
               </Table.Cell>
-              <Table.Cell className="text-right tabular-nums">
+              <Table.Cell numeric>
                 ${p.mrr.toLocaleString()}
               </Table.Cell>
             </Table.Row>
@@ -185,7 +185,7 @@ function SortableWithFooter() {
             <Table.Cell>Total</Table.Cell>
             <Table.Cell className="tabular-nums">{totalSeats}</Table.Cell>
             <Table.Cell />
-            <Table.Cell className="text-right tabular-nums">
+            <Table.Cell numeric>
               ${totalMrr.toLocaleString()}
             </Table.Cell>
           </Table.Row>
@@ -213,7 +213,7 @@ function Sticky() {
             <Table.Row>
               <Table.Head>#</Table.Head>
               <Table.Head>Name</Table.Head>
-              <Table.Head className="text-right">Value</Table.Head>
+              <Table.Head numeric>Value</Table.Head>
             </Table.Row>
           </Table.Header>
           <Table.Body>
@@ -221,7 +221,7 @@ function Sticky() {
               <Table.Row key={r.id}>
                 <Table.Cell className="tabular-nums">{r.id}</Table.Cell>
                 <Table.Cell>{r.name}</Table.Cell>
-                <Table.Cell className="text-right tabular-nums">
+                <Table.Cell numeric>
                   {r.value}
                 </Table.Cell>
               </Table.Row>

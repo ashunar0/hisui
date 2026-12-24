@@ -32,3 +32,10 @@
 ### Alert
 
 - `Alert.List` を追加した。`Description` の中に置く箇条書きで、入力エラーの一覧などに使う
+
+### Table
+
+- `Table.Head` と `Table.SortableHead` に `scope="col"` が付く。行の見出しに `Table.Head` を使っている場合は、`Table.RowHeader` に替える
+- `Head`、`Cell` などに `numeric`、`align`、`fit` を、`Row` に `selected`、`empty` を追加した。`className="text-right tabular-nums"` などもこれまでどおり使える
+- `align` は、`start` / `center` / `end` を受け取る props になった。HTML の古い属性の `align="right"` を渡している場合は、型エラーになるので `align="end"` に替える
+- 中央揃えの要素の中に置いても、セルの文字は左に揃う

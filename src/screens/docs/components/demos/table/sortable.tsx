@@ -55,7 +55,7 @@ export default function TableSortableDemo() {
                 {p.status}
               </Badge>
             </Table.Cell>
-            <Table.Cell className="text-right tabular-nums">
+            <Table.Cell numeric>
               ${p.mrr.toLocaleString()}
             </Table.Cell>
           </Table.Row>
@@ -66,7 +66,7 @@ export default function TableSortableDemo() {
           <Table.Cell>Total</Table.Cell>
           <Table.Cell className="tabular-nums">{totalSeats}</Table.Cell>
           <Table.Cell />
-          <Table.Cell className="text-right tabular-nums">
+          <Table.Cell numeric>
             ${totalMrr.toLocaleString()}
           </Table.Cell>
         </Table.Row>
