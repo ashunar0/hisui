@@ -28,3 +28,7 @@
 - `Breadcrumb.Separator` を置かなくても、`Item` の間に矢印を描く。`Separator` を置いている所は、これまでと同じ見た目になる
 - `Separator` を置かず、自分の CSS で区切りを描いている場合や、`Item` の中に区切りを入れている場合は、二重になる。自分の区切りを削除するか、`Item` の間に `Separator` を置く
 - `Breadcrumb.Link` に `asChild` を追加した。ルーターの Link を渡せる
+
+### Alert
+
+- `Alert.List` を追加した。`Description` の中に置く箇条書きで、入力エラーの一覧などに使う

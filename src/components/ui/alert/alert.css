@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Alert — root / icon / title / description / actions
+   Alert — root / icon / title / description / list（<ul> / <ol>） / actions
 
    data-tone  neutral（既定） / accent（色は仮） / success / danger / warning / info
 
@@ -114,6 +114,16 @@
     margin: 0;
     line-height: 1.25rem;
     opacity: 0.9;
+  }
+
+  /* 点は付けず、見出しと同じ左端に並べる */
+  [data-scope="alert"][data-part="list"] {
+    display: grid;
+    gap: var(--hs-spacing);
+    margin: var(--hs-spacing) 0 0;
+    padding: 0;
+    /* none にすると、Safari がリストとして読み上げなくなる */
+    list-style-type: "";
   }
 
   [data-scope="alert"][data-part="actions"] {

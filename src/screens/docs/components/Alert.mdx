@@ -8,6 +8,8 @@ import AlertVariantsDemo from "./demos/alert/variants";
 import AlertVariantsSource from "./demos/alert/variants?raw";
 import AlertWithActionsDemo from "./demos/alert/with-actions";
 import AlertWithActionsSource from "./demos/alert/with-actions?raw";
+import AlertWithListDemo from "./demos/alert/with-list";
+import AlertWithListSource from "./demos/alert/with-list?raw";
 
 export const PARTS = [
   {
@@ -27,6 +29,11 @@ export const PARTS = [
   {
     name: "Alert.Description",
     description: "Title の下の説明文。 opacity-90 で少し落とす。",
+  },
+  {
+    name: "Alert.List",
+    description:
+      "ul。 Description の中に置く箇条書き。 順番に意味がある場合は as=ol。",
   },
   {
     name: "Alert.Actions",
@@ -113,6 +120,14 @@ Alert.Actions に Button を並べる。 確認 / dismiss の 2 button が典型
   )}
 </div>
 ```
+
+## With list
+
+フォームの入力エラーの一覧などは、 Description の中に List を置く。 項目は li をそのまま書く。
+
+<Example code={AlertWithListSource}>
+  <AlertWithListDemo />
+</Example>
 
 ## Anatomy
 

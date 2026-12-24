@@ -42,8 +42,18 @@ function Description(props: DivProps) {
   return <div {...props} data-scope="alert" data-part="description" />;
 }
 
+type ListProps = Omit<ComponentProps<"ol">, "ref"> & {
+  ref?: ComponentProps<"ul">["ref"];
+  as?: "ul" | "ol";
+};
+
+/** Description の中に置く箇条書き。中には <li> をそのまま書く */
+function List({ as: Tag = "ul", ...props }: ListProps) {
+  return <Tag {...(props as object)} data-scope="alert" data-part="list" />;
+}
+
 function Actions(props: DivProps) {
   return <div {...props} data-scope="alert" data-part="actions" />;
 }
 
-export const Alert = { Root, Icon, Title, Description, Actions };
+export const Alert = { Root, Icon, Title, Description, List, Actions };

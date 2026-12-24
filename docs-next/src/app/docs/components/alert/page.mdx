@@ -4,12 +4,14 @@ import AlertTitleOnlyDemo from "@hisui/screens/docs/components/demos/alert/title
 import AlertUsageDemo from "@hisui/screens/docs/components/demos/alert/usage";
 import AlertVariantsDemo from "@hisui/screens/docs/components/demos/alert/variants";
 import AlertWithActionsDemo from "@hisui/screens/docs/components/demos/alert/with-actions";
+import AlertWithListDemo from "@hisui/screens/docs/components/demos/alert/with-list";
 import { loadDemo } from "@/lib/read-source";
 
 export const alertTitleOnly = await loadDemo("alert/title-only.tsx");
 export const alertUsage = await loadDemo("alert/usage.tsx");
 export const alertVariants = await loadDemo("alert/variants.tsx");
 export const alertWithActions = await loadDemo("alert/with-actions.tsx");
+export const alertWithList = await loadDemo("alert/with-list.tsx");
 export const metadata = { title: "Alert | Hisui UI" };
 
 export const PARTS = [
@@ -30,6 +32,11 @@ export const PARTS = [
   {
     name: "Alert.Description",
     description: "Title の下の説明文。 opacity-90 で少し落とす。",
+  },
+  {
+    name: "Alert.List",
+    description:
+      "ul。 Description の中に置く箇条書き。 順番に意味がある場合は as=ol。",
   },
   {
     name: "Alert.Actions",
@@ -116,6 +123,14 @@ Alert.Actions に Button を並べる。 確認 / dismiss の 2 button が典型
   )}
 </div>
 ```
+
+## With list
+
+フォームの入力エラーの一覧などは、 Description の中に List を置く。 項目は li をそのまま書く。
+
+<Example code={alertWithList.code} html={alertWithList.html}>
+  <AlertWithListDemo />
+</Example>
 
 ## Anatomy
 
