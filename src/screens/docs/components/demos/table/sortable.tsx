@@ -39,7 +39,7 @@ export default function TableSortableDemo() {
             active={sortKey === "mrr"}
             direction={direction}
             onToggle={() => toggle("mrr")}
-            className="text-right"
+            numeric
           >
             MRR
           </Table.SortableHead>

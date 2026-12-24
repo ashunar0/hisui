@@ -28,21 +28,17 @@ export default function TableSelectionDemo() {
           return (
             <Table.Row key={id} selected={checked}>
               <Table.Cell fit>
-                <Checkbox.Root
+                <Checkbox.Control
+                  aria-label={`${id} を選択`}
                   checked={checked}
-                  onCheckedChange={() =>
+                  onChange={() =>
                     setSelected(
                       checked
                         ? selected.filter((other) => other !== id)
                         : [...selected, id],
                     )
                   }
-                >
-                  <Checkbox.HiddenInput aria-label={`${id} を選択`} />
-                  <Checkbox.Control>
-                    <Checkbox.Indicator />
-                  </Checkbox.Control>
-                </Checkbox.Root>
+                />
               </Table.Cell>
               <Table.RowHeader fit>{id}</Table.RowHeader>
               <Table.Cell>{department}</Table.Cell>
