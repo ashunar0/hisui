@@ -143,14 +143,15 @@ function RequiredIndicator({
   );
 }
 
-// props も見た目も単体の Input と同じ
+// props も見た目も単体の Input と同じ。アイコンだけは置けない
 function Input({
   emphasis,
   flushed,
   size,
+  numeric,
   invalid: invalidProp,
   ...rest
-}: InputProps) {
+}: Omit<InputProps, "icon">) {
   const fieldReadOnly = useField()?.readOnly;
   const {
     invalid,
@@ -159,6 +160,8 @@ function Input({
   } = useFieldControlProps({ invalid: invalidProp, ...rest });
   return (
     <input
+      inputMode={numeric ? "numeric" : undefined}
+      data-numeric={flag(numeric)}
       aria-invalid={invalid ? "true" : ariaInvalid}
       data-emphasis={emphasis}
       data-flushed={flag(flushed)}

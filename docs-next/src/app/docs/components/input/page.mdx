@@ -1,7 +1,9 @@
 import { Example } from "@hisui/screens/docs/parts/example";
 import { PropsTable } from "@hisui/screens/docs/parts/props-table";
 import InputDisabledDemo from "@hisui/screens/docs/components/demos/input/disabled";
+import InputIconDemo from "@hisui/screens/docs/components/demos/input/icon";
 import InputInvalidDemo from "@hisui/screens/docs/components/demos/input/invalid";
+import InputNumericDemo from "@hisui/screens/docs/components/demos/input/numeric";
 import InputSizesDemo from "@hisui/screens/docs/components/demos/input/sizes";
 import InputTypeVariationsDemo from "@hisui/screens/docs/components/demos/input/type-variations";
 import InputUsageDemo from "@hisui/screens/docs/components/demos/input/usage";
@@ -9,7 +11,9 @@ import InputVariantsDemo from "@hisui/screens/docs/components/demos/input/varian
 import { loadDemo } from "@/lib/read-source";
 
 export const inputDisabled = await loadDemo("input/disabled.tsx");
+export const inputIcon = await loadDemo("input/icon.tsx");
 export const inputInvalid = await loadDemo("input/invalid.tsx");
+export const inputNumeric = await loadDemo("input/numeric.tsx");
 export const inputSizes = await loadDemo("input/sizes.tsx");
 export const inputTypeVariations = await loadDemo("input/type-variations.tsx");
 export const inputUsage = await loadDemo("input/usage.tsx");
@@ -70,6 +74,22 @@ disabled で opacity 50% + cursor-not-allowed。
   <InputDisabledDemo />
 </Example>
 
+## Icon
+
+icon に渡したアイコンを、 枠の内側の左に表示する。 飾りなので読み上げない。 className などは、 アイコンがあっても input に渡る。
+
+<Example code={inputIcon.code} html={inputIcon.html}>
+  <InputIconDemo />
+</Example>
+
+## Numeric
+
+金額や数量だけを入れる欄は numeric。 右に寄せ、 数字の幅をそろえる。 スマートフォンでは数字のキーボードを表示する。 小数を入れる欄は inputMode="decimal" を渡す。 増減のボタンが必要な場合は NumberInput を使う。
+
+<Example code={inputNumeric.code} html={inputNumeric.html}>
+  <InputNumericDemo />
+</Example>
+
 ## Type variations
 
 HTMLInput の type 属性をそのまま渡す。
@@ -106,6 +126,18 @@ HTMLInput の type 属性をそのまま渡す。
       default: "false",
       description:
         "aria-invalid + border / text-color を danger token に切替。 form-level error にも対応。",
+    },
+    {
+      name: "numeric",
+      type: "boolean",
+      default: "false",
+      description:
+        "金額や数量だけを入れる欄。 右に寄せ、 数字の幅をそろえる。 inputMode の既定が numeric になる。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description: "枠の内側の左に表示する飾りのアイコン。 読み上げない。",
     },
   ]}
 />

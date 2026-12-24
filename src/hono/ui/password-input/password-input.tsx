@@ -94,7 +94,7 @@ function Control(props: ComponentProps<"div">) {
 // 見た目の指定（emphasis / flushed / size）は Root で受ける
 type PasswordInputInputProps = Omit<
   InputProps,
-  "type" | "emphasis" | "flushed" | "size"
+  "type" | "emphasis" | "flushed" | "size" | "numeric" | "icon"
 >;
 
 function Input(inputProps: PasswordInputInputProps) {
