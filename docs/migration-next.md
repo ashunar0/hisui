@@ -44,3 +44,9 @@
 
 - `icon` を追加した。枠の内側の左にアイコンを表示する。このときだけ、入力欄を `<span>` で囲む
 - `numeric` を追加した。金額や数量だけを入れる欄で、右に寄せて数字の幅をそろえる。`Field.Input` でも使える
+
+### Field / Fieldset
+
+- `aria-describedby` は、置いてある `HelperText` と `ErrorText` だけを指す。どちらも置いていなければ、属性が付かない。これまでは、置いていないものの id も指していた。サーバーで描いた HTML では、これまでと同じく両方を指し、ブラウザで動き始めたときに直る
+- `HelperText` と `ErrorText` に自分の `id` を渡した場合も、入力欄がその id を指す
+- `Field.Label` に `optional` を、`Fieldset.Legend` に `required` と `optional` を追加した。`*` や「任意」の印を表示する

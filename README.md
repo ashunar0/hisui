@@ -230,6 +230,8 @@ Button などは、契約の値をすべて受けて属性に出す。CSS が用
 | Input | `data-emphasis` | **outline** / subtle |
 | Input | `data-flushed` | 付けると下線だけの形になる（`data-emphasis` より優先する） |
 | Input / Field の `Input` | `data-numeric` | 付けると右に寄せ、数字の幅をそろえる |
+| Field（label） / Fieldset（legend） | `data-optional` | 付けると「任意」の印を表示する。文言は `--hs-optional-text` で変えられる |
+| Fieldset（legend） | `data-required` | 付けると `*` の印を表示する（`data-optional` より優先する） |
 | Select（trigger） | `data-size` | xs / sm / **md** / lg |
 | Select（trigger）、Combobox / TagsInput（control） | `data-emphasis` / `data-flushed` | Input と同じ（`Root` の props で指定する。`RootProvider` を使うときは、trigger か control に属性を直接書く） |
 | Textarea / PasswordInput | `data-size` / `data-emphasis` / `data-flushed` | Input と同じ（PasswordInput は `Root` の props で指定し、属性は入力欄に付く） |

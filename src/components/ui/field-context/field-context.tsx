@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import type { RegisterDescription } from "./use-descriptions";
 
 // Field.Root が中の入力欄に渡す値。Field 本体や CSS に依存せずに読めるよう、ここだけ分けている
 export type FieldContextValue = {
@@ -8,8 +9,9 @@ export type FieldContextValue = {
   labelId: string;
   helperTextId: string;
   errorTextId: string;
-  /** 補足文とエラー文の id。aria-describedby に入れる */
+  /** 置いてある補足文とエラー文の id。aria-describedby に入れる */
   describedBy?: string;
+  registerDescription?: RegisterDescription;
   disabled?: boolean;
   invalid?: boolean;
   required?: boolean;

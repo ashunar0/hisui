@@ -4,6 +4,8 @@ import FieldDisabledDemo from "./demos/field/disabled";
 import FieldDisabledSource from "./demos/field/disabled?raw";
 import FieldInvalidDemo from "./demos/field/invalid";
 import FieldInvalidSource from "./demos/field/invalid?raw";
+import FieldOptionalDemo from "./demos/field/optional";
+import FieldOptionalSource from "./demos/field/optional?raw";
 import FieldRequiredDemo from "./demos/field/required";
 import FieldRequiredSource from "./demos/field/required?raw";
 import FieldSelectDemo from "./demos/field/select";
@@ -78,6 +80,14 @@ required を Root に渡すと、 Label 内の RequiredIndicator が表示され
 
 <Example code={FieldRequiredSource}>
   <FieldRequiredDemo />
+</Example>
+
+## Optional
+
+Label に optional を渡すと、 「任意」 の印を表示する。 必須の欄には付けない。 文言は CSS の変数 `--hs-optional-text` で変えられる。 束ねた問い全体の印は、 Fieldset.Legend の required / optional で付ける。
+
+<Example code={FieldOptionalSource}>
+  <FieldOptionalDemo />
 </Example>
 
 ## Invalid + ErrorText
