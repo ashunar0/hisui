@@ -66,6 +66,7 @@ import ToggleGroupDoc from "@/screens/docs/components/ToggleGroup.mdx";
 import ToolbarDoc from "@/screens/docs/components/Toolbar.mdx";
 import TooltipDoc from "@/screens/docs/components/Tooltip.mdx";
 import TreeViewDoc from "@/screens/docs/components/TreeView.mdx";
+import VisuallyHiddenDoc from "@/screens/docs/components/VisuallyHidden.mdx";
 import ChartDoc from "@/screens/docs/data-viz/Chart.mdx";
 import { DocsLayout } from "@/screens/docs/DocsLayout";
 import Colors from "@/screens/docs/foundations/Colors.mdx";
@@ -199,6 +200,7 @@ function App() {
             <Route path="components/toolbar" element={<ToolbarDoc />} />
             <Route path="components/tooltip" element={<TooltipDoc />} />
             <Route path="components/tree-view" element={<TreeViewDoc />} />
+            <Route path="components/visually-hidden" element={<VisuallyHiddenDoc />} />
             <Route path="data-viz/chart" element={<ChartDoc />} />
           </Route>
         </Routes>

@@ -1,0 +1,23 @@
+/* ==========================================================================
+   VisuallyHidden — <span data-scope="visually-hidden" data-part="root">
+
+   画面には出さず、読み上げにだけ出す。display: none と visibility: hidden は、読み上げられなくなるので使わない。
+   隠し方は契約が決めている
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="visually-hidden"][data-part="root"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

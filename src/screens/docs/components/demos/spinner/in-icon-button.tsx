@@ -6,7 +6,7 @@ import { Spinner } from "@/components/ui/spinner";
 export default function SpinnerInIconButtonDemo() {
   return (
     <IconButton aria-label="Refreshing" disabled>
-      <Spinner />
+      <Spinner aria-hidden="true" />
     </IconButton>
   );
 }

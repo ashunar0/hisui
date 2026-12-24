@@ -15,11 +15,11 @@ import SpinnerUsageSource from "./demos/spinner/usage?raw";
 
 # Spinner
 
-loading 中の汎用 indicator。 Lucide Loader2 と同じ形を CSS で描いて回転させる。 Button の loading と同じ見た目。 size と color は className で。 Button / IconButton の中に置けば submit pending、 単体置きで全画面 loading にも。
+loading 中の汎用 indicator。 Lucide Loader2 と同じ形を CSS で描いて回転させる。 Button の loading と同じ見た目。 大きさは size、 色は className で。 Button / IconButton の中に置けば submit pending、 単体置きで全画面 loading にも。
 
 ## Usage
 
-単体は class 無しで size-4 の標準サイズ。
+既定は md（16px）。 中に「読み込み中」が読み上げ用に入る。
 
 <Example code={SpinnerUsageSource}>
   <SpinnerUsageDemo />
@@ -37,7 +37,7 @@ import { Spinner } from "@/components/ui/spinner";
 
 ## Sizes
 
-size-\* で大きさを切り替え。 周辺の text や button に合わせる。
+xs 12px / sm 14px / md 16px / lg 20px / xl 24px。 Icon の size と同じ大きさ。 className の size-\* でも変えられる。
 
 <Example code={SpinnerSizesSource}>
   <SpinnerSizesDemo />
@@ -53,7 +53,7 @@ text-\* で色付け。 fg / fg-soft / fg-muted を context に合わせて。
 
 ## In Button
 
-submit pending の典型。 label と並べる時は size-4、 label を残すか差し替えるかは UI 次第。
+隣に「保存中」などの文字があるときは、 二重に読み上げないように aria-hidden="true" を渡す。 Button の loading で足りる場合は、 Spinner を置かずにそちらを使う。
 
 <Example code={SpinnerInButtonSource}>
   <SpinnerInButtonDemo />
@@ -69,7 +69,7 @@ refresh / sync button の処理中。 同 size の Spinner に差し替える。
 
 ## Full panel
 
-card / section 全体の loading。 中央に大きめ + 補足 text。
+card / section 全体の loading。 補足の文字があるので、 Spinner は aria-hidden にする。
 
 <Example code={SpinnerFullPanelSource}>
   <SpinnerFullPanelDemo />
@@ -80,16 +80,22 @@ card / section 全体の loading。 中央に大きめ + 補足 text。
 <PropsTable
   rows={[
     {
-      name: "className",
+      name: "size",
+      type: '"xs" | "sm" | "md" | "lg" | "xl"',
+      default: '"md"',
+      description: "12 / 14 / 16 / 20 / 24px。",
+    },
+    {
+      name: "label",
       type: "string",
-      description:
-        "size-* で大きさ、 text-* で色。 default は size-4 text-fg-muted。",
+      default: '"読み込み中"',
+      description: "読み上げる文。 画面には表示しない。",
     },
     {
       name: "...HTMLAttributes<span>",
       type: "—",
       description:
-        "span の prop を pass-through。 role=status / aria-label=Loading は default で付く。",
+        "span の prop を pass-through。 role=status は既定で付き、 role を渡すと置き換わる。",
     },
   ]}
 />

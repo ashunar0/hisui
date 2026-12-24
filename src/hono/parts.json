@@ -34,7 +34,8 @@
     "switch",
     "table",
     "textarea",
-    "toolbar"
+    "toolbar",
+    "visually-hidden"
   ],
   "manual": [
     "accordion",

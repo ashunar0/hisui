@@ -87,6 +87,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { label: "Toolbar", to: "/docs/components/toolbar" },
       { label: "Tooltip", to: "/docs/components/tooltip" },
       { label: "TreeView", to: "/docs/components/tree-view" },
+      { label: "VisuallyHidden", to: "/docs/components/visually-hidden" },
     ],
   },
   {

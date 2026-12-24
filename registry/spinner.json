@@ -17,6 +17,7 @@
   ],
   "dependencies": [],
   "registryDependencies": [
-    "styles"
+    "styles",
+    "visually-hidden"
   ]
 }

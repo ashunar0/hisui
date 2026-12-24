@@ -7,11 +7,11 @@ export default function SpinnerInButtonDemo() {
   return (
     <div className="flex items-center gap-3">
       <Button disabled>
-        <Spinner className="text-bg" />
+        <Spinner className="text-bg" aria-hidden="true" />
         Saving...
       </Button>
       <Button emphasis="outline" disabled>
-        <Spinner />
+        <Spinner aria-hidden="true" />
         Loading
       </Button>
     </div>

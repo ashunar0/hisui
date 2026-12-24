@@ -457,7 +457,8 @@
       "name": "spinner",
       "dependencies": [],
       "registryDependencies": [
-        "styles"
+        "styles",
+        "visually-hidden"
       ]
     },
     {
@@ -569,6 +570,13 @@
       "dependencies": [
         "@ark-ui/react"
       ],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
+      "name": "visually-hidden",
+      "dependencies": [],
       "registryDependencies": [
         "styles"
       ]

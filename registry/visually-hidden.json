@@ -1,0 +1,22 @@
+{
+  "name": "visually-hidden",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/visually-hidden/visually-hidden.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/visually-hidden/visually-hidden.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/visually-hidden/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

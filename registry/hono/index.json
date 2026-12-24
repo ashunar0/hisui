@@ -515,7 +515,8 @@
       "dependencies": [],
       "registryDependencies": [
         "hono-jsx",
-        "styles"
+        "styles",
+        "visually-hidden"
       ]
     },
     {
@@ -647,6 +648,14 @@
         "hono-jsx",
         "styles",
         "zag"
+      ]
+    },
+    {
+      "name": "visually-hidden",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
       ]
     },
     {

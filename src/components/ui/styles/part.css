@@ -34,10 +34,10 @@
      対象は下の一覧にある部品だけ。
      文字を持つ部品を作ったら、ここに data-scope を足す。[data-scope] 全体には当てない。
      利用側が Ark UI をそのまま使っている要素（data-scope="tour" など）の文字まで変わるため。
-     Icon は文の中に置く部品なので、文字サイズを持たせない（足さない）。
+     Icon、Link、VisuallyHidden は文の中に置く部品なので、文字サイズを持たせない（足さない）。
      浮かせて出す部品（Dialog、Popover、Menu など）も足さない。content の CSS に直接書く。
      Separator、Skeleton、Spinner、AspectRatio のように、文字を持たない部品も足さない。
-     並べるための箱（Stack、Actions、Toolbar、ScrollArea）も、自分では文字を持たないので足さない（12px の補足の中の Stack が
+     並べるための箱（Stack、Actions、Group、Toolbar、ScrollArea）も、自分では文字を持たないので足さない（12px の補足の中の Stack が
      16px に変わらないように）。起点かどうかを見るときも、箱は無いものとして扱う
      （Stack の中の Card は、Stack の外の Card と同じく起点として文字組みを持つ） */
   :where(
