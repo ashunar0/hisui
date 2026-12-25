@@ -671,6 +671,10 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Pagination.Context>
             <Pagination.NextTrigger />
           </Pagination.Root>
+          <Pagination.Root count={20} page={1}>
+            <Pagination.Item value={1} />
+            <Pagination.Item value={2} />
+          </Pagination.Root>
         </Case>
         <Case id="sidebar" title="Sidebar">
           <Sidebar.Provider>

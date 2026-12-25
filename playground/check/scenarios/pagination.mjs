@@ -22,6 +22,9 @@ export const scenarios = {
   "端で押したリンク": { path: path("clientLink"), steps: [["次に移る", (page) => page.getByText("次").focus()], key("Enter"), key("Enter"), key("Shift+Tab"), key("Enter")] },
   "左右と両端を増やす": { path: path("wide"), steps: [...arrows] },
   tone: { path: path("tone-accent"), steps: [part("next-trigger"), button("page 1")] },
+  // 番号が見えないと、文字で探せず「操作できなかった手順」に出る
+  番号の中身を省く: { path: path("noChildren"), steps: [link("4"), link("10"), link("七")] },
+  番号の中身を省いたリンク: { path: path("noChildrenLink"), steps: [link("2")] },
   "0 件": { path: path("empty"), steps: [] },
   リンク: { path: path("link"), steps: [part("next-trigger"), link("2")] },
   asChild: { path: path("asChild"), steps: [link("次"), link("次"), link("次"), link("前")] },

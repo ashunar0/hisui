@@ -229,7 +229,7 @@ type ItemProps = Omit<TriggerProps, "type" | "value"> & {
   type?: "page";
 };
 
-function Item({ value, ...props }: ItemProps) {
+function Item({ value, children, ...props }: ItemProps) {
   const { page, totalPages } = usePagination();
   return (
     <Target
@@ -243,7 +243,10 @@ function Item({ value, ...props }: ItemProps) {
       type={undefined}
       part="item"
       target={value}
-    />
+    >
+      {/* 中身を省いたら番号を出す。asChild の中身は、渡された要素が持つ */}
+      {children === undefined && !props.asChild ? value : children}
+    </Target>
   );
 }
 

@@ -38,7 +38,7 @@ export const PARTS = [
   {
     name: "Pagination.Item",
     description:
-      "1 つの page 番号。 Context.pages の page.value を中身に。 現在 page は aria-current=page が付き、 強調される。",
+      "1 つの page 番号。 中身が無ければ value を表示する。 現在 page は aria-current=page が付き、 強調される。",
   },
   {
     name: "Pagination.Ellipsis",
@@ -72,9 +72,7 @@ import { Pagination } from "@/components/ui/pagination";
     {({ pages }) =>
       pages.map((page, index) =>
         page.type === "page" ? (
-          <Pagination.Item key={index} {...page}>
-            {page.value}
-          </Pagination.Item>
+          <Pagination.Item key={index} {...page} />
         ) : (
           <Pagination.Ellipsis key={index} />
         ),

@@ -103,6 +103,31 @@ const cases: Record<string, ReactNode> = {
       </Pagination.Root>,
     ]),
   ),
+  // 番号の中身を省く。asChild の中身は、渡した要素のまま
+  noChildren: (
+    <Pagination.Root count={95} onPageChange={(d) => log(`${d.page}`)}>
+      <Pagination.Context>
+        {({ pages }) =>
+          pages.map((item, index) =>
+            item.type === "page" ? (
+              <Pagination.Item key={index} {...item} aria-label={`${item.value} ページ目`} />
+            ) : (
+              <Pagination.Ellipsis key={index} />
+            ),
+          )
+        }
+      </Pagination.Context>
+      <Pagination.Item value={7} asChild>
+        <a href="#7">七</a>
+      </Pagination.Item>
+    </Pagination.Root>
+  ),
+  noChildrenLink: (
+    <Pagination.Root count={30} page={1} getPageUrl={({ page }) => `#${page}`}>
+      <Pagination.Item value={1} />
+      <Pagination.Item value={2} />
+    </Pagination.Root>
+  ),
   empty: <Pagination.Root count={0}>{parts}</Pagination.Root>,
   link: (
     <Pagination.Root count={95} page={1} getPageUrl={({ page }) => `#${page}`}>
