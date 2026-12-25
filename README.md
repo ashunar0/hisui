@@ -262,6 +262,7 @@ CSS の変数で変えられるもの:
 | 部品 | 変数 | 内容 |
 |---|---|---|
 | Popover / Tooltip / HoverCard | `--hs-popup-gutter` | Trigger との間隔。Content に指定する |
+| Button | `--hs-button-font-weight` | 文字の太さ（既定は 500）。すべての Button を変えるときは、global css の `:root` に指定する。`data-icon` の付いた Button には使わない |
 | Carousel | `--hs-carousel-gap` | スライドの間隔。Root に指定する |
 | Sidebar | `--hs-sidebar-width` | 幅（既定は 16rem） |
 

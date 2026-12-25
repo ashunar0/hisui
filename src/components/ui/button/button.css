@@ -48,7 +48,7 @@
     padding: 0 var(--hs-button-padding-x, calc(var(--hs-spacing) * 4));
     font-size: var(--hs-button-font-size, var(--hs-text-sm));
     line-height: var(--hs-button-leading, var(--hs-text-sm-leading));
-    font-weight: var(--hs-font-medium);
+    font-weight: var(--hs-button-font-weight, var(--hs-font-medium));
     border: var(--hs-button-border-width) solid var(--hs-button-border);
     border-radius: var(--hs-button-radius, var(--hs-radius-md));
     background-color: var(--hs-button-bg);
