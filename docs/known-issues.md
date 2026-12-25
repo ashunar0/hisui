@@ -6,9 +6,11 @@
 
 - Chart の系列の色は、状態の色（success など）の流用。「成功」「エラー」と読まれるおそれがある。グラフ専用のトークンを作るか
 - Button と IconButton は、`loading` か、`asChild` と `disabled` の組み合わせを Server Component から使うと、エラーになる。押下を止める関数をサーバー側で渡すため。0.3.0 ではこのまま出し、`"use client"` にするか、分けるかはあとで決める（0.2.0 の `loading` も同じ）
+- tone の塗り（`--hs-color-*-solid`）と文字（`--hs-color-*-solid-fg`）のコントラスト比が、4.5 に届かないものがある。light は success 3.65、warning 3.20、info 4.02。dark は success 2.35、danger 3.42、warning 2.06、info 2.54。Button、Badge、Pagination などで使っている。色を変えるか、文字を濃い色にするか
 
 ## 動作
 
+- Pagination は、ハイコントラスト表示では、現在のページとほかの番号が同じ見た目になる。背景色で区別しているため
 - 開発中に React の StrictMode を使うと、Menu のサブメニューが開かない。本番のビルドでは開く。Ark UI の動きで、hisui の 0.3.0 での変更とは関係ない（推測。Ark UI だけの画面では確かめていない）
 - `Menu.Arrow` を置いた Menu は、項目が多いと画面からはみ出す。スクロールさせると矢印が切り取られるため、高さの上限を付けていない
 - `Popover.Arrow` か `HoverCard.Arrow` を置いた面も、中身が高いと画面からはみ出す。理由は `Menu.Arrow` と同じ
