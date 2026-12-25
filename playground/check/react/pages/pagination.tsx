@@ -95,6 +95,14 @@ const cases: Record<string, ReactNode> = {
       {parts}
     </Pagination.Root>
   ),
+  ...Object.fromEntries(
+    (["neutral", "accent", "success", "danger", "warning", "info"] as const).map((tone) => [
+      `tone-${tone}`,
+      <Pagination.Root count={95} defaultPage={2} tone={tone}>
+        {parts}
+      </Pagination.Root>,
+    ]),
+  ),
   empty: <Pagination.Root count={0}>{parts}</Pagination.Root>,
   link: (
     <Pagination.Root count={95} page={1} getPageUrl={({ page }) => `#${page}`}>

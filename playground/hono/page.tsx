@@ -652,6 +652,7 @@ export function Page({ runtime }: { runtime: Runtime }) {
           <Pagination.Root
             count={50}
             page={1}
+            tone="accent"
             getPageUrl={({ page }) => `?page=${page}`}
           >
             <Pagination.PrevTrigger />

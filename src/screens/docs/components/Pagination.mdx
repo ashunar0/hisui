@@ -8,6 +8,8 @@ import PaginationFirstLastDemo from "./demos/pagination/first-last";
 import PaginationFirstLastSource from "./demos/pagination/first-last?raw";
 import PaginationSiblingCountDemo from "./demos/pagination/sibling-count";
 import PaginationSiblingCountSource from "./demos/pagination/sibling-count?raw";
+import PaginationTonesDemo from "./demos/pagination/tones";
+import PaginationTonesSource from "./demos/pagination/tones?raw";
 
 export const PARTS = [
   {
@@ -104,6 +106,14 @@ siblingCount を変えると番号の表示量が変わる。 0 で current の�
   <PaginationSiblingCountDemo />
 </Example>
 
+## Tones
+
+tone で現在 page の背景・枠・文字の色が変わる。 ほかの番号と矢印は変わらない。
+
+<Example code={PaginationTonesSource}>
+  <PaginationTonesDemo />
+</Example>
+
 ## リンクで移動する
 
 getPageUrl を渡すと、 番号と矢印が button ではなくリンクになる。 JS が無くても移動できる。 現在の page は URL から読んで page に渡す。
@@ -189,6 +199,13 @@ Root の中に PrevTrigger / Context (pages.map で Item / Ellipsis) / NextTrigg
       type: "number",
       default: "1",
       description: "先頭と末尾に必ず出す番号数。",
+    },
+    {
+      name: "tone",
+      type: '"neutral" | "accent" | "success" | "danger" | "warning" | "info"',
+      default: '"neutral"',
+      description:
+        "現在 page の色。 data-tone に出る。 accent の色は仮 (今は teal、 あとで決める)。",
     },
   ]}
 />

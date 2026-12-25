@@ -1,6 +1,9 @@
 /* ==========================================================================
    Pagination — root（<nav>） / item / prev-trigger / next-trigger / first-trigger / last-trigger / ellipsis
 
+   data-tone  neutral（既定） / accent（色は仮） / success / danger / warning / info
+              root に付ける。現在のページの色だけが変わる
+
    item と trigger は <button> か <a>。現在のページは aria-current="page"、
    押せない状態は :disabled か aria-disabled="true" で見る。
    trigger は、中身が無いとき（:empty）だけ ::before に mask で矢印を描く
@@ -11,11 +14,39 @@
 
 @layer components.hisui {
   [data-scope="pagination"][data-part="root"] {
+    /* tone が決める色。neutral が既定。現在のページの item が読む */
+    --hs-pagination-solid-bg: var(--hs-color-fg);
+    --hs-pagination-solid-fg: var(--hs-color-bg);
+
     display: flex;
     align-items: center;
     gap: var(--hs-spacing);
   }
 
+  /* ---- tone ------------------------------------------------------------ */
+  /* accent の色は仮・あとで決める（tokens.css 参照） */
+  [data-scope="pagination"][data-part="root"][data-tone="accent"] {
+    --hs-pagination-solid-bg: var(--hs-color-accent-solid);
+    --hs-pagination-solid-fg: var(--hs-color-accent-solid-fg);
+  }
+  [data-scope="pagination"][data-part="root"][data-tone="success"] {
+    --hs-pagination-solid-bg: var(--hs-color-success-solid);
+    --hs-pagination-solid-fg: var(--hs-color-success-solid-fg);
+  }
+  [data-scope="pagination"][data-part="root"][data-tone="danger"] {
+    --hs-pagination-solid-bg: var(--hs-color-danger-solid);
+    --hs-pagination-solid-fg: var(--hs-color-danger-solid-fg);
+  }
+  [data-scope="pagination"][data-part="root"][data-tone="warning"] {
+    --hs-pagination-solid-bg: var(--hs-color-warning-solid);
+    --hs-pagination-solid-fg: var(--hs-color-warning-solid-fg);
+  }
+  [data-scope="pagination"][data-part="root"][data-tone="info"] {
+    --hs-pagination-solid-bg: var(--hs-color-info-solid);
+    --hs-pagination-solid-fg: var(--hs-color-info-solid-fg);
+  }
+
+  /* ---- part ------------------------------------------------------------ */
   [data-scope="pagination"]:is([data-part="item"], [data-part="ellipsis"], [data-part$="-trigger"]) {
     display: inline-flex;
     align-items: center;
@@ -48,9 +79,9 @@
 
   /* ---- state ----------------------------------------------------------- */
   [data-scope="pagination"][data-part="item"][aria-current="page"] {
-    border-color: var(--hs-color-fg);
-    background-color: var(--hs-color-fg);
-    color: var(--hs-color-bg);
+    border-color: var(--hs-pagination-solid-bg);
+    background-color: var(--hs-pagination-solid-bg);
+    color: var(--hs-pagination-solid-fg);
   }
   [data-scope="pagination"]:is([data-part="item"], [data-part$="-trigger"]):is(:disabled, [aria-disabled="true"]) {
     background-color: var(--hs-color-surface);

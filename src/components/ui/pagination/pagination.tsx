@@ -81,6 +81,8 @@ function getPages(
   ];
 }
 
+type Tone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
+
 type RootProps = Omit<ComponentProps<"nav">, "onChange"> & {
   /** 全件数 */
   count: number;
@@ -92,6 +94,8 @@ type RootProps = Omit<ComponentProps<"nav">, "onChange"> & {
   onPageChange?: (details: { page: number; pageSize: number }) => void;
   /** 渡すと、番号と矢印がリンクになる。現在のページは URL から読んで page に渡す */
   getPageUrl?: (details: { page: number; pageSize: number }) => string;
+  /** 現在のページの色 */
+  tone?: Tone;
 };
 
 function Root({
@@ -103,6 +107,7 @@ function Root({
   defaultPage = 1,
   onPageChange,
   getPageUrl,
+  tone,
   ...props
 }: RootProps) {
   const [pageState, setPageState] = useState(defaultPage);
@@ -134,6 +139,7 @@ function Root({
     >
       <nav
         aria-label="pagination"
+        data-tone={tone}
         {...props}
         data-scope="pagination"
         data-part="root"

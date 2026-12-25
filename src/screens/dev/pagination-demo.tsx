@@ -76,6 +76,29 @@ export function PaginationDemo() {
           </Pagination.Context>
         </Pagination.Root>
       </div>
+
+      <div className="flex flex-col gap-2">
+        <span className="text-xs text-fg-muted">
+          tone="accent" (現在のページの色だけが変わる)
+        </span>
+        <Pagination.Root count={50} pageSize={10} tone="accent">
+          <Pagination.PrevTrigger />
+          <Pagination.Context>
+            {({ pages }) =>
+              pages.map((page, index) =>
+                page.type === "page" ? (
+                  <Pagination.Item key={index} {...page}>
+                    {page.value}
+                  </Pagination.Item>
+                ) : (
+                  <Pagination.Ellipsis key={index} />
+                ),
+              )
+            }
+          </Pagination.Context>
+          <Pagination.NextTrigger />
+        </Pagination.Root>
+      </div>
     </div>
   );
 }

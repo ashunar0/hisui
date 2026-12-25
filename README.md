@@ -245,6 +245,7 @@ Button などは、契約の値をすべて受けて属性に出す。CSS が用
 | Toolbar | `data-orientation` | **horizontal** / vertical |
 | List | `data-ordered` / `data-unmarked` | 付けると有効（番号付きにする / 行頭の印を消す） |
 | Tabs | `data-emphasis` | **subtle** / plain（選択中のタブに下線を引く） |
+| Pagination（root） | `data-tone` | **neutral** / accent / success / danger / warning / info（現在のページの色だけが変わる。accent の色は仮・あとで決める。今は teal） |
 | Steps | `data-orientation` | **horizontal** / vertical |
 | Steps | `data-complete`（indicator と separator。Root が値から決める） | 終わったステップに付く |
 | Slider | `data-orientation` | **horizontal** / vertical（高さは Control に指定する。既定は 10rem） |

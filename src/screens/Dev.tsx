@@ -314,7 +314,7 @@ export function Dev() {
 
       <Section
         title="Pagination"
-        description="Ark UI 非依存。 getPageUrl を渡すとリンクになる。 FirstTrigger / LastTrigger も dot-namespace に export。default (count=100、 Prev + numbers + ellipsis + Next) / with First / Last trigger (ChevronsLeft / ChevronsRight 内蔵、count=500 large dataset) / compact (Context render-prop で api.page / totalPages / count を text 表示、 table footer 風に Prev/Next icon button のみ) の 3 パターン。current は bg-fg + text-bg。"
+        description="Ark UI 非依存。 getPageUrl を渡すとリンクになる。 FirstTrigger / LastTrigger も dot-namespace に export。default (count=100、 Prev + numbers + ellipsis + Next) / with First / Last trigger (ChevronsLeft / ChevronsRight 内蔵、count=500 large dataset) / compact (Context render-prop で api.page / totalPages / count を text 表示、 table footer 風に Prev/Next icon button のみ) / tone='accent' の 4 パターン。current の色は tone で決まる (既定は bg-fg + text-bg)。"
       >
         <PaginationDemo />
       </Section>

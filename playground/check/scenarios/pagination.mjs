@@ -21,6 +21,7 @@ export const scenarios = {
   "利用側の disabled": { path: path("off"), steps: [key("Tab")] },
   "端で押したリンク": { path: path("clientLink"), steps: [["次に移る", (page) => page.getByText("次").focus()], key("Enter"), key("Enter"), key("Shift+Tab"), key("Enter")] },
   "左右と両端を増やす": { path: path("wide"), steps: [...arrows] },
+  tone: { path: path("tone-accent"), steps: [part("next-trigger"), button("page 1")] },
   "0 件": { path: path("empty"), steps: [] },
   リンク: { path: path("link"), steps: [part("next-trigger"), link("2")] },
   asChild: { path: path("asChild"), steps: [link("次"), link("次"), link("次"), link("前")] },
