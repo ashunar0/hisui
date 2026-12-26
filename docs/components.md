@@ -76,7 +76,7 @@ readOnly={readOnly || undefined}
 - 部品の CSS どうしは同じ層なので、ほかの部品の要素に当てるときは詳細度を上げる（例: `toolbar.css` の Separator、`command.css` の `data-command`）
 - 先頭のコメントに、要素の一覧、`data-*` の値と既定値、状態の見方を書く
 - 部品の中だけで使う変数（L3）は `--hs-<data-scope の値>-<役割>`。L1 と L2 は `styles/tokens.css`。色は L2 を使い、L1 と生の値は使わない
-- 線の色は `--hs-color-border`。枠が見えないと部品があることがわからないもの（RadioGroup と Checkbox）は、背景とのコントラスト比が 3 以上の `--hs-color-border-strong` にする
+- 線の色は `--hs-color-border`。枠が見えないと部品があることがわからないもの（RadioGroup、Checkbox、TreeView の `NodeCheckbox`）は、背景とのコントラスト比が 3 以上の `--hs-color-border-strong` にする
 - 見た目が同じ部品は、写さずに CSS ファイルを共有する。例: 入力欄の枠は `input.css`、候補の一覧は `menu.css`。入力欄とボタンを囲む枠に `input.css` を当てるときは、`data-invalid`、`data-disabled`、`:focus-within` で状態を見る
 - ほかの部品を組み合わせた部品は、印の属性を付けて違いだけを上書きする（例: Command の `data-command`）。`data-scope` は元の部品のままにする
 - 文字を持つ部品は、`styles/part.css` の一覧に `data-scope` を足す。足さない部品の条件は、同じファイルのコメントにある
