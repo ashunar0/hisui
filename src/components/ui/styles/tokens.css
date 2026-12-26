@@ -142,6 +142,10 @@
   /* ---- L2 semantic: 線 ------------------------------------------------- */
   --hs-color-border: var(--hs-neutral-200);
   --hs-color-border-muted: var(--hs-neutral-100);
+  /* RadioGroup と Checkbox の枠。枠が見えないと部品があることがわからないので、どの地の色に対しても 3:1 以上にする
+     （白 4.74、canvas 4.35、一番低い surface-sunken で 3.97）。
+     fg-muted を参照しているので、テーマで fg-muted を変えると一緒に変わる。枠だけを変える場合は、これを上書きする */
+  --hs-color-border-strong: var(--hs-color-fg-muted);
 
   /* ---- L2 semantic: 状態の色 -------------------------------------------
      subtle = 淡い地 / border = 淡い地に合う線 / fg = 地の上の文字 /
@@ -206,6 +210,9 @@
 
   --hs-color-border: var(--hs-neutral-800);
   --hs-color-border-muted: var(--hs-neutral-800);
+  /* surface 6.94、一番低い surface-sunken で 5.78。
+     light と同じ値だが、省くと、一部だけを dark にしたときに light の色のままになる */
+  --hs-color-border-strong: var(--hs-color-fg-muted);
 
   --hs-color-success-subtle: var(--hs-emerald-950);
   --hs-color-success-border: var(--hs-emerald-900);

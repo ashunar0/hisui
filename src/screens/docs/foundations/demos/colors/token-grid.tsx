@@ -21,6 +21,7 @@ const TOKENS: Record<string, Token[]> = {
   borders: [
     { name: "border", varName: "--color-border" },
     { name: "border-muted", varName: "--color-border-muted" },
+    { name: "border-strong", varName: "--color-border-strong" },
   ],
 };
 

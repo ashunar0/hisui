@@ -55,7 +55,7 @@
     width: 1rem;
     height: 1rem;
     margin: 0;
-    border: 1px solid var(--hs-color-border);
+    border: 1px solid var(--hs-color-border-strong);
     border-radius: 9999px;
     background-color: var(--hs-color-surface);
     cursor: inherit;

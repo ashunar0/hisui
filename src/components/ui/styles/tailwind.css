@@ -26,6 +26,7 @@
 
   --color-border: var(--hs-color-border);
   --color-border-muted: var(--hs-color-border-muted);
+  --color-border-strong: var(--hs-color-border-strong);
 
   --color-success-subtle: var(--hs-color-success-subtle);
   --color-success-border: var(--hs-color-success-border);
