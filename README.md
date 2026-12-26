@@ -47,7 +47,9 @@ export default defineConfig({
 3. `hisui.json` を生成
 4. `src/lib/slot.ts` を書き出し
 5. 共通の CSS を `paths.ui` の下の `styles/` に書き出し、 それを読み込む `@import` を consumer の global css に追加 (`/* hisui-ui:tokens:start */` ... `:end */` で囲む、 idempotent)
-6. base deps を install (`tailwindcss`, `@tailwindcss/vite`（Next.js を除く）, `@fontsource-variable/wix-madefor-text`)
+6. base deps を install
+   - `dependencies`: `@fontsource-variable/wix-madefor-text`
+   - `devDependencies`: `tailwindcss`, `@tailwindcss/vite`（Next.js を除く）。すでに `dependencies` にある場合は移さない。Astro では `dependencies` に入れる
 
 #### `package.json` の `imports` を使う場合
 

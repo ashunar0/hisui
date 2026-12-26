@@ -452,14 +452,18 @@ function resolveTargetPath(sourcePath, config) {
 
 // ---------- install ----------
 
-async function installDeps(deps, pm) {
+// ビルドのときだけ使うもの。0.3.0 以前の CLI も registry/init.json の dependencies を読むので、
+// 目録は分けず、ここで見分ける
+const BUILD_DEPS = ["tailwindcss", "@tailwindcss/vite"];
+
+async function installDeps(deps, pm, { dev = false } = {}) {
   if (deps.length === 0) return;
-  const args =
-    pm === "npm"
-      ? ["install", ...deps]
-      : pm === "yarn"
-        ? ["add", ...deps]
-        : ["add", ...deps];
+  const args = [
+    pm === "npm" ? "install" : "add",
+    // bun は -d、ほかは -D
+    ...(dev ? [pm === "bun" ? "-d" : "-D"] : []),
+    ...deps,
+  ];
   log(`\n→ ${pm} ${args.join(" ")}`);
   await run(pm, args);
 }
@@ -661,7 +665,14 @@ async function cmdInit(args) {
   const deps = initManifest.dependencies.filter(
     (dep) => framework !== "next" || dep !== "@tailwindcss/vite",
   );
-  await installDeps(deps, pm);
+  // -D は dependencies にあるものも移すので、すでに入れてあるものは場所を変えない。
+  // Astro は本体が dependencies にあり、devDependencies を入れずにビルドすることがあるので分けない
+  const isDev = (dep) =>
+    framework !== "astro" &&
+    BUILD_DEPS.includes(dep) &&
+    !pkg.dependencies?.[dep];
+  await installDeps(deps.filter((dep) => !isDev(dep)), pm);
+  await installDeps(deps.filter(isDev), pm, { dev: true });
   ok("init complete");
 }
 
