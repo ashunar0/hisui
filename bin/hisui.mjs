@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile, writeFile, mkdir, access, rm } from "node:fs/promises";
+import { readFile, readdir, writeFile, mkdir, access, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { dirname, join, relative } from "node:path";
@@ -126,15 +126,18 @@ async function detectCssPath(framework) {
   return candidates[0];
 }
 
-async function detectAliases(framework) {
+async function detectAliases(framework, pkg) {
   let basePrefix = "@/";
   let baseTarget = "src";
-  for (const { json } of await sourceTsconfigs()) {
-    const alias = findAlias(json);
-    if (!alias) continue;
+  const alias = (await sourceTsconfigs())
+    .map(({ json }) => findAlias(json))
+    .find(Boolean);
+  if (alias) {
     basePrefix = alias[0].replace("*", "");
     baseTarget = alias[1][0].replace(/\/?\*$/, "").replace(/^\.\/?/, "");
-    break;
+  } else {
+    const found = findImportsAliases(pkg);
+    if (found) return { ...found, fromImports: true };
   }
   // Next.js without src/ uses "" as base
   const hasSrc = await exists(join(cwd, "src"));
@@ -175,8 +178,87 @@ function parseJsonc(text) {
 /** "@/*" のような別名。[名前, 指す先の配列] を返す */
 function findAlias(json) {
   return Object.entries(json?.compilerOptions?.paths ?? {}).find(
-    ([key, targets]) => key.endsWith("/*") && targets.length > 0,
+    ([key, targets]) =>
+      key.endsWith("/*") &&
+      targets.length > 0 &&
+      // このパッケージの外を指すものは、部品の置き場所にできない
+      !targets[0].startsWith("../"),
   );
+}
+
+/** package.json の imports のうち、"#/*" のように * を含むもの。dir は * より前のフォルダ */
+function importsPatterns(pkg) {
+  return Object.entries(pkg?.imports ?? {}).flatMap(([key, value]) => {
+    const targets = [value].flat().filter((t) => typeof t === "string");
+    const match = /^\.\/(?:([^*]*)\/)?\*/.exec(targets[0] ?? "");
+    if (!key.endsWith("*") || !match) return [];
+    return [{ prefix: key.slice(0, -1), dir: match[1] ?? "", targets }];
+  });
+}
+
+/** ui/ と lib/ を指せる別名を imports から探す。どちらかでも指せなければ null */
+function findImportsAliases(pkg) {
+  const patterns = importsPatterns(pkg);
+  const root = patterns.find(({ prefix }) => prefix === "#/" || prefix === "#");
+  const base = root?.dir ?? "src";
+  const aliases = {};
+  const paths = {};
+  for (const [name, sub] of [
+    ["ui", "components/ui"],
+    ["lib", "lib"],
+  ]) {
+    const path = base ? `${base}/${sub}` : sub;
+    // "#/components/ui/*" と "#/*" の両方があれば、近いほうを使う
+    const [nearest] = patterns
+      .filter(({ dir }) => !dir || `${path}/`.startsWith(`${dir}/`))
+      .sort((a, b) => b.dir.length - a.dir.length);
+    if (!nearest) return null;
+    const rest = nearest.dir ? path.slice(nearest.dir.length + 1) : path;
+    aliases[name] = `${nearest.prefix}${rest}`.replace(/\/$/, "");
+    paths[name] = path;
+  }
+  return { aliases, paths };
+}
+
+/** imports が、この指定をこのファイルに解決するか。* を含むものは、前が一番長いものが使われる */
+function importsResolve(pkg, specifier, file) {
+  const exact = pkg.imports[specifier];
+  if (exact) return [exact].flat().includes(file);
+  const [match] = importsPatterns(pkg)
+    .filter(({ prefix }) => specifier.startsWith(prefix))
+    .sort((a, b) => b.prefix.length - a.prefix.length);
+  const rest = specifier.slice(match?.prefix.length);
+  return !!match?.targets.some((t) => t.replaceAll("*", rest) === file);
+}
+
+/**
+ * imports は拡張子や index.ts を補わないので、"#/*": "./src/*.ts" だけでは部品のフォルダを指せない。
+ * 足りない指定を package.json に書き足す。
+ */
+async function ensurePackageImports({ aliases, paths }) {
+  const pkg = await readPkg();
+  const added = {};
+  if (!importsResolve(pkg, `${aliases.ui}/x`, `./${paths.ui}/x/index.ts`))
+    added[`${aliases.ui}/*`] = `./${paths.ui}/*/index.ts`;
+  // lib/ には利用側のファイルもあるので、* にせず、書き出す slot.ts だけを足す
+  if (!importsResolve(pkg, `${aliases.lib}/slot`, `./${paths.lib}/slot.ts`))
+    added[`${aliases.lib}/slot`] = `./${paths.lib}/slot.ts`;
+  const keys = Object.keys(added);
+  if (keys.length === 0) return;
+
+  // ui/button.tsx のようなファイルがあると、書き足した指定で今の import が解決できなくなる
+  const uiDir = join(cwd, paths.ui);
+  const files = (await exists(uiDir)) ? await readdir(uiDir) : [];
+  if (keys.some((k) => k in pkg.imports) || files.some((f) => /\.[jt]sx?$/.test(f))) {
+    warn("could not update package.json. Add this to imports yourself:");
+    for (const k of keys) log(`    "${k}": "${added[k]}"`);
+    return;
+  }
+  const path = join(cwd, "package.json");
+  const indent = /^\{\s*?\n([ \t]+)/.exec(await readFile(path, "utf8"))?.[1] ?? 2;
+  pkg.imports = { ...added, ...pkg.imports };
+  await writeFile(path, JSON.stringify(pkg, null, indent) + "\n");
+  ok(`added ${keys.map((k) => `"${k}"`).join(", ")} to imports in package.json`);
 }
 
 async function readTsconfig(name) {
@@ -509,11 +591,12 @@ async function cmdInit(args) {
   const cssDefault = await detectCssPath(framework);
   const cssPath = await prompt("global css path", cssDefault);
 
-  const { aliases, paths } = await detectAliases(framework);
+  const { aliases, paths, fromImports } = await detectAliases(framework, pkg);
   log(`aliases: ui=${aliases.ui}, lib=${aliases.lib}`);
   log(`paths:   ui=${paths.ui}, lib=${paths.lib}`);
 
-  await ensureTsconfigPaths();
+  if (fromImports) await ensurePackageImports({ aliases, paths });
+  else await ensureTsconfigPaths();
 
   const pm = detectPackageManager();
   log(`package manager: ${pm}`);

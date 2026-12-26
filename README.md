@@ -43,11 +43,28 @@ export default defineConfig({
 ### `hisui init`
 
 1. `package.json` から framework (next / vite) を検出
-2. `tsconfig.json` の `paths` から alias を検出。無ければ `@/*` を書き足す。Vite のひな形のように `references` で分かれている場合は、`src/` の型検査に使う `tsconfig.app.json` にも足す
+2. `tsconfig.json` の `paths`、`package.json` の `imports` の順に alias を検出（[`imports` を使う場合](#packagejson-の-imports-を使う場合)）。どちらにも無ければ、`paths` に `@/*` を書き足す。Vite のひな形のように `references` で分かれている場合は、`src/` の型検査に使う `tsconfig.app.json` にも足す
 3. `hisui.json` を生成
 4. `src/lib/slot.ts` を書き出し
 5. 共通の CSS を `paths.ui` の下の `styles/` に書き出し、 それを読み込む `@import` を consumer の global css に追加 (`/* hisui-ui:tokens:start */` ... `:end */` で囲む、 idempotent)
 6. base deps を install (`tailwindcss`, `@tailwindcss/vite`（Next.js を除く）, `@fontsource-variable/wix-madefor-text`)
+
+#### `package.json` の `imports` を使う場合
+
+`#/` などの alias を `imports` に書いているプロジェクトでは、その alias で書き出す。`tsconfig.json` の `paths` は変更しない。`#/` で始まる alias は、TypeScript 6.0 以降が必要。
+
+`imports` は拡張子や `index.ts` を補わないので、`"#/*": "./src/*.ts"` だけでは `#/components/ui/button` を解決できない。足りない指定は `init` が書き足す。
+
+```json
+{
+  "imports": {
+    "#/components/ui/*": "./src/components/ui/*/index.ts",
+    "#/*": "./src/*.ts"
+  }
+}
+```
+
+`ui/` の直下に `button.tsx` のようなファイルがすでにある場合は、書き足すとその import が解決できなくなるので、追加する行の表示だけを行う。
 
 ### `hisui add <name...>`
 
