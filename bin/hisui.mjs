@@ -82,7 +82,9 @@ async function readPkg() {
 function detectPackageManager() {
   if (existsSync(join(cwd, "pnpm-lock.yaml"))) return "pnpm";
   if (existsSync(join(cwd, "yarn.lock"))) return "yarn";
-  if (existsSync(join(cwd, "bun.lockb"))) return "bun";
+  // 今の Bun はテキスト形式の bun.lock、1.2 より前はバイナリ形式の bun.lockb を作る
+  if (["bun.lock", "bun.lockb"].some((file) => existsSync(join(cwd, file))))
+    return "bun";
   return "npm";
 }
 

@@ -37,6 +37,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "test": "node --test test/*.test.mjs",
     "preview": "vite preview",
     "build:registry": "node scripts/inject-use-client.mjs && node scripts/build-registry.mjs && node scripts/build-hono.mjs",
     "check:hono": "tsc -p src/hono"
