@@ -39,7 +39,7 @@
     content: var(--hs-optional-text, "任意");
     margin-left: calc(var(--hs-spacing) * 1.5);
     font-size: var(--hs-text-xs);
-    font-weight: var(--hs-font-normal);
+    font-weight: 400;
     letter-spacing: 0;
     color: var(--hs-color-fg-muted);
   }
