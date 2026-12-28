@@ -58,7 +58,7 @@
   [data-scope="group"][data-part="root"]:is([data-size], [data-attached]) > [data-scope="button"][data-part="root"][data-icon]:not([data-size]) {
     --hs-button-height: var(--hs-input-height, 2.5rem);
   }
-  [data-scope="group"][data-part="root"][data-size] [data-scope="number-input"][data-part="control"] {
+  [data-scope="group"][data-part="root"]:is([data-size], [data-attached]) [data-scope="number-input"][data-part="control"] {
     --hs-input-height: inherit;
   }
 
