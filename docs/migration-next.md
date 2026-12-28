@@ -56,3 +56,8 @@
 ### DatePicker
 
 - `DatePicker.RangeSeparator` を追加した。範囲を選ぶときに、2 つの `Input` の間に「〜」を表示する
+
+### RadioGroup / Checkbox / TreeView
+
+- 未選択のときの枠を濃くした。RadioGroup、Checkbox、TreeView の `NodeCheckbox` の枠の色が、`--hs-color-border` から、新しいトークン `--hs-color-border-strong` に変わった
+- `--hs-color-border` を上書きして枠の色を変えていた場合は、`--hs-color-border-strong` も上書きする。上書きしないと、この 3 つの枠だけ既定の色（`--hs-color-fg-muted`）になる
