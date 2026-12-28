@@ -20,8 +20,9 @@
     color: var(--hs-color-fg);
   }
   [data-scope="timeline"][data-part="item"] {
-    --hs-timeline-color: var(--hs-color-border);
-    --hs-timeline-line: var(--hs-color-border);
+    /* 丸が見えないと、この先に段階があることがわからないので、濃い枠の色にする */
+    --hs-timeline-color: var(--hs-color-border-strong);
+    --hs-timeline-line: var(--hs-color-border-strong);
 
     position: relative;
     display: grid;
