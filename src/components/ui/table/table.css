@@ -33,7 +33,9 @@
     --hs-table-row-bg-even: transparent;
     --hs-table-row-bg-hover: var(--hs-color-hover);
     --hs-table-row-bg-even-hover: var(--hs-color-hover);
-    --hs-table-row-bg-selected-hover: var(--hs-color-surface-sunken-hover);
+    /* 選択していない行の hover（--hs-color-hover）と見分けられる濃さにする。surface-sunken は、dark で hover とほぼ同じ色になる */
+    --hs-table-row-bg-selected: var(--hs-color-active);
+    --hs-table-row-bg-selected-hover: color-mix(in oklab, var(--hs-color-active) 95%, var(--hs-color-fg));
 
     width: 100%;
     overflow-x: auto;
@@ -55,7 +57,7 @@
   [data-scope="table"][data-part="root"][data-static] {
     --hs-table-row-bg-hover: transparent;
     --hs-table-row-bg-even-hover: var(--hs-table-row-bg-even);
-    --hs-table-row-bg-selected-hover: var(--hs-color-surface-sunken);
+    --hs-table-row-bg-selected-hover: var(--hs-table-row-bg-selected);
   }
 
   /* 箱がスクロールすると、見出しはこの箱に固定され、外側のスクロールに付いてこない。
@@ -131,7 +133,7 @@
     --hs-table-row-bg-hover: var(--hs-table-row-bg-selected-hover);
     --hs-table-row-bg-even-hover: var(--hs-table-row-bg-selected-hover);
 
-    background-color: var(--hs-color-surface-sunken);
+    background-color: var(--hs-table-row-bg-selected);
   }
   [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"][data-empty] {
     --hs-table-row-bg-hover: transparent;
