@@ -38,7 +38,7 @@ export default defineConfig({
 
 ## Commands
 
-0.2.0 から更新する場合は、先に [docs/migration-0.3.md](docs/migration-0.3.md) を読む。
+以前のバージョンから更新する場合は、先に移行の文書を読む。0.3.0 からは [docs/migration-0.4.md](docs/migration-0.4.md)、0.2.0 からは [docs/migration-0.3.md](docs/migration-0.3.md) と両方。
 
 ### `hisui init`
 
@@ -53,7 +53,7 @@ export default defineConfig({
 
 #### `package.json` の `imports` を使う場合
 
-`#/` などの alias を `imports` に書いているプロジェクトでは、その alias で書き出す。`tsconfig.json` の `paths` は変更しない。`#/` で始まる alias は、TypeScript 6.0 以降が必要。
+`#/` などの alias を `imports` に書いているプロジェクトでは、その alias で書き出す（CLI 0.4.0 以降）。`tsconfig.json` の `paths` は変更しない。`#/` で始まる alias は、TypeScript 6.0 以降が必要。
 
 `imports` は拡張子や `index.ts` を補わないので、`"#/*": "./src/*.ts"` だけでは `#/components/ui/button` を解決できない。足りない指定は `init` が書き足す。
 
@@ -511,6 +511,7 @@ hisui/
 ├── docs/components-hono.md    Hono 版の書き方、確かめ方
 ├── docs/hono-feedback.md      Hono の JSX と signal で困ったこと
 ├── docs/migration-0.3.md      0.2.0 から 0.3.0 への移行
+├── docs/migration-0.4.md      0.3.0 から 0.4.0 への移行
 ├── scripts/
 │   ├── build-registry.mjs     registry JSON 生成
 │   └── inject-use-client.mjs  必要 primitive に "use client" 注入

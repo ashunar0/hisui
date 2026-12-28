@@ -5,7 +5,7 @@
 ## 決める必要があるもの
 
 - Chart の系列の色は、状態の色（success など）の流用。「成功」「エラー」と読まれるおそれがある。グラフ専用のトークンを作るか
-- Button と IconButton は、`loading` か、`asChild` と `disabled` の組み合わせを Server Component から使うと、エラーになる。押下を止める関数をサーバー側で渡すため。0.3.0 ではこのまま出し、`"use client"` にするか、分けるかはあとで決める（0.2.0 の `loading` も同じ）
+- Button と IconButton は、`loading` か、`asChild` と `disabled` の組み合わせを Server Component から使うと、エラーになる。押下を止める関数をサーバー側で渡すため。0.4.0 でもこのまま出し、`"use client"` にするか、分けるかはあとで決める（0.2.0 の `loading` も同じ）
 - tone の塗り（`--hs-color-*-solid`）と文字（`--hs-color-*-solid-fg`）のコントラスト比が、4.5 に届かないものがある。light は success 3.65、warning 3.20、info 4.02。dark は success 2.35、danger 3.42、warning 2.06、info 2.54。Button、Badge、Pagination などで使っている。色を変えるか、文字を濃い色にするか
 - Input、Select、Toggle、Tag などの枠（`--hs-color-border`）は、背景とのコントラスト比が 1.16〜1.34 しかなく、見えにくい（WCAG 1.4.11 の基準は 3）。RadioGroup、Checkbox、TreeView の `NodeCheckbox`、Timeline の未着手の丸と線で使っている `--hs-color-border-strong` を、ほかの部品にも使うか
 - Switch のオフのときの背景（`--hs-color-surface-sunken`）は、周りとのコントラスト比が 1.09〜1.36 しかなく、見えにくい。Switch には枠が無いので、背景の色を変えるか、枠を付けるか
@@ -13,6 +13,7 @@
 
 ## 動作
 
+- `noUncheckedIndexedAccess` を有効にしたプロジェクトでは、Popover、Tooltip、HoverCard（どれも `popup-behavior.ts`）と Slider が型エラーになる。React 版と Hono 版の両方
 - Pagination は、ハイコントラスト表示では、現在のページとほかの番号が同じ見た目になる。背景色で区別しているため
 - 開発中に React の StrictMode を使うと、Menu のサブメニューが開かない。本番のビルドでは開く。Ark UI の動きで、hisui の 0.3.0 での変更とは関係ない（推測。Ark UI だけの画面では確かめていない）
 - `Menu.Arrow` を置いた Menu は、項目が多いと画面からはみ出す。スクロールさせると矢印が切り取られるため、高さの上限を付けていない

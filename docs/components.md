@@ -5,7 +5,7 @@ hisui の部品を足す・直すときの決まり。React 版と Hono JSX 版�
 README とコードのコメントに書いてあることは繰り返さず、場所だけを示す。「推測:」と付けたもの以外は、決まったことか、動かして確かめたこと。
 
 - 使う側から見た仕様（CSS のファイル、属性の値、対応ブラウザ）: [README.md](../README.md)
-- 0.2.0 から変わったこと: [migration-0.3.md](migration-0.3.md) / 残っている問題: [known-issues.md](known-issues.md)
+- 0.2.0 から変わったこと: [migration-0.3.md](migration-0.3.md) / 0.3.0 から変わったこと: [migration-0.4.md](migration-0.4.md) / 残っている問題: [known-issues.md](known-issues.md)
 - Hono 版の書き方: [components-hono.md](components-hono.md)
 - 属性の取り決め: kohaku の[マークアップの契約](https://github.com/ashunar0/kohaku-ui/blob/main/docs/contract.md)
 
@@ -259,7 +259,7 @@ node operate.mjs scenarios/samples.mjs http://localhost:5340/signal/samples-reac
 
 ### 使い捨てのプロジェクトでの `hisui add`
 
-README の `HISUI_REGISTRY` の手順で、手元の registry を読ませる。公開中の CLI でも動くことを、`npx hisui-ui@0.2.0 add <name>` で確かめる。
+README の `HISUI_REGISTRY` の手順で、手元の registry を読ませる。公開中の CLI でも動くことを、`npx hisui-ui@latest add <name>` で確かめる。
 
 ## 手本にするファイル
 
