@@ -18,6 +18,7 @@
 - `Menu.Arrow` を置いた Menu は、項目が多いと画面からはみ出す。スクロールさせると矢印が切り取られるため、高さの上限を付けていない
 - `Popover.Arrow` か `HoverCard.Arrow` を置いた面も、中身が高いと画面からはみ出す。理由は `Menu.Arrow` と同じ
 - 画面より高い Dialog は、最初の操作できる要素が下にあると、下までスクロールした状態で開く（ブラウザの動作）。上から読ませる場合は、`Dialog.Title` に `tabIndex={0}` を付ける
+- ColorPicker は、hex の欄で色を確定したあと、色相のスライダーで矢印キー、Home、End を押すと、例外（`Unknown color channel: hue`）が出て値が動かない。画面は消えない。`@zag-js/color-picker` の 1.x が、入力された色を `format` に変換せずに保存するため。Zag.js の v2（[93337b6](https://github.com/chakra-ui/zag/commit/93337b6913dbaf20040a91b671e4074196bb6b46)、Ark UI 6.0.0-next.1）では起きない。独自の回避策は足さず、[1.x への移植](https://github.com/chakra-ui/zag/issues/2389)を待つ。利用側で `value` と `format` の両方を渡して制御すれば起きない
 - Slider: 右から左に書く向きで、WebKit だけ ← で値が減る（ブラウザの動作）
 - PinInput、Slider、Editable、Carousel は、JS が無いと操作した結果が表示に反映されない
 - サーバーで描いた日本語の DatePicker を開くと、WebKit の開発モードで hydration の警告が出る。日付の `aria-label` の曜日の前の空白が、Node と WebKit で違うため。操作には影響しない
