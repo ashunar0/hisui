@@ -1,11 +1,11 @@
 # Hisui UI
 
-React component registry。 Web 標準の要素と CSS で組んだ 66 個の primitive を shadcn 方式 (copy-paste) で consumer project に配布する。 候補の移動や日付の計算などが要る 11 個は Ark UI、 Chart は recharts を使う。
+React component registry。 Web 標準の要素と CSS で組んだ 73 個の primitive を shadcn 方式 (copy-paste) で consumer project に配布する。 候補の移動や日付の計算などが要る 11 個は Ark UI、 Chart は recharts を使う。
 
-- **66 primitive** + 5 foundations (Colors / Typography / Spacing / Shadow / Radius)
+- **73 primitive** + 5 foundations (Colors / Typography / Spacing / Shadow / Radius)
 - **Next.js (App Router) + Vite** 両対応 (framework 自動判定)
 - **Hono JSX 版**: Chart 以外を `hono/jsx` でも使える（[使い方](#hono-jsx-で使う)）
-- **`"use client"` 自動付与**: 必要な primitive にのみ注入済 (Server Component でも使える 23 個は plain。 [一覧](#nextjs-の-server-component-で使う))
+- **`"use client"` 自動付与**: 必要な primitive にのみ注入済 (Server Component でも使える 30 個は plain。 [一覧](#nextjs-の-server-component-で使う))
 - 依存も自動 install (pnpm / yarn / npm / bun 自動検出)
 
 ## Quick start
@@ -98,9 +98,9 @@ src/components/ui/
 
 ## Next.js の Server Component で使う
 
-次の 23 個は、Server Component の中にそのまま書ける。
+次の 30 個は、Server Component の中にそのまま書ける。
 
-Actions / Alert / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / Empty / Heading / Icon / IconButton / Input / Kbd / List / Progress / ScrollArea / Separator / Skeleton / Spinner / Stack / Table / Textarea
+Actions / Affix / Alert / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / DescriptionList / Empty / Group / Heading / Icon / IconButton / Input / Kbd / Link / List / Progress / ScrollArea / Separator / Skeleton / Spinner / Stack / Table / Tag / Textarea / Timeline / VisuallyHidden
 
 - ほかの部品は、`"use client"` を書いた自分のファイルの中で使う。Server Component に `Dialog.Root` などを直接書くと、`Element type is invalid` のエラーになる
 - `onClick` などの関数を渡すときも、`"use client"` のファイルで使う。Button と IconButton の `loading`、`asChild` と `disabled` の組み合わせも同じ
@@ -245,12 +245,18 @@ Button などは、契約の値をすべて受けて属性に出す。CSS が用
 | Stack | `data-direction` | **縦** / row |
 | Stack | `data-gap` | none 0 / 2xs 2px / xs 4px / sm 8px / **md 16px** / lg 24px / xl 32px / 2xl 48px |
 | Stack | `data-align` / `data-justify` / `data-wrap` | 契約の値すべて |
+| Group | `data-size` | xs / sm / md / lg（中の入力欄とボタンの高さをそろえる） |
+| Group | `data-attached` | 付けると隙間なく連結し、内側の角丸を消す |
 | Input | `data-size` | xs / sm / **md** / lg |
 | Input | `data-emphasis` | **outline** / subtle |
 | Input | `data-flushed` | 付けると下線だけの形になる（`data-emphasis` より優先する） |
+| Input / Field の `Input` | `data-numeric` | 付けると右に寄せ、数字の幅をそろえる |
+| Field（label） / Fieldset（legend） | `data-optional` | 付けると「任意」の印を表示する。文言は `--hs-optional-text` で変えられる |
+| Fieldset（legend） | `data-required` | 付けると `*` の印を表示する（`data-optional` より優先する） |
 | Select（trigger） | `data-size` | xs / sm / **md** / lg |
 | Select（trigger）、Combobox / TagsInput（control） | `data-emphasis` / `data-flushed` | Input と同じ（`Root` の props で指定する。`RootProvider` を使うときは、trigger か control に属性を直接書く） |
 | Textarea / PasswordInput | `data-size` / `data-emphasis` / `data-flushed` | Input と同じ（PasswordInput は `Root` の props で指定し、属性は入力欄に付く） |
+| Spinner | `data-size` | xs 12px / sm 14px / **md 16px** / lg 20px / xl 24px。読み上げる文は `label`（既定は「読み込み中」） |
 | Icon | `data-size` | xs 12px / sm 14px / md 16px / lg 20px / xl 24px（xl は仮・あとで決める）。指定しなければ置かれた部品が決める（無ければ周りの文字の大きさ） |
 | Heading | `data-size` | xs 14px / sm 16px / **md 18px** / lg 20px / xl 24px / 2xl 30px / 3xl 36px / 4xl 48px |
 | Separator | `data-orientation` | **horizontal** / vertical |
@@ -261,12 +267,17 @@ Button などは、契約の値をすべて受けて属性に出す。CSS が用
 | Table | `data-emphasis` | outline（指定しなければ、枠なしで行の間の線だけ） |
 | Table | `data-size` | sm / **md** / lg |
 | Table | `data-striped` / `data-sticky-header` / `data-static` | 付けると有効（`data-striped` は 1 行おきに塗る。`data-static` は行の hover の色を消す） |
+| Table | `data-numeric` / `data-fit`（head と cell） | 付けると有効（右に寄せて数字の幅をそろえる / 列を中身の幅まで縮める） |
+| Table | `data-align`（head と cell） | **start** / center / end |
+| Table | `data-selected` / `data-empty`（row） | 付けると有効（選択中の行 / 該当なしの行） |
 | Toolbar | `data-orientation` | **horizontal** / vertical |
 | List | `data-ordered` / `data-unmarked` | 付けると有効（番号付きにする / 行頭の印を消す） |
+| DescriptionList | `data-align`（item） | **baseline** / center |
 | Tabs | `data-emphasis` | **subtle** / plain（選択中のタブに下線を引く） |
 | Pagination（root） | `data-tone` | **neutral** / accent / success / danger / warning / info（現在のページの色だけが変わる。accent の色は仮・あとで決める。今は teal） |
 | Steps | `data-orientation` | **horizontal** / vertical |
 | Steps | `data-complete`（indicator と separator。Root が値から決める） | 終わったステップに付く |
+| Timeline | `data-state`（item） | **waiting** / done / current / rejected（丸の形と色が変わる。状態は文字でも書く） |
 | Slider | `data-orientation` | **horizontal** / vertical（高さは Control に指定する。既定は 10rem） |
 | Carousel | `data-orientation` | **horizontal** / vertical（ItemGroup に高さを指定する） |
 | PinInput | `data-complete`（control） / `data-active`（cell） | 全桁が入力されている / 選択範囲に入っているマス |
@@ -322,7 +333,7 @@ Tooltip はタッチ操作では表示されない。操作に必要な情報は
 
 ### 読み上げる文
 
-既定の文は英語。日本語の画面では、次のように変える。
+既定の文は英語（Spinner の「読み込み中」を除く）。日本語の画面では、次のように変える。
 
 ```tsx
 <Toaster label="通知" closeLabel="閉じる" />
@@ -476,12 +487,12 @@ global css に `styles/` の `@import` が無い場合、`hisui add` は追加�
 
 ## Available primitives
 
-全 66 個。 各 primitive の demo / props は dev で `pnpm dev` → `/docs` で確認できる。
+全 73 個。 各 primitive の demo / props は dev で `pnpm dev` → `/docs` で確認できる。
 
 <details>
 <summary>List (alphabetical)</summary>
 
-Accordion / Actions / Alert / AlertDialog / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / Carousel / Chart / Checkbox / Clipboard / Collapsible / ColorPicker / Combobox / Command / DatePicker / Dialog / Drawer / Editable / Empty / Field / Fieldset / FileUpload / Heading / HoverCard / Icon / IconButton / Input / Kbd / List / Listbox / Menu / NumberInput / Pagination / PasswordInput / PinInput / Popover / Progress / QrCode / RadioGroup / RatingGroup / ScrollArea / SegmentGroup / Select / Separator / Sidebar / Skeleton / Slider / Spinner / Splitter / Stack / Steps / Switch / Table / Tabs / TagsInput / Textarea / Toast / Toggle / ToggleGroup / Toolbar / Tooltip / TreeView
+Accordion / Actions / Affix / Alert / AlertDialog / AspectRatio / Avatar / Badge / Breadcrumb / Button / Card / Carousel / Chart / Checkbox / Clipboard / Collapsible / ColorPicker / Combobox / Command / DatePicker / DescriptionList / Dialog / Drawer / Editable / Empty / Field / Fieldset / FileUpload / Group / Heading / HoverCard / Icon / IconButton / Input / Kbd / Link / List / Listbox / Menu / NumberInput / Pagination / PasswordInput / PinInput / Popover / Progress / QrCode / RadioGroup / RatingGroup / ScrollArea / SegmentGroup / Select / Separator / Sidebar / Skeleton / Slider / Spinner / Splitter / Stack / Steps / Switch / Table / Tabs / Tag / TagsInput / Textarea / Timeline / Toast / Toggle / ToggleGroup / Toolbar / Tooltip / TreeView / VisuallyHidden
 
 </details>
 
@@ -508,7 +519,7 @@ hisui/
     ├── lib/slot.ts            asChild で子の要素に props を渡す (init が配る)。utils.ts は画面の例だけが使う
     ├── index.css              consumer の global css に入る @import
     └── components/ui/
-        ├── <name>/            全 66 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css と、React に依存しない動きの .ts
+        ├── <name>/            全 73 primitive (source of truth)。<name>.tsx + index.ts、あれば <name>.css と、React に依存しない動きの .ts
         └── styles/            共通の CSS (tokens / part / tailwind)
 ```
 

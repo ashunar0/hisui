@@ -1,0 +1,41 @@
+import { Example } from "@/screens/docs/parts/example";
+import { PropsTable } from "@/screens/docs/parts/props-table";
+import VisuallyHiddenUsageDemo from "./demos/visually-hidden/usage";
+import VisuallyHiddenUsageSource from "./demos/visually-hidden/usage?raw";
+
+# VisuallyHidden
+
+画面には表示せず、読み上げソフトにだけ伝える文。 見出しを表示しない列や、アイコンだけで示した状態に名前を付けるときに使う。
+
+## Usage
+
+操作ボタンだけの列は、見出しを表示しなくても、読み上げのために名前を置く。
+
+<Example code={VisuallyHiddenUsageSource}>
+  <VisuallyHiddenUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { VisuallyHidden } from "@/components/ui/visually-hidden";
+```
+
+## 使い方の注意
+
+リンクやボタンなど、フォーカスできるものは中に置かない。 フォーカスの位置が見えなくなるため。
+
+ほかの部品の要素を隠すときは、その要素を外から包む。
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "...HTMLAttributes<span>",
+      type: "—",
+      description:
+        "span の props をそのまま渡す。",
+    },
+  ]}
+/>

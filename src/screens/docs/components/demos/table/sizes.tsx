@@ -16,7 +16,7 @@ export default function TableSizesDemo() {
               <Table.Row>
                 <Table.Head>Name</Table.Head>
                 <Table.Head>Seats</Table.Head>
-                <Table.Head className="text-right">MRR</Table.Head>
+                <Table.Head numeric>MRR</Table.Head>
               </Table.Row>
             </Table.Header>
             <Table.Body>
@@ -24,7 +24,7 @@ export default function TableSizesDemo() {
                 <Table.Row key={p.id}>
                   <Table.Cell>{p.name}</Table.Cell>
                   <Table.Cell>{p.seats}</Table.Cell>
-                  <Table.Cell className="text-right tabular-nums">
+                  <Table.Cell numeric>
                     ${p.mrr.toLocaleString()}
                   </Table.Cell>
                 </Table.Row>

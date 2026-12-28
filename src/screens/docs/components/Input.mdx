@@ -2,8 +2,12 @@ import { Example } from "@/screens/docs/parts/example";
 import { PropsTable } from "@/screens/docs/parts/props-table";
 import InputDisabledDemo from "./demos/input/disabled";
 import InputDisabledSource from "./demos/input/disabled?raw";
+import InputIconDemo from "./demos/input/icon";
+import InputIconSource from "./demos/input/icon?raw";
 import InputInvalidDemo from "./demos/input/invalid";
 import InputInvalidSource from "./demos/input/invalid?raw";
+import InputNumericDemo from "./demos/input/numeric";
+import InputNumericSource from "./demos/input/numeric?raw";
 import InputSizesDemo from "./demos/input/sizes";
 import InputSizesSource from "./demos/input/sizes?raw";
 import InputTypeVariationsDemo from "./demos/input/type-variations";
@@ -67,6 +71,22 @@ disabled で opacity 50% + cursor-not-allowed。
   <InputDisabledDemo />
 </Example>
 
+## Icon
+
+icon に渡したアイコンを、 枠の内側の左に表示する。 飾りなので読み上げない。 className などは、 アイコンがあっても input に渡る。
+
+<Example code={InputIconSource}>
+  <InputIconDemo />
+</Example>
+
+## Numeric
+
+金額や数量だけを入れる欄は numeric。 右に寄せ、 数字の幅をそろえる。 スマートフォンでは数字のキーボードを表示する。 小数を入れる欄は inputMode="decimal" を渡す。 増減のボタンが必要な場合は NumberInput を使う。
+
+<Example code={InputNumericSource}>
+  <InputNumericDemo />
+</Example>
+
 ## Type variations
 
 HTMLInput の type 属性をそのまま渡す。
@@ -103,6 +123,18 @@ HTMLInput の type 属性をそのまま渡す。
       default: "false",
       description:
         "aria-invalid + border / text-color を danger token に切替。 form-level error にも対応。",
+    },
+    {
+      name: "numeric",
+      type: "boolean",
+      default: "false",
+      description:
+        "金額や数量だけを入れる欄。 右に寄せ、 数字の幅をそろえる。 inputMode の既定が numeric になる。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description: "枠の内側の左に表示する飾りのアイコン。 読み上げない。",
     },
   ]}
 />

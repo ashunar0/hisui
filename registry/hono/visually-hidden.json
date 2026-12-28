@@ -1,0 +1,25 @@
+{
+  "name": "visually-hidden",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/visually-hidden/index.ts",
+      "target": "src/components/ui/visually-hidden/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/visually-hidden/visually-hidden.tsx",
+      "target": "src/components/ui/visually-hidden/visually-hidden.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/visually-hidden/visually-hidden.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

@@ -144,7 +144,7 @@ export function RecentDeals() {
               <Table.Row key={deal.id}>
                 <Table.Cell className="font-medium">{deal.customer}</Table.Cell>
                 <Table.Cell className="text-fg-soft">{deal.title}</Table.Cell>
-                <Table.Cell className="text-right tabular-nums">
+                <Table.Cell numeric>
                   {deal.amount}
                 </Table.Cell>
                 <Table.Cell>

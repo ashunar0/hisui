@@ -17,6 +17,13 @@
       ]
     },
     {
+      "name": "affix",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
       "name": "alert",
       "dependencies": [],
       "registryDependencies": [
@@ -164,6 +171,13 @@
       ]
     },
     {
+      "name": "description-list",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [
@@ -228,6 +242,13 @@
       ]
     },
     {
+      "name": "group",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
       "name": "heading",
       "dependencies": [],
       "registryDependencies": [
@@ -266,6 +287,13 @@
     },
     {
       "name": "kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
+      "name": "link",
       "dependencies": [],
       "registryDependencies": [
         "styles"
@@ -457,7 +485,8 @@
       "name": "spinner",
       "dependencies": [],
       "registryDependencies": [
-        "styles"
+        "styles",
+        "visually-hidden"
       ]
     },
     {
@@ -506,6 +535,13 @@
       ]
     },
     {
+      "name": "tag",
+      "dependencies": [],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
       "name": "tags-input",
       "dependencies": [
         "@ark-ui/react"
@@ -521,6 +557,13 @@
       "dependencies": [],
       "registryDependencies": [
         "input",
+        "styles"
+      ]
+    },
+    {
+      "name": "timeline",
+      "dependencies": [],
+      "registryDependencies": [
         "styles"
       ]
     },
@@ -569,6 +612,13 @@
       "dependencies": [
         "@ark-ui/react"
       ],
+      "registryDependencies": [
+        "styles"
+      ]
+    },
+    {
+      "name": "visually-hidden",
+      "dependencies": [],
       "registryDependencies": [
         "styles"
       ]

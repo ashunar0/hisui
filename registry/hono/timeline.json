@@ -1,0 +1,25 @@
+{
+  "name": "timeline",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/timeline/index.ts",
+      "target": "src/components/ui/timeline/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/timeline/timeline.tsx",
+      "target": "src/components/ui/timeline/timeline.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/timeline/timeline.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

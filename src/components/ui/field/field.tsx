@@ -4,6 +4,8 @@ import { useContext, useId, type ComponentProps } from "react";
 import {
   FieldContext,
   FieldsetDisabledContext,
+  useDescription,
+  useDescriptions,
   useFieldControlProps,
 } from "../field-context";
 import type { InputProps } from "../input";
@@ -14,7 +16,7 @@ import "../textarea/textarea.css";
 import "./field.css";
 
 // 見た目は field.css と input.css が当てる。ここは id の結び付けと属性だけ。
-// context と useId だけで組み、DOM を読まない（サーバー側の描画だけでも結び付くように）
+// DOM は読まない（サーバー側の描画だけでも結び付くように）
 type RootProps = Omit<ComponentProps<"div">, "id"> & {
   /** 入力欄の id。Label の for などもこれに合わせる。省略すると自動で付ける */
   id?: string;
@@ -43,24 +45,18 @@ function Root({
   const controlId = id ?? generatedId;
   const fieldsetDisabled = useContext(FieldsetDisabledContext);
   const isDisabled = disabled ?? fieldsetDisabled;
-  const helperTextId = `${controlId}-helper-text`;
-  const errorTextId = `${controlId}-error-text`;
+  const field = useDescriptions({
+    controlId,
+    labelId: `${controlId}-label`,
+    helperTextId: `${controlId}-helper-text`,
+    errorTextId: `${controlId}-error-text`,
+    disabled: isDisabled,
+    invalid,
+    required,
+    readOnly,
+  });
   return (
-    <FieldContext.Provider
-      value={{
-        controlId,
-        labelId: `${controlId}-label`,
-        helperTextId,
-        errorTextId,
-        // 中に HelperText があるかは描画の時点では分からないので、いつも指す。
-        // 指した先が無い id は、ブラウザが無視する
-        describedBy: invalid ? `${errorTextId} ${helperTextId}` : helperTextId,
-        disabled: isDisabled,
-        invalid,
-        required,
-        readOnly,
-      }}
-    >
+    <FieldContext.Provider value={field}>
       <div
         data-disabled={flag(isDisabled)}
         data-invalid={flag(invalid)}
@@ -73,10 +69,16 @@ function Root({
   );
 }
 
-function Label({ onClick, ...props }: ComponentProps<"label">) {
+type LabelProps = ComponentProps<"label"> & {
+  /** 「任意」の印を付ける。必須の欄には付けない */
+  optional?: boolean;
+};
+
+function Label({ optional, onClick, ...props }: LabelProps) {
   const field = useField();
   return (
     <label
+      data-optional={flag(optional)}
       id={field?.labelId}
       htmlFor={field?.controlId}
       {...props}
@@ -99,11 +101,14 @@ function Label({ onClick, ...props }: ComponentProps<"label">) {
   );
 }
 
-function HelperText(props: ComponentProps<"span">) {
+function HelperText({ id: idProp, ...props }: ComponentProps<"span">) {
+  const field = useField();
+  const id = idProp ?? field?.helperTextId;
+  useDescription(field?.registerDescription, "helper", id);
   return (
     <span
-      id={useField()?.helperTextId}
       {...props}
+      id={id}
       data-scope="field"
       data-part="helper-text"
     />
@@ -111,14 +116,16 @@ function HelperText(props: ComponentProps<"span">) {
 }
 
 /** Root が invalid のときだけ表示する */
-function ErrorText(props: ComponentProps<"span">) {
+function ErrorText({ id: idProp, ...props }: ComponentProps<"span">) {
   const field = useField();
-  if (!field?.invalid) return null;
+  const id = field?.invalid ? (idProp ?? field.errorTextId) : undefined;
+  useDescription(field?.registerDescription, "error", id);
+  if (!id) return null;
   return (
     <span
-      id={field.errorTextId}
       aria-live="polite"
       {...props}
+      id={id}
       data-scope="field"
       data-part="error-text"
     />
@@ -143,14 +150,15 @@ function RequiredIndicator({
   );
 }
 
-// props も見た目も単体の Input と同じ
+// props も見た目も単体の Input と同じ。アイコンだけは置けない
 function Input({
   emphasis,
   flushed,
   size,
+  numeric,
   invalid: invalidProp,
   ...rest
-}: InputProps) {
+}: Omit<InputProps, "icon">) {
   const fieldReadOnly = useField()?.readOnly;
   const {
     invalid,
@@ -159,6 +167,8 @@ function Input({
   } = useFieldControlProps({ invalid: invalidProp, ...rest });
   return (
     <input
+      inputMode={numeric ? "numeric" : undefined}
+      data-numeric={flag(numeric)}
       aria-invalid={invalid ? "true" : ariaInvalid}
       data-emphasis={emphasis}
       data-flushed={flag(flushed)}

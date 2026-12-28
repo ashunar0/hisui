@@ -2,6 +2,7 @@ import { Example } from "@hisui/screens/docs/parts/example";
 import { PropsTable } from "@hisui/screens/docs/parts/props-table";
 import FieldDisabledDemo from "@hisui/screens/docs/components/demos/field/disabled";
 import FieldInvalidDemo from "@hisui/screens/docs/components/demos/field/invalid";
+import FieldOptionalDemo from "@hisui/screens/docs/components/demos/field/optional";
 import FieldRequiredDemo from "@hisui/screens/docs/components/demos/field/required";
 import FieldSelectDemo from "@hisui/screens/docs/components/demos/field/select";
 import FieldTextareaDemo from "@hisui/screens/docs/components/demos/field/textarea";
@@ -10,6 +11,7 @@ import { loadDemo } from "@/lib/read-source";
 
 export const fieldDisabled = await loadDemo("field/disabled.tsx");
 export const fieldInvalid = await loadDemo("field/invalid.tsx");
+export const fieldOptional = await loadDemo("field/optional.tsx");
 export const fieldRequired = await loadDemo("field/required.tsx");
 export const fieldSelect = await loadDemo("field/select.tsx");
 export const fieldTextarea = await loadDemo("field/textarea.tsx");
@@ -81,6 +83,14 @@ required を Root に渡すと、 Label 内の RequiredIndicator が表示され
 
 <Example code={fieldRequired.code} html={fieldRequired.html}>
   <FieldRequiredDemo />
+</Example>
+
+## Optional
+
+Label に optional を渡すと、 「任意」 の印を表示する。 必須の欄には付けない。 文言は CSS の変数 `--hs-optional-text` で変えられる。 束ねた問い全体の印は、 Fieldset.Legend の required / optional で付ける。
+
+<Example code={fieldOptional.code} html={fieldOptional.html}>
+  <FieldOptionalDemo />
 </Example>
 
 ## Invalid + ErrorText

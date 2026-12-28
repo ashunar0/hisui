@@ -1,0 +1,22 @@
+{
+  "name": "tag",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/tag/tag.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/tag/tag.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/tag/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

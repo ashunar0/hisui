@@ -1,11 +1,15 @@
 import { Example } from "@hisui/screens/docs/parts/example";
 import { PropsTable } from "@hisui/screens/docs/parts/props-table";
+import TableEmptyDemo from "@hisui/screens/docs/components/demos/table/empty";
+import TableSelectionDemo from "@hisui/screens/docs/components/demos/table/selection";
 import TableSizesDemo from "@hisui/screens/docs/components/demos/table/sizes";
 import TableSortableDemo from "@hisui/screens/docs/components/demos/table/sortable";
 import TableStickyHeaderDemo from "@hisui/screens/docs/components/demos/table/sticky-header";
 import TableVariantsDemo from "@hisui/screens/docs/components/demos/table/variants";
 import { loadDemo } from "@/lib/read-source";
 
+export const tableEmpty = await loadDemo("table/empty.tsx");
+export const tableSelection = await loadDemo("table/selection.tsx");
 export const tableSizes = await loadDemo("table/sizes.tsx");
 export const tableSortable = await loadDemo("table/sortable.tsx");
 export const tableStickyHeader = await loadDemo("table/sticky-header.tsx");
@@ -31,7 +35,12 @@ export const PARTS = [
   {
     name: "Table.Head / Cell",
     description:
-      "th / td。 padding / height は Root の size で決まる。",
+      "th / td。 padding / height は Root の size で決まる。 numeric / align / fit を受ける。",
+  },
+  {
+    name: "Table.RowHeader",
+    description:
+      "行の見出しにする th（scope=row）。 見た目と props は Cell と同じ。",
   },
   {
     name: "Table.SortableHead",
@@ -97,6 +106,22 @@ stickyHeader を true にすると thead が scroll 時に固定。 親に max-h
   <TableStickyHeaderDemo />
 </Example>
 
+## Selection
+
+選択中の行には selected を指定する。 色が変わるだけなので、 選択中であることは行の中の Checkbox で伝える。 金額の列は numeric、 番号など中身の幅でよい列は fit、 行の見出しにする列は Cell の代わりに RowHeader を使う。
+
+<Example code={tableSelection.code} html={tableSelection.html}>
+  <TableSelectionDemo />
+</Example>
+
+## Empty
+
+該当するデータが無い場合は、 empty を指定した Row に Cell を 1 つ置き、 colSpan で全部の列をまたぐ。
+
+<Example code={tableEmpty.code} html={tableEmpty.html}>
+  <TableEmptyDemo />
+</Example>
+
 ## Anatomy
 
 Header + Body + Footer の 3 段構造。 Row / Head / Cell を中に並べる。
@@ -147,6 +172,52 @@ Header + Body + Footer の 3 段構造。 Row / Head / Cell を中に並べる�
       type: "boolean",
       default: "true",
       description: "false で行 hover を切る。 read-only な data 表示に。",
+    },
+  ]}
+/>
+
+## Row props
+
+<PropsTable
+  rows={[
+    {
+      name: "selected",
+      type: "boolean",
+      default: "false",
+      description: "選択中の行の色にする。",
+    },
+    {
+      name: "empty",
+      type: "boolean",
+      default: "false",
+      description: "該当なしの行。 高さを取って中央に表示し、 hover の色を付けない。",
+    },
+  ]}
+/>
+
+## Head / Cell / RowHeader props
+
+SortableHead も同じ props を受ける。
+
+<PropsTable
+  rows={[
+    {
+      name: "numeric",
+      type: "boolean",
+      default: "false",
+      description: "金額や件数。 右に寄せ、 数字の幅をそろえる。",
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end"',
+      default: '"start"',
+      description: "横の揃え。",
+    },
+    {
+      name: "fit",
+      type: "boolean",
+      default: "false",
+      description: "列を中身の幅まで縮め、 折り返さない。",
     },
   ]}
 />

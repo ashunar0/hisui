@@ -16,7 +16,6 @@ export default function BreadcrumbWithIconDemo() {
             Home
           </Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator />
         <Breadcrumb.Item>
           <Breadcrumb.Link
             href="#"
@@ -26,7 +25,6 @@ export default function BreadcrumbWithIconDemo() {
             src
           </Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator />
         <Breadcrumb.Item>
           <Breadcrumb.CurrentLink className="inline-flex items-center gap-1.5">
             <Folder className="size-3.5" />

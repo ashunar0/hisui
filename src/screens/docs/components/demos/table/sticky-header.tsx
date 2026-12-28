@@ -16,7 +16,7 @@ export default function TableStickyHeaderDemo() {
           <Table.Row>
             <Table.Head>#</Table.Head>
             <Table.Head>Name</Table.Head>
-            <Table.Head className="text-right">Value</Table.Head>
+            <Table.Head numeric>Value</Table.Head>
           </Table.Row>
         </Table.Header>
         <Table.Body>
@@ -24,7 +24,7 @@ export default function TableStickyHeaderDemo() {
             <Table.Row key={r.id}>
               <Table.Cell className="tabular-nums">{r.id}</Table.Cell>
               <Table.Cell>{r.name}</Table.Cell>
-              <Table.Cell className="text-right tabular-nums">
+              <Table.Cell numeric>
                 {r.value}
               </Table.Cell>
             </Table.Row>

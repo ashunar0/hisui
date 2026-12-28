@@ -1,6 +1,9 @@
 /* ==========================================================================
    Fieldset — root（<fieldset>） / legend（<legend>） / helper-text / error-text
 
+   data-required / data-optional  legend に付けると、「*」か「任意」の印を描く。両方あれば data-required を優先する。
+                                  「任意」の文言は --hs-optional-text で替えられる
+
    無効の状態は、標準の disabled 属性で見る
    ========================================================================== */
 
@@ -30,6 +33,24 @@
     font-weight: var(--hs-font-semibold);
     letter-spacing: -0.025em;
     color: var(--hs-color-fg);
+  }
+
+  [data-scope="fieldset"][data-part="legend"][data-optional]::after {
+    content: var(--hs-optional-text, "任意");
+    margin-left: calc(var(--hs-spacing) * 1.5);
+    font-size: var(--hs-text-xs);
+    font-weight: var(--hs-font-normal);
+    letter-spacing: 0;
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="fieldset"][data-part="legend"][data-required]::after {
+    content: "*";
+    /* 読み上げでは「必須」と伝える。対応していないブラウザは、上の指定を使う */
+    content: "*" / "必須";
+    margin-left: calc(var(--hs-spacing) * 0.5);
+    font-size: inherit;
+    font-weight: inherit;
+    color: var(--hs-color-danger-fg);
   }
 
   [data-scope="fieldset"]:is([data-part="helper-text"], [data-part="error-text"]) {

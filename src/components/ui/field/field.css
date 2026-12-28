@@ -3,6 +3,8 @@
            input / textarea / select-control / select
 
    入力欄（input / textarea / select）の見た目は、単体の Input と一緒に input.css が当てる。
+   data-optional  label に付けると、「任意」の印を描く。文言は --hs-optional-text で替えられる
+
    textarea の高さは、単体の Textarea と一緒に textarea.css が当てる。
    ここに書くのは Field だけの違い
    ========================================================================== */
@@ -22,6 +24,13 @@
     line-height: var(--hs-text-sm-leading);
     font-weight: var(--hs-font-medium);
     color: var(--hs-color-fg-soft);
+  }
+  [data-scope="field"][data-part="label"][data-optional]::after {
+    content: var(--hs-optional-text, "任意");
+    margin-left: calc(var(--hs-spacing) * 1.5);
+    font-size: var(--hs-text-xs);
+    font-weight: var(--hs-font-normal);
+    color: var(--hs-color-fg-muted);
   }
   [data-scope="field"][data-part="required-indicator"] {
     margin-left: calc(var(--hs-spacing) * 0.5);

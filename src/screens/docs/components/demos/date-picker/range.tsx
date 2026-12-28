@@ -10,6 +10,7 @@ export default function DatePickerRangeDemo() {
         <DatePicker.Label>Check-in / Check-out</DatePicker.Label>
         <DatePicker.Control>
           <DatePicker.Input index={0} />
+          <DatePicker.RangeSeparator />
           <DatePicker.Input index={1} />
           <DatePicker.Trigger>
             <CalendarIcon className="size-4" />

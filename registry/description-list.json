@@ -1,0 +1,22 @@
+{
+  "name": "description-list",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/description-list/description-list.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/description-list/description-list.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/description-list/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

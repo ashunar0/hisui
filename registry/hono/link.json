@@ -1,0 +1,25 @@
+{
+  "name": "link",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/hono/generated/link/index.ts",
+      "target": "src/components/ui/link/index.ts",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/hono/generated/link/link.tsx",
+      "target": "src/components/ui/link/link.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/link/link.css",
+      "type": "registry:style"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "hono-jsx",
+    "styles"
+  ]
+}

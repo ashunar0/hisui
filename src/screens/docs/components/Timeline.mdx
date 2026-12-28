@@ -1,0 +1,82 @@
+import { Example } from "@/screens/docs/parts/example";
+import { PropsTable } from "@/screens/docs/parts/props-table";
+import TimelineRejectedDemo from "./demos/timeline/rejected";
+import TimelineRejectedSource from "./demos/timeline/rejected?raw";
+import TimelineUsageDemo from "./demos/timeline/usage";
+import TimelineUsageSource from "./demos/timeline/usage?raw";
+
+export const PARTS = [
+  {
+    name: "Timeline.Root",
+    description:
+      "ol。",
+  },
+  {
+    name: "Timeline.Item",
+    description:
+      "li。 1 つの段階。 次の Item への線も描く。",
+  },
+  {
+    name: "Timeline.Indicator",
+    description:
+      "span。 丸。 中身が無ければ、 state に合った印を描く。",
+  },
+  {
+    name: "Timeline.Body",
+    description:
+      "div。 段階の名前、 状態、 日時など。",
+  },
+];
+
+# Timeline
+
+決まった順番で進む段階と、 どこまで進んだかの表示。 承認の経路などに使う。 入力を段階に分ける画面には Steps を使う。
+
+## Usage
+
+Item の state で丸の形と色が変わる。 丸は読み上げないので、 「完了」 などの状態は Body の中に文字で書く。
+
+<Example code={TimelineUsageSource}>
+  <TimelineUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { Timeline } from "@/components/ui/timeline";
+```
+
+## 差し戻し
+
+rejected は赤い丸に × を描く。
+
+<Example code={TimelineRejectedSource}>
+  <TimelineRejectedDemo />
+</Example>
+
+## Anatomy
+
+<ul className="flex flex-col gap-2 rounded-md border border-border p-4">
+  {PARTS.map((p) => (
+    <li key={p.name} className="grid grid-cols-[14rem_1fr] gap-3">
+      <span className="font-mono text-fg text-xs">{p.name}</span>
+      <span className="text-fg-muted text-xs leading-relaxed">
+        {p.description}
+      </span>
+    </li>
+  ))}
+</ul>
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "Item state",
+      type: '"waiting" | "done" | "current" | "rejected"',
+      default: '"waiting"',
+      description:
+        "これから / 完了 / 現在 / 差し戻し。 current には aria-current=\"step\" も付く。",
+    },
+  ]}
+/>

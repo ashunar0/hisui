@@ -15,25 +15,28 @@ function Sizes() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-xs text-fg-muted">
-        sizes (size-3 xs / size-4 sm / size-5 md / size-6 lg)。 className で
-        size 上書き。
+        sizes (xs 12px / sm 14px / md 16px / lg 20px / xl 24px)。
       </p>
       <div className="flex items-end gap-6">
         <div className="flex flex-col items-center gap-1">
-          <Spinner className="size-3" />
+          <Spinner size="xs" />
           <span className="text-xs text-fg-muted">xs</span>
         </div>
         <div className="flex flex-col items-center gap-1">
-          <Spinner className="size-4" />
+          <Spinner size="sm" />
           <span className="text-xs text-fg-muted">sm</span>
         </div>
         <div className="flex flex-col items-center gap-1">
-          <Spinner className="size-5" />
+          <Spinner size="md" />
           <span className="text-xs text-fg-muted">md</span>
         </div>
         <div className="flex flex-col items-center gap-1">
-          <Spinner className="size-6" />
+          <Spinner size="lg" />
           <span className="text-xs text-fg-muted">lg</span>
+        </div>
+        <div className="flex flex-col items-center gap-1">
+          <Spinner size="xl" />
+          <span className="text-xs text-fg-muted">xl</span>
         </div>
       </div>
     </div>
@@ -48,12 +51,12 @@ function InlineWithText() {
       </p>
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-3 text-sm text-fg-muted">
-          <Spinner />
+          <Spinner aria-hidden="true" />
           <span>Fetching recent activity…</span>
         </div>
         <div className="flex h-32 items-center justify-center rounded-md border border-border bg-surface">
           <div className="flex flex-col items-center gap-2 text-fg-muted">
-            <Spinner className="size-6" />
+            <Spinner size="xl" aria-hidden="true" />
             <span className="text-sm">Loading dashboard</span>
           </div>
         </div>
@@ -71,19 +74,19 @@ function ButtonLoading() {
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <Button disabled>
-          <Spinner className="size-4 text-bg" />
+          <Spinner className="text-bg" aria-hidden="true" />
           Saving…
         </Button>
         <Button emphasis="outline" disabled>
-          <Spinner />
+          <Spinner aria-hidden="true" />
           Saving…
         </Button>
         <Button emphasis="ghost" disabled>
-          <Spinner />
+          <Spinner aria-hidden="true" />
           Saving…
         </Button>
         <Button emphasis="subtle" disabled>
-          <Spinner />
+          <Spinner aria-hidden="true" />
           Saving…
         </Button>
       </div>

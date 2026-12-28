@@ -74,6 +74,13 @@ const readAttributes = () => {
     });
   return [...document.querySelectorAll("#root *")].map((element) => {
     const { scope, part } = element.dataset;
+    // Field と Fieldset は、サーバーでは、置いていない補足文の id も指す。無い id はブラウザが無視するので、比べない
+    const described = element.getAttribute("aria-describedby");
+    if (described !== null) {
+      const placed = described.split(" ").filter((id) => document.getElementById(id));
+      if (placed.length) element.setAttribute("aria-describedby", placed.join(" "));
+      else element.removeAttribute("aria-describedby");
+    }
     const attributes = [...element.attributes].map(({ name, value }) => [
       name,
       // 中身が "" でも "true" でも読み取り専用になる。React と Hono で書き方が違うだけなので、そろえる

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DatePicker — root / label / control / input / trigger / clear-trigger / preset-trigger / value-text / positioner /
+   DatePicker — root / label / control / input / range-separator / trigger / clear-trigger / preset-trigger / value-text / positioner /
                 content / view / view-control / view-trigger / prev-trigger / next-trigger / range-text /
                 months / table / table-head / table-body / table-row / table-header / table-cell / table-cell-trigger /
                 month-select / year-select
@@ -39,6 +39,12 @@
   [data-scope="date-picker"][data-part="input"] {
     flex: 1;
     min-width: 0;
+  }
+  [data-scope="date-picker"][data-part="range-separator"] {
+    flex-shrink: 0;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg-muted);
   }
   [data-scope="date-picker"][data-part="value-text"] {
     font-size: var(--hs-text-sm);

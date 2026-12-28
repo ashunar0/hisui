@@ -419,7 +419,7 @@ export function Dev() {
 
       <Section
         title="Spinner"
-        description="loading spinner (Lucide の Loader2 と同じ形を CSS で描く、 role=status + aria-label=Loading)。size は className の size-N で上書き、 色は text-N で追従。sizes (xs/sm/md/lg) / inline + text (banner と center placeholder) / button loading (各 variant で disabled state + Spinner で色追従) の 3 パターン。"
+        description="loading spinner (Lucide の Loader2 と同じ形を CSS で描く、 role=status + 読み上げ用の「読み込み中」)。大きさは size、 色は text-N で追従。sizes (xs/sm/md/lg/xl) / inline + text (banner と center placeholder) / button loading (各 variant で disabled state + Spinner で色追従) の 3 パターン。"
       >
         <SpinnerDemo />
       </Section>

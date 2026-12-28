@@ -1,0 +1,39 @@
+/* ==========================================================================
+   DescriptionList — root（<dl>） / item（<div>） / term（<dt>） / details（<dd>）
+
+   data-align  baseline（既定。項目名を、値の 1 行目の文字とそろえる） / center。item に付ける
+
+   項目名を左の列に、値を右の列に並べる。項目名の列の幅は --hs-description-list-term-width（既定 8rem）
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="description-list"][data-part="root"] {
+    display: grid;
+    grid-template-columns: var(--hs-description-list-term-width, 8rem) minmax(0, 1fr);
+    gap: calc(var(--hs-spacing) * 3) calc(var(--hs-spacing) * 4);
+    margin: 0;
+    font-size: var(--hs-text-sm);
+    line-height: var(--hs-text-sm-leading);
+    color: var(--hs-color-fg);
+  }
+  [data-scope="description-list"][data-part="item"] {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+  }
+  [data-scope="description-list"][data-part="item"][data-align="center"] {
+    align-items: center;
+  }
+  [data-scope="description-list"][data-part="term"] {
+    color: var(--hs-color-fg-muted);
+  }
+  [data-scope="description-list"][data-part="details"] {
+    margin: 0;
+    /* メールアドレスなど、切れ目の無い長い文字がはみ出さないようにする */
+    overflow-wrap: anywhere;
+  }
+}

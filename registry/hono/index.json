@@ -19,6 +19,14 @@
       ]
     },
     {
+      "name": "affix",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "alert",
       "dependencies": [],
       "registryDependencies": [
@@ -178,6 +186,14 @@
       ]
     },
     {
+      "name": "description-list",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "dialog",
       "dependencies": [],
       "registryDependencies": [
@@ -249,6 +265,14 @@
       ]
     },
     {
+      "name": "group",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "heading",
       "dependencies": [],
       "registryDependencies": [
@@ -296,6 +320,14 @@
     },
     {
       "name": "kbd",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
+      "name": "link",
       "dependencies": [],
       "registryDependencies": [
         "hono-jsx",
@@ -515,7 +547,8 @@
       "dependencies": [],
       "registryDependencies": [
         "hono-jsx",
-        "styles"
+        "styles",
+        "visually-hidden"
       ]
     },
     {
@@ -571,6 +604,14 @@
       ]
     },
     {
+      "name": "tag",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
+      ]
+    },
+    {
       "name": "tags-input",
       "dependencies": [
         "@zag-js/tags-input"
@@ -588,6 +629,14 @@
       "registryDependencies": [
         "hono-jsx",
         "input",
+        "styles"
+      ]
+    },
+    {
+      "name": "timeline",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
         "styles"
       ]
     },
@@ -647,6 +696,14 @@
         "hono-jsx",
         "styles",
         "zag"
+      ]
+    },
+    {
+      "name": "visually-hidden",
+      "dependencies": [],
+      "registryDependencies": [
+        "hono-jsx",
+        "styles"
       ]
     },
     {

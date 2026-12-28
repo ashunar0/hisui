@@ -124,7 +124,7 @@ HTML の `readonly` は checkbox と radio には効かない。`readOnly` の�
 - 変更のイベントは、素の入力欄をそのまま出す部品が `onChange(event)`、部品が値を持つものが `onXxxChange({ ... })`
 - props の型は `ComponentProps<"button">` の形にする。`ref` も受け取れるため。Hono 版は React 版の tsx から作るので、`react` の型は `scripts/hono-transform.mjs` が知っているものだけを使う
 - `variant` は使わず、`emphasis` などの決まった名前にする。例: Tabs の `enclosed` は既定（`subtle`）、`line` は `emphasis="plain"`
-- `asChild` は、ボタンを渡す Trigger と CloseTrigger にだけ用意する
+- `asChild` は、ボタンを渡す Trigger と CloseTrigger、ルーターのリンクを渡す Link と `Breadcrumb.Link` にだけ用意する
 
 ### registry
 

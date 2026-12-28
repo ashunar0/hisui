@@ -1,6 +1,7 @@
 {
   "generate": [
     "actions",
+    "affix",
     "alert",
     "alert-dialog",
     "aspect-ratio",
@@ -10,15 +11,18 @@
     "button",
     "card",
     "command",
+    "description-list",
     "empty",
     "field",
     "field-context",
     "fieldset",
+    "group",
     "heading",
     "icon",
     "icon-button",
     "input",
     "kbd",
+    "link",
     "list",
     "progress",
     "progress-bar",
@@ -33,8 +37,11 @@
     "stack",
     "switch",
     "table",
+    "tag",
     "textarea",
-    "toolbar"
+    "timeline",
+    "toolbar",
+    "visually-hidden"
   ],
   "manual": [
     "accordion",

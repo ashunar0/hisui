@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Link — <a data-scope="link" data-part="root">。<button> にも付けられる
+
+   文の中に置く部品なので、書体、大きさ、行間、太さ、色は周りに合わせる。
+   色だけではリンクだと伝わらないので、下線をいつも引く。hover で下線を濃くする
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="link"][data-part="root"] {
+    /* <button> に付けたときに、ブラウザの既定の見た目を消す。<a> では何も変わらない */
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+
+    border-radius: var(--hs-radius-sm);
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    transition: text-decoration-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-scope="link"][data-part="root"]:hover {
+    text-decoration-color: currentColor;
+  }
+  /* outline は、影が描かれないハイコントラスト表示のために透明で残す */
+  [data-scope="link"][data-part="root"]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--hs-color-fg-subtle);
+  }
+  [data-scope="link"][data-part="root"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}

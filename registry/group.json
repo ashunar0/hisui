@@ -1,0 +1,22 @@
+{
+  "name": "group",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/group/group.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/group/group.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/group/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

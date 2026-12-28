@@ -1,5 +1,6 @@
 import { Accordion } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Group } from "@/components/ui/group";
 import { IconButton } from "@/components/ui/icon-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Clipboard } from "@/components/ui/clipboard";
@@ -17,10 +18,12 @@ import { RadioGroup } from "@/components/ui/radio-group";
 import { RatingGroup } from "@/components/ui/rating-group";
 import { SegmentGroup } from "@/components/ui/segment-group";
 import { Sidebar } from "@/components/ui/sidebar";
+import { Spinner } from "@/components/ui/spinner";
 import { Steps } from "@/components/ui/steps";
 import { Popover } from "@/components/ui/popover";
 import { QrCode } from "@/components/ui/qr-code";
 import { Switch } from "@/components/ui/switch";
+import { Table } from "@/components/ui/table";
 import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -50,6 +53,35 @@ export function Cases() {
           </IconButton>
           <Input invalid={b} readOnly={b} disabled={b} required={b} />
           <Input invalid={b} aria-invalid="grammar" />
+          <Input numeric={b} icon={b && "i"} />
+          <Group attached={b}>
+            <Spinner />
+          </Group>
+          <Table.Root>
+            <Table.Header>
+              <Table.Row>
+                <Table.Head numeric={b} fit={b} />
+                <Table.SortableHead numeric={b} fit={b} />
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              <Table.Row selected={b} empty={b}>
+                <Table.RowHeader numeric={b} fit={b} />
+                <Table.Cell numeric={b} fit={b} />
+              </Table.Row>
+            </Table.Body>
+          </Table.Root>
+          <Field.Root invalid={b}>
+            <Field.Label optional={b}>l</Field.Label>
+            <Field.Input numeric={b} />
+            <Field.HelperText>h</Field.HelperText>
+            <Field.ErrorText>e</Field.ErrorText>
+          </Field.Root>
+          <Fieldset.Root invalid={b}>
+            <Fieldset.Legend required={b} optional={b}>
+              l
+            </Fieldset.Legend>
+          </Fieldset.Root>
           <Textarea invalid={b} readOnly={b} />
           <Checkbox.Root>
             <Checkbox.Control invalid={b} disabled={b} />

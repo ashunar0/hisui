@@ -1,0 +1,77 @@
+import { Example } from "@hisui/screens/docs/parts/example";
+import { PropsTable } from "@hisui/screens/docs/parts/props-table";
+import TagUsageDemo from "@hisui/screens/docs/components/demos/tag/usage";
+import { loadDemo } from "@/lib/read-source";
+
+export const tagUsage = await loadDemo("tag/usage.tsx");
+export const metadata = { title: "Tag | Hisui UI" };
+
+export const PARTS = [
+  {
+    name: "Tag.Root",
+    description:
+      "span。 値を中に直接書く。",
+  },
+  {
+    name: "Tag.Type",
+    description:
+      "span。 値の種別。 省略できる。",
+  },
+  {
+    name: "Tag.Remove",
+    description:
+      "button。 中身が無ければ × を描く。 外せない場合は置かない。",
+  },
+];
+
+# Tag
+
+選んだ値を示す札。 絞り込みの条件などに使い、 外せる。 状態を示すだけで外さないものは Badge、 入力欄の中で値を足し引きするものは TagsInput を使う。
+
+## Usage
+
+Type に値の種別、 Remove に外すボタンを置く。 どちらも省略できる。
+
+<Example code={tagUsage.code} html={tagUsage.html}>
+  <TagUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { Tag } from "@/components/ui/tag";
+```
+
+```tsx
+<Tag.Root>
+  <Tag.Type>状態</Tag.Type>
+  承認待ち
+  <Tag.Remove aria-label="状態「承認待ち」を外す" onClick={onRemove} />
+</Tag.Root>
+```
+
+## Anatomy
+
+<ul className="flex flex-col gap-2 rounded-md border border-border p-4">
+  {PARTS.map((p) => (
+    <li key={p.name} className="grid grid-cols-[14rem_1fr] gap-3">
+      <span className="font-mono text-fg text-xs">{p.name}</span>
+      <span className="text-fg-muted text-xs leading-relaxed">
+        {p.description}
+      </span>
+    </li>
+  ))}
+</ul>
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "Remove aria-label",
+      type: "string",
+      description:
+        "必須。 札が並んだときに区別できるように、 何を外すのかまで書く。",
+    },
+  ]}
+/>

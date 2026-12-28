@@ -1,0 +1,65 @@
+import { Example } from "@hisui/screens/docs/parts/example";
+import { PropsTable } from "@hisui/screens/docs/parts/props-table";
+import GroupAttachedDemo from "@hisui/screens/docs/components/demos/group/attached";
+import GroupSizesDemo from "@hisui/screens/docs/components/demos/group/sizes";
+import GroupUsageDemo from "@hisui/screens/docs/components/demos/group/usage";
+import { loadDemo } from "@/lib/read-source";
+
+export const groupAttached = await loadDemo("group/attached.tsx");
+export const groupSizes = await loadDemo("group/sizes.tsx");
+export const groupUsage = await loadDemo("group/usage.tsx");
+export const metadata = { title: "Group | Hisui UI" };
+
+# Group
+
+入力欄とボタン、 入力欄と単位を、 横に並べる箱。
+
+## Usage
+
+既定は 8px の間隔で並べる。 単位は Affix で添える。
+
+<Example code={groupUsage.code} html={groupUsage.html}>
+  <GroupUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { Group } from "@/components/ui/group";
+```
+
+## Attached
+
+attached で隙間なく連結し、 内側の角丸を消す。
+
+<Example code={groupAttached.code} html={groupAttached.html}>
+  <GroupAttachedDemo />
+</Example>
+
+## Sizes
+
+size で、 中の入力欄とボタンの高さをそろえる。 中の部品に size を渡すと、 その部品だけはそちらになる。
+
+<Example code={groupSizes.code} html={groupSizes.html}>
+  <GroupSizesDemo />
+</Example>
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "size",
+      type: '"xs" | "sm" | "md" | "lg"',
+      description:
+        "中の入力欄とボタンの高さをそろえる。 段は Input と Button の size と同じ。",
+    },
+    {
+      name: "attached",
+      type: "boolean",
+      default: "false",
+      description:
+        "隙間なく連結し、内側の角丸を消す。",
+    },
+  ]}
+/>

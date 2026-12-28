@@ -39,6 +39,7 @@ const ATTRIBUTES = {
   className: "class",
   htmlFor: "for",
   tabIndex: "tabindex",
+  inputMode: "inputmode",
   // Hono JSX の checked は、最初に描いたときの値になる
   defaultChecked: "checked",
 };

@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Affix — <span data-scope="affix" data-part="root" aria-hidden="true">
+
+   入力欄の外に添える単位。Group の中では、Group の data-size に文字の大きさを合わせる
+   ========================================================================== */
+
+/* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
+@layer properties, theme, base, components, utilities;
+
+@layer components.hisui {
+  [data-scope="affix"][data-part="root"] {
+    flex-shrink: 0;
+    font-size: var(--hs-input-font-size, var(--hs-text-sm));
+    line-height: var(--hs-input-leading, var(--hs-text-sm-leading));
+    white-space: nowrap;
+    color: var(--hs-color-fg-muted);
+  }
+}

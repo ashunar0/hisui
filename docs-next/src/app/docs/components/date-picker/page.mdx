@@ -27,6 +27,11 @@ export const PARTS = [
     description: "Input + Trigger を横に並べる枠。",
   },
   {
+    name: "DatePicker.RangeSeparator",
+    description:
+      "range の 2 つの Input の間に置く 「〜」。 読み上げない。 children で別の文字に変えられる。",
+  },
+  {
     name: "DatePicker.Input",
     description: "text 入力可能な date 入力。 format に従って自動解釈。",
   },
@@ -89,7 +94,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 
 ## Range
 
-selectionMode=range で 2 つの日を選び期間に。 booking / 期間 filter。
+selectionMode=range で 2 つの日を選び期間に。 2 つの Input の間には RangeSeparator で 「〜」 を置く。 booking / 期間 filter。
 
 <Example code={datePickerRange.code} html={datePickerRange.html}>
   <DatePickerRangeDemo />

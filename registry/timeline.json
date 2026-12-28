@@ -1,0 +1,22 @@
+{
+  "name": "timeline",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/timeline/timeline.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/timeline/timeline.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/timeline/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

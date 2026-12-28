@@ -1,0 +1,59 @@
+import { Example } from "@hisui/screens/docs/parts/example";
+import { PropsTable } from "@hisui/screens/docs/parts/props-table";
+import LinkAsChildDemo from "@hisui/screens/docs/components/demos/link/as-child";
+import LinkUsageDemo from "@hisui/screens/docs/components/demos/link/usage";
+import { loadDemo } from "@/lib/read-source";
+
+export const linkAsChild = await loadDemo("link/as-child.tsx");
+export const linkUsage = await loadDemo("link/usage.tsx");
+export const metadata = { title: "Link | Hisui UI" };
+
+# Link
+
+文の中や表に置くリンク。 書体、 大きさ、 太さ、 色は周りの文字に合わせ、 下線をいつも引く。
+
+## Usage
+
+href などは a と同じように渡す。
+
+<Example code={linkUsage.code} html={linkUsage.html}>
+  <LinkUsageDemo />
+</Example>
+
+## Import
+
+```tsx
+import { Link } from "@/components/ui/link";
+```
+
+## asChild
+
+ルーターの Link や、 画面を移らない操作の button には、 asChild で見た目だけを渡す。 渡す要素は、 受け取った data-\* と className を HTML の要素に渡すものに限る。
+
+<Example code={linkAsChild.code} html={linkAsChild.html}>
+  <LinkAsChildDemo />
+</Example>
+
+## Button との使い分け
+
+ボタンの見た目にする場合は、 Button の asChild に a を渡す。 パンくずの中では Breadcrumb.Link を使う。
+
+## Props
+
+<PropsTable
+  rows={[
+    {
+      name: "asChild",
+      type: "boolean",
+      default: "false",
+      description:
+        "a を出さず、子の要素に属性を渡す。",
+    },
+    {
+      name: "...AnchorHTMLAttributes",
+      type: "—",
+      description:
+        "a の props をそのまま渡す。",
+    },
+  ]}
+/>

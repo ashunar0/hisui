@@ -1,0 +1,22 @@
+{
+  "name": "link",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "src/components/ui/link/link.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/link/link.css",
+      "type": "registry:style"
+    },
+    {
+      "path": "src/components/ui/link/index.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "styles"
+  ]
+}

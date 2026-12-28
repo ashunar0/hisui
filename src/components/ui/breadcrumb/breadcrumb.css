@@ -1,6 +1,8 @@
 /* ==========================================================================
    Breadcrumb — root（<nav>） / list / item / link / current-link / separator / ellipsis
 
+   隣り合う item の間に、矢印を描く。絵柄を替えるときだけ、item の間に separator を置く（item が隣り合わなくなるので、
+   二重には出ない）。
    separator と ellipsis は、中身が無いとき（:empty）だけ ::before に mask で印を描く
    ========================================================================== */
 
@@ -42,7 +44,8 @@
     color: var(--hs-color-fg);
   }
 
-  [data-scope="breadcrumb"][data-part="separator"] {
+  [data-scope="breadcrumb"][data-part="separator"],
+  [data-scope="breadcrumb"][data-part="item"] + [data-scope="breadcrumb"][data-part="item"]::before {
     color: var(--hs-color-fg-subtle);
   }
 
@@ -72,9 +75,11 @@
   }
 
   /* ---- 印（Lucide の ChevronRight / Ellipsis と同じ形） --------------------- */
+  [data-scope="breadcrumb"][data-part="item"] + [data-scope="breadcrumb"][data-part="item"]::before,
   [data-scope="breadcrumb"]:is([data-part="separator"], [data-part="ellipsis"]):empty::before {
     content: "";
     display: block;
+    flex-shrink: 0;
     width: 0.875rem;
     height: 0.875rem;
     background-color: currentColor;
@@ -85,6 +90,7 @@
   }
   /* ハイコントラスト表示では背景色が置き換わって印が消えるので、文字の色で描く */
   @media (forced-colors: active) {
+    [data-scope="breadcrumb"][data-part="item"] + [data-scope="breadcrumb"][data-part="item"]::before,
     [data-scope="breadcrumb"]:is([data-part="separator"], [data-part="ellipsis"]):empty::before {
       forced-color-adjust: none;
       background-color: CanvasText;

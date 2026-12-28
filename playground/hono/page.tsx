@@ -2,6 +2,7 @@
 // 値の初期値だけは書き方が違う（Hono JSX は HTML の属性のまま、React は defaultChecked / defaultValue）
 import { Accordion } from "@/components/ui/accordion";
 import { Actions } from "@/components/ui/actions";
+import { Affix } from "@/components/ui/affix";
 import { Alert } from "@/components/ui/alert";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
@@ -13,17 +14,20 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Clipboard } from "@/components/ui/clipboard";
 import { Collapsible } from "@/components/ui/collapsible";
+import { DescriptionList } from "@/components/ui/description-list";
 import { Dialog } from "@/components/ui/dialog";
 import { Drawer } from "@/components/ui/drawer";
 import { Empty } from "@/components/ui/empty";
 import { Field } from "@/components/ui/field";
 import { Fieldset } from "@/components/ui/fieldset";
+import { Group } from "@/components/ui/group";
 import { Heading } from "@/components/ui/heading";
 import { HoverCard } from "@/components/ui/hover-card";
 import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { Kbd } from "@/components/ui/kbd";
+import { Link } from "@/components/ui/link";
 import { List } from "@/components/ui/list";
 import { Pagination } from "@/components/ui/pagination";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -44,7 +48,9 @@ import { Steps } from "@/components/ui/steps";
 import { Switch } from "@/components/ui/switch";
 import { Table } from "@/components/ui/table";
 import { Tabs } from "@/components/ui/tabs";
+import { Tag } from "@/components/ui/tag";
 import { Textarea } from "@/components/ui/textarea";
+import { Timeline } from "@/components/ui/timeline";
 import { Tooltip } from "@/components/ui/tooltip";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
@@ -54,11 +60,12 @@ import { Slider } from "@/components/ui/slider";
 import { Editable } from "@/components/ui/editable";
 import { FileUpload } from "@/components/ui/file-upload";
 import { Carousel } from "@/components/ui/carousel";
+import { VisuallyHidden } from "@/components/ui/visually-hidden";
 import type { ReactNode } from "react";
 
 export type Runtime = "hono" | "react";
 
-function Group({ title, children }: { title: string; children?: ReactNode }) {
+function Section({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <section id={title} style={{ marginTop: "40px" }}>
       <h2 style={{ margin: "0 12px", fontSize: "20px" }}>{title}</h2>
@@ -109,7 +116,7 @@ export function Page({ runtime }: { runtime: Runtime }) {
           </a>
         ))}
       </nav>
-      <Group title="ボタン">
+      <Section title="ボタン">
         <Case id="button" title="Button">
           <Button>保存</Button> <Button emphasis="outline">戻る</Button>{" "}
           <Button tone="danger" size="sm">
@@ -191,8 +198,8 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Clipboard.Control>
           </Clipboard.Root>
         </Case>
-      </Group>
-      <Group title="フォーム">
+      </Section>
+      <Section title="フォーム">
         <Case id="field" title="Field">
           <Field.Root required>
             <Field.Label>
@@ -408,8 +415,8 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </RatingGroup.Root>
           </form>
         </Case>
-      </Group>
-      <Group title="表示">
+      </Section>
+      <Section title="表示">
         <Case id="alert" title="Alert">
           <Alert.Root tone="warning">
             <Alert.Icon>
@@ -535,6 +542,80 @@ export function Page({ runtime }: { runtime: Runtime }) {
         <Case id="spinner" title="Spinner">
           <Spinner />
         </Case>
+        <Case id="visually-hidden" title="VisuallyHidden と Link">
+          <p>
+            <Link href="#x">
+              規程<VisuallyHidden>（別のページ）</VisuallyHidden>
+            </Link>
+            に沿って
+            <Link asChild>
+              <button type="button">申請</button>
+            </Link>
+          </p>
+        </Case>
+        <Case id="tag" title="Tag">
+          <Tag.Root>
+            <Tag.Type>状態</Tag.Type>
+            承認待ち
+            <Tag.Remove aria-label="状態「承認待ち」を外す" />
+          </Tag.Root>
+        </Case>
+        <Case id="description-list" title="DescriptionList">
+          <DescriptionList.Root>
+            <DescriptionList.Item>
+              <DescriptionList.Term>部署</DescriptionList.Term>
+              <DescriptionList.Details>営業部</DescriptionList.Details>
+            </DescriptionList.Item>
+            <DescriptionList.Item align="center">
+              <DescriptionList.Term>状態</DescriptionList.Term>
+              <DescriptionList.Details>
+                <Badge>承認待ち</Badge>
+              </DescriptionList.Details>
+            </DescriptionList.Item>
+          </DescriptionList.Root>
+        </Case>
+        <Case id="timeline" title="Timeline">
+          <Timeline.Root>
+            {(["done", "rejected", "current", "waiting"] as const).map((state) => (
+              <Timeline.Item key={state} state={state}>
+                <Timeline.Indicator />
+                <Timeline.Body>{state}</Timeline.Body>
+              </Timeline.Item>
+            ))}
+          </Timeline.Root>
+        </Case>
+        <Case id="alert-list" title="Alert（箇条書き）">
+          <Alert.Root tone="danger">
+            <Alert.Title>入力内容に誤りがあります</Alert.Title>
+            <Alert.Description>
+              <Alert.List>
+                <li>金額</li>
+                <li>利用日</li>
+              </Alert.List>
+            </Alert.Description>
+          </Alert.Root>
+        </Case>
+        <Case id="table-cells" title="Table（数字、選択中、該当なし）">
+          <Table.Root>
+            <Table.Header>
+              <Table.Row>
+                <Table.Head fit>番号</Table.Head>
+                <Table.Head align="center">状態</Table.Head>
+                <Table.Head numeric>金額</Table.Head>
+              </Table.Row>
+            </Table.Header>
+            <Table.Body>
+              <Table.Row selected>
+                <Table.RowHeader>1</Table.RowHeader>
+                <Table.Cell align="center">済</Table.Cell>
+                <Table.Cell numeric>1,280</Table.Cell>
+              </Table.Row>
+              <Table.Row empty>
+                <Table.Cell colSpan={3}>該当なし</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table.Root>
+        </Case>
         <Case id="table" title="Table">
           <Table.Root emphasis="outline" size="sm">
             <Table.Header>
@@ -557,8 +638,8 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Table.Body>
           </Table.Root>
         </Case>
-      </Group>
-      <Group title="開閉・移動">
+      </Section>
+      <Section title="開閉・移動">
         <Case id="accordion" title="Accordion">
           <Accordion.Root defaultValue={["a"]}>
             {["a", "b", "c"].map((value) => (
@@ -727,8 +808,8 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Steps.Root>
           </Case>
         ))}
-      </Group>
-      <Group title="レイアウト">
+      </Section>
+      <Section title="レイアウト">
         <Case id="aspect-ratio" title="AspectRatio">
           <AspectRatio ratio={16 / 9} style={{ background: "var(--hs-color-active)" }} />
         </Case>
@@ -759,8 +840,27 @@ export function Page({ runtime }: { runtime: Runtime }) {
             </Stack>
           </Stack>
         </Case>
-      </Group>
-      <Group title="組み合わせ">
+      </Section>
+      <Section title="組み合わせ">
+        <Case id="mix-group" title="Group と Affix">
+          <div style={{ display: "grid", gap: "12px" }}>
+            <Group attached>
+              <Input icon={<Plus />} aria-label="検索" />
+              <Button emphasis="outline">検索</Button>
+            </Group>
+            <Group size="sm">
+              <Input numeric aria-label="金額" />
+              <Affix>円</Affix>
+            </Group>
+            <Fieldset.Root>
+              <Fieldset.Legend required>氏名</Fieldset.Legend>
+              <Field.Root>
+                <Field.Label optional>名</Field.Label>
+                <Field.Input numeric />
+              </Field.Root>
+            </Fieldset.Root>
+          </div>
+        </Case>
         <Case id="mix-field" title="Field と Switch / RadioGroup">
           <form style={{ display: "grid", gap: "16px" }}>
             <Field.Root>
@@ -929,7 +1029,7 @@ export function Page({ runtime }: { runtime: Runtime }) {
             <Alert.Title>アップロードしています</Alert.Title>
           </Alert.Root>
         </Case>
-      </Group>
+      </Section>
     </main>
   );
 }

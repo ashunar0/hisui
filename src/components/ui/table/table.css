@@ -8,6 +8,12 @@
    data-static         行の hover の色を消す
 
    これらは root が変数に入れ、中の part が読む。並べ替えの向きは head の aria-sort で見る
+
+   head / cell   data-numeric（右に寄せ、数字の幅をそろえる） / data-align = start（既定）・center・end /
+                 data-fit（中身の幅まで縮め、折り返さない）
+   body の row   data-selected（選択中） / data-empty（該当なし。cell を 1 つだけ置く）
+
+   行の見出しの <th scope="row"> も cell。ほかのセルと同じ見た目にする
    ========================================================================== */
 
 /* 層の順番。どの CSS が先に読まれても同じになるよう、各ファイルの先頭に置く（styles/index.css 参照） */
@@ -27,6 +33,7 @@
     --hs-table-row-bg-even: transparent;
     --hs-table-row-bg-hover: var(--hs-color-hover);
     --hs-table-row-bg-even-hover: var(--hs-color-hover);
+    --hs-table-row-bg-selected-hover: var(--hs-color-surface-sunken-hover);
 
     width: 100%;
     overflow-x: auto;
@@ -48,6 +55,7 @@
   [data-scope="table"][data-part="root"][data-static] {
     --hs-table-row-bg-hover: transparent;
     --hs-table-row-bg-even-hover: var(--hs-table-row-bg-even);
+    --hs-table-row-bg-selected-hover: var(--hs-color-surface-sunken);
   }
 
   /* 箱がスクロールすると、見出しはこの箱に固定され、外側のスクロールに付いてこない。
@@ -84,6 +92,7 @@
   [data-scope="table"][data-part="table"] {
     width: 100%;
     border-collapse: collapse;
+    text-align: start;
     text-indent: 0;
     font-size: var(--hs-text-sm);
     line-height: var(--hs-text-sm-leading);
@@ -118,6 +127,16 @@
   [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"]:not(:last-child) {
     border-bottom: var(--hs-table-row-border);
   }
+  [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"][data-selected] {
+    --hs-table-row-bg-hover: var(--hs-table-row-bg-selected-hover);
+    --hs-table-row-bg-even-hover: var(--hs-table-row-bg-selected-hover);
+
+    background-color: var(--hs-color-surface-sunken);
+  }
+  [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"][data-empty] {
+    --hs-table-row-bg-hover: transparent;
+    --hs-table-row-bg-even-hover: transparent;
+  }
   [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"]:hover {
     background-color: var(--hs-table-row-bg-hover);
   }
@@ -139,7 +158,33 @@
   }
   [data-scope="table"][data-part="cell"] {
     padding: var(--hs-table-cell-padding);
+    /* 行の見出しの <th> の、ブラウザの既定の太字と中央揃えを消す。合計の行の太さと、行に指定した揃えは受け継ぐ */
+    font-weight: inherit;
+    text-align: inherit;
     color: var(--hs-color-fg);
+  }
+  [data-scope="table"][data-part="row"][data-empty] > [data-scope="table"][data-part="cell"] {
+    height: 8rem;
+    text-align: center;
+    color: var(--hs-color-fg-muted);
+  }
+
+  [data-scope="table"][data-numeric] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-scope="table"][data-align="start"] {
+    text-align: start;
+  }
+  [data-scope="table"][data-align="center"] {
+    text-align: center;
+  }
+  [data-scope="table"][data-align="end"] {
+    text-align: end;
+  }
+  [data-scope="table"][data-fit] {
+    width: 1px;
+    white-space: nowrap;
   }
 
   /* ---- 並べ替えのボタン ---------------------------------------------------- */
@@ -193,6 +238,11 @@
     [data-scope="table"][data-part="sort-trigger"]::after {
       forced-color-adjust: none;
       background-color: CanvasText;
+    }
+    /* 選択中の地の色が消えるので、枠で囲む */
+    [data-scope="table"][data-part="body"] > [data-scope="table"][data-part="row"][data-selected] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
     }
   }
 }

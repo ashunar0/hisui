@@ -1,8 +1,11 @@
 /* ==========================================================================
    Spinner — <span data-scope="spinner" data-part="root" role="status">
 
+   data-size  xs 12px / sm 14px / md 16px（既定） / lg 20px / xl 24px（Icon と同じ）
+
+   絵は ::before に描く。root に mask を付けると、中の読み上げる文まで一緒に切り抜かれて回る。
    処理中の Button のくるくる（button.css の ::before）も同じ形なので、形と動きはここで一緒に当てる。
-   大きさは width / height、色は color で決める
+   大きさは root の width / height、色は color で決める
 
    「視差効果を減らす」設定でも止めない。止めると、処理中だと分からなくなるため
    ========================================================================== */
@@ -12,7 +15,7 @@
 @layer components.hisui.base, components.hisui.shared;
 
 @layer components.hisui.shared {
-  [data-scope="spinner"][data-part="root"],
+  [data-scope="spinner"][data-part="root"]::before,
   [data-scope="button"][data-part="root"][data-loading]::before {
     flex-shrink: 0;
     width: 1rem;
@@ -23,14 +26,29 @@
   }
 
   [data-scope="spinner"][data-part="root"] {
+    /* 中の読み上げる文（position: absolute）を、ここに留める */
+    position: relative;
     display: block;
-    background-color: currentColor;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
     color: var(--hs-color-fg-muted);
+  }
+  [data-scope="spinner"][data-part="root"][data-size="xs"] { width: 0.75rem; height: 0.75rem; }
+  [data-scope="spinner"][data-part="root"][data-size="sm"] { width: 0.875rem; height: 0.875rem; }
+  [data-scope="spinner"][data-part="root"][data-size="lg"] { width: 1.25rem; height: 1.25rem; }
+  [data-scope="spinner"][data-part="root"][data-size="xl"] { width: 1.5rem; height: 1.5rem; }
+  [data-scope="spinner"][data-part="root"]::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
   }
 
   /* ハイコントラスト表示では背景色が消えて見えなくなるので、文字の色で塗る */
   @media (forced-colors: active) {
-    [data-scope="spinner"][data-part="root"] {
+    [data-scope="spinner"][data-part="root"]::before {
       background-color: CanvasText;
     }
   }
