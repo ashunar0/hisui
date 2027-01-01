@@ -1,0 +1,58 @@
+/* サイト全体の配置。色や文字は、ライブラリの変数を使う */
+.site-title {
+  margin-inline-end: auto;
+  font-weight: var(--ui-font-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ui-color-fg);
+}
+.site-page {
+  box-sizing: border-box;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: calc(var(--ui-spacing) * 8) calc(var(--ui-spacing) * 6) calc(var(--ui-spacing) * 24);
+}
+
+/* レイヤーの外に書くと、Sidebar や Dialog の見出しの CSS より強くなる */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-weight: var(--ui-font-semibold);
+  }
+  h1 {
+    font-size: var(--ui-text-2xl);
+  }
+  h2 {
+    font-size: var(--ui-text-xl);
+  }
+  h3 {
+    font-size: var(--ui-text-base);
+  }
+}
+
+/* 見本の並べ方 */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--ui-spacing) * 2);
+}
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--ui-spacing) * 4);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: calc(var(--ui-spacing) * 4);
+}
+
+@media (width <= 56rem) {
+  .site-page {
+    padding-inline: calc(var(--ui-spacing) * 4);
+  }
+}

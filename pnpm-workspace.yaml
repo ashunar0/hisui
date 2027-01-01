@@ -1,6 +1,7 @@
 packages:
   - packages/react
   - packages/hono
+  - site
 # 公開から 24 時間たっていないバージョンは pnpm が拒否するので、自分で公開した直後のものだけ除外する
 minimumReleaseAgeExclude:
   - "@design-css/core@0.1.2"

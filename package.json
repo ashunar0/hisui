@@ -41,7 +41,11 @@
     "preview": "vite preview",
     "build:registry": "node scripts/inject-use-client.mjs && node scripts/build-registry.mjs && node scripts/build-hono.mjs",
     "check:hono": "tsc -p src/hono",
-    "build:packages": "node scripts/build-packages.mjs"
+    "build:packages": "node scripts/build-packages.mjs",
+    "dev:site": "pnpm build:packages && vite --config site/vite.config.ts",
+    "build:site": "pnpm build:packages && pnpm check:site && vite build --config site/vite.config.ts",
+    "preview:site": "vite preview --config site/vite.config.ts",
+    "check:site": "tsc -p site && tsc -p site/tsconfig.react.json"
   },
   "devDependencies": {
     "@ark-ui/react": "^5.40.3",

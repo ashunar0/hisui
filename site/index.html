@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hisui</title>
+    <script>
+      // ダークモードで移動したときに、CSS を読み込むまで背景が白くなるのを防ぐ
+      if (new URLSearchParams(location.search).get("theme") === "dark")
+        document.documentElement.style.colorScheme = "dark";
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/client.tsx"></script>
+  </body>
+</html>

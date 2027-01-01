@@ -1,0 +1,60 @@
+.gallery-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--ui-spacing) * 12);
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: calc(var(--ui-spacing) * 4);
+  margin-top: calc(var(--ui-spacing) * 4);
+}
+/* 見本の文字が長くても、列の幅を広げない */
+.gallery > * {
+  min-width: 0;
+  /* 目次で移動したときに、上端との間を空ける */
+  scroll-margin-top: calc(var(--ui-spacing) * 4);
+}
+.gallery-wide {
+  grid-column: 1 / -1;
+}
+.gallery-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--ui-spacing) * 2);
+}
+/* 見本がないので、隣の高さに合わせて伸ばさない */
+.gallery-name-only {
+  align-self: start;
+}
+
+.gallery-title > a {
+  font-size: var(--ui-text-sm);
+}
+.tab-content {
+  padding-top: calc(var(--ui-spacing) * 3);
+  font-size: var(--ui-text-sm);
+}
+
+.note {
+  font-size: var(--ui-text-sm);
+  color: var(--ui-color-fg-muted);
+}
+
+/* 幅が足りない場合は、枠の中で横にスクロールする */
+.app-shell-frame {
+  overflow-x: auto;
+  border: var(--ui-border-width) solid var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+}
+.app-shell-row {
+  margin: 0;
+  padding: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 4);
+}
+/* 3 つの欄を並べられる幅。狭い画面では、Panel が Main の場所に表示されるので、必要ない */
+@media (width > 64rem) {
+  .app-shell-frame > div {
+    min-width: 56rem;
+  }
+}

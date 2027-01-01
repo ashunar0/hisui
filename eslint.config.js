@@ -34,7 +34,10 @@ export default defineConfig([
       'examples/hono/**/*.{ts,tsx}',
       'playground/hono/signal/{a,b}/**/*.{ts,tsx}',
       'playground/hono/signal/{demo,samples}-signal.tsx',
+      'site/**/*.{ts,tsx}',
     ],
+    // ドキュメントサイトに載せる React のコード
+    ignores: ['**/*.react.tsx'],
     rules: {
       'react-hooks/immutability': 'off',
       'react-hooks/refs': 'off',

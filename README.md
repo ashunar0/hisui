@@ -505,6 +505,22 @@ Accordion / Actions / Affix / Alert / AlertDialog / AspectRatio / Avatar / Badge
 
 </details>
 
+## ドキュメントサイト
+
+npm のパッケージ（`@hisui-ui/hono`・`@hisui-ui/react`）のコンポーネントの一覧と、詳細ページ（Button・Field・Dialog）。Node.js 20.19 以上が必要。
+
+| コマンド | 内容 |
+|---|---|
+| `pnpm dev:site` | パッケージをビルドして、開発サーバーを起動する |
+| `pnpm build:site` | パッケージのビルド、型チェック、サイトのビルド。出力は `site/dist` |
+| `pnpm preview:site` | ビルドしたサイトを表示する |
+| `pnpm check:site` | 型チェックだけ。先に `pnpm build:packages` が必要 |
+
+- 画面はすべて `@hisui-ui/hono` で作り、ブラウザだけで描画する。配信するときは、存在しないパスで `index.html` を返す設定が必要
+- コンポーネントを追加したら、`site/src/lib/catalog.ts` の分類と、`site/src/components/screens/home/samples/` の見本も追加する。忘れると型エラーになる。hisui だけのものの分類は `site/src/lib/library/index.ts` に書く
+- 詳細ページは `site/src/components/screens/<名前>/` に作り、`site/src/routes/index.tsx` と、`catalog.ts` の `detailed` に追加する。見本は `samples/*.hono.tsx` と `samples/*.react.tsx` に書く。Hono の見本は、表示とコードの両方に同じファイルを使う
+- hisui に固有の内容（名前、import 元、hisui だけのコンポーネント）は `site/src/lib/library/` にある。詳細ページの見本だけは、コードとして表示するので、パッケージの名前を直接書いている
+
 ## Repository layout
 
 ```
@@ -515,6 +531,7 @@ hisui/
 │   ├── init.json              base files manifest
 │   ├── schema.json            hisui.json の JSON Schema (手書き)
 │   └── <name>.json            各 primitive の manifest
+├── site/                      `@hisui-ui/hono`・`@hisui-ui/react` のドキュメントサイト
 ├── playground/hono/           Hono JSX で同じ部品を表示する確認用のページ (配布の対象外)
 ├── playground/check/          変更前後や React と Hono の違いを比べるスクリプト (配布の対象外)
 ├── docs/components.md         部品の書き方、確かめ方

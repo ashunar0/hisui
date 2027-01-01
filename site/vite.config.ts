@@ -1,0 +1,9 @@
+// ドキュメントサイト。pnpm dev:site で起動する
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  root: fileURLToPath(new URL(".", import.meta.url)),
+  // @hisui-ui/hono と同じ hono を読み込む。2 つあると、signal の変化が画面に反映されない
+  resolve: { dedupe: ["hono"] },
+});

@@ -1,0 +1,14 @@
+{
+  "name": "hisui-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hisui-ui/hono": "workspace:*",
+    "@hisui-ui/react": "workspace:*",
+    "hono": "^5.0.6",
+    "react": "^19.2.6"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14"
+  }
+}

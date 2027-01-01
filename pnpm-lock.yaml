@@ -194,6 +194,25 @@ importers:
         specifier: ^19.2.6
         version: 19.2.7(react@19.2.7)
 
+  site:
+    dependencies:
+      '@hisui-ui/hono':
+        specifier: workspace:*
+        version: link:../packages/hono
+      '@hisui-ui/react':
+        specifier: workspace:*
+        version: link:../packages/react
+      hono:
+        specifier: ^5.0.6
+        version: 5.0.7
+      react:
+        specifier: ^19.2.6
+        version: 19.2.7
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.14
+        version: 19.2.17
+
 packages:
 
   '@ark-ui/react@5.40.3':
