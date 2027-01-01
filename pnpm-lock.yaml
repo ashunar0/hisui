@@ -147,6 +147,53 @@ importers:
         specifier: ^8.0.12
         version: 8.0.16(@types/node@24.13.1)(jiti@2.7.0)
 
+  packages/hono:
+    dependencies:
+      '@design-css/hono':
+        specifier: 0.1.2
+        version: 0.1.2(@design-css/styles@0.1.2)(hono@5.0.7)
+      '@design-css/styles':
+        specifier: 0.1.2
+        version: 0.1.2
+      '@fontsource-variable/wix-madefor-text':
+        specifier: ^6.0.3
+        version: 6.0.3
+    devDependencies:
+      hono:
+        specifier: ^5.0.6
+        version: 5.0.7
+
+  packages/react:
+    dependencies:
+      '@design-css/react':
+        specifier: 0.1.2
+        version: 0.1.2(@design-css/styles@0.1.2)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@design-css/styles':
+        specifier: 0.1.2
+        version: 0.1.2
+      '@fontsource-variable/wix-madefor-text':
+        specifier: ^6.0.3
+        version: 6.0.3
+      '@zag-js/react':
+        specifier: 1.49.2
+        version: 1.49.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@zag-js/splitter':
+        specifier: 1.49.2
+        version: 1.49.2
+      '@zag-js/tree-view':
+        specifier: 1.49.2
+        version: 1.49.2
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.14
+        version: 19.2.17
+      react:
+        specifier: ^19.2.6
+        version: 19.2.7
+      react-dom:
+        specifier: ^19.2.6
+        version: 19.2.7(react@19.2.7)
+
 packages:
 
   '@ark-ui/react@5.40.3':
@@ -222,6 +269,25 @@ packages:
     resolution: {integrity: sha512-4zBIxpPzowiZpusoFkyGVwakdRJUyuH5PxQ/PrqghfdFWWasvnCdPfQXHrenDai+gyLARulZjZowCOj6fjT4pA==}
     engines: {node: '>=6.9.0'}
 
+  '@design-css/core@0.1.2':
+    resolution: {integrity: sha512-FkWDxLDfzCu7pogqmhRBbRfeSZOHxK+qkPgc6ZIf0yPjaSzLi8Gmt2lcEQuOVLGcSvbZ+ALSr6TGNa+WsevUAA==}
+
+  '@design-css/hono@0.1.2':
+    resolution: {integrity: sha512-qeR7di4chYPyVn9MUaspCrrHnP/1TwPTh4ZJ6eOlsdZMyeNp2xJzisV2FAbBaI5IE/lf2GBTakWP5IB4eCAJVw==}
+    peerDependencies:
+      '@design-css/styles': 0.1.2
+      hono: ^5.0.6
+
+  '@design-css/react@0.1.2':
+    resolution: {integrity: sha512-N3tRgCxZk+e3NWek3jeGLnfuRY4Avw839MZqHBUEZgEG3x/+ethNCM8qKSrqFVPO5A4ChCqC2VNWbe6DHP14TA==}
+    peerDependencies:
+      '@design-css/styles': 0.1.2
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@design-css/styles@0.1.2':
+    resolution: {integrity: sha512-MpYaV1pXy2FVVqUs5Ms2Ftu/DmqJVlGwnbJIx2yLHQeyvBpE6qecuRUN7l+7L3e0TNKbKvyLQc7zLyS+IwxsEQ==}
+
   '@emnapi/core@1.10.0':
     resolution: {integrity: sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==}
 
@@ -281,6 +347,9 @@ packages:
 
   '@fontsource-variable/wix-madefor-text@5.2.8':
     resolution: {integrity: sha512-scv5ezeqFgktPBEOzvHh885qsMZ8IrGeERgLjpLGwLiAtUbNSfGzpfEU7boggnMlHKFmH48mDXIe4OWBR5xz8Q==}
+
+  '@fontsource-variable/wix-madefor-text@6.0.3':
+    resolution: {integrity: sha512-MIOuHPH4zfw+oZJcmfA2rkcn3c3nglmPSoM5x+K515JyZxXP1dsCMc5FTi3FOXixb33+9yoZRc0xBHgdQbSfHw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1470,6 +1539,10 @@ packages:
     resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
     engines: {node: '>=22.12.0'}
 
+  hono@5.0.7:
+    resolution: {integrity: sha512-YZ0M/t5liB3gN9ik2qzVucEixBVRT/Yv3RL4WrQH+LHD1Bkxk3GKaHJ+eAj+4LtLq+2rA1Ce2tsaO2pNW3e5nQ==}
+    engines: {node: '>=22.12.0'}
+
   html-void-elements@3.0.0:
     resolution: {integrity: sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg==}
 
@@ -2146,6 +2219,11 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
 
+  zag-hono-jsx@0.1.2:
+    resolution: {integrity: sha512-Evp6GRPtOIf3c57B+v97tAdWz3+8bbePCXUSEtFWiVb9UmD6U2jYniJfNRcY5cAVVD54JckEo6VU/JYTBQYh3w==}
+    peerDependencies:
+      hono: ^5.0.6
+
   zod-validation-error@4.0.2:
     resolution: {integrity: sha512-Q6/nZLe6jxuU80qb/4uJ4t5v2VEZ44lzQjPDhYJNztRQ4wyWc6VF3D3Kb/fAuPetZQnhS3hnajCf9CsWesghLQ==}
     engines: {node: '>=18.0.0'}
@@ -2334,6 +2412,46 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
+  '@design-css/core@0.1.2':
+    dependencies:
+      '@zag-js/store': 1.49.2
+      '@zag-js/toast': 1.49.2
+
+  '@design-css/hono@0.1.2(@design-css/styles@0.1.2)(hono@5.0.7)':
+    dependencies:
+      '@design-css/core': 0.1.2
+      '@design-css/styles': 0.1.2
+      '@internationalized/date': 3.12.4
+      '@zag-js/collection': 1.49.2
+      '@zag-js/combobox': 1.49.2
+      '@zag-js/core': 1.49.2
+      '@zag-js/date-picker': 1.49.2(@internationalized/date@3.12.4)
+      '@zag-js/menu': 1.49.2
+      '@zag-js/select': 1.49.2
+      '@zag-js/toast': 1.49.2
+      '@zag-js/types': 1.49.2
+      hono: 5.0.7
+      zag-hono-jsx: 0.1.2(hono@5.0.7)
+
+  '@design-css/react@0.1.2(@design-css/styles@0.1.2)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+    dependencies:
+      '@design-css/core': 0.1.2
+      '@design-css/styles': 0.1.2
+      '@internationalized/date': 3.12.4
+      '@zag-js/collection': 1.49.2
+      '@zag-js/combobox': 1.49.2
+      '@zag-js/core': 1.49.2
+      '@zag-js/date-picker': 1.49.2(@internationalized/date@3.12.4)
+      '@zag-js/menu': 1.49.2
+      '@zag-js/react': 1.49.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@zag-js/select': 1.49.2
+      '@zag-js/toast': 1.49.2
+      '@zag-js/types': 1.49.2
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+
+  '@design-css/styles@0.1.2': {}
+
   '@emnapi/core@1.10.0':
     dependencies:
       '@emnapi/wasi-threads': 1.2.1
@@ -2396,6 +2514,8 @@ snapshots:
   '@floating-ui/utils@0.2.11': {}
 
   '@fontsource-variable/wix-madefor-text@5.2.8': {}
+
+  '@fontsource-variable/wix-madefor-text@6.0.3': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -3888,6 +4008,8 @@ snapshots:
 
   hono@5.0.3: {}
 
+  hono@5.0.7: {}
+
   html-void-elements@3.0.0: {}
 
   ignore@5.3.2: {}
@@ -4761,6 +4883,14 @@ snapshots:
   yallist@3.1.1: {}
 
   yocto-queue@0.1.0: {}
+
+  zag-hono-jsx@0.1.2(hono@5.0.7):
+    dependencies:
+      '@zag-js/core': 1.49.2
+      '@zag-js/types': 1.49.2
+      '@zag-js/utils': 1.49.2
+      '@zag-js/vanilla': 1.49.2
+      hono: 5.0.7
 
   zod-validation-error@4.0.2(zod@4.4.3):
     dependencies:

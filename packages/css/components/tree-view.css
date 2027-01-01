@@ -1,0 +1,155 @@
+/* TreeView — root / tree / branch / branch-control / branch-indicator / branch-text / branch-content /
+              branch-indent-guide / item / item-text / node-rename-input
+
+   branch-control と item が、それぞれ 1 行になる。状態は Zag.js が付ける属性で見る
+     branch-control・item  data-selected / data-disabled
+     branch-indicator      data-state（open / closed）
+     branch-content        hidden（閉じている） */
+
+@layer ui.components {
+  [data-scope="tree-view"][data-part="root"] {
+    font-family: var(--ui-font-sans);
+    font-feature-settings: var(--ui-font-feature);
+    font-size: var(--ui-text-sm);
+    line-height: var(--ui-leading-ui);
+    letter-spacing: var(--ui-tracking);
+  }
+  [data-scope="tree-view"][data-part="tree"] {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 0.5);
+    padding: calc(var(--ui-spacing) * 2);
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+  }
+
+  /* ---- 行 ---------------------------------------------------------------- */
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]) {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--ui-spacing) * 1.5);
+    padding: var(--ui-spacing) calc(var(--ui-spacing) * 2);
+    border-radius: var(--ui-radius-md);
+    color: var(--ui-color-fg-soft);
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--ui-duration-fast);
+    transition-timing-function: var(--ui-ease);
+  }
+  /* branch-indicator の幅と gap の分だけ下げて、文字の位置を branch-control とそろえる */
+  [data-scope="tree-view"][data-part="item"] {
+    padding-left: calc(var(--ui-spacing) * 7.5);
+  }
+  @media (hover: hover) {
+    [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]):where(
+        :hover:not([data-disabled])
+      ) {
+      background-color: var(--ui-color-hover);
+      color: var(--ui-color-fg);
+    }
+  }
+  @media (hover: none) {
+    [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]):where(
+        :active:not([data-disabled])
+      ) {
+      background-color: var(--ui-color-hover);
+      color: var(--ui-color-fg);
+    }
+  }
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]):where(
+      [data-selected]
+    ) {
+    background-color: var(--ui-color-surface-sunken);
+    color: var(--ui-color-fg);
+  }
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]):where(
+      [data-disabled]
+    ) {
+    cursor: not-allowed;
+    opacity: var(--ui-disabled-opacity);
+  }
+  [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]):where(
+      :focus-visible
+    ) {
+    outline: var(--ui-ring-width) solid var(--ui-color-ring);
+    outline-offset: var(--ui-ring-offset);
+  }
+  [data-scope="tree-view"]:is([data-part="branch-text"], [data-part="item-text"]) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---- 開閉の矢印。中身がなければ Lucide の ChevronRight と同じ形を描く ---- */
+  [data-scope="tree-view"][data-part="branch-indicator"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    color: var(--ui-color-fg-muted);
+    transition: rotate var(--ui-duration-fast) var(--ui-ease);
+  }
+  [data-scope="tree-view"][data-part="branch-indicator"]:where([data-state="open"]) {
+    rotate: 90deg;
+  }
+  [data-scope="tree-view"][data-part="branch-indicator"]:where(:empty)::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  /* ---- 中の項目 ---------------------------------------------------------- */
+  [data-scope="tree-view"][data-part="branch-content"] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ui-spacing) * 0.5);
+    padding-left: calc(var(--ui-spacing) * 4);
+  }
+  [data-scope="tree-view"][data-part="branch-indent-guide"] {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--ui-spacing) * 2);
+    width: 1px;
+    background-color: var(--ui-color-border);
+  }
+
+  /* 枠は付けず、行の文字と同じ見た目にする */
+  [data-scope="tree-view"][data-part="node-rename-input"] {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  /* ハイコントラスト表示では背景色がなくなるので、システムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"]):where(
+        [data-selected]
+      ) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    [data-scope="tree-view"][data-part="branch-indent-guide"],
+    [data-scope="tree-view"][data-part="branch-indicator"]:where(:empty)::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    :where([data-scope="tree-view"][data-part="branch-control"][data-selected])
+      > [data-scope="tree-view"][data-part="branch-indicator"]:where(:empty)::before {
+      background-color: HighlightText;
+    }
+  }
+}

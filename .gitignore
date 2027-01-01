@@ -26,3 +26,9 @@ dist-ssr
 .playwright-mcp
 # Playwright スクショ確認用 (root に吐き出した png は commit しない)
 /*.png
+
+# packages/ のビルドの出力
+/packages/*/css
+/packages/*/LICENSE
+/packages/*/THIRD_PARTY_LICENSES
+/packages/.tarballs

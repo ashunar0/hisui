@@ -1,0 +1,66 @@
+{
+  "name": "@hisui-ui/react",
+  "version": "0.1.0",
+  "description": "hisui のデザインが付いた React の UI コンポーネント",
+  "keywords": [
+    "accessibility",
+    "components",
+    "css-variables",
+    "design-system",
+    "react",
+    "ui"
+  ],
+  "license": "MIT",
+  "author": "ashunar0",
+  "homepage": "https://github.com/ashunar0/hisui/tree/main/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/ashunar0/hisui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashunar0/hisui.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "css",
+    "THIRD_PARTY_LICENSES"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./functions": {
+      "types": "./dist/functions.d.ts",
+      "default": "./dist/functions.js"
+    },
+    "./styles.css": "./css/styles.css",
+    "./page.css": "./css/page.css",
+    "./tailwind.css": "./css/tailwind.css"
+  },
+  "dependencies": {
+    "@design-css/react": "0.1.2",
+    "@design-css/styles": "0.1.2",
+    "@fontsource-variable/wix-madefor-text": "^6.0.3",
+    "@zag-js/react": "1.49.2",
+    "@zag-js/splitter": "1.49.2",
+    "@zag-js/tree-view": "1.49.2"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  }
+}

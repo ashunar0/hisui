@@ -1,0 +1,173 @@
+/* hisui のデザイン。元のトークンから変換した */
+
+:root,
+[data-theme] {
+  color-scheme: light;
+
+  /* ==== 必須 ==== */
+
+  /* 面 */
+  --ui-color-bg: #fff; /* ページの背景 */
+  --ui-color-surface: #fff; /* カード・ダイアログ・入力欄の背景 */
+  --ui-color-surface-sunken: #eaebec; /* 一段沈んだ面（控えめなボタン、Badge など） */
+  --ui-color-hover: oklch(97% 0 0); /* マウスを重ねた項目の背景 */
+
+  /* 文字 */
+  --ui-color-fg: oklch(20.5% 0 0); /* 見出し・主要な文字 */
+  --ui-color-fg-soft: oklch(37.1% 0 0); /* 本文 */
+  --ui-color-fg-muted: oklch(55.6% 0 0); /* 補助・ラベル */
+  --ui-color-fg-subtle: oklch(70.8% 0 0); /* 最も薄い文字 */
+
+  /* 線 */
+  --ui-color-border: oklch(92.2% 0 0); /* 枠線・区切り線 */
+  --ui-color-border-strong: oklch(55.6% 0 0); /* 濃い枠線（Checkbox など） */
+
+  /* アクセント（accent） */
+  --ui-color-accent-subtle: oklch(98.4% 0.014 180.72); /* 淡い背景 */
+  --ui-color-accent-border: oklch(91% 0.096 180.426); /* 淡い背景に合う枠線 */
+  --ui-color-accent-fg: oklch(51.1% 0.096 186.391); /* 淡い背景の上の文字 */
+  --ui-color-accent-solid: oklch(51.1% 0.096 186.391); /* 塗り */
+  --ui-color-accent-solid-fg: #fff; /* 塗りの上の文字 */
+
+  /* 成功（success） */
+  --ui-color-success-subtle: oklch(97.9% 0.021 166.113); /* 淡い背景 */
+  --ui-color-success-border: oklch(90.5% 0.093 164.15); /* 淡い背景に合う枠線 */
+  --ui-color-success-fg: oklch(50.8% 0.118 165.612); /* 淡い背景の上の文字 */
+  --ui-color-success-solid: oklch(59.6% 0.145 163.225); /* 塗り */
+  --ui-color-success-solid-fg: #fff; /* 塗りの上の文字 */
+
+  /* エラー・削除（danger） */
+  --ui-color-danger-subtle: oklch(96.9% 0.015 12.422); /* 淡い背景 */
+  --ui-color-danger-border: oklch(89.2% 0.058 10.001); /* 淡い背景に合う枠線 */
+  --ui-color-danger-fg: oklch(51.4% 0.222 16.935); /* 淡い背景の上の文字 */
+  --ui-color-danger-solid: oklch(58.6% 0.253 17.585); /* 塗り */
+  --ui-color-danger-solid-fg: #fff; /* 塗りの上の文字 */
+
+  /* 注意（warning） */
+  --ui-color-warning-subtle: oklch(98.7% 0.022 95.277); /* 淡い背景 */
+  --ui-color-warning-border: oklch(92.4% 0.12 95.746); /* 淡い背景に合う枠線 */
+  --ui-color-warning-fg: oklch(55.5% 0.163 48.998); /* 淡い背景の上の文字 */
+  --ui-color-warning-solid: oklch(66.6% 0.179 58.318); /* 塗り */
+  --ui-color-warning-solid-fg: #fff; /* 塗りの上の文字 */
+
+  /* お知らせ（info） */
+  --ui-color-info-subtle: oklch(97.7% 0.013 236.62); /* 淡い背景 */
+  --ui-color-info-border: oklch(90.1% 0.058 230.902); /* 淡い背景に合う枠線 */
+  --ui-color-info-fg: oklch(50% 0.134 242.749); /* 淡い背景の上の文字 */
+  --ui-color-info-solid: oklch(58.8% 0.158 241.966); /* 塗り */
+  --ui-color-info-solid-fg: #fff; /* 塗りの上の文字 */
+
+  /* フォーカスの輪 */
+  --ui-color-ring: oklch(70.8% 0 0); /* フォーカスの輪の色 */
+
+  /* 書体 */
+  --ui-font-sans: "Wix Madefor Text Variable", ui-sans-serif, system-ui, sans-serif; /* 書体 */
+
+  /* 角丸 */
+  --ui-radius-sm: 0.25rem; /* 小（一覧の項目など） */
+  --ui-radius-md: 0.375rem; /* 中（ボタン・入力欄・メニュー） */
+  --ui-radius-lg: 0.5rem; /* 大（カード・ダイアログ） */
+
+  /* 影 */
+  --ui-shadow-raised:
+    0 1px 0 rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.06), 0 0 4px rgba(0, 0, 0, 0.03); /* 置かれた面（浮かせたカード） */
+  --ui-shadow-floating:
+    0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 4px rgba(0, 0, 0, 0.03); /* 浮かせて出す面（メニュー・ダイアログ） */
+
+  /* ==== 省略可（標準と違う項目だけ） ==== */
+
+  /* 色の派生 */
+  --ui-color-surface-muted: oklch(98.5% 0 0); /* わずかに沈んだ面 */
+  --ui-color-surface-sunken-hover: #dcddde; /* 沈んだ面のホバー */
+  --ui-color-active: oklch(92.2% 0 0); /* 押している・開いている項目の背景 */
+  --ui-color-border-muted: oklch(97% 0 0); /* 薄い区切り線 */
+  --ui-color-invalid: oklch(64.5% 0.246 16.439); /* 入力エラーの枠 */
+  --ui-color-overlay: rgb(0 0 0 / 0.3); /* ダイアログの背面 */
+  --ui-color-selected: var(--ui-color-active); /* 選択中の行の背景 */
+  --ui-color-link: currentColor; /* リンクの文字 */
+
+  /* 文字組み */
+  --ui-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace; /* 等幅の書体 */
+  --ui-leading-ui: calc(1.25 / 0.875); /* 行間: ボタン・ラベルなど */
+  --ui-leading-heading: calc(1.75 / 1.125); /* 行間: 見出し */
+  --ui-leading-body: 1.5; /* 行間: 本文 */
+
+  /* 形 */
+  --ui-input-radius: var(--ui-radius-sm); /* 入力欄の角丸 */
+  --ui-shadow-thumb:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); /* Switch のつまみと、選択中のタブの影 */
+
+  /* 大きさ */
+  --ui-icon-button-size-xs: 1.5rem; /* アイコンだけのボタン xs */
+  --ui-icon-button-size-sm: 1.75rem; /* アイコンだけのボタン sm */
+  --ui-icon-button-size-md: 2rem; /* アイコンだけのボタン md */
+  --ui-icon-button-size-lg: 2.5rem; /* アイコンだけのボタン lg */
+  --ui-icon-button-size-xl: 3rem; /* アイコンだけのボタン xl */
+
+  /* フォーカスの輪 */
+  --ui-ring-offset: 0px; /* 部品からの距離 */
+  --ui-input-ring-offset: 0px; /* 入力欄の輪の距離。-1px で枠線に重なる */
+
+  /* 部品ごとの色の使い方 */
+  --ui-button-bg: var(--ui-color-fg); /* 標準のボタンの背景 */
+  --ui-button-bg-hover: var(--ui-color-fg-soft); /* 標準のボタンのホバー */
+  --ui-button-fg: var(--ui-color-bg); /* 標準のボタンの文字 */
+  --ui-checked-bg: var(--ui-color-fg); /* 選択中の Checkbox・Radio・Switch の背景 */
+  --ui-checked-fg: var(--ui-color-bg); /* 選択中の印 */
+  --ui-placeholder: var(--ui-color-fg-subtle); /* プレースホルダーの文字 */
+  --ui-switch-thumb: var(--ui-color-bg); /* Switch のつまみ */
+
+  /* 入力欄 */
+  --ui-input-disabled-opacity: var(--ui-disabled-opacity); /* 無効な入力欄の不透明度 */
+  --ui-input-disabled-bg: var(--ui-color-surface-sunken); /* 無効な入力欄の背景 */
+  --ui-input-disabled-fg: var(--ui-color-fg); /* 無効な入力欄の文字 */
+
+  /* 候補の一覧（Select・Menu） */
+  --ui-item-indicator: currentColor; /* 選択中の項目のチェックと、Sidebar の現在のページの文字 */
+
+  /* DatePicker */
+  --ui-date-radius: 9999px; /* カレンダーの日の角丸 */
+}
+
+/* ダークモード。変わる値だけを書く */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-color-bg: oklch(14.5% 0 0);
+  --ui-color-surface: oklch(20.5% 0 0);
+  --ui-color-surface-sunken: #272728;
+  --ui-color-hover: oklch(26.9% 0 0);
+  --ui-color-fg: oklch(98.5% 0 0);
+  --ui-color-fg-soft: oklch(87% 0 0);
+  --ui-color-fg-muted: oklch(70.8% 0 0);
+  --ui-color-fg-subtle: oklch(55.6% 0 0);
+  --ui-color-border: oklch(26.9% 0 0);
+  --ui-color-border-strong: oklch(70.8% 0 0);
+  --ui-color-accent-subtle: oklch(27.7% 0.046 192.524);
+  --ui-color-accent-border: oklch(38.6% 0.063 188.416);
+  --ui-color-accent-fg: oklch(77.7% 0.152 181.912);
+  --ui-color-accent-solid: oklch(70.4% 0.14 182.503);
+  --ui-color-accent-solid-fg: oklch(27.7% 0.046 192.524);
+  --ui-color-success-subtle: oklch(26.2% 0.051 172.552);
+  --ui-color-success-border: oklch(37.8% 0.077 168.94);
+  --ui-color-success-fg: oklch(76.5% 0.177 163.223);
+  --ui-color-danger-subtle: oklch(27.1% 0.105 12.094);
+  --ui-color-danger-border: oklch(41% 0.159 10.272);
+  --ui-color-danger-fg: oklch(71.2% 0.194 13.428);
+  --ui-color-danger-solid: oklch(64.5% 0.246 16.439);
+  --ui-color-danger-solid-fg: oklch(96.9% 0.015 12.422);
+  --ui-color-warning-subtle: oklch(27.9% 0.077 45.635);
+  --ui-color-warning-border: oklch(41.4% 0.112 45.904);
+  --ui-color-warning-fg: oklch(82.8% 0.189 84.429);
+  --ui-color-info-subtle: oklch(29.3% 0.066 243.157);
+  --ui-color-info-border: oklch(39.1% 0.09 240.876);
+  --ui-color-info-fg: oklch(74.6% 0.16 232.661);
+  --ui-color-ring: oklch(55.6% 0 0);
+  --ui-shadow-floating:
+    0 1px 0 rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 4px rgba(0, 0, 0, 0.2);
+  --ui-color-surface-muted: oklch(20.5% 0 0);
+  --ui-color-surface-sunken-hover: #34343a;
+  --ui-color-active: oklch(37.1% 0 0);
+  --ui-color-border-muted: oklch(26.9% 0 0);
+}

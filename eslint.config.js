@@ -6,8 +6,8 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  // src/hono/generated は src/components/ui から作る。元のほうを見る
-  globalIgnores(['**/dist', '**/.next/**', 'src/hono/generated']),
+  // src/hono/generated は src/components/ui から、packages/hono/src/components は packages/react から作る。元のほうを見る
+  globalIgnores(['**/dist', '**/.next/**', 'src/hono/generated', 'packages/hono/src/components']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -21,7 +21,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/components/ui/**/*.{ts,tsx}'],
+    files: ['src/components/ui/**/*.{ts,tsx}', 'packages/react/src/**/*.{ts,tsx}'],
     rules: {
       'react-refresh/only-export-components': 'off',
     },
@@ -30,6 +30,8 @@ export default defineConfig([
     // Hono の signal で書いたもの。React の規則は、signal への代入を state の書き換えとみなしてエラーにする
     files: [
       'src/hono/**/*.{ts,tsx}',
+      'packages/hono/src/**/*.{ts,tsx}',
+      'examples/hono/**/*.{ts,tsx}',
       'playground/hono/signal/{a,b}/**/*.{ts,tsx}',
       'playground/hono/signal/{demo,samples}-signal.tsx',
     ],

@@ -40,7 +40,8 @@
     "test": "node --test test/*.test.mjs",
     "preview": "vite preview",
     "build:registry": "node scripts/inject-use-client.mjs && node scripts/build-registry.mjs && node scripts/build-hono.mjs",
-    "check:hono": "tsc -p src/hono"
+    "check:hono": "tsc -p src/hono",
+    "build:packages": "node scripts/build-packages.mjs"
   },
   "devDependencies": {
     "@ark-ui/react": "^5.40.3",

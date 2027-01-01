@@ -1,0 +1,107 @@
+/* Splitter — root / panel / resize-trigger / resize-trigger-indicator
+
+   状態は Zag.js が付ける属性で見る
+     全部             data-orientation（horizontal / vertical）
+     resize-trigger   data-dragging / data-disabled
+   並べ方とパネルの大きさは、Zag.js が style に入れる */
+
+@layer ui.components {
+  [data-scope="splitter"][data-part="root"] {
+    /* 境界の z-index を、ページのほかの要素と比べさせない */
+    isolation: isolate;
+    border: var(--ui-border-width) solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background-color: var(--ui-color-surface);
+  }
+
+  /* ---- 境界 -------------------------------------------------------------- */
+  [data-scope="splitter"][data-part="resize-trigger"] {
+    position: relative;
+    /* つかめる範囲（::after）を、隣のパネルの中身より手前に置く */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ui-color-border);
+    outline: none;
+    transition: background-color var(--ui-duration-fast) var(--ui-ease);
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-orientation="horizontal"]) {
+    width: 1px;
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-orientation="vertical"]) {
+    height: 1px;
+  }
+  @media (hover: hover) {
+    [data-scope="splitter"][data-part="resize-trigger"]:where(:hover) {
+      background-color: var(--ui-color-fg-muted);
+    }
+  }
+  /* 幅が 1px なので、フォーカスも輪ではなく線の色で示す */
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-dragging], :focus-visible) {
+    background-color: var(--ui-color-fg);
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-disabled]) {
+    opacity: var(--ui-disabled-opacity);
+  }
+
+  /* 線の 1px だけではつかみにくいので、見た目を変えずに、つかめる範囲を前後に広げる。タッチでは 24px 以上にする */
+  [data-scope="splitter"][data-part="resize-trigger"]::after {
+    --_grab: -4px;
+
+    content: "";
+    position: absolute;
+    inset: 0 var(--_grab);
+  }
+  [data-scope="splitter"][data-part="resize-trigger"]:where([data-orientation="vertical"])::after {
+    inset: var(--_grab) 0;
+  }
+  @media (pointer: coarse) {
+    [data-scope="splitter"][data-part="resize-trigger"]::after {
+      --_grab: -12px;
+    }
+  }
+
+  /* ---- つまみ ------------------------------------------------------------ */
+  [data-scope="splitter"][data-part="resize-trigger-indicator"] {
+    position: absolute;
+    border-radius: 9999px;
+    background-color: var(--ui-color-fg-muted);
+    opacity: 0;
+    transition: opacity var(--ui-duration-fast) var(--ui-ease);
+  }
+  [data-scope="splitter"][data-part="resize-trigger-indicator"]:where(
+      [data-orientation="horizontal"]
+    ) {
+    width: 0.25rem;
+    height: 1.5rem;
+  }
+  [data-scope="splitter"][data-part="resize-trigger-indicator"]:where(
+      [data-orientation="vertical"]
+    ) {
+    width: 1.5rem;
+    height: 0.25rem;
+  }
+  :where([data-scope="splitter"][data-part="resize-trigger"]:is(:hover, [data-dragging]))
+    > [data-scope="splitter"][data-part="resize-trigger-indicator"] {
+    opacity: 1;
+  }
+
+  /* ハイコントラスト表示では背景色がなくなるので、システムの色で描く */
+  @media (forced-colors: active) {
+    [data-scope="splitter"]:is(
+        [data-part="resize-trigger"],
+        [data-part="resize-trigger-indicator"]
+      ) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    [data-scope="splitter"][data-part="resize-trigger"]:where(
+        :hover,
+        [data-dragging],
+        :focus-visible
+      ) {
+      background-color: Highlight;
+    }
+  }
+}

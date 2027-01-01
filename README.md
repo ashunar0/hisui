@@ -8,6 +8,8 @@ React component registry。 Web 標準の要素と CSS で組んだ 73 個の pr
 - **`"use client"` 自動付与**: 必要な primitive にのみ注入済 (Server Component でも使える 30 個は plain。 [一覧](#nextjs-の-server-component-で使う))
 - 依存も自動 install (pnpm / yarn / npm / bun 自動検出)
 
+> この README は、ソースをコピーする CLI（`hisui-ui`）の説明。CLI は 0.4.0 が最後のバージョンで、今後は npm からインストールするパッケージの [`@hisui-ui/react`](packages/react/README.md) と [`@hisui-ui/hono`](packages/hono/README.md) を更新する。
+
 ## Quick start
 
 任意の Next.js または Vite project で:
