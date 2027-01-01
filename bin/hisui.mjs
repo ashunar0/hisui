@@ -357,7 +357,7 @@ async function loadConfig() {
   const path = join(cwd, CONFIG_FILE);
   if (!(await exists(path))) {
     throw new Error(
-      `${CONFIG_FILE} not found. Run \`npx hisui init\` first.`,
+      `${CONFIG_FILE} not found. Run \`npx hisui-ui init\` first.`,
     );
   }
   const config = JSON.parse(await readFile(path, "utf8"));
