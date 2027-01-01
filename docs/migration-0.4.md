@@ -13,7 +13,7 @@ props や部品の削除は無い。型エラーになるのは、Table のセ�
 
 `lib/slot.ts` と `@ark-ui/react` は、0.3.0 のままでよい。
 
-`add` は、CLI のバージョンに関係なく、GitHub の main にある部品を書き出す。0.3.0 の CLI で `add` しても、0.4.0 以降の部品になる。0.3.0 の部品が必要な場合は、取得元にタグを指定する。
+0.4.0 の CLI は、GitHub の `v0.4.0` のタグにある部品を書き出す。0.3.0 以前の CLI は main から取得するので、0.3.0 の部品にはならず、main の整理後は動かなくなる。0.3.0 の部品が必要な場合は、取得元にタグを指定する。
 
 ```bash
 HISUI_REGISTRY=https://raw.githubusercontent.com/ashunar0/hisui/v0.3.0 npx hisui-ui@0.3.0 add button
@@ -124,6 +124,8 @@ HISUI_REGISTRY=https://raw.githubusercontent.com/ashunar0/hisui/v0.3.0 npx hisui
 
 0.4.0 の CLI で変わること。`init` をやり直す必要は無い。
 
+- `init` と `add` は、部品を main ではなく `v0.4.0` のタグから取得する。CLI は 0.4.0 が最後のバージョン
+- `init` が `hisui.json` に書く `$schema` の URL を、`https://raw.githubusercontent.com/ashunar0/hisui/v0.4.0/registry/schema.json` に変えた。これまでの URL にはファイルが無かった。`add` は `$schema` を使わないので、以前の `hisui.json` はそのままでも動く。エディタで入力補完を使う場合は書き換える
 - `init` は、`tsconfig.json` の `paths` に alias が無ければ、`package.json` の `imports` の alias（`#/` など）を使う。足りない指定は `imports` に書き足す。これまでは、`paths` に `@/*` を書き足していた
 - `init` は、`paths` のうち、パッケージの外（`../`）を指す alias を使わない
 - `init` は、`tailwindcss` と `@tailwindcss/vite` を `devDependencies` に入れる。すでに `dependencies` にある場合は移さない。Astro では、これまでどおり `dependencies` に入れる

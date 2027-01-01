@@ -6,9 +6,15 @@
 
 1. 部品のファイルを編集している場合は、コミットしておく。`hisui add` は上書きする
 2. `@ark-ui/react` を 5.40.3 以上に更新する（`add` は、インストール済みのバージョンを更新しないことがある）
-3. `npx hisui-ui@0.3.0 add <使っている部品>` を実行する。共通の CSS（`styles/`）も更新される
+3. `npx hisui-ui@0.4.0 add <使っている部品>` を実行する。共通の CSS（`styles/`）も更新される。書き出すのは 0.4.0 の部品なので、[migration-0.4.md](migration-0.4.md) の変更も確認する
 4. 型検査を実行し、エラーになった所を下の一覧で確認する
 5. 型エラーにならない変更もある。「[型検査では見つからない変更](#型検査では見つからない変更)」を確認する
+
+0.3.0 の部品が必要な場合は、取得元にタグを指定する。0.3.0 の CLI は、指定しないと main から取得する。
+
+```bash
+HISUI_REGISTRY=https://raw.githubusercontent.com/ashunar0/hisui/v0.3.0 npx hisui-ui@0.3.0 add button
+```
 
 使っている部品は、まとめて更新する。`styles/` だけが新しくなると、0.2.0 の部品の文字の大きさが変わることがある。
 `lucide-react` は、hisui の部品では使わなくなった。
@@ -23,7 +29,7 @@
 
 0.3.0 から、Chart 以外の部品を Hono JSX でも使える。使い方と React 版との違いは、[README の「Hono JSX で使う」](../README.md#hono-jsx-で使う)にある。
 
-- CLI は 0.3.0 以降を使う。0.2.0 は `hisui.json` の `runtime` を読まず、Hono のプロジェクトにも React 版を書き出す。`npx hisui-ui@0.3.0 init` のように、バージョンを付けて実行する
+- CLI は 0.4.0 を使う。0.2.0 は `hisui.json` の `runtime` を読まず、Hono のプロジェクトにも React 版を書き出す。`npx hisui-ui@0.4.0 init` のように、バージョンを付けて実行する
 - 0.2.0 で書き出した React 版が残っているときは、`hisui init --runtime hono` を実行してから、使う部品を `add` し直す。`react`、`react-dom`、`@ark-ui/react` は、ほかで使っていなければ削除してよい
 - React のプロジェクトには影響しない。`package.json` に `react` があれば、これまでどおり React 版になる
 

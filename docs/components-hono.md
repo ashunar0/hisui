@@ -16,7 +16,7 @@ HTML の形、CSS、素の JS は React 版と共通なので、先に [componen
 
 - CSS と素の JS は、`src/components/ui/<name>/` のものが目録に入る。Hono 用のフォルダには置かない
 - `pnpm build:registry` が React と Hono の両方を作り、`pnpm check:hono` が型検査をする
-- 生成したファイルもコミットする。CLI は GitHub にあるファイルをそのまま取得する
+- 生成したファイルもコミットする。CLI は GitHub のタグにあるファイルをそのまま取得する
 
 ### 部品の分類
 

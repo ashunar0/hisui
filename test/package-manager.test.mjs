@@ -94,6 +94,17 @@ for (const { lockfile, pm, commands } of CASES) {
   });
 }
 
+test("init: $schema は、package.json と同じバージョンのタグにある schema.json を指す", async (t) => {
+  const dir = await createProject(t, {});
+  await runCli(dir, "init");
+  const config = JSON.parse(await readFile(join(dir, "hisui.json"), "utf8"));
+  const { version } = JSON.parse(await readFile(join(ROOT, "package.json"), "utf8"));
+  const base = `https://raw.githubusercontent.com/ashunar0/hisui/v${version}/`;
+  assert.ok(config.$schema.startsWith(base), config.$schema);
+  // タグに入るファイルが、このリポジトリにあること
+  JSON.parse(await readFile(join(ROOT, config.$schema.slice(base.length)), "utf8"));
+});
+
 test("add: hisui.json に packageManager が無ければ、bun.lock から bun と判定する", async (t) => {
   const config = {
     framework: "vite",

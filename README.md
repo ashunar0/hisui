@@ -38,7 +38,14 @@ export default defineConfig({
 
 ## Commands
 
-以前のバージョンから更新する場合は、先に移行の文書を読む。0.3.0 からは [docs/migration-0.4.md](docs/migration-0.4.md)、0.2.0 からは [docs/migration-0.3.md](docs/migration-0.3.md) と両方。
+### CLI のバージョン
+
+CLI は 0.4.0 が最後のバージョン。今後は、npm のパッケージとして配布する形に変わる。
+
+- 0.4.0 の CLI は、GitHub の `v0.4.0` のタグから primitive を取得する。main が変わっても、`init` と `add` の結果は変わらない
+- 0.3.0 以前の CLI は main から取得するので、main の整理後は動かなくなる。`npx hisui-ui@0.4.0 add button` のように、0.4.0 を指定して実行する
+
+以前のバージョンから更新する場合は、先に移行の文書を読む。0.3.0 からは [docs/migration-0.4.md](https://github.com/ashunar0/hisui/blob/v0.4.0/docs/migration-0.4.md)、0.2.0 からは [docs/migration-0.3.md](https://github.com/ashunar0/hisui/blob/v0.4.0/docs/migration-0.3.md) と両方。
 
 ### `hisui init`
 
@@ -455,7 +462,7 @@ global css に `styles/` の `@import` が無い場合、`hisui add` は追加�
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/ashunar0/hisui/main/registry/schema.json",
+  "$schema": "https://raw.githubusercontent.com/ashunar0/hisui/v0.4.0/registry/schema.json",
   "framework": "next",
   "css": "src/app/globals.css",
   "aliases": {
@@ -483,7 +490,7 @@ global css に `styles/` の `@import` が無い場合、`hisui add` は追加�
 
 ## 環境変数
 
-- `HISUI_REGISTRY` — registry base URL を上書き (default: `https://raw.githubusercontent.com/ashunar0/hisui/main`)。 ローカルの変更を試すときは、hisui のフォルダで `python3 -m http.server 8080` などで HTTP サーバを起動し、`HISUI_REGISTRY=http://localhost:8080` を指定する（`file://` は使えない）
+- `HISUI_REGISTRY` — registry base URL を上書き (default: `https://raw.githubusercontent.com/ashunar0/hisui/v0.4.0`)。 ローカルの変更を試すときは、hisui のフォルダで `python3 -m http.server 8080` などで HTTP サーバを起動し、`HISUI_REGISTRY=http://localhost:8080` を指定する（`file://` は使えない）
 
 ## Available primitives
 
@@ -504,6 +511,7 @@ hisui/
 ├── registry/                  shadcn-compatible manifest (機械生成)
 │   ├── index.json             全 primitive 一覧
 │   ├── init.json              base files manifest
+│   ├── schema.json            hisui.json の JSON Schema (手書き)
 │   └── <name>.json            各 primitive の manifest
 ├── playground/hono/           Hono JSX で同じ部品を表示する確認用のページ (配布の対象外)
 ├── playground/check/          変更前後や React と Hono の違いを比べるスクリプト (配布の対象外)

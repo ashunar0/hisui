@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "hisui.json",
+  "description": "hisui の CLI の設定。hisui init が生成する",
+  "type": "object",
+  "required": ["css", "aliases", "paths"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "framework": {
+      "description": "init が package.json から判定したフレームワーク",
+      "enum": ["next", "vite", "astro", "unknown"]
+    },
+    "runtime": {
+      "description": "hono なら Hono 版を使う。省略すると React 版",
+      "enum": ["react", "hono"]
+    },
+    "css": {
+      "description": "@import を追加する global css のパス",
+      "type": "string"
+    },
+    "aliases": {
+      "description": "書き出すファイルの import に使う alias",
+      "type": "object",
+      "required": ["ui", "lib"],
+      "properties": {
+        "ui": { "type": "string" },
+        "lib": { "type": "string" }
+      }
+    },
+    "paths": {
+      "description": "ファイルの書き出し先",
+      "type": "object",
+      "required": ["ui", "lib"],
+      "properties": {
+        "ui": { "type": "string" },
+        "lib": { "type": "string" }
+      }
+    },
+    "packageManager": {
+      "description": "依存のインストールに使うパッケージマネージャ。省略するとロックファイルから判定する",
+      "enum": ["pnpm", "yarn", "bun", "npm"]
+    }
+  }
+}

@@ -6,9 +6,10 @@ import { dirname, join, relative } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 
-const REGISTRY_BASE =
-  process.env.HISUI_REGISTRY ??
-  "https://raw.githubusercontent.com/ashunar0/hisui/main";
+// main の変更に影響されないように、この CLI と同じバージョンのタグから取得する
+const DEFAULT_REGISTRY =
+  "https://raw.githubusercontent.com/ashunar0/hisui/v0.4.0";
+const REGISTRY_BASE = process.env.HISUI_REGISTRY ?? DEFAULT_REGISTRY;
 
 const CONFIG_FILE = "hisui.json";
 const TOKEN_MARKER_START = "/* hisui-ui:tokens:start */";
@@ -608,7 +609,8 @@ async function cmdInit(args) {
   log(`package manager: ${pm}`);
 
   const config = {
-    $schema: `${REGISTRY_BASE}/registry/schema.json`,
+    // hisui.json に残る URL なので、HISUI_REGISTRY の一時的な取得元は使わない
+    $schema: `${DEFAULT_REGISTRY}/registry/schema.json`,
     framework,
     // 書かなければ React
     ...(runtime === "hono" && { runtime }),

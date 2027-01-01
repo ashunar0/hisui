@@ -259,7 +259,7 @@ node operate.mjs scenarios/samples.mjs http://localhost:5340/signal/samples-reac
 
 ### 使い捨てのプロジェクトでの `hisui add`
 
-README の `HISUI_REGISTRY` の手順で、手元の registry を読ませる。公開中の CLI でも動くことを、`npx hisui-ui@latest add <name>` で確かめる。
+README の `HISUI_REGISTRY` の手順で、手元の registry を読ませる。公開中の CLI（0.4.0）は `v0.4.0` のタグから取得するので、`HISUI_REGISTRY` を指定しないと手元の変更は確かめられない。
 
 ## 手本にするファイル
 
