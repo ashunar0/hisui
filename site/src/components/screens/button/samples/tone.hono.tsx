@@ -4,7 +4,7 @@ export default function Tone() {
   return (
     <>
       <Button tone="neutral">neutral</Button>
-      <Button tone="accent">accent</Button>
+      <Button tone="primary">primary</Button>
       <Button tone="success">success</Button>
       <Button tone="danger">danger</Button>
       <Button tone="warning">warning</Button>
