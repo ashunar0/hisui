@@ -1,4 +1,4 @@
-/* Button・IconButton。標準と違うところだけを書く */
+/* Button・IconButton と、ボタンとして並ぶ Toggle・ToggleGroup。標準と違うところだけを書く */
 
 @layer ui.design {
   :root,
@@ -8,5 +8,14 @@
     --ui-icon-button-size-md: 2rem;
     --ui-icon-button-size-lg: 2.5rem;
     --ui-icon-button-size-xl: 3rem;
+  }
+
+  /* 標準（medium）では文字が細く見えるので、太くする */
+  :is(
+    [data-scope="button"][data-part="root"],
+    [data-scope="toggle"][data-part="root"],
+    [data-scope="toggle-group"][data-part="item"]
+  ) {
+    font-weight: var(--ui-font-semibold);
   }
 }
