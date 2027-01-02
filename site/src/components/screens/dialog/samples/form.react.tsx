@@ -30,7 +30,7 @@ export default function Form() {
           </Dialog.Body>
           <Dialog.Footer>
             <Dialog.CloseTrigger asChild>
-              <Button emphasis="outline">キャンセル</Button>
+              <Button variant="outline">キャンセル</Button>
             </Dialog.CloseTrigger>
             <Button type="submit">保存</Button>
           </Dialog.Footer>

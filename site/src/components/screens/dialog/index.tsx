@@ -1,16 +1,12 @@
-import { ComponentPage, type PropRow } from "../../shared/componentPage";
+import { ComponentPage, defineSamples, type PropRow } from "../../shared/componentPage";
 import type { Dialog } from "../../../lib/library/ui";
-import Basic from "./samples/basic.hono";
-import basicHono from "./samples/basic.hono.tsx?raw";
-import basicReact from "./samples/basic.react.tsx?raw";
-import Form from "./samples/form.hono";
-import formHono from "./samples/form.hono.tsx?raw";
-import formReact from "./samples/form.react.tsx?raw";
-import Confirm from "./samples/confirm.hono";
-import confirmHono from "./samples/confirm.hono.tsx?raw";
-import confirmReact from "./samples/confirm.react.tsx?raw";
 
-const root: PropRow<typeof Dialog.Root>[] = [
+const sample = defineSamples(
+  import.meta.glob("./samples/*.hono.tsx", { eager: true, import: "default" }),
+  import.meta.glob("./samples/*.tsx", { eager: true, import: "default", query: "?raw" }),
+);
+
+const rootRows: PropRow<typeof Dialog.Root>[] = [
   {
     name: "open",
     type: "boolean",
@@ -46,7 +42,7 @@ const root: PropRow<typeof Dialog.Root>[] = [
     name: "unmountOnExit",
     type: "boolean",
     default: "false",
-    description: "閉じている間は中身を描画しない。開くたびに、入力欄が最初の値に戻る",
+    description: "閉じている間は中身を描画しない",
   },
   {
     name: "initialFocusTo",
@@ -60,7 +56,7 @@ const root: PropRow<typeof Dialog.Root>[] = [
   },
   { name: "id", type: "string", description: "Dialog.Content の id。省略すると自動で付く" },
 ];
-const trigger: PropRow<typeof Dialog.Trigger>[] = [
+const triggerRows: PropRow<typeof Dialog.Trigger>[] = [
   {
     name: "asChild",
     type: "boolean",
@@ -68,38 +64,39 @@ const trigger: PropRow<typeof Dialog.Trigger>[] = [
     description: "button を作らず、子の要素を押して開閉する。Button を置く場合に使う",
   },
 ];
-const close: PropRow<typeof Dialog.CloseButton>[] = [
+const closeButtonRows: PropRow<typeof Dialog.CloseButton>[] = [
   { name: "label", type: "string", default: '"閉じる"', description: "読み上げの名前" },
 ];
 
-export const DialogScreen = () => (
-  <ComponentPage
-    name="Dialog"
-    examples={[
-      { title: "基本", Sample: Basic, hono: basicHono, react: basicReact },
-      {
-        title: "フォーム",
-        note: "unmountOnExit を指定すると、開くたびに入力欄が最初の値に戻ります。",
-        Sample: Form,
-        hono: formHono,
-        react: formReact,
-      },
-      {
-        title: "確認",
-        note: 'role="alertdialog" では、外側をクリックしても閉じません。',
-        Sample: Confirm,
-        hono: confirmHono,
-        react: confirmReact,
-      },
-    ]}
-    tables={[
-      { title: "Dialog.Root", rows: root },
-      { title: "Dialog.Trigger・Dialog.CloseTrigger", rows: trigger },
-      {
-        title: "Dialog.CloseButton",
-        note: "右上の × のボタンです。Dialog.Content の直下の先頭に置きます。",
-        rows: close,
-      },
-    ]}
-  />
-);
+export default function DialogScreen() {
+  return (
+    <ComponentPage
+      name="Dialog"
+      description="画面の中央に開き、確認や入力を求めます。一覧を見ながら入力する場合や、項目が多い場合は `Drawer` を使います。"
+      examples={[
+        sample("basic", { title: "基本" }),
+        sample("form", {
+          title: "フォーム",
+          note: "`unmountOnExit` を指定すると、開くたびに入力欄が最初の値に戻ります。",
+        }),
+        sample("confirm", {
+          title: "確認",
+          note: '`role="alertdialog"` では、外側をクリックしても閉じません。',
+        }),
+      ]}
+      cautions={[
+        "`form` の中に置かないでください。中の入力欄で Enter を押したときに、外側のフォームが送信されます。",
+        "削除などで、開いたボタンのある行が消える画面では、`returnFocusTo` を指定します。",
+      ]}
+      tables={[
+        { title: "Dialog.Root", rows: rootRows },
+        { title: "Dialog.Trigger・Dialog.CloseTrigger", rows: triggerRows },
+        {
+          title: "Dialog.CloseButton",
+          note: "右上の × のボタンです。`Dialog.Content` の直下の先頭に置きます。",
+          rows: closeButtonRows,
+        },
+      ]}
+    />
+  );
+}

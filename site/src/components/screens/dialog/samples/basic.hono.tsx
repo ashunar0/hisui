@@ -4,7 +4,7 @@ export default function Basic() {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <Button emphasis="outline">締め日の説明</Button>
+        <Button variant="outline">締め日の説明</Button>
       </Dialog.Trigger>
       <Dialog.Content>
         <Dialog.CloseButton />
