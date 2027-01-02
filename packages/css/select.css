@@ -1,0 +1,12 @@
+/* Select・Combobox・Menu。標準と違うところだけを書く */
+
+@layer ui.design {
+  /* 選択中のチェックを、項目の文字と同じ色にする */
+  :is(
+    [data-scope="select"],
+    [data-scope="combobox"],
+    [data-scope="menu"]
+  )[data-part="item-indicator"] {
+    color: currentColor;
+  }
+}

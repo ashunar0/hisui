@@ -1,0 +1,10 @@
+/* TreeView。標準と違うところだけを書く */
+
+@layer ui.design {
+  /* 選択中の項目は、背景だけで示す。ハイコントラスト表示では、システムの選択色のまま残す */
+  @media not (forced-colors: active) {
+    [data-scope="tree-view"]:is([data-part="branch-control"], [data-part="item"])[data-selected] {
+      color: var(--ui-color-fg);
+    }
+  }
+}

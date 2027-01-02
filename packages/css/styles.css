@@ -1,8 +1,13 @@
 /* hisui の CSS の入口。アプリは、tailwindcss より先にこの 1 行を読み込む */
 @import "@design-css/styles/styles.css"; /* コンポーネントの CSS とレイヤーの順番 */
 @import "@fontsource-variable/wix-madefor-text"; /* 書体 */
-@import "./design.css"; /* hisui のデザイン */
-@import "./components/empty.css"; /* hisui だけにあるコンポーネント */
-@import "./components/splitter.css"; /* React 版だけ。Hono 版では、ビルドのときにこの行を除く */
-@import "./components/tree-view.css"; /* 同上 */
-@import "./adjustments.css"; /* design.css の値では表せない、hisui の見た目 */
+@import "./design.css"; /* コンポーネント全般に共通する値 */
+/* コンポーネントごとの、標準と違うところ */
+@import "./button.css";
+@import "./date-picker.css";
+@import "./field.css";
+@import "./input.css";
+@import "./select.css";
+@import "./sidebar.css";
+@import "./switch.css";
+@import "./tree-view.css";

@@ -1,0 +1,12 @@
+/* Button・IconButton。標準と違うところだけを書く */
+
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-icon-button-size-xs: 1.5rem;
+    --ui-icon-button-size-sm: 1.75rem;
+    --ui-icon-button-size-md: 2rem;
+    --ui-icon-button-size-lg: 2.5rem;
+    --ui-icon-button-size-xl: 3rem;
+  }
+}

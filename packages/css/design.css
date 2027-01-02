@@ -1,4 +1,5 @@
-/* hisui のデザイン。元のトークンから変換した */
+/* hisui のデザイン。コンポーネント全般に共通する値だけを書く。
+   ボタンの大きさなど、コンポーネントだけの値は button.css などに書く */
 
 :root,
 [data-theme] {
@@ -22,12 +23,12 @@
   --ui-color-border: oklch(92.2% 0 0); /* 枠線・区切り線 */
   --ui-color-border-strong: oklch(55.6% 0 0); /* 濃い枠線（Checkbox など） */
 
-  /* アクセント（accent） */
-  --ui-color-accent-subtle: oklch(98.4% 0.014 180.72); /* 淡い背景 */
-  --ui-color-accent-border: oklch(91% 0.096 180.426); /* 淡い背景に合う枠線 */
-  --ui-color-accent-fg: oklch(51.1% 0.096 186.391); /* 淡い背景の上の文字 */
-  --ui-color-accent-solid: oklch(51.1% 0.096 186.391); /* 塗り */
-  --ui-color-accent-solid-fg: #fff; /* 塗りの上の文字 */
+  /* プライマリーカラー（primary） */
+  --ui-color-primary-subtle: oklch(98.4% 0.014 180.72); /* 淡い背景 */
+  --ui-color-primary-border: oklch(91% 0.096 180.426); /* 淡い背景に合う枠線 */
+  --ui-color-primary-fg: oklch(51.1% 0.096 186.391); /* 淡い背景の上の文字 */
+  --ui-color-primary-solid: oklch(51.1% 0.096 186.391); /* 塗り */
+  --ui-color-primary-solid-fg: #fff; /* 塗りの上の文字 */
 
   /* 成功（success） */
   --ui-color-success-subtle: oklch(97.9% 0.021 166.113); /* 淡い背景 */
@@ -82,6 +83,7 @@
   --ui-color-active: oklch(92.2% 0 0); /* 押している・開いている項目の背景 */
   --ui-color-border-muted: oklch(97% 0 0); /* 薄い区切り線 */
   --ui-color-invalid: oklch(64.5% 0.246 16.439); /* 入力エラーの枠 */
+  --ui-color-placeholder: var(--ui-color-fg-subtle); /* プレースホルダーの文字 */
   --ui-color-overlay: rgb(0 0 0 / 0.3); /* ダイアログの背面 */
   --ui-color-selected: var(--ui-color-active); /* 選択中の行の背景 */
   --ui-color-link: currentColor; /* リンクの文字 */
@@ -95,40 +97,11 @@
   --ui-leading-body: 1.5; /* 行間: 本文 */
 
   /* 形 */
-  --ui-input-radius: var(--ui-radius-sm); /* 入力欄の角丸 */
   --ui-shadow-thumb:
     0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); /* Switch のつまみと、選択中のタブの影 */
 
-  /* 大きさ */
-  --ui-icon-button-size-xs: 1.5rem; /* アイコンだけのボタン xs */
-  --ui-icon-button-size-sm: 1.75rem; /* アイコンだけのボタン sm */
-  --ui-icon-button-size-md: 2rem; /* アイコンだけのボタン md */
-  --ui-icon-button-size-lg: 2.5rem; /* アイコンだけのボタン lg */
-  --ui-icon-button-size-xl: 3rem; /* アイコンだけのボタン xl */
-
   /* フォーカスの輪 */
-  --ui-ring-offset: 0px; /* 部品からの距離 */
-  --ui-input-ring-offset: 0px; /* 入力欄の輪の距離。-1px で枠線に重なる */
-
-  /* 部品ごとの色の使い方 */
-  --ui-button-bg: var(--ui-color-fg); /* 標準のボタンの背景 */
-  --ui-button-bg-hover: var(--ui-color-fg-soft); /* 標準のボタンのホバー */
-  --ui-button-fg: var(--ui-color-bg); /* 標準のボタンの文字 */
-  --ui-checked-bg: var(--ui-color-fg); /* 選択中の Checkbox・Radio・Switch の背景 */
-  --ui-checked-fg: var(--ui-color-bg); /* 選択中の印 */
-  --ui-placeholder: var(--ui-color-fg-subtle); /* プレースホルダーの文字 */
-  --ui-switch-thumb: var(--ui-color-bg); /* Switch のつまみ */
-
-  /* 入力欄 */
-  --ui-input-disabled-opacity: var(--ui-disabled-opacity); /* 無効な入力欄の不透明度 */
-  --ui-input-disabled-bg: var(--ui-color-surface-sunken); /* 無効な入力欄の背景 */
-  --ui-input-disabled-fg: var(--ui-color-fg); /* 無効な入力欄の文字 */
-
-  /* 候補の一覧（Select・Menu） */
-  --ui-item-indicator: currentColor; /* 選択中の項目のチェックと、Sidebar の現在のページの文字 */
-
-  /* DatePicker */
-  --ui-date-radius: 9999px; /* カレンダーの日の角丸 */
+  --ui-ring-offset: 0px; /* コンポーネントからの距離 */
 }
 
 /* ダークモード。変わる値だけを書く */
@@ -144,11 +117,11 @@
   --ui-color-fg-subtle: oklch(55.6% 0 0);
   --ui-color-border: oklch(26.9% 0 0);
   --ui-color-border-strong: oklch(70.8% 0 0);
-  --ui-color-accent-subtle: oklch(27.7% 0.046 192.524);
-  --ui-color-accent-border: oklch(38.6% 0.063 188.416);
-  --ui-color-accent-fg: oklch(77.7% 0.152 181.912);
-  --ui-color-accent-solid: oklch(70.4% 0.14 182.503);
-  --ui-color-accent-solid-fg: oklch(27.7% 0.046 192.524);
+  --ui-color-primary-subtle: oklch(27.7% 0.046 192.524);
+  --ui-color-primary-border: oklch(38.6% 0.063 188.416);
+  --ui-color-primary-fg: oklch(77.7% 0.152 181.912);
+  --ui-color-primary-solid: oklch(70.4% 0.14 182.503);
+  --ui-color-primary-solid-fg: oklch(27.7% 0.046 192.524);
   --ui-color-success-subtle: oklch(26.2% 0.051 172.552);
   --ui-color-success-border: oklch(37.8% 0.077 168.94);
   --ui-color-success-fg: oklch(76.5% 0.177 163.223);

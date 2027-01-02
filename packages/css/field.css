@@ -1,0 +1,7 @@
+/* Field のラベルと、Fieldset の見出し。標準と違うところだけを書く */
+
+@layer ui.design {
+  :is([data-scope="field"][data-part="label"], [data-scope="fieldset"][data-part="legend"]) {
+    color: var(--ui-color-fg-soft);
+  }
+}
