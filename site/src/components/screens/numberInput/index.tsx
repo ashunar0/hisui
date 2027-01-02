@@ -54,6 +54,7 @@ export default function NumberInputScreen() {
       ]}
       cautions={[
         '値は、桁区切りのない文字列です（`"1234567"`）。未入力は空の文字列になります。',
+        "範囲外の値が入力された時点でエラーを表示する場合は、`onValueChange` で確認し、`Field.Root` の `invalid` と `Field.ErrorText` を指定します。",
         "範囲外の値も `onValueChange` に渡します。`noValidate` のフォームでは、アプリの側で検証します。",
       ]}
       tables={[

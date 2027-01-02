@@ -39,14 +39,14 @@ export default function TagsInputScreen() {
         sample("basic", { title: "基本", layout: "stack" }),
         sample("max", {
           title: "追加できる数",
-          note: "上限を超えた文字は入力欄に残り、エラーになります。",
+          note: "上限を超えた文字は入力欄に残り、残っている間はフォームを送信できません。",
           layout: "stack",
         }),
         sample("validation", { title: "形式の確認", layout: "stack" }),
       ]}
       cautions={[
         "全角と半角、大文字と小文字は、別のタグとして扱います。",
-        "メールアドレスなどの形式は確認しません。`onValueChange` で確認し、`invalid` と `Field.ErrorText` で伝えます。",
+        "メールアドレスなどの形式は確認しません。`onValueChange` で確認し、`Field.Root` の `invalid` と `Field.ErrorText` を指定します。",
       ]}
       tables={[
         { title: "TagsInput", note: "input 要素の属性も指定できます。", rows: tagsInputRows },

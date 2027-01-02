@@ -41,6 +41,7 @@ export default function TimeInputScreen() {
       ]}
       cautions={[
         "`onValueChange` は、欄を離れるか Enter を押したときに呼ばれます。入力の途中では呼ばれません。",
+        "欄を離れた時点でエラーを表示する場合は、`onValueChange` で範囲を確認し、`Field.Root` の `invalid` と `Field.ErrorText` を指定します。",
         "範囲外の時刻も `onValueChange` に渡します。`noValidate` のフォームでは、アプリの側で検証します。",
       ]}
       tables={[
