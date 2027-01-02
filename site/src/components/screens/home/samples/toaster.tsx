@@ -2,11 +2,11 @@ import { Button, Toaster, toaster } from "../../../../lib/library/ui";
 
 export const ToasterSample = () => (
   <div class="row">
-    <Button emphasis="outline" onClick={() => toaster.success({ title: "請求書を送付しました" })}>
+    <Button variant="outline" onClick={() => toaster.success({ title: "請求書を送付しました" })}>
       成功
     </Button>
     <Button
-      emphasis="outline"
+      variant="outline"
       onClick={() =>
         toaster.error({
           title: "保存できませんでした",
@@ -17,7 +17,7 @@ export const ToasterSample = () => (
       エラー
     </Button>
     <Button
-      emphasis="outline"
+      variant="outline"
       onClick={() =>
         toaster.create({
           title: "請求書を削除しました",

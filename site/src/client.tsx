@@ -8,7 +8,7 @@ import { findPage } from "./routes";
 startTheme();
 // 末尾の / は無視する
 const path = location.pathname.replace(/(?<=.)\/$/, "");
-const { title, Page } = findPage(path);
+const { title, Page } = await findPage(path);
 document.title = `${title} | ${siteName}`;
 render(
   <Layout path={path}>

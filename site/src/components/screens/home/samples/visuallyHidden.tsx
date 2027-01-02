@@ -3,7 +3,7 @@ import { Button, VisuallyHidden } from "../../../../lib/library/ui";
 export const VisuallyHiddenSample = () => (
   <div class="stack">
     <div>
-      <Button emphasis="outline">
+      <Button variant="outline">
         編集<VisuallyHidden>（INV-0128）</VisuallyHidden>
       </Button>
     </div>

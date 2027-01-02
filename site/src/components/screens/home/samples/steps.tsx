@@ -10,7 +10,7 @@ export const StepsSample = () => (
     <Actions>
       <Button
         size="sm"
-        emphasis="outline"
+        variant="outline"
         onClick={() => (step.value = Math.max(step.value - 1, 0))}
       >
         戻る

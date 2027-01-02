@@ -1,14 +1,14 @@
-import { Badge, type BadgeEmphasis, type BadgeTone } from "../../../../lib/library/ui";
+import { Badge, type BadgeVariant, type BadgeTone } from "../../../../lib/library/ui";
 
-const emphases: BadgeEmphasis[] = ["subtle", "solid", "outline"];
-const tones: BadgeTone[] = ["neutral", "accent", "success", "danger", "warning", "info"];
+const variants: BadgeVariant[] = ["subtle", "solid", "outline"];
+const tones: BadgeTone[] = ["neutral", "primary", "success", "danger", "warning", "info"];
 
 export const BadgeSample = () => (
   <div class="stack">
-    {emphases.map((emphasis) => (
-      <div key={emphasis} class="row">
+    {variants.map((variant) => (
+      <div key={variant} class="row">
         {tones.map((tone) => (
-          <Badge key={tone} emphasis={emphasis} tone={tone}>
+          <Badge key={tone} variant={variant} tone={tone}>
             {tone}
           </Badge>
         ))}

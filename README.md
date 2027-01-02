@@ -517,9 +517,10 @@ npm のパッケージ（`@hisui-ui/hono`・`@hisui-ui/react`）のコンポー�
 | `pnpm check:site` | 型チェックだけ。先に `pnpm build:packages` が必要 |
 
 - 画面はすべて `@hisui-ui/hono` で作り、ブラウザだけで描画する。配信するときは、存在しないパスで `index.html` を返す設定が必要
-- コンポーネントを追加したら、`site/src/lib/catalog.ts` の分類と、`site/src/components/screens/home/samples/` の見本も追加する。忘れると型エラーになる。hisui だけのものの分類は `site/src/lib/library/index.ts` に書く
-- 詳細ページは `site/src/components/screens/<名前>/` に作り、`site/src/routes/index.tsx` と、`catalog.ts` の `detailed` に追加する。見本は `samples/*.hono.tsx` と `samples/*.react.tsx` に書く。Hono の見本は、表示とコードの両方に同じファイルを使う
-- hisui に固有の内容（名前、import 元、hisui だけのコンポーネント）は `site/src/lib/library/` にある。詳細ページの見本だけは、コードとして表示するので、パッケージの名前を直接書いている
+- コンポーネントを追加したら、`site/src/lib/catalog.ts` の分類、`site/src/components/screens/home/samples/` の見本、詳細ページの 3 つを追加する。忘れると型エラーになる
+- 詳細ページは `site/src/components/screens/<名前>/` に作り、`site/src/routes/index.tsx` に追加する。見本は `samples/<見本の名前>.hono.tsx` と `.react.tsx` に書き、`index.tsx` の `sample("<見本の名前>", …)` で表示する。Hono の見本は、表示とコードの両方に同じファイルを使う。React の見本は、コードの表示と型チェックだけに使う
+- 見本のアイコンは、React では `lucide-react`、Hono では `@/icons`（`site/src/components/shared/icons/`）から import する
+- props の表は、名前と signal を渡せるかどうかを、Hono 版の型と照合する。デフォルト値と説明は照合しないので、変更した場合は表も修正する
 
 ## Repository layout
 

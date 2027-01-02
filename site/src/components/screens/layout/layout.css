@@ -13,25 +13,6 @@
   padding: calc(var(--ui-spacing) * 8) calc(var(--ui-spacing) * 6) calc(var(--ui-spacing) * 24);
 }
 
-/* レイヤーの外に書くと、Sidebar や Dialog の見出しの CSS より強くなる */
-@layer base {
-  h1,
-  h2,
-  h3 {
-    margin: 0;
-    font-weight: var(--ui-font-semibold);
-  }
-  h1 {
-    font-size: var(--ui-text-2xl);
-  }
-  h2 {
-    font-size: var(--ui-text-xl);
-  }
-  h3 {
-    font-size: var(--ui-text-base);
-  }
-}
-
 /* 見本の並べ方 */
 .row {
   display: flex;
@@ -51,7 +32,13 @@
   gap: calc(var(--ui-spacing) * 4);
 }
 
-@media (width <= 56rem) {
+/* AppShell の sidebarDrawer が、目次を隠す幅とそろえる */
+@media (width >= 48rem) {
+  .narrow-only {
+    display: none;
+  }
+}
+@media (width < 48rem) {
   .site-page {
     padding-inline: calc(var(--ui-spacing) * 4);
   }

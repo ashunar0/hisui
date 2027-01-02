@@ -20,7 +20,7 @@ export function TagSample() {
           </Tag.Root>
         ))}
       </Tag.Group>
-      <Button size="sm" emphasis="ghost" onClick={() => (statuses.value = initial)}>
+      <Button size="sm" variant="ghost" onClick={() => (statuses.value = initial)}>
         条件を元に戻す
       </Button>
     </div>

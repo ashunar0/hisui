@@ -1,4 +1,4 @@
-import { Tabs, type TabsEmphasis } from "../../../../lib/library/ui";
+import { Tabs, type TabsVariant } from "../../../../lib/library/ui";
 
 const tabs = [
   { value: "basic", label: "基本情報", content: "会社名と所在地を設定します。" },
@@ -6,9 +6,9 @@ const tabs = [
   { value: "billing", label: "請求", content: "次回の請求日は 2027/02/01 です。" },
 ];
 
-const Sample = ({ emphasis }: { emphasis: TabsEmphasis }) => (
-  <Tabs.Root defaultValue="basic" emphasis={emphasis}>
-    <Tabs.List aria-label={`会社の設定（${emphasis}）`}>
+const Sample = ({ variant }: { variant: TabsVariant }) => (
+  <Tabs.Root defaultValue="basic" variant={variant}>
+    <Tabs.List aria-label={`会社の設定（${variant}）`}>
       {tabs.map(({ value, label }) => (
         <Tabs.Trigger key={value} value={value}>
           {label}
@@ -26,7 +26,7 @@ const Sample = ({ emphasis }: { emphasis: TabsEmphasis }) => (
 
 export const TabsSample = () => (
   <div class="stack">
-    <Sample emphasis="subtle" />
-    <Sample emphasis="plain" />
+    <Sample variant="subtle" />
+    <Sample variant="plain" />
   </div>
 );

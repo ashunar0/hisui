@@ -1,18 +1,16 @@
 import { signal } from "hono/jsx/signal";
 import { AppShell, Button, Icon, IconButton, Input } from "../../../../lib/library/ui";
-import { Close } from "../../../shared/icons";
-import { MenuDialog } from "../../../shared/menuDialog";
+import { List, X } from "../../../shared/icons";
 import { SidebarSample } from "./sidebar";
 
 const isPanelOpen = signal(false);
-const isMenuOpen = signal(false);
 
 /** 画面全体に使うコンポーネントなので、高さを決めて、枠の中に表示する */
 export function AppShellSample() {
   return (
     <div class="app-shell-frame">
-      <AppShell.Root style={{ height: "24rem" }}>
-        <AppShell.Sidebar class="wide-only">
+      <AppShell.Root sidebarDrawer style={{ height: "24rem" }}>
+        <AppShell.Sidebar>
           <AppShell.Header>
             <strong>サンプル商事</strong>
           </AppShell.Header>
@@ -23,13 +21,17 @@ export function AppShellSample() {
         {/* ページの <main> の中に置くので、main として読み上げないようにする */}
         <AppShell.Main role="group" aria-label="本文">
           <AppShell.Header>
-            <MenuDialog title="サンプル商事" open={isMenuOpen}>
-              <SidebarSample label="メニューの見本（狭い画面）" />
-            </MenuDialog>
+            <AppShell.SidebarTrigger asChild>
+              <IconButton size="sm" label="メニューを開く">
+                <Icon>
+                  <List />
+                </Icon>
+              </IconButton>
+            </AppShell.SidebarTrigger>
             <strong style={{ flex: 1 }}>請求書</strong>
             <Button
               size="sm"
-              emphasis="outline"
+              variant="outline"
               aria-expanded={isPanelOpen.value ? "true" : "false"}
               onClick={() => (isPanelOpen.value = !isPanelOpen.value)}
             >
@@ -57,7 +59,7 @@ export function AppShellSample() {
                 onClick={() => (isPanelOpen.value = false)}
               >
                 <Icon>
-                  <Close />
+                  <X />
                 </Icon>
               </IconButton>
             </AppShell.Header>

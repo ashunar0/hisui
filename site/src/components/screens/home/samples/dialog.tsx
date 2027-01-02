@@ -17,7 +17,7 @@ export const DialogSample = () => (
         </Dialog.Body>
         <Dialog.Footer>
           <Dialog.CloseTrigger asChild>
-            <Button emphasis="outline">キャンセル</Button>
+            <Button variant="outline">キャンセル</Button>
           </Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild>
             <Button>追加</Button>
@@ -27,7 +27,7 @@ export const DialogSample = () => (
     </Dialog.Root>
     <Dialog.Root role="alertdialog">
       <Dialog.Trigger asChild>
-        <Button tone="danger" emphasis="outline">
+        <Button tone="danger" variant="outline">
           拠点を削除
         </Button>
       </Dialog.Trigger>
@@ -36,7 +36,7 @@ export const DialogSample = () => (
         <Dialog.Description>削除した拠点は元に戻せません。</Dialog.Description>
         <Dialog.Footer>
           <Dialog.CloseTrigger asChild>
-            <Button emphasis="outline">キャンセル</Button>
+            <Button variant="outline">キャンセル</Button>
           </Dialog.CloseTrigger>
           <Dialog.CloseTrigger asChild>
             <Button tone="danger">削除</Button>

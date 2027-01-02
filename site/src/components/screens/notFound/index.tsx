@@ -1,11 +1,13 @@
-import { Link } from "../../../lib/library/ui";
+import { Heading, Link } from "../../../lib/library/ui";
 import { linkTo } from "../../../lib/theme";
 
 export function NotFound() {
   return (
-    <>
-      <h1>ページが見つかりません</h1>
-      <Link href={linkTo("/")}>コンポーネント一覧</Link>
-    </>
+    <div class="stack">
+      <Heading size="lg">ページが見つかりません</Heading>
+      <p>
+        <Link href={linkTo("/")}>コンポーネント一覧</Link>
+      </p>
+    </div>
   );
 }

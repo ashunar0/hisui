@@ -24,11 +24,6 @@
   justify-content: space-between;
   gap: calc(var(--ui-spacing) * 2);
 }
-/* 見本がないので、隣の高さに合わせて伸ばさない */
-.gallery-name-only {
-  align-self: start;
-}
-
 .gallery-title > a {
   font-size: var(--ui-text-sm);
 }
@@ -57,4 +52,12 @@
   .app-shell-frame > div {
     min-width: 56rem;
   }
+}
+.context-area {
+  padding: calc(var(--ui-spacing) * 6);
+  border: var(--ui-border-width) dashed var(--ui-color-border);
+  border-radius: var(--ui-radius-md);
+  text-align: center;
+  font-size: var(--ui-text-sm);
+  color: var(--ui-color-fg-muted);
 }

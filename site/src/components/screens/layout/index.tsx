@@ -1,10 +1,8 @@
 import type { Child } from "hono/jsx";
-import { signal } from "hono/jsx/signal";
 import { siteName } from "../../../lib/library";
 import { AppShell, Icon, IconButton } from "../../../lib/library/ui";
 import { linkTo, theme, toggleTheme } from "../../../lib/theme";
-import { Moon, Sun } from "../../shared/icons";
-import { MenuDialog } from "../../shared/menuDialog";
+import { List, Moon, Sun, X } from "../../shared/icons";
 import "./layout.css";
 import { Menu } from "./menu";
 
@@ -29,16 +27,21 @@ function ThemeButton() {
   );
 }
 
-const isMenuOpen = signal(false);
-
-/** すべての画面に共通の枠 */
+/** すべての画面に共通の枠。狭い画面では、目次が左から開く */
 export function Layout({ path, children }: { path: string; children: Child }) {
   return (
-    <AppShell.Root>
-      <AppShell.Sidebar class="site-sidebar wide-only">
+    <AppShell.Root sidebarDrawer>
+      <AppShell.Sidebar class="site-sidebar" aria-label="目次">
         <AppShell.Header>
           <SiteTitle />
           <ThemeButton />
+          <AppShell.SidebarCloseTrigger asChild>
+            <IconButton size="sm" label="目次を閉じる">
+              <Icon>
+                <X />
+              </Icon>
+            </IconButton>
+          </AppShell.SidebarCloseTrigger>
         </AppShell.Header>
         <AppShell.Body>
           <Menu path={path} />
@@ -46,9 +49,13 @@ export function Layout({ path, children }: { path: string; children: Child }) {
       </AppShell.Sidebar>
       <AppShell.Main>
         <AppShell.Header class="narrow-only">
-          <MenuDialog title={siteName} open={isMenuOpen}>
-            <Menu path={path} onMove={() => (isMenuOpen.value = false)} />
-          </MenuDialog>
+          <AppShell.SidebarTrigger asChild>
+            <IconButton size="sm" label="目次を開く">
+              <Icon>
+                <List />
+              </Icon>
+            </IconButton>
+          </AppShell.SidebarTrigger>
           <SiteTitle />
           <ThemeButton />
         </AppShell.Header>

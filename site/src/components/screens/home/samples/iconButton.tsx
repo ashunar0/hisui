@@ -1,18 +1,18 @@
-import { Icon, IconButton, type ButtonEmphasis } from "../../../../lib/library/ui";
+import { Icon, IconButton, type ButtonVariant } from "../../../../lib/library/ui";
 import { Pencil, Plus } from "../../../shared/icons";
 
-const emphases: ButtonEmphasis[] = ["ghost", "outline", "subtle", "solid"];
+const variants: ButtonVariant[] = ["ghost", "outline", "subtle", "solid"];
 
 export const IconButtonSample = () => (
   <div class="row">
-    {emphases.map((emphasis) => (
-      <IconButton key={emphasis} emphasis={emphasis} label={`編集（${emphasis}）`}>
+    {variants.map((variant) => (
+      <IconButton key={variant} variant={variant} label={`編集（${variant}）`}>
         <Icon>
           <Pencil />
         </Icon>
       </IconButton>
     ))}
-    <IconButton round emphasis="solid" label="追加">
+    <IconButton round variant="solid" label="追加">
       <Icon>
         <Plus />
       </Icon>

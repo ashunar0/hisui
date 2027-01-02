@@ -1,20 +1,20 @@
 import {
   Button,
-  type ButtonEmphasis,
+  type ButtonVariant,
   type ButtonSize,
   type ButtonTone,
 } from "../../../../lib/library/ui";
 
-const emphases: ButtonEmphasis[] = ["solid", "subtle", "outline", "surface", "ghost", "plain"];
-const tones: ButtonTone[] = ["neutral", "accent", "success", "danger", "warning", "info"];
+const variants: ButtonVariant[] = ["solid", "subtle", "outline", "surface", "ghost", "plain"];
+const tones: ButtonTone[] = ["neutral", "primary", "success", "danger", "warning", "info"];
 const sizes: ButtonSize[] = ["xs", "sm", "md", "lg", "xl"];
 
 export const ButtonSample = () => (
   <div class="stack">
     <div class="row">
-      {emphases.map((emphasis) => (
-        <Button key={emphasis} emphasis={emphasis}>
-          {emphasis}
+      {variants.map((variant) => (
+        <Button key={variant} variant={variant}>
+          {variant}
         </Button>
       ))}
     </div>
@@ -27,7 +27,7 @@ export const ButtonSample = () => (
     </div>
     <div class="row">
       {sizes.map((size) => (
-        <Button key={size} size={size} emphasis="outline">
+        <Button key={size} size={size} variant="outline">
           {size}
         </Button>
       ))}

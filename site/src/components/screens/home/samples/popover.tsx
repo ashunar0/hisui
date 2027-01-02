@@ -4,7 +4,7 @@ export const PopoverSample = () => (
   <div>
     <Popover.Root positioning={{ placement: "bottom-start" }}>
       <Popover.Trigger asChild>
-        <Button emphasis="outline">締め日の説明</Button>
+        <Button variant="outline">締め日の説明</Button>
       </Popover.Trigger>
       <Popover.Content>
         <Popover.Title>締め日</Popover.Title>

@@ -10,7 +10,7 @@ const Sample = ({ elevated }: { elevated?: boolean }) => (
     </Card.Header>
     <Card.Body>次回の送信日は 2027/02/01 です。</Card.Body>
     <Card.Footer>
-      <Button emphasis="outline">設定を変更</Button>
+      <Button variant="outline">設定を変更</Button>
     </Card.Footer>
   </Card.Root>
 );

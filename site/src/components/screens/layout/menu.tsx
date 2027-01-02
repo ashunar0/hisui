@@ -1,18 +1,11 @@
-import { detailPath, groups, toSlug } from "../../../lib/catalog";
+import { detailPath, groups } from "../../../lib/catalog";
 import { Sidebar } from "../../../lib/library/ui";
-import { hash, linkTo } from "../../../lib/theme";
+import { linkTo } from "../../../lib/theme";
 
-type Props = { path: string; onMove?: () => void };
-
-/** 詳細ページがあるコンポーネントは詳細ページへ、ほかは一覧の中の位置へ移動する */
-export function Menu({ path, onMove }: Props) {
-  const item = (label: string, to: string, id = "") => (
+export function Menu({ path }: { path: string }) {
+  const item = (label: string, to: string) => (
     <Sidebar.MenuItem key={label}>
-      <Sidebar.MenuButton
-        href={linkTo(to, id)}
-        current={path === to && hash.value === id}
-        onClick={onMove}
-      >
+      <Sidebar.MenuButton href={linkTo(to)} current={path === to}>
         <Sidebar.MenuLabel>{label}</Sidebar.MenuLabel>
       </Sidebar.MenuButton>
     </Sidebar.MenuItem>
@@ -20,12 +13,9 @@ export function Menu({ path, onMove }: Props) {
   return (
     <Sidebar.Content size="sm">
       <Sidebar.Group>{item("コンポーネント一覧", "/")}</Sidebar.Group>
-      {groups.map(({ label, names, reactOnly }) => (
+      {groups.map(({ label, names }) => (
         <Sidebar.Group key={label} label={label}>
-          {[...names, ...reactOnly].map((name) => {
-            const detail = detailPath(name);
-            return detail ? item(name, detail) : item(name, "/", `#${toSlug(name)}`);
-          })}
+          {names.map((name) => item(name, detailPath(name)))}
         </Sidebar.Group>
       ))}
     </Sidebar.Content>
