@@ -27,14 +27,26 @@ function ThemeButton() {
   );
 }
 
-/** すべての画面に共通の枠。狭い画面では、目次が左から開く */
+/** すべての画面に共通の枠。全幅のヘッダーの下に、目次と本文を並べる。狭い画面では、目次が左から開く */
 export function Layout({ path, children }: { path: string; children: Child }) {
   return (
-    <AppShell.Root sidebarDrawer>
+    // AppShell のヘッダーは欄ごとに置くものなので、行を 1 つ足して、全幅のヘッダーを置く
+    <AppShell.Root sidebarDrawer class="grid-rows-[auto_minmax(0,1fr)]">
+      <AppShell.Header class="col-span-full bg-surface">
+        <AppShell.SidebarTrigger asChild>
+          <IconButton size="sm" label="目次を開く">
+            <Icon>
+              <List />
+            </Icon>
+          </IconButton>
+        </AppShell.SidebarTrigger>
+        <SiteTitle />
+        <ThemeButton />
+      </AppShell.Header>
       <AppShell.Sidebar class="site-sidebar" aria-label="目次">
-        <AppShell.Header>
+        {/* 目次を閉じるボタンの行。目次が左から開く幅（48rem 未満）だけに表示する */}
+        <AppShell.Header class="md:hidden">
           <SiteTitle />
-          <ThemeButton />
           <AppShell.SidebarCloseTrigger asChild>
             <IconButton size="sm" label="目次を閉じる">
               <Icon>
@@ -48,17 +60,6 @@ export function Layout({ path, children }: { path: string; children: Child }) {
         </AppShell.Body>
       </AppShell.Sidebar>
       <AppShell.Main>
-        <AppShell.Header class="narrow-only">
-          <AppShell.SidebarTrigger asChild>
-            <IconButton size="sm" label="目次を開く">
-              <Icon>
-                <List />
-              </Icon>
-            </IconButton>
-          </AppShell.SidebarTrigger>
-          <SiteTitle />
-          <ThemeButton />
-        </AppShell.Header>
         <AppShell.Body>
           <div class="site-page">{children}</div>
         </AppShell.Body>

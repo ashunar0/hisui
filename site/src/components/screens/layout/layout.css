@@ -33,11 +33,6 @@
 }
 
 /* AppShell の sidebarDrawer が、目次を隠す幅とそろえる */
-@media (width >= 48rem) {
-  .narrow-only {
-    display: none;
-  }
-}
 @media (width < 48rem) {
   .site-page {
     padding-inline: calc(var(--ui-spacing) * 4);
