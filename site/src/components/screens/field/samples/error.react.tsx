@@ -4,6 +4,7 @@ import { Field } from "@hisui-ui/react";
 export default function ErrorField() {
   const [email, setEmail] = useState("sato@");
   const isInvalid = !/^\S+@\S+\.\S+$/.test(email);
+
   return (
     <Field.Root invalid={isInvalid}>
       <Field.Label>メールアドレス</Field.Label>
