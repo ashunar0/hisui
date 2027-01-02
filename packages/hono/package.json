@@ -47,8 +47,8 @@
     "./tailwind.css": "./css/tailwind.css"
   },
   "dependencies": {
-    "@design-css/hono": "0.1.2",
-    "@design-css/styles": "0.1.2",
+    "@design-css/hono": "0.2.0",
+    "@design-css/styles": "0.2.0",
     "@fontsource-variable/wix-madefor-text": "^6.0.3"
   },
   "peerDependencies": {

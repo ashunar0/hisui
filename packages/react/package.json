@@ -47,12 +47,9 @@
     "./tailwind.css": "./css/tailwind.css"
   },
   "dependencies": {
-    "@design-css/react": "0.1.2",
-    "@design-css/styles": "0.1.2",
-    "@fontsource-variable/wix-madefor-text": "^6.0.3",
-    "@zag-js/react": "1.49.2",
-    "@zag-js/splitter": "1.49.2",
-    "@zag-js/tree-view": "1.49.2"
+    "@design-css/react": "0.2.0",
+    "@design-css/styles": "0.2.0",
+    "@fontsource-variable/wix-madefor-text": "^6.0.3"
   },
   "peerDependencies": {
     "react": "^19.0.0",

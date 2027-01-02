@@ -1,0 +1,10 @@
+/* Sidebar。標準と違うところだけを書く */
+
+@layer ui.design {
+  /* 現在のページは、背景と太さだけで示す。ハイコントラスト表示では、システムの選択色のまま残す */
+  @media not (forced-colors: active) {
+    [data-scope="sidebar"][data-part="menu-button"][aria-current="page"] {
+      color: inherit;
+    }
+  }
+}

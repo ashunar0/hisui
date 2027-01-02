@@ -1,7 +1,13 @@
-/* design.css の値では表せない、hisui の見た目。design-css のコンポーネントの CSS より優先される */
+/* すべての入力欄。標準と違うところだけを書く */
+
 @layer ui.design {
-  [data-scope="field"][data-part="label"] {
-    color: var(--ui-color-fg-soft);
+  :root,
+  [data-theme] {
+    --ui-input-radius: var(--ui-radius-sm);
+    --ui-input-ring-offset: 0px;
+    --ui-input-disabled-bg: var(--ui-color-surface-sunken);
+    --ui-input-disabled-fg: var(--ui-color-fg);
+    --ui-input-disabled-opacity: var(--ui-disabled-opacity);
   }
   /* 下線だけの入力欄。輪の色では薄く、通常の下線と見分けにくい。エラーの欄は赤のまま残す */
   [data-flushed]:is(:focus-visible, :has(> [data-part="input"]:focus-visible)):not(
