@@ -1,5 +1,7 @@
 # 残っている問題
 
+> この文書は、ソースをコピーする CLI（`hisui-ui`）の問題の一覧。npm のパッケージ（`@hisui-ui/react`・`@hisui-ui/hono`）については、[design-css への載せ替え](design-css-plan.md)と、[React 版](../packages/react/README.md)・[Hono 版](../packages/hono/README.md)の README にある。
+
 直したら、その行を消す。
 
 ## 決める必要があるもの

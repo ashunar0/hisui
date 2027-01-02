@@ -1,6 +1,6 @@
 # @hisui-ui/react
 
-hisui のデザインが付いた React の UI コンポーネント。[design-css](https://github.com/ashunar0/design-css) のコンポーネントに、hisui の色・書体・角丸などを設定している。Hono JSX で使う場合は `@hisui-ui/hono`をインストールする。
+hisui のデザインが付いた React の UI コンポーネント。[design-css](https://github.com/ashunar0/design-css) のコンポーネントに、hisui の色・書体・角丸などを設定している。Hono JSX で使う場合は `@hisui-ui/hono` をインストールする。
 
 ## インストール
 
@@ -56,15 +56,22 @@ export function NameForm() {
 
 ## コンポーネント
 
-design-css のコンポーネントと関数は、すべて同じ名前で使える。一覧と使い方は、[@design-css/react の README](https://github.com/ashunar0/design-css/tree/main/packages/react#readme) にある。
+design-css の 61 個のコンポーネントと関数を、すべて同じ名前で使える。一覧と使い方は、[@design-css/react の README](https://github.com/ashunar0/design-css/tree/main/packages/react#readme) にある。CSS の読み込みは、上の書き方に読み替える。
 
-hisui で追加しているもの:
+塗りのボタンと選択中の色は、hisui のプライマリーカラー（ティール）になる。黒いボタンにする場合は、`<Button tone="neutral">` を指定する。
 
-| 名前 | 用途 |
-|---|---|
-| `Empty` | データがないときの表示 |
-| `Splitter`（`useSplitter`） | 境界をドラッグして大きさを変えるパネル |
-| `TreeView`（`createTreeCollection`） | フォルダのように開閉できる階層の一覧 |
+## 見た目の変更
+
+`styles.css` のあとに読み込む CSS の `@layer ui.design` で、CSS 変数の値を変える。変数の一覧は、[@design-css/styles の README](https://github.com/ashunar0/design-css/tree/main/packages/styles#readme) にある。
+
+```css
+@layer ui.design {
+  :root,
+  [data-theme] {
+    --ui-button-radius: 9999px;
+  }
+}
+```
 
 ## CLI の hisui-ui との違い
 

@@ -1,5 +1,7 @@
 # 部品の書き方
 
+> この文書は、ソースをコピーする CLI（`hisui-ui`）の部品を変更するときの説明。npm のパッケージ（`@hisui-ui/react`・`@hisui-ui/hono`）については、[design-css への載せ替え](design-css-plan.md)と、[React 版](../packages/react/README.md)・[Hono 版](../packages/hono/README.md)の README にある。
+
 hisui の部品を足す・直すときの決まり。React 版と Hono JSX 版の両方に使う。
 
 README とコードのコメントに書いてあることは繰り返さず、場所だけを示す。「推測:」と付けたもの以外は、決まったことか、動かして確かめたこと。
