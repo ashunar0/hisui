@@ -43,6 +43,13 @@
   border: var(--ui-border-width) solid var(--ui-color-border);
   border-radius: var(--ui-radius-md);
 }
+/* hisui のコンポーネントの中（packages/css/scrollbar.css）と同じ見た目にする */
+@media not (forced-colors: active) {
+  .app-shell-frame {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-color-fg-subtle) transparent;
+  }
+}
 .app-shell-row {
   margin: 0;
   padding: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 4);

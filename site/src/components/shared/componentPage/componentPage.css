@@ -67,6 +67,13 @@
   background-color: var(--ui-color-surface-muted);
   line-height: var(--ui-leading-body);
 }
+/* hisui のコンポーネントの中（packages/css/scrollbar.css）と同じ見た目にする */
+@media not (forced-colors: active) {
+  .code {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ui-color-fg-subtle) transparent;
+  }
+}
 .prop-name {
   white-space: nowrap;
 }
