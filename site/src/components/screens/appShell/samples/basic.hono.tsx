@@ -6,7 +6,7 @@ const pages = ["ホーム", "請求書", "取引先"];
 export default function Basic() {
   return (
     // 画面全体に使う場合、height は指定しない
-    <AppShell.Root sidebarDrawer style={{ height: "18rem" }}>
+    <AppShell.Root sidebarDrawer class="h-72">
       <AppShell.Sidebar>
         <AppShell.Header>サンプル商事</AppShell.Header>
         <AppShell.Body>
@@ -34,7 +34,7 @@ export default function Basic() {
           </AppShell.SidebarTrigger>
           請求書
         </AppShell.Header>
-        <AppShell.Body style={{ padding: "1rem" }}>12 月分の請求書は 24 件です。</AppShell.Body>
+        <AppShell.Body class="p-4">12 月分の請求書は 24 件です。</AppShell.Body>
       </AppShell.Main>
     </AppShell.Root>
   );

@@ -8,7 +8,7 @@ export default function Member() {
       </HoverCard.Trigger>
       <HoverCard.Content>
         <Avatar name="経理担当" />
-        <p>経理部 請求チーム</p>
+        <p class="my-3.5">経理部 請求チーム</p>
         <Link href="mailto:keiri@example.com">keiri@example.com</Link>
       </HoverCard.Content>
     </HoverCard.Root>

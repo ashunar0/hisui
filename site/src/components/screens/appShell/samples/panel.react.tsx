@@ -6,10 +6,10 @@ export default function Panel() {
   const [isPanelOpen, setIsPanelOpen] = useState(true);
 
   return (
-    <AppShell.Root style={{ height: "18rem" }}>
+    <AppShell.Root className="h-72">
       <AppShell.Main>
         <AppShell.Header>INV-0128</AppShell.Header>
-        <AppShell.Body style={{ padding: "1rem" }}>
+        <AppShell.Body className="p-4">
           <Button variant="outline" onClick={() => setIsPanelOpen(true)}>
             コメントを表示
           </Button>
@@ -25,7 +25,7 @@ export default function Panel() {
               </Icon>
             </IconButton>
           </AppShell.Header>
-          <AppShell.Body style={{ padding: "1rem" }}>振込先を確認してください。</AppShell.Body>
+          <AppShell.Body className="p-4">振込先を確認してください。</AppShell.Body>
         </AppShell.Panel>
       )}
     </AppShell.Root>

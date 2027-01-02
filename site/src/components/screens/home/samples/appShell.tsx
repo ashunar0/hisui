@@ -9,7 +9,7 @@ const isPanelOpen = signal(false);
 export function AppShellSample() {
   return (
     <div class="app-shell-frame">
-      <AppShell.Root sidebarDrawer style={{ height: "24rem" }}>
+      <AppShell.Root sidebarDrawer class="h-96">
         <AppShell.Sidebar>
           <AppShell.Header>
             <strong>サンプル商事</strong>
@@ -28,7 +28,7 @@ export function AppShellSample() {
                 </Icon>
               </IconButton>
             </AppShell.SidebarTrigger>
-            <strong style={{ flex: 1 }}>請求書</strong>
+            <strong class="flex-1">請求書</strong>
             <Button
               size="sm"
               variant="outline"
@@ -52,7 +52,7 @@ export function AppShellSample() {
         {isPanelOpen.value && (
           <AppShell.Panel aria-label="コメント">
             <AppShell.Header>
-              <strong style={{ flex: 1 }}>コメント</strong>
+              <strong class="flex-1">コメント</strong>
               <IconButton
                 size="sm"
                 label="コメントを閉じる"

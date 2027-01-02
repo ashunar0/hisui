@@ -13,10 +13,10 @@ export default function SkeletonTable() {
         {[1, 2, 3].map((row) => (
           <Table.Row key={row}>
             <Table.Cell>
-              <Skeleton text style={{ width: "5rem" }} />
+              <Skeleton text className="w-20" />
             </Table.Cell>
             <Table.Cell>
-              <Skeleton text style={{ width: "10rem" }} />
+              <Skeleton text className="w-40" />
             </Table.Cell>
           </Table.Row>
         ))}

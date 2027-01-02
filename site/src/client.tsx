@@ -1,5 +1,5 @@
 import { render } from "hono/jsx/dom";
-import "./lib/library/styles";
+import "./lib/library/styles.css";
 import { Layout } from "./components/screens/layout";
 import { siteName } from "./lib/library";
 import { startTheme } from "./lib/theme";

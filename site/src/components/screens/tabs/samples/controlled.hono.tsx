@@ -11,10 +11,10 @@ export default function Controlled() {
         <Tabs.Trigger value="items">明細</Tabs.Trigger>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Content value="client" style={{ paddingTop: "1rem" }}>
+      <Tabs.Content value="client" class="pt-4">
         <Button onClick={() => (tab.value = "items")}>明細に進む</Button>
       </Tabs.Content>
-      <Tabs.Content value="items" style={{ paddingTop: "1rem" }}>
+      <Tabs.Content value="items" class="pt-4">
         <Button variant="outline" onClick={() => (tab.value = "client")}>
           取引先に戻る
         </Button>

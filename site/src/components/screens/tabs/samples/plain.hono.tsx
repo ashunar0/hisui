@@ -8,10 +8,10 @@ export default function Plain() {
         <Tabs.Trigger value="unpaid">未入金</Tabs.Trigger>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Content value="all" style={{ paddingTop: "1rem" }}>
+      <Tabs.Content value="all" class="pt-4">
         24 件の請求書があります。
       </Tabs.Content>
-      <Tabs.Content value="unpaid" style={{ paddingTop: "1rem" }}>
+      <Tabs.Content value="unpaid" class="pt-4">
         未入金の請求書は 3 件です。
       </Tabs.Content>
     </Tabs.Root>

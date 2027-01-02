@@ -2,7 +2,7 @@ import { Splitter } from "@hisui-ui/react";
 
 export default function Vertical() {
   return (
-    <div style={{ height: "16rem" }}>
+    <div className="h-64">
       <Splitter.Root
         orientation="vertical"
         panels={[
@@ -12,13 +12,13 @@ export default function Vertical() {
         defaultSize={[60, 40]}
       >
         <Splitter.Panel id="preview">
-          <div style={{ padding: "1rem" }}>プレビュー</div>
+          <div className="p-4">プレビュー</div>
         </Splitter.Panel>
         <Splitter.ResizeTrigger id="preview:items" aria-label="プレビューの高さ">
           <Splitter.ResizeTriggerIndicator />
         </Splitter.ResizeTrigger>
         <Splitter.Panel id="items">
-          <div style={{ padding: "1rem" }}>明細</div>
+          <div className="p-4">明細</div>
         </Splitter.Panel>
       </Splitter.Root>
     </div>

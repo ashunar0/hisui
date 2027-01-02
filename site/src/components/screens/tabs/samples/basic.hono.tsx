@@ -11,10 +11,10 @@ export default function Basic() {
         </Tabs.Trigger>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Content value="detail" style={{ paddingTop: "1rem" }}>
+      <Tabs.Content value="detail" class="pt-4">
         サンプル商事への 12 月分の請求書です。
       </Tabs.Content>
-      <Tabs.Content value="history" style={{ paddingTop: "1rem" }}>
+      <Tabs.Content value="history" class="pt-4">
         2026/12/25 に作成しました。
       </Tabs.Content>
     </Tabs.Root>

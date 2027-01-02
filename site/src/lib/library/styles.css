@@ -1,0 +1,7 @@
+/* hisui の README と同じ順番で読み込む。Tailwind CSS は、見本のクラスに使う。
+   @tailwindcss/vite は、styles.css が読み込む書体のパッケージを、hisui ではなくサイトの依存から検索する。
+   リポジトリのルートにある古いバージョンが使われないように、site/package.json にも同じバージョンを書いている */
+@import "@hisui-ui/hono/styles.css";
+@import "tailwindcss";
+@import "@hisui-ui/hono/page.css";
+@import "@hisui-ui/hono/tailwind.css";

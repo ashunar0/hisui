@@ -6,7 +6,7 @@ export default function Basic() {
       <Table.Header>
         <Table.Row>
           <Table.Head>請求書番号</Table.Head>
-          <Table.Head style={{ minWidth: "8rem" }}>取引先</Table.Head>
+          <Table.Head class="min-w-32">取引先</Table.Head>
           <Table.Head>ステータス</Table.Head>
           <Table.Head numeric>金額</Table.Head>
         </Table.Row>

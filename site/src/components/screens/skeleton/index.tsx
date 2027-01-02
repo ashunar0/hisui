@@ -30,7 +30,7 @@ export default function SkeletonScreen() {
       tables={[
         {
           title: "Skeleton",
-          note: "大きさと形は、`style` か `class`（React 版では `className`）で指定します。",
+          note: "大きさと形は、`class`（React 版では `className`）で指定します。",
           rows: skeletonRows,
         },
       ]}

@@ -7,7 +7,7 @@ export default function Form() {
         <Button variant="outline">金額で絞り込み</Button>
       </Popover.Trigger>
       <Popover.Content aria-label="金額で絞り込み">
-        <div style={{ display: "grid", gap: "1rem" }}>
+        <div class="grid gap-4">
           <Field.Root>
             <Field.Label>下限</Field.Label>
             <Field.Input inputmode="numeric" />

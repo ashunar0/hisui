@@ -18,7 +18,7 @@ export default function Form() {
         <Drawer.CloseButton />
         <Drawer.Title>取引先の追加</Drawer.Title>
         <form onSubmit={save}>
-          <Drawer.Body style={{ display: "grid", alignContent: "start", gap: "1rem" }}>
+          <Drawer.Body class="grid content-start gap-4">
             <Field.Root>
               <Field.Label>会社名</Field.Label>
               <Field.Input name="name" />

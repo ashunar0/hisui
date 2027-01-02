@@ -76,7 +76,7 @@ export const TableSample = () => (
       <Table.Row>
         <Table.Head>選択</Table.Head>
         <Table.Head>請求書番号</Table.Head>
-        <Table.Head style={{ minWidth: "12rem" }}>取引先</Table.Head>
+        <Table.Head class="min-w-48">取引先</Table.Head>
         <Table.Head>ステータス</Table.Head>
         <Table.SortableHead
           numeric

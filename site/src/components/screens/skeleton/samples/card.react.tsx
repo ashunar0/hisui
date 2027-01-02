@@ -5,11 +5,11 @@ export default function SkeletonCard() {
     <Card.Root aria-busy="true">
       <VisuallyHidden>読み込み中</VisuallyHidden>
       <Card.Title>
-        <Skeleton text style={{ width: "8rem" }} />
+        <Skeleton text className="w-32" />
       </Card.Title>
       <Card.Body>
         <Skeleton text />
-        <Skeleton text style={{ width: "60%" }} />
+        <Skeleton text className="w-3/5" />
       </Card.Body>
     </Card.Root>
   );

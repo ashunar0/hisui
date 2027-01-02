@@ -507,7 +507,7 @@ Accordion / Actions / Affix / Alert / AlertDialog / AspectRatio / Avatar / Badge
 
 ## ドキュメントサイト
 
-npm のパッケージ（`@hisui-ui/hono`・`@hisui-ui/react`）のコンポーネントの一覧と、詳細ページ（Button・Field・Dialog）。Node.js 20.19 以上が必要。
+npm のパッケージ（`@hisui-ui/hono`・`@hisui-ui/react`）のコンポーネントの一覧と、全コンポーネントの詳細ページ。Node.js 20.19 以上が必要。
 
 | コマンド | 内容 |
 |---|---|
@@ -519,6 +519,7 @@ npm のパッケージ（`@hisui-ui/hono`・`@hisui-ui/react`）のコンポー�
 - 画面はすべて `@hisui-ui/hono` で作り、ブラウザだけで描画する。配信するときは、存在しないパスで `index.html` を返す設定が必要
 - コンポーネントを追加したら、`site/src/lib/catalog.ts` の分類、`site/src/components/screens/home/samples/` の見本、詳細ページの 3 つを追加する。忘れると型エラーになる
 - 詳細ページは `site/src/components/screens/<名前>/` に作り、`site/src/routes/index.tsx` に追加する。見本は `samples/<見本の名前>.hono.tsx` と `.react.tsx` に書き、`index.tsx` の `sample("<見本の名前>", …)` で表示する。Hono の見本は、表示とコードの両方に同じファイルを使う。React の見本は、コードの表示と型チェックだけに使う
+- 見本の余白や大きさは、Tailwind CSS のクラスで指定する（`style` は使わない）。React の見本は画面に表示しないので、Hono の見本と同じクラスにする
 - 見本のアイコンは、React では `lucide-react`、Hono では `@/icons`（`site/src/components/shared/icons/`）から import する
 - props の表は、名前と signal を渡せるかどうかを、Hono 版の型と照合する。デフォルト値と説明は照合しないので、変更した場合は表も修正する
 
