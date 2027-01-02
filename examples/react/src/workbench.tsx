@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Button, createTreeCollection, Splitter, TreeView, useSplitter } from "@hisui-ui/react";
+import { Button, createTreeCollection, Heading, Splitter, TreeView } from "@hisui-ui/react";
 import { FileIcon, FolderIcon } from "./icons";
 
-// Splitter と TreeView の確認用の画面（/workbench）。この 2 つは React 版だけにある
+// Splitter と TreeView の確認用の画面（/workbench）
 
 type FileNode = { id: string; name: string; disabled?: boolean; children?: FileNode[] };
 
@@ -45,31 +45,32 @@ export function Workbench() {
     rootNode: { id: "ROOT", name: "", children: files },
   });
 
-  // 開閉のボタンが Splitter の外にあるので、useSplitter で状態を持つ
-  const sidebar = useSplitter({
-    panels: [
-      { id: "side", minSize: "160px", maxSize: "50%", collapsible: true, collapsedSize: "0px" },
-      { id: "main", minSize: "240px" },
-    ],
-    defaultSize: [35, 65],
-  });
-  const collapsed = sidebar.isPanelCollapsed("side");
+  // 開閉のボタンが Splitter の外にあるので、大きさをここで持つ
+  const [size, setSize] = useState([35, 65]);
+  const collapsed = size[0] === 0;
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-6 p-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">ファイル</h1>
+        <Heading size="lg">ファイル</Heading>
         <Button
           size="sm"
-          emphasis="outline"
-          onClick={() => (collapsed ? sidebar.expandPanel("side") : sidebar.collapsePanel("side"))}
+          variant="outline"
+          onClick={() => setSize(collapsed ? [35, 65] : [0, 100])}
         >
           {collapsed ? "サイドバーを表示" : "サイドバーを非表示"}
         </Button>
       </div>
 
       <div data-shot="workbench" className="h-112">
-        <Splitter.RootProvider value={sidebar}>
+        <Splitter.Root
+          panels={[
+            { id: "side", minSize: "160px", maxSize: "50%", collapsible: true },
+            { id: "main", minSize: "240px" },
+          ]}
+          size={size}
+          onResize={(details) => setSize(details.size)}
+        >
           <Splitter.Panel id="side">
             <TreeView.Root
               className="p-3"
@@ -103,7 +104,6 @@ export function Workbench() {
                 { id: "terminal", minSize: "80px", collapsible: true, collapsedSize: "3rem" },
               ]}
               defaultSize={[65, 35]}
-              className="rounded-none border-0"
             >
               <Splitter.Panel id="editor">
                 <output className="block p-4 text-sm">{selected}</output>
@@ -120,7 +120,7 @@ export function Workbench() {
                         ターミナル
                         <Button
                           size="sm"
-                          emphasis="ghost"
+                          variant="ghost"
                           aria-expanded={!closed}
                           onClick={() =>
                             closed ? api.expandPanel("terminal") : api.collapsePanel("terminal")
@@ -135,7 +135,7 @@ export function Workbench() {
               </Splitter.Panel>
             </Splitter.Root>
           </Splitter.Panel>
-        </Splitter.RootProvider>
+        </Splitter.Root>
       </div>
     </main>
   );
@@ -172,20 +172,19 @@ function Node({ node, indexPath }: { node: FileNode; indexPath: number[] }) {
 function Name({ name, branch = false }: { name: string; branch?: boolean }) {
   const Text = branch ? TreeView.BranchText : TreeView.ItemText;
   return (
-    <TreeView.NodeContext>
-      {(state) =>
-        state.renaming ? (
-          <TreeView.NodeRenameInput onClick={(event) => event.stopPropagation()} />
-        ) : (
-          <TreeView.Context>
-            {(api) => (
+    <>
+      <TreeView.Context>
+        {(api) => (
+          <TreeView.NodeContext>
+            {(state) => (
               <Text onDoubleClick={() => !state.disabled && api.startRenaming(state.value)}>
                 {name}
               </Text>
             )}
-          </TreeView.Context>
-        )
-      }
-    </TreeView.NodeContext>
+          </TreeView.NodeContext>
+        )}
+      </TreeView.Context>
+      <TreeView.NodeRenameInput onClick={(event) => event.stopPropagation()} />
+    </>
   );
 }
