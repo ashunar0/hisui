@@ -150,11 +150,11 @@ importers:
   packages/hono:
     dependencies:
       '@design-css/hono':
-        specifier: 0.1.2
-        version: 0.1.2(@design-css/styles@0.1.2)(hono@5.0.7)
+        specifier: 0.2.0
+        version: 0.2.0(@design-css/styles@0.2.0)(hono@5.0.7)
       '@design-css/styles':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.2.0
+        version: 0.2.0
       '@fontsource-variable/wix-madefor-text':
         specifier: ^6.0.3
         version: 6.0.3
@@ -166,23 +166,14 @@ importers:
   packages/react:
     dependencies:
       '@design-css/react':
-        specifier: 0.1.2
-        version: 0.1.2(@design-css/styles@0.1.2)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 0.2.0
+        version: 0.2.0(@design-css/styles@0.2.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@design-css/styles':
-        specifier: 0.1.2
-        version: 0.1.2
+        specifier: 0.2.0
+        version: 0.2.0
       '@fontsource-variable/wix-madefor-text':
         specifier: ^6.0.3
         version: 6.0.3
-      '@zag-js/react':
-        specifier: 1.49.2
-        version: 1.49.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@zag-js/splitter':
-        specifier: 1.49.2
-        version: 1.49.2
-      '@zag-js/tree-view':
-        specifier: 1.49.2
-        version: 1.49.2
     devDependencies:
       '@types/react':
         specifier: ^19.2.14
@@ -212,6 +203,9 @@ importers:
       '@types/react':
         specifier: ^19.2.14
         version: 19.2.17
+      lucide-react:
+        specifier: ^1.17.0
+        version: 1.17.0(react@19.2.7)
 
 packages:
 
@@ -288,24 +282,24 @@ packages:
     resolution: {integrity: sha512-4zBIxpPzowiZpusoFkyGVwakdRJUyuH5PxQ/PrqghfdFWWasvnCdPfQXHrenDai+gyLARulZjZowCOj6fjT4pA==}
     engines: {node: '>=6.9.0'}
 
-  '@design-css/core@0.1.2':
-    resolution: {integrity: sha512-FkWDxLDfzCu7pogqmhRBbRfeSZOHxK+qkPgc6ZIf0yPjaSzLi8Gmt2lcEQuOVLGcSvbZ+ALSr6TGNa+WsevUAA==}
+  '@design-css/core@0.2.0':
+    resolution: {integrity: sha512-aN+4q686KtylDaCpTdW58ptnUUkYNyaNoZMVlTiNRPP/dli0QVsMLdASVXwbPlpWnPpRhD1AdvtFeMz4j+RVOQ==}
 
-  '@design-css/hono@0.1.2':
-    resolution: {integrity: sha512-qeR7di4chYPyVn9MUaspCrrHnP/1TwPTh4ZJ6eOlsdZMyeNp2xJzisV2FAbBaI5IE/lf2GBTakWP5IB4eCAJVw==}
+  '@design-css/hono@0.2.0':
+    resolution: {integrity: sha512-jOhwWBhVGUMhnjL4uvpEHmu4zFxxpgjAT+reJ1vPYG990o+aDSUp1IvQR5jDAe9lZ/1amfQL1DzGzSbHNqQvTQ==}
     peerDependencies:
-      '@design-css/styles': 0.1.2
+      '@design-css/styles': 0.2.0
       hono: ^5.0.6
 
-  '@design-css/react@0.1.2':
-    resolution: {integrity: sha512-N3tRgCxZk+e3NWek3jeGLnfuRY4Avw839MZqHBUEZgEG3x/+ethNCM8qKSrqFVPO5A4ChCqC2VNWbe6DHP14TA==}
+  '@design-css/react@0.2.0':
+    resolution: {integrity: sha512-pVcxetgtTLvl5LAvr5L4yKdmVmO+RN6Y82mwNBDPURuV549FDeD0H/ud2G09r+02NGKJRFo4Fwmm6QcdDrbEaQ==}
     peerDependencies:
-      '@design-css/styles': 0.1.2
+      '@design-css/styles': 0.2.0
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@design-css/styles@0.1.2':
-    resolution: {integrity: sha512-MpYaV1pXy2FVVqUs5Ms2Ftu/DmqJVlGwnbJIx2yLHQeyvBpE6qecuRUN7l+7L3e0TNKbKvyLQc7zLyS+IwxsEQ==}
+  '@design-css/styles@0.2.0':
+    resolution: {integrity: sha512-zyqtf2IH2C0YkErwuejS7rErfpDiUdJXIvqiBGSQIYimN6d/94G3jq1udTmU1QzstLFJS4Crj4Ect84DG4juQA==}
 
   '@emnapi/core@1.10.0':
     resolution: {integrity: sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==}
@@ -2238,8 +2232,8 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
 
-  zag-hono-jsx@0.1.2:
-    resolution: {integrity: sha512-Evp6GRPtOIf3c57B+v97tAdWz3+8bbePCXUSEtFWiVb9UmD6U2jYniJfNRcY5cAVVD54JckEo6VU/JYTBQYh3w==}
+  zag-hono-jsx@0.2.0:
+    resolution: {integrity: sha512-r0D5LmUQbm0/D55pq6U97aStfrrGidAdWClTGJmpCAnjEna72oDTYkbuniacddNKYvNJnUCaY/tLncOx9F2rwA==}
     peerDependencies:
       hono: ^5.0.6
 
@@ -2431,15 +2425,15 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@design-css/core@0.1.2':
+  '@design-css/core@0.2.0':
     dependencies:
       '@zag-js/store': 1.49.2
       '@zag-js/toast': 1.49.2
 
-  '@design-css/hono@0.1.2(@design-css/styles@0.1.2)(hono@5.0.7)':
+  '@design-css/hono@0.2.0(@design-css/styles@0.2.0)(hono@5.0.7)':
     dependencies:
-      '@design-css/core': 0.1.2
-      '@design-css/styles': 0.1.2
+      '@design-css/core': 0.2.0
+      '@design-css/styles': 0.2.0
       '@internationalized/date': 3.12.4
       '@zag-js/collection': 1.49.2
       '@zag-js/combobox': 1.49.2
@@ -2447,15 +2441,17 @@ snapshots:
       '@zag-js/date-picker': 1.49.2(@internationalized/date@3.12.4)
       '@zag-js/menu': 1.49.2
       '@zag-js/select': 1.49.2
+      '@zag-js/splitter': 1.49.2
       '@zag-js/toast': 1.49.2
+      '@zag-js/tree-view': 1.49.2
       '@zag-js/types': 1.49.2
       hono: 5.0.7
-      zag-hono-jsx: 0.1.2(hono@5.0.7)
+      zag-hono-jsx: 0.2.0(hono@5.0.7)
 
-  '@design-css/react@0.1.2(@design-css/styles@0.1.2)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@design-css/react@0.2.0(@design-css/styles@0.2.0)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
-      '@design-css/core': 0.1.2
-      '@design-css/styles': 0.1.2
+      '@design-css/core': 0.2.0
+      '@design-css/styles': 0.2.0
       '@internationalized/date': 3.12.4
       '@zag-js/collection': 1.49.2
       '@zag-js/combobox': 1.49.2
@@ -2464,12 +2460,14 @@ snapshots:
       '@zag-js/menu': 1.49.2
       '@zag-js/react': 1.49.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@zag-js/select': 1.49.2
+      '@zag-js/splitter': 1.49.2
       '@zag-js/toast': 1.49.2
+      '@zag-js/tree-view': 1.49.2
       '@zag-js/types': 1.49.2
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
 
-  '@design-css/styles@0.1.2': {}
+  '@design-css/styles@0.2.0': {}
 
   '@emnapi/core@1.10.0':
     dependencies:
@@ -4903,7 +4901,7 @@ snapshots:
 
   yocto-queue@0.1.0: {}
 
-  zag-hono-jsx@0.1.2(hono@5.0.7):
+  zag-hono-jsx@0.2.0(hono@5.0.7):
     dependencies:
       '@zag-js/core': 1.49.2
       '@zag-js/types': 1.49.2
