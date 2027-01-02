@@ -78,7 +78,7 @@ design-css を上げるときは、両方の `package.json` と `pnpm-workspace.
 - design-css 0.1.2 にもある 39 個のコンポーネントの画像を、0.1.0 と比べた（light・dark、幅 1280px・390px）。違いは、ティールになった色と、Tabs の選択中のタブの角丸だけ
 - 0.2.0 で加わった 22 個のコンポーネントの画像が、React 版と Hono 版で一致する（light・dark、幅 1280px・390px）
 - Splitter の開閉とドラッグ、TreeView の選択と名前の変更（React 版と Hono 版、Chromium）
-- ハイコントラスト表示で、Sidebar・TreeView・Select・Combobox・Menu・Command の項目と選択中の印が読める（Chromium での再現）。Select と Combobox の、選択中の無効な項目にカーソルがある場合は読みにくい
+- ハイコントラスト表示で、Sidebar・TreeView・Select・Combobox・Menu・Command の項目と選択中の印が読める（Chromium での再現）
 - Dialog の開閉とフォーカスの戻り、Splitter と TreeView のキーボードとマウスの操作（Chromium・Firefox・WebKit、0.1.0）
 - Hono の実際のアプリを CLI の hisui から載せ替え、サーバーでの描画とフォームの操作を確認した（0.1.0）
 
