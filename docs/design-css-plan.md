@@ -1,13 +1,13 @@
 # design-css への載せ替え
 
-hisui を、design-css のコンポーネントに hisui のデザインを付けて配るライブラリにする計画。構成と決定事項をまとめる（2027-01-01）。使い方は [packages/react](../packages/react/README.md) と [packages/hono](../packages/hono/README.md) の README にある。
+hisui を、design-css のコンポーネントに hisui のデザインを付けて配るライブラリにする計画。構成と決定事項をまとめる（2027-01-02 更新）。使い方は [packages/react](../packages/react/README.md) と [packages/hono](../packages/hono/README.md) の README にある。
 
 ## 構成
 
 アプリが読み込むのは hisui だけで、design-css は hisui の依存として入る。
 
 ```tsx
-import { Button, Dialog, Empty, Field } from "@hisui-ui/react"; // Hono は "@hisui-ui/hono"
+import { Button, Dialog, Field, TreeView } from "@hisui-ui/react"; // Hono は "@hisui-ui/hono"
 ```
 
 ```css
@@ -19,30 +19,29 @@ import { Button, Dialog, Empty, Field } from "@hisui-ui/react"; // Hono は "@hi
 
 | 場所 | 内容 |
 |---|---|
-| `packages/react` | design-css の React 版をすべて公開し直し、hisui だけのコンポーネントを足す |
-| `packages/hono` | 同じものの Hono 版。hisui だけのコンポーネントは React 版から自動で変換する。React 版だけのもの（Splitter・TreeView）は、`scripts/build-packages.mjs` の `REACT_ONLY` に理由と一緒に書き、JS も CSS も入れない |
-| `packages/css/design.css` | hisui のデザイン。色・書体・角丸などの値 |
-| `packages/css/adjustments.css` | 値では表せない hisui の見た目。ラベルの文字色と、下線だけの入力欄のフォーカスの色 |
-| `packages/css/components/` | hisui だけのコンポーネントの CSS |
-| `examples/react`・`examples/hono` | 動作確認用のアプリ。Button・Field・Dialog・Empty を使った同じ画面 |
+| `packages/react`・`packages/hono` | design-css のコンポーネントと関数を、すべて同じ名前で公開し直す。hisui だけのコンポーネントはない |
+| `packages/css/design.css` | hisui のデザイン。色・書体・角丸など、コンポーネント全般に共通する値だけを書く |
+| `packages/css/button.css` など | コンポーネントごとの、design-css の標準と違うところ。`@layer ui.design` に書く |
+| `packages/css/styles.css` | 上の CSS と書体を読み込む入口 |
+| `examples/react`・`examples/hono` | 動作確認用のアプリ。`/` は Button・Field・Dialog・Empty、`/workbench` は Splitter と TreeView の画面 |
 
-CSS は、ビルドのときに React 版と Hono 版の両方のパッケージに入れる。同じ名前のコンポーネントを hisui に書くと、design-css のものより優先される。
+CSS は、ビルドのときに React 版と Hono 版の両方のパッケージに入れる。
 
-`@hisui-ui/react` が直接使う `@zag-js/*` は、design-css と同じバージョンに固定する。2 つのバージョンが入ると、重なった一覧を閉じる順番を間違えるおそれがある。design-css を更新するときに一緒に変える。
-
-Splitter の境界は、線が 1px のまま、マウスで前後 4px、タッチで前後 12px までつかめる。タッチでは、境界に接した小さいボタンの押せる部分が減るので、画面側で離して置く。
+選択中の項目の文字色を `@layer ui.design` で変える場合は、`@media not (forced-colors: active)` で囲む。囲まないと、ハイコントラスト表示のための文字色も上書きされ、選択中の項目が読めなくなる。
 
 ## CLI の hisui との違い
 
-Button の種類・色・大きさ、Dialog、Empty はほぼ同じ見た目になった。残る違いは、design-css で決定済みの動作によるもの。
+Button の種類と大きさ、Dialog は、ほぼ同じ見た目になる。違いは次のとおり。
 
 | 場所 | CLI の hisui | パッケージ |
 |---|---|---|
+| 塗りのボタンと選択中の色 | 黒（ダークでは白） | ティール |
+| Heading の大きさ | 標準は 18px | `sm` 16px、`md` 20px、`lg` 24px |
 | 必須の印 | 赤い `*` | 「必須」のバッジ |
 | 任意の印 | 文字だけ | 薄い背景のバッジ |
 | 読み取り専用の入力欄 | 通常と同じ枠 | 点線の枠 |
 | 処理中の Button | 文字の左に表示し、幅が広がる | 文字を隠して中央に表示し、幅は変わらない |
-| CSS の大きさ（`examples/` の画面、gzip） | 14.0 KB | 26.7 KB（全コンポーネント分） |
+| CSS の大きさ（`examples/react` の画面、gzip） | 14.0 KB | 32.4 KB（全コンポーネント分） |
 
 CSS は、使うコンポーネントの分だけを読み込む形にもできる。あとから足せるので、まだ入れていない。
 
@@ -53,12 +52,14 @@ CSS は、使うコンポーネントの分だけを読み込む形にもでき�
 | npm の名前 | `@hisui-ui/react` と `@hisui-ui/hono` | 今の CLI の `hisui-ui` と名前がつながる。`@hisui/…` はほかの人が取得済み。1 つにまとめると、Hono のアプリに React が入る |
 | パッケージの形 | design-css の全コンポーネントを公開し直し、CSS は両方のパッケージに入れる | アプリに入れるものが 1 つで済む |
 | 書き方が変わる 12 コンポーネント | design-css の書き方に合わせ、アプリを書き換える | 使用箇所が少ない。互換のためのコンポーネントを保守し続けずに済む |
-| Heading | 作らない | Tailwind で同じことが書ける |
+| 用意するコンポーネント | UI ライブラリとして揃っているべきものを用意する。使う画面があるかどうかでは決めない | 使う側が、足りないコンポーネントを自分で作らずに済む |
+| Empty・Splitter・TreeView | 0.1.0 では hisui に置いていたが、0.2.0 で design-css のものに替えた | 動作の修正が 1 か所で済み、React 版と Hono 版で同じものが揃う |
+| 塗りのボタンと選択中の色 | 黒から、プライマリーカラーのティールに変える。props と変数の名前も `accent` から `primary` にする | design-css 0.2.0 の決まりに合わせる |
+| 入力欄の枠 | 薄いまま変えない | hisui の見た目として残す |
 | design-css にない見た目 | `flushed`（Input・Field.Input・PasswordInput）と Table の `size="sm"` を design-css に足す。Card の `sm`・`subtle`、Badge の `surface`・`xs`、Pagination の `tone` は足さず、画面を変える | 複数の画面で使うものだけを残す |
-| Splitter と TreeView | React 版だけを作る | 使っているのが React の画面だけ。Hono 版は、使う画面が出てきたときに作る |
 | CLI と 0.4.0 | 取得元を `v0.4.0` のタグに固定して公開し、CLI はこれで最後にする | 準備した修正が利用者に届き、main を自由に整理できる。2027-01-01 に npm で公開した。0.3.0 以前の CLI は今も main から取得するので、`src/` と `registry/` を変更・削除すると、その利用者に影響する |
 
-hisui だけにあるコンポーネントのうち、Empty・Splitter・TreeView 以外は、使う画面が出てきたときに作る。
+CLI の hisui にだけあるコンポーネントを用意するかどうかも、上の基準で決める。
 
 ## 公開の手順
 
@@ -69,14 +70,17 @@ hisui だけにあるコンポーネントのうち、Empty・Splitter・TreeVie
 3. リポジトリの外のアプリに `.tgz` を入れ、型チェックとビルドが通ることを確認する
 4. main に push し、`.tgz` を指定して `npm publish` を実行する
 
-design-css を上げるときは、`@zag-js/*` のバージョンと、`packages/css/design.css` にない変数が増えていないかも確認する。
+design-css を上げるときは、両方の `package.json` と `pnpm-workspace.yaml` の `minimumReleaseAgeExclude` のバージョンを変え、`pnpm install` で lockfile を更新する。`packages/css/design.css` に書く必須の変数が増えていないかも確認する。
 
 ## 確認した内容
 
 - リポジトリの外のアプリで、インストール、型チェック、ビルドができる（pnpm と npm）。Hono のアプリに React は入らない
-- Empty・Button・Field・Dialog の画像が、React 版と Hono 版で light・dark とも一致する（処理中のアイコンの回転の位置を除く）
-- Dialog の開閉とフォーカスの戻り、Splitter と TreeView のキーボードとマウスの操作（Chromium・Firefox・WebKit）
-- Hono の実際のアプリを CLI の hisui から載せ替え、サーバーでの描画とフォームの操作を確認した
+- design-css 0.1.2 にもある 39 個のコンポーネントの画像を、0.1.0 と比べた（light・dark、幅 1280px・390px）。違いは、ティールになった色と、Tabs の選択中のタブの角丸だけ
+- 0.2.0 で加わった 22 個のコンポーネントの画像が、React 版と Hono 版で一致する（light・dark、幅 1280px・390px）
+- Splitter の開閉とドラッグ、TreeView の選択と名前の変更（React 版と Hono 版、Chromium）
+- ハイコントラスト表示で、Sidebar と TreeView の選択中の項目が読める（Chromium での再現）
+- Dialog の開閉とフォーカスの戻り、Splitter と TreeView のキーボードとマウスの操作（Chromium・Firefox・WebKit、0.1.0）
+- Hono の実際のアプリを CLI の hisui から載せ替え、サーバーでの描画とフォームの操作を確認した（0.1.0）
 
 ## 未確認の内容
 

@@ -1,6 +1,6 @@
 {
   "name": "@hisui-ui/hono",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "hisui のデザインが付いた Hono JSX の UI コンポーネント",
   "keywords": [
     "accessibility",

@@ -1,5 +1,7 @@
 # Hono 版の書き方
 
+> この文書は、ソースをコピーする CLI（`hisui-ui`）の Hono 版の説明。npm のパッケージ（`@hisui-ui/react`・`@hisui-ui/hono`）については、[design-css への載せ替え](design-css-plan.md)と、[React 版](../packages/react/README.md)・[Hono 版](../packages/hono/README.md)の README にある。
+
 hisui の Hono JSX 版を足す・直すときの決まり。Hono 5.0.3 の `hono/jsx` と `hono/jsx/signal` で書く。
 
 HTML の形、CSS、素の JS は React 版と共通なので、先に [components.md](components.md) を読む。使う側から見た React 版との違いは [README.md](../README.md)、Hono そのものの問題は [hono-feedback.md](hono-feedback.md) にある。

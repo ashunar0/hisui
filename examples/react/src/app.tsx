@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { Button, Dialog, Empty, Field, IconButton } from "@hisui-ui/react";
+import { Button, Dialog, Empty, Field, Heading, IconButton } from "@hisui-ui/react";
 import { PlusIcon, TrashIcon, UsersIcon } from "./icons";
 
-const TONES = ["neutral", "accent", "success", "danger", "warning", "info"] as const;
-const EMPHASES = ["solid", "subtle", "outline", "surface", "ghost", "plain"] as const;
+const TONES = ["neutral", "primary", "success", "danger", "warning", "info"] as const;
+const VARIANTS = ["solid", "subtle", "outline", "surface", "ghost", "plain"] as const;
 const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 export function App() {
@@ -28,7 +28,7 @@ export function App() {
     <main className="mx-auto flex max-w-3xl flex-col gap-10 p-8">
       <section data-shot="empty" className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold">メンバー</h1>
+          <Heading size="lg">メンバー</Heading>
           <Dialog.Root open={open} onOpenChange={handleOpenChange}>
             <Dialog.Trigger asChild>
               <Button><PlusIcon />新規メンバー</Button>
@@ -49,7 +49,7 @@ export function App() {
                   </Field.Root>
                 </Dialog.Body>
                 <Dialog.Footer>
-                  <Dialog.CloseTrigger asChild><Button emphasis="outline">キャンセル</Button></Dialog.CloseTrigger>
+                  <Dialog.CloseTrigger asChild><Button variant="outline">キャンセル</Button></Dialog.CloseTrigger>
                   <Button type="submit">追加</Button>
                 </Dialog.Footer>
               </form>
@@ -61,7 +61,7 @@ export function App() {
             <Empty.Icon><UsersIcon /></Empty.Icon>
             <Empty.Title>メンバーがいません</Empty.Title>
             <Empty.Description>メンバーを追加すると、ここに表示されます。</Empty.Description>
-            <Empty.Actions><Button size="sm" emphasis="outline" onClick={() => setOpen(true)}>メンバーを追加</Button></Empty.Actions>
+            <Empty.Actions><Button size="sm" variant="outline" onClick={() => setOpen(true)}>メンバーを追加</Button></Empty.Actions>
           </Empty.Root>
         ) : (
           <ul data-testid="members">{members.map((member) => <li key={member}>{member}</li>)}</ul>
@@ -94,9 +94,9 @@ export function App() {
       </section>
 
       <section data-shot="button" className="flex flex-col gap-3">
-        {EMPHASES.map((emphasis) => (
-          <div key={emphasis} className="flex flex-wrap items-center gap-2">
-            {TONES.map((tone) => <Button key={tone} tone={tone} emphasis={emphasis}>{tone}</Button>)}
+        {VARIANTS.map((variant) => (
+          <div key={variant} className="flex flex-wrap items-center gap-2">
+            {TONES.map((tone) => <Button key={tone} tone={tone} variant={variant}>{tone}</Button>)}
           </div>
         ))}
         <div className="flex flex-wrap items-center gap-2">
@@ -104,7 +104,7 @@ export function App() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button disabled>無効</Button>
-          <Button disabled emphasis="outline">無効</Button>
+          <Button disabled variant="outline">無効</Button>
           <Button loading>保存</Button>
           <IconButton label="削除"><TrashIcon /></IconButton>
         </div>
