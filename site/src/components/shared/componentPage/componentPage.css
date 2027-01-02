@@ -8,8 +8,20 @@
   max-width: 56rem;
   margin-inline: auto;
 }
-.component-page > h1 {
+.component-heading {
+  display: grid;
+  gap: calc(var(--ui-spacing) * 2);
   margin-top: calc(var(--ui-spacing) * -4);
+}
+.component-description {
+  margin: 0;
+}
+.cautions {
+  display: grid;
+  gap: calc(var(--ui-spacing) * 2);
+  margin: 0;
+  padding-inline-start: calc(var(--ui-spacing) * 5);
+  list-style: disc;
 }
 
 .example {
@@ -27,6 +39,11 @@
   border: var(--ui-border-width) solid var(--ui-color-border);
   border-radius: var(--ui-radius-lg);
   background-color: var(--ui-color-surface);
+}
+.example-preview > .full {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--ui-spacing) * 4);
 }
 .example-preview > .stack {
   max-width: 28rem;
@@ -52,4 +69,7 @@
 }
 .prop-name {
   white-space: nowrap;
+}
+.react-difference {
+  color: var(--ui-color-fg-soft);
 }

@@ -12,6 +12,8 @@
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
+    // 見本のコードで、アプリのアイコンを import する書き方にするため
+    "paths": { "@/icons": ["./src/components/shared/icons/index.tsx"] },
     "noEmit": true
   },
   "include": ["src", "vite.config.ts"],

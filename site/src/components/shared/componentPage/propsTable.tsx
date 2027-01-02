@@ -1,11 +1,14 @@
 import type { ReadonlySignal } from "hono/jsx/signal";
 import { Badge, Table } from "../../../lib/library/ui";
+import { InlineCode } from "./inlineCode";
 
 type Row = {
   name: string;
   /** React 版で名前が違う場合 */
   reactName?: string;
   type: string;
+  /** React 版で型が違う場合 */
+  reactType?: string;
   default?: string;
   description?: string;
   signal?: boolean;
@@ -48,11 +51,16 @@ export function PropsTable({ title, rows }: { title: string; rows: readonly Row[
             </Table.Cell>
             <Table.Cell fit>{row.default ? <code>{row.default}</code> : "—"}</Table.Cell>
             <Table.Cell>
-              {row.description}
+              {row.description && <InlineCode text={row.description} />}
               {row.reactName && (
-                <>
-                  React 版では <code>{row.reactName}</code>
-                </>
+                <div class="react-difference">
+                  React 版の名前は <code>{row.reactName}</code>
+                </div>
+              )}
+              {row.reactType && (
+                <div class="react-difference">
+                  React 版の型は <code>{row.reactType}</code>
+                </div>
               )}
             </Table.Cell>
           </Table.Row>

@@ -1,5 +1,7 @@
 import type { Child } from "hono/jsx";
 
+// 見本のコードでは "@/icons" から import する。名前は、React の見本が使う lucide-react とそろえる
+
 /** Icon が渡す属性（大きさや aria-hidden）を、svg にそのまま付ける。形は Lucide と同じ */
 const icon = (paths: () => Child) => (props: Record<string, unknown>) => (
   <svg
@@ -17,7 +19,7 @@ const icon = (paths: () => Child) => (props: Record<string, unknown>) => (
 
 export const Plus = icon(() => <path d="M5 12h14M12 5v14" />);
 export const Check = icon(() => <path d="M20 6 9 17l-5-5" />);
-export const Close = icon(() => <path d="M18 6 6 18M6 6l12 12" />);
+export const X = icon(() => <path d="M18 6 6 18M6 6l12 12" />);
 export const Copy = icon(() => (
   <>
     <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
@@ -51,5 +53,26 @@ export const File = icon(() => (
   <>
     <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
     <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  </>
+));
+export const Bold = icon(() => (
+  <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
+));
+export const Italic = icon(() => <path d="M19 4h-9M14 20H5M15 4 9 20" />);
+export const Underline = icon(() => <path d="M6 4v6a6 6 0 0 0 12 0V4M4 20h16" />);
+export const Ellipsis = icon(() => (
+  <>
+    <circle cx="12" cy="12" r="1" />
+    <circle cx="19" cy="12" r="1" />
+    <circle cx="5" cy="12" r="1" />
+  </>
+));
+export const Folder = icon(() => (
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+));
+export const Mail = icon(() => (
+  <>
+    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+    <rect x="2" y="4" width="20" height="16" rx="2" />
   </>
 ));
