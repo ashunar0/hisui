@@ -1,0 +1,30 @@
+/* コンポーネントの中でスクロールする場所。標準と違うところだけを書く */
+
+@layer ui.design {
+  /* 細くして、つまみだけを見せる。Tabs と SegmentGroup は、標準でスクロールバーを隠している。
+     ハイコントラスト表示では、OS のスクロールバーのまま残す */
+  @media not (forced-colors: active) {
+    :is(
+      [data-scope="app-shell"]:is([data-part="body"], [data-part="sidebar-content"]),
+      [data-scope="dialog"][data-part="content"],
+      [data-scope="drawer"]:is([data-part="content"], [data-part="body"]),
+      :is(
+          [data-scope="select"],
+          [data-scope="combobox"],
+          [data-scope="menu"],
+          [data-scope="date-picker"],
+          [data-scope="popover"],
+          [data-scope="tooltip"],
+          [data-scope="hover-card"]
+        )[data-part="content"],
+      [data-scope="command"][data-part="list"],
+      [data-scope="table"][data-part="root"],
+      [data-scope="tree-view"][data-part="tree"],
+      [data-scope="textarea"][data-part="root"],
+      [data-scope="field"][data-part="textarea"]
+    ) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--ui-color-fg-subtle) transparent;
+    }
+  }
+}
